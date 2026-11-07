@@ -1,0 +1,6 @@
+{
+  // Claude Code's pyright plugin: read imports from venv, but never type-check venv itself.
+  "exclude": ["**/node_modules", "**/__pycache__", "**/.*", "venv"],
+  "venvPath": ".",
+  "venv": "venv"
+}
