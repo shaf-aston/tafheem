@@ -43,3 +43,14 @@ def test_practice_and_analyze_say_their_timings():
         assert response.status_code == 200
         assert "analyze;dur=" in response.headers["server-timing"]
     assert "questions;dur=" in response.headers["server-timing"]
+
+
+def test_a_fresh_read_times_each_step_and_a_remembered_one_none(monkeypatch):
+    iraab._kept.cache_clear()
+    monkeypatch.setattr(iraab.syntax, "read", lambda sentence, picks: {"roles": [], "tree": None})
+    fresh, again = Timings(), Timings()
+    iraab.analyze("كَتَبَ زَيْدٌ", recorded=False, timings=fresh)
+    iraab.analyze("كَتَبَ زَيْدٌ", recorded=False, timings=again)
+    iraab._kept.cache_clear()
+    assert list(fresh.ms) == ["pick", "tag", "parse", "rival"]
+    assert again.ms == {}  # remembered: nothing was read
