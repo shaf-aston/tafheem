@@ -25,7 +25,7 @@ async def analyze_sentence(request: AnalyzeRequest, response: Response = None) -
     sentence = arabic_sentence(request.sentence, "Sentence")
     timings = Timings()
     with timings.step("analyze"):
-        read = await asyncio.to_thread(iraab.analyze, sentence)
+        read = await asyncio.to_thread(iraab.analyze, sentence, True, timings)
     if response is not None:  # FastAPI always passes it; a direct call (tests, scripts) may not
         response.headers["Server-Timing"] = timings.header()
     logger.info("Analysed a %d-word sentence from %s: %s", len(read["words"]), read["source"]["label"], timings.header())

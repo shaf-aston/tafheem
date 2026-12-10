@@ -13,6 +13,8 @@ The Analyse page and the practice questions both read sentences through here.
 from __future__ import annotations
 
 import copy
+import threading
+from contextlib import nullcontext
 from functools import lru_cache
 
 from backend.config import get_settings
@@ -34,16 +36,29 @@ from backend.services.nahw.roles import NAMED, role_key
 from backend.services.nahw.syntax import is_built, names_a_sentence
 
 
-def analyze(sentence: str, recorded: bool = True) -> dict:
+def analyze(sentence: str, recorded: bool = True, timings=None) -> dict:
     """{words, summary, source, tree, parse, read_failed} for one sentence; `tree` is None when nothing joins.
     `recorded=False` skips the treebank and always works the sentence out. The summary is the picture's own top label, so the line above the cards and the
     picture can never name the sentence apart; with no picture, or a phrase (محمد بن عبد الله), there is none.
     A sentence read lately is answered from memory (settings analyses_kept), as a copy the caller may change;
-    a failed read (the parser not up yet) is not kept, so the next ask reads it again."""
-    answer = _kept(sentence, recorded)
+    a failed read (the parser not up yet) is not kept, so the next ask reads it again.
+    `timings` (utils.Timings), when given, gets each step of a fresh read, so a slow answer names its slow step."""
+    _steps.timings = timings
+    try:
+        answer = _kept(sentence, recorded)
+    finally:
+        _steps.timings = None
     if answer["read_failed"]:
         _kept.cache_clear()
     return copy.deepcopy(answer)
+
+
+_steps = threading.local()  # the caller's Timings, per thread, so the kept answers' cache key stays the sentence
+
+
+def _step(name: str):
+    timings = getattr(_steps, "timings", None)
+    return timings.step(name) if timings else nullcontext()
 
 
 @lru_cache(maxsize=get_settings().analyses_kept)
@@ -52,14 +67,18 @@ def _kept(sentence: str, recorded: bool) -> dict:
 
 
 def _read(sentence: str, recorded: bool) -> dict:
-    picks = morphology.pick(words(sentence), syntax.disambiguator())  # the one reading, cards and parser alike
-    tags = morphology.analyze_sentence(sentence, picks)
+    with _step("pick"):
+        picks = morphology.pick(words(sentence), syntax.disambiguator())  # the one reading, cards and parser alike
+    with _step("tag"):
+        tags = morphology.analyze_sentence(sentence, picks)
     record = tarkeeb_store.for_sentence(sentence) if recorded else None
     if record:  # the treebank names every word: nothing is left to a guess
         tags = [{**tag, "assumed": None} for tag in tags]
-    parsed = record or syntax.read(sentence, picks)
+    with _step("parse"):
+        parsed = record or syntax.read(sentence, picks)
     if not record:
-        _rivalled(sentence, picks, tags, parsed)
+        with _step("rival"):
+            _rivalled(sentence, picks, tags, parsed)
     tree = _drawn(record) if record else parsed["tree"]
     return {
         "words": _paused(cards(tags, parsed["roles"]), words(sentence), picks),
