@@ -21,7 +21,7 @@ export default function MeaningCard({ meaning, pending, failed, onRetry, asked =
     <div
       dir="ltr"
       style={{ '--i': i, '--c': accent }}
-      className="card rise-in flex flex-col gap-2"
+      className="card rise-in flex flex-col gap-2 col-span-2"
     >
       <div className="eyebrow">Meaning</div>
 
