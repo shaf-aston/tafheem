@@ -25,10 +25,10 @@ export default function NotesRail({ name, page, notes, onNotes }) {
 
   const load = async (file) => {
     try {
-      onNotes(importNotes(notes, await file.text()))
+      onNotes(importNotes(notes, await file.text(), name))
       setError('')
     } catch {
-      setError(`${file.name} is not a notes file.`)
+      setError(`${file.name} is not a notes file for this book.`)
     }
   }
 
@@ -44,6 +44,7 @@ export default function NotesRail({ name, page, notes, onNotes }) {
             placeholder="Your note"
             aria-label={`Note ${Math.round(n.y * 100)}% down page ${page}`}
             onChange={(event) => edit(n.id, { text: event.target.value })}
+            onBlur={() => n.text.trim() || onNotes(notes.filter((m) => m.id !== n.id))}
             className="flex-1 min-w-0 type-body px-3 py-2 rounded-[var(--radius-sm)] border border-[var(--border)] bg-transparent text-[var(--text)]"
           />
           <SmallButton onClick={() => onNotes(notes.filter((m) => m.id !== n.id))}>Remove</SmallButton>
