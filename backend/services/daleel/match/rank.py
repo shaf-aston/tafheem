@@ -13,6 +13,7 @@ from enum import IntEnum
 from typing import TYPE_CHECKING
 
 from backend.services.daleel.match.typos import allowed_edits, closeness
+from backend.services.text.arabic_text import bare_letters
 from backend.services.daleel.match.words import first_use, uses
 
 if TYPE_CHECKING:
@@ -78,8 +79,14 @@ def rank_of(row: IndexedPassage, expansion: Expansion) -> Rank:
     also = [term for term in expansion.related if first_at[term] >= 0]
 
     if expansion.phrase and (phrase_at := first_use(expansion.phrase, fold)) >= 0:
-        # The words as typed, in order, beat the same words anywhere.
-        return (Tier.EXACT, -PHRASE, phrase_at, len(fold))
+        # The words as typed, in order, beat the same words anywhere. Among those
+        # the shortest passage leads: the one nearest to being only the quotation
+        # is its source. By position instead, al-Shafiya's opening الحمد لله رب
+        # العالمين came before al-Fatiha 1:2, which is that ayah and nothing else.
+        # Measured on the passage's own letters: `fold` holds an ayah twice (both
+        # spellings), which made every ayah look twice its length.
+        own = len(bare_letters(row[3])) if row[3] else len(fold)
+        return (Tier.EXACT, -PHRASE, own, phrase_at)
     if expansion.typed and len(present) == len(expansion.typed):
         tier = Tier.EXACT
     elif present:

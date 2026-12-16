@@ -34,3 +34,17 @@ def test_dictionaries_alone_do_not_answer_several_words():
     assert answered([1, 1], ["Dictionary", "Dictionary"], 2, 0.5) == [False, False]
     assert answered([1, 0.2], ["Fiqh", "Dictionary"], 2, 0.5) == [True, False]
     assert answered([1], ["Dictionary"], 1, 0.5) == [True]
+
+
+def test_a_quotation_is_answered_only_by_every_word_of_it():
+    """إنما الأعمال بالنيات: a fiqh line on intention holding two of its words is not the hadith."""
+    from backend.services.daleel.search import least_share
+
+    quote = "إنما الأعمال بالنيات"
+    typed = ("انما", "الاعمال", "بالنيات")
+    near = gate("انما يثاب على الاعمال بقدر", typed=typed)
+    whole = gate("انما الاعمال بالنيات وانما لكل امرئ ما نوى", typed=typed)
+    least = least_share(quote, len(typed))
+    assert answered([near, whole], ["Fiqh", "Hadith"], len(typed), least) == [False, True]
+    # A two-word question is a topic, not a quotation: part of it still answers.
+    assert least_share("المسح الخفين", 2) < 1

@@ -19,6 +19,7 @@ and the Qur'an tab remains the only place a vowelled text is shown.
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 from typing import Iterable
 
@@ -43,34 +44,41 @@ class OpenItiSource:
             return
 
         rows = conn.execute(
-            "SELECT b.title, p.heading, p.arabic"
+            "SELECT b.title, p.heading, p.page, p.arabic, b.file"
             "  FROM passage p JOIN book b ON b.file = p.file"
             " WHERE p.collection = ?"
             " ORDER BY p.id",
             (self.id,),
         )
-        for title, heading, arabic in rows:
+        for title, heading, page, arabic, file in rows:
             yield Passage(
                 source=self.id,
                 book=title,
-                locator=_cite(title, heading),
+                locator=cite(title, heading, page, file),
                 arabic=arabic,
             )
 
 
-def _cite(title: str, heading: str) -> str:
-    """How a person would write down where they found it.
+# The edition a file was typed from, named in its OpenITI filename: Shamela0011376.
+_EDITION_RE = re.compile(r"Shamela0*(\d+)")
+
+
+def cite(title: str, heading: str, page: str, file: str) -> str:
+    """How a scholar writes down where it is: book, chapter, volume and page, edition.
 
     The book first, because with thirty-four books under one badge the badge no
-    longer says which one this is. Then the chapter.
-
-    The printed page is deliberately not shown. It is the page of one scanned
-    edition, so it does not lead a reader holding a different printing to the
-    passage, and next to a chapter name it read as a stray number.
+    longer says which one this is. Then the chapter, then ج/ص of the printing
+    the text was typed from, named, so a reader holding another printing knows
+    the page is that edition's and can check it there. A page of 0/0 is one the
+    file never marked, and is left out rather than shown as a number.
     """
     parts = [title]
     if heading:
         parts.append(heading)
+    volume, _, number = (page or "").partition("/")
+    if number and number != "0":
+        edition = _EDITION_RE.search(file or "")
+        parts.append(f"ج{volume} ص{number}" + (f" (الشاملة {edition.group(1)})" if edition else ""))
     return " · ".join(parts)
 
 

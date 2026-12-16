@@ -180,3 +180,14 @@ def test_lamma_is_not_a_use_of_ma():
     """لما is "when", not ل joined to ما, so it is no clean find for ما."""
     assert rank_of(row("فلما جاء"), only("ما"))[0] != TIER
     assert rank_of(row("لما جاء ما كان"), only("ما"))[0] == TIER
+
+
+def test_the_ayah_itself_leads_a_book_that_opens_with_it():
+    """الحمد لله رب العالمين: al-Shafiya's first line came before al-Fatiha 1:2."""
+    from backend.services.text.arabic_text import both_spellings
+
+    phrase = "الحمد لله رب العالمين"
+    expansion = Expansion(typed=tuple(phrase.split()), related=(), roots=(), loose=(), phrase=phrase)
+    ayah = row(both_spellings("ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ"))
+    book = row("الحمد لله رب العالمين و صلى الله على سيدنا محمد خاتم النبيين و على اله و صحبه اجمعين", source="nahw-books")
+    assert rank_of(ayah, expansion) < rank_of(book, expansion)
