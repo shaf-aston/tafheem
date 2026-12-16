@@ -47,10 +47,12 @@ export default function SarfPanel({ accent, incoming, arrival, onGo, onVisit }) 
             title="Say the word"
           />
         </SearchBox>
-
-        <PresetsDrawer onPick={pickPreset} accent={accent} answered={Boolean(data)} />
       </div>
       </QuestionForm>
+
+      {/* Under the box, not inside its form: in the form it filled the narrow
+          right-hand column on a wide screen and left the left half empty. */}
+      <PresetsDrawer onPick={pickPreset} accent={accent} answered={Boolean(data)} />
 
       {mutation.isError && (
         <ErrorAlert title="Analysis failed" onRetry={() => submit()}>
