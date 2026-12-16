@@ -3,12 +3,14 @@
  *
  * Books stay on this device (lib/reader/library.js keeps them, pdfSource.js
  * draws them); nothing is sent. The library reopens each at the page it was
- * left on. Next steps: docs/plans/2026-11-27-reader-tab.md.
+ * left on, with its highlights and notes. Next steps: docs/plans/2026-11-27-reader-tab.md.
  */
 import { useCallback, useEffect, useRef, useState } from 'react'
 
 import { accentOf } from '../../lib/nav/tabs'
 import { openPdf } from '../../lib/reader/pdfSource'
+import { NOTES_KEY } from '../../lib/reader/notes'
+import { useSavedState } from '../../lib/store/stored'
 import { addBook, listBooks, removeBook, updateBook } from '../../lib/reader/library'
 
 import SectionHeader from '../ui/display/SectionHeader'
@@ -25,6 +27,7 @@ export default function ReaderPanel() {
   const [error, setError] = useState('')
   const [opening, setOpening] = useState(false)
   const pick = useRef(null)
+  const [allNotes, setAllNotes] = useSavedState(NOTES_KEY, {})
 
   const reload = () => listBooks().then(setBooks, () => setBooks([]))
   useEffect(() => { reload() }, [])
@@ -46,6 +49,7 @@ export default function ReaderPanel() {
     }
   }
 
+  const onNotes = useCallback((notes) => setAllNotes((all) => ({ ...all, [open.id]: notes })), [open, setAllNotes])
   const onPage = useCallback((page) => open && updateBook(open.id, { page }), [open])
 
   return (
@@ -61,9 +65,9 @@ export default function ReaderPanel() {
         <FilePick pick={pick} accept="application/pdf,.pdf" onPicked={(file) => read(file)} />
       </div>
       {error && <p role="alert" className="type-body text-[var(--text-dim)]">{error}</p>}
-      {open && <BookView key={open.id + open.start} book={open.book} name={open.name} start={open.start} accent={accentOf('reader')} onPage={onPage} />}
+      {open && <BookView key={open.id + open.start} book={open.book} name={open.name} start={open.start} accent={accentOf('reader')} onPage={onPage} notes={allNotes[open.id] ?? []} onNotes={onNotes} />}
       {!open && books?.length > 0 && (
-        <Library books={books} onOpen={(book) => read(null, book)} onRemove={(book) => removeBook(book.id).then(reload)} />
+        <Library books={books} onOpen={(book) => read(null, book)} onRemove={(book) => { setAllNotes(({ [book.id]: _gone, ...rest }) => rest); removeBook(book.id).then(reload) }} />
       )}
       {!open && books?.length === 0 && (
         <EmptyState detail="It stays on this device and is never uploaded.">Open a PDF to read it here.</EmptyState>
