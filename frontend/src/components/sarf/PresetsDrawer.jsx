@@ -28,11 +28,12 @@ export default function PresetsDrawer({ onPick, accent, answered = false }) {
         </span>
       )}
     >
-      <div style={{ '--c': accent }} className="p-[var(--space-card)] border-t border-[var(--border)] bg-[var(--surface)] space-y-5">
+      <div style={{ '--c': accent }} className="p-[var(--space-card)] border-t border-[var(--border)] bg-[var(--surface)]
+        grid gap-x-8 gap-y-5 grid-cols-[repeat(auto-fill,minmax(min(100%,28rem),1fr))]">
         {SARF_PRESETS.map((group) => (
           <PresetGroup key={group.id} group={group} onPick={onPick} />
         ))}
-        <p className="type-small text-[var(--text-faint)] text-center">
+        <p className="col-span-full type-small text-[var(--text-faint)] text-center">
           One click fills the box and analyses it
         </p>
       </div>
