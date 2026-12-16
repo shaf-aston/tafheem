@@ -442,6 +442,8 @@ class Daleel(BaseSettings):
     # "not in these books". Measured 2026-11-24 on 16 questions: 0.6 keeps all 11 covered ones answered and
     # stops all 5 uncovered ones; the PBS's 0.5 let one word of two pass ("stock market"), 0.75 dropped covered ones.
     daleel_answer_share: float = Field(default=0.6, gt=0, le=1)
+    # Arabic words typed together that make a quotation, answered only by every word of it.
+    daleel_quote_words: int = Field(default=3, gt=1)
     # What a related word (synonym, translation) counts for in place of a typed one.
     daleel_related_weight: float = Field(default=0.6, gt=0, le=1)
     # A common word expands to its root family plus synonyms (hundreds for قول); capped to avoid a hundred-term search.

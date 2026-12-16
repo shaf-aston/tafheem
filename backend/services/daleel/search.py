@@ -17,6 +17,7 @@ from typing import Callable
 from backend.config import get_settings
 from backend.services.core import provenance
 from backend.services.text import fts
+from backend.services.text.arabic_text import has_arabic
 
 from backend.services.daleel.index.around import around as neighbours
 from backend.services.daleel.index.candidates import candidates
@@ -90,7 +91,7 @@ def search(
         [share_of(row, expansion, settings.daleel_related_weight) for row in rows],
         [provenance.category_of(row.source) for row in rows],
         len(expansion.typed),
-        settings.daleel_answer_share,
+        least_share(query, len(expansion.typed)),
     )
     hits = [
         Hit(row.source, row.book, row.locator, row.arabic, row.english, Tier(rank[0]).label,
@@ -99,6 +100,20 @@ def search(
     ]
     lap("marks")
     return hits
+
+
+def least_share(query: str, words: int) -> float:
+    """How much of the question a passage must cover to count as an answer.
+
+    Several Arabic words typed together are a quotation being looked up
+    (إنما الأعمال بالنيات): a passage holding two of its three words is a
+    different text, so a quotation is answered only by every word of it.
+    A shorter or English question is a topic, and part of it is enough.
+    """
+    settings = get_settings()
+    if has_arabic(query) and words >= settings.daleel_quote_words:
+        return 1.0
+    return settings.daleel_answer_share
 
 
 def around(passage_id: int) -> list[Hit]:
