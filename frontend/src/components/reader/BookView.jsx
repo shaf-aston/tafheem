@@ -4,7 +4,8 @@
  * Shown whole by default, so a page is read without scrolling; "Fit width"
  * draws it as wide as the column for small print. Pages turn by the arrows,
  * the arrow keys (unless typing), a sideways swipe, or typing a page number.
- * A turn in fit-width brings the new page's top into view.
+ * A turn in fit-width brings the new page's top into view. A tap on the page
+ * marks a band there and opens a note beside it (NotesRail).
  */
 import { useEffect, useRef, useState } from 'react'
 
@@ -13,6 +14,8 @@ import { useRemembered } from '../../lib/store/useRemembered'
 
 import Stepper from '../ui/inputs/Stepper'
 import Segmented from '../ui/inputs/Segmented'
+import NotesRail from './NotesRail'
+import { newNote } from '../../lib/reader/notes'
 
 /** The screen's height between the app's own bars, top and bottom, in px. */
 function between() {
@@ -23,7 +26,7 @@ function between() {
 
 const FITS = [{ id: 'page', label: 'Whole page' }, { id: 'width', label: 'Fit width' }]
 
-export default function BookView({ book, name, start = 1, accent, onPage }) {
+export default function BookView({ book, name, start = 1, accent, onPage, notes, onNotes }) {
   const [page, setPage] = useState(Math.min(start, book.pages))
   const [failed, setFailed] = useState(false)
   const [width, setWidth] = useState(0)
@@ -77,8 +80,14 @@ export default function BookView({ book, name, start = 1, accent, onPage }) {
   const swiped = (event) => {
     const from = swipe.current
     swipe.current = null
-    if (!from || event.pointerType === 'mouse') return
+    if (!from) return
     const across = event.clientX - from.x
+    if (Math.max(Math.abs(across), Math.abs(event.clientY - from.y)) < knobs['tap-px']) {
+      const box = canvas.current.getBoundingClientRect()
+      onNotes([...notes, newNote(page, (event.clientY - box.top) / box.height)])
+      return
+    }
+    if (event.pointerType === 'mouse') return
     if (Math.abs(across) > knobs['swipe-px'] && Math.abs(across) > Math.abs(event.clientY - from.y)) go(page + (across < 0 ? 1 : -1))
   }
 
@@ -108,6 +117,7 @@ export default function BookView({ book, name, start = 1, accent, onPage }) {
         </div>
       </div>
       <div ref={frame} className="flex justify-center">
+        <div className="relative">
         <canvas
           ref={canvas}
           className="block rounded-[var(--radius-md)] border border-[var(--border)] touch-pan-y"
@@ -116,8 +126,18 @@ export default function BookView({ book, name, start = 1, accent, onPage }) {
           onPointerUp={swiped}
           onPointerCancel={() => { swipe.current = null }}
         />
+        {notes.filter((n) => n.page === page).map((n) => (
+          <span
+            key={n.id}
+            aria-hidden
+            className="absolute inset-x-0 pointer-events-none"
+            style={{ top: `${(n.y - knobs['band-share'] / 2) * 100}%`, height: `${knobs['band-share'] * 100}%`, background: `color-mix(in srgb, ${accent} 35%, transparent)` }}
+          />
+        ))}
+        </div>
       </div>
       {failed && <p className="type-body text-[var(--text-dim)]">This page could not be drawn.</p>}
+      <NotesRail name={name} page={page} notes={notes} onNotes={onNotes} />
     </div>
   )
 }

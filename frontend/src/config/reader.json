@@ -5,5 +5,9 @@
   "_swipe_comment": "How far a finger must slide sideways across the page, in px, to turn it on a touch screen.",
   "swipe-px": 50,
   "_remove_comment": "How long a book's Remove button waits for its second press, in ms, before going back to plain Remove.",
-  "remove-confirm-ms": 3000
+  "remove-confirm-ms": 3000,
+  "_tap_comment": "A press that moves less than this, in px, is a tap: it highlights that spot and opens a note, rather than swiping.",
+  "tap-px": 10,
+  "_band_comment": "How tall a highlight band is, as a share of the page's height.",
+  "band-share": 0.04
 }
