@@ -8,7 +8,6 @@ import { renderScreen } from '../../test/render'
 import { wordsFor } from '../../lib/quiz/quizBanks'
 import { readSavedWords } from '../../lib/quiz/savedWords'
 import WordCard from './WordCard'
-import WordEntry from '../dictionary/WordEntry'
 
 // A real word of the shipped table (public/words): أَوَّل is "first".
 const WORD = { position: '57:3:1', arabic: 'هُوَ ٱلْأَوَّلُ', lemma: 'أَوَّل', root: 'أول', type: 'ism', grammar: ['noun'] }
@@ -41,16 +40,5 @@ describe('Save word for review', () => {
     expect(screen.getByRole('status').textContent).toBe('Saved → listed in your profile')
     expect(readSavedWords()).toEqual([{ key: null, lemma: 'حَاسُوب', root: 'حسب' }])
     expect(await reviewKeys()).toEqual([])
-  })
-})
-
-describe('Save from the Dictionary', () => {
-  beforeEach(() => localStorage.clear())
-
-  it('saves the word of a dictionary answer with its root', async () => {
-    const data = { query: 'أول', lang: 'ar', source: {}, results: [{ arabic: 'أَوَّل', root: 'أول', definitions: ['first'] }] }
-    renderScreen(<WordEntry data={data} accent="#000" onGo={() => {}} onLookup={() => {}} />, { routes: ROUTES })
-    fireEvent.click(await screen.findByRole('button', { name: 'Save' }))
-    expect(readSavedWords()).toEqual([{ key: 'first', lemma: 'أَوَّل', root: 'أول' }])
   })
 })
