@@ -16,7 +16,7 @@ import { keepPreviousData, useQuery } from '@tanstack/react-query'
 import { daleelBooksQuery, findDaleel } from '../../api'
 import { useSavedState } from '../../lib/store/stored'
 import settings from '../../config/daleel.json'
-import { isArabic } from '../../lib/text/arabicText'
+import { isArabic, isOneArabicWord, untrailed } from '../../lib/text/arabicText'
 import { isAyah } from '../../lib/quran/surahRef'
 import { sourcesFor, useSources } from '../../lib/api/useSources'
 import { useSearch } from '../../lib/hooks/useSearch'
@@ -247,7 +247,7 @@ export default function DaleelPanel({ accent, incoming, arrival, onGo, onVisit }
               {passageCount} {passageCount === 1 ? 'passage' : 'passages'} · {bookCount} {bookCount === 1 ? 'book' : 'books'}
             </p>
             {/* One Arabic word asked: it saves as a word, whichever book it came from. */}
-            {isArabic(data.query) && !/\s/.test(data.query.trim()) && <SaveWord word={{ lemma: data.query.trim(), root: data.root }} />}
+            {isOneArabicWord(data.query) && <SaveWord word={{ lemma: untrailed(data.query), root: data.root }} />}
             {/* Saving adds to a list at the foot of the page; this says it landed and goes there. */}
             {saved.length > 0 && (
               <SmallButton onClick={() => document.getElementById(SAVED_ID)?.scrollIntoView({ behavior: 'smooth' })}>

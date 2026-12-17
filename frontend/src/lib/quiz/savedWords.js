@@ -9,6 +9,7 @@
  * spacing brings it back, as for every word.
  */
 import { progressKey, readSaved } from '../store/stored'
+import { bareForm, hasDiacritics } from '../text/arabicText'
 
 export const SAVED_WORDS = progressKey('saved-words')
 
@@ -16,13 +17,19 @@ export const SAVED_WORDS = progressKey('saved-words')
 export const readSavedWords = () => readSaved(SAVED_WORDS, [])
 
 /**
- * The table word a word is, by its lemma, or null: a particle the lists
- * leave out cannot be asked, so it is never offered for saving. Compared
- * normalised, since a shadda and its vowel are written in either order.
+ * The table word a word is, by its lemma, or null: a particle the lists leave
+ * out cannot be asked. Compared normalised, since a shadda and its vowel are
+ * written in either order. A lemma typed without vowels (a Daleel search) is
+ * matched by its letters, but only when one lemma alone has them: never a guess.
  */
 export function tableWordFor(lemma, words, coverage) {
   const wanted = lemma?.normalize()
-  const at = wanted ? coverage.lemmas.findIndex((one) => one.normalize() === wanted) : -1
+  let at = wanted ? coverage.lemmas.findIndex((one) => one.normalize() === wanted) : -1
+  if (at < 0 && wanted && !hasDiacritics(wanted)) {
+    const bare = bareForm(wanted)
+    const same = coverage.lemmas.flatMap((one, i) => (bareForm(one) === bare ? [i] : []))
+    if (same.length === 1) [at] = same
+  }
   return at < 0 ? null : words.find((word) => word.lemmas?.includes(at)) ?? null
 }
 
