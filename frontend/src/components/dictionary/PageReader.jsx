@@ -57,6 +57,7 @@ export default function PageReader({ picture, shown, accent, onClose, onLookup, 
     { ...line, opensParagraph: i > 0 && line.paragraph !== all[i - 1].paragraph })), [text])
   const found = useLineTranslations(lines)
   const asked = lines.filter((line) => hasArabicWord(line.text))
+  const linesOf = (n) => `${n} ${n === 1 ? 'line' : 'lines'}`
   const done = asked.filter((line) => found[line.text]?.state === 'done').length
   // Nothing to translate: the reader emptied the box and confirmed it, or the picture had no Arabic.
   const nothing = confirmed !== null ? 'The box has no Arabic to translate. Type or paste the text into it.'
@@ -65,7 +66,7 @@ export default function PageReader({ picture, shown, accent, onClose, onLookup, 
   const status = reading.isFetching && !read ? 'Reading the picture…'
     : reading.isError ? ''
     : checking ? 'Read. Check the text against the picture, then translate it.'
-    : read ? (lines.length ? `${lines.length} lines read; translating.` : nothing) : ''
+    : read ? (lines.length ? `${linesOf(lines.length)} read; ${done < asked.length ? 'translating.' : 'translated.'}` : nothing) : ''
   // A file that is no picture at all is not worth sending again.
   const canRetry = !(reading.error instanceof NotAPicture) && reading.error?.response?.status !== 415
 
@@ -76,7 +77,7 @@ export default function PageReader({ picture, shown, accent, onClose, onLookup, 
         {read && <SourceBadge source={read.source} />}
         {lines.length > 0 && (
           <p className="type-small text-[var(--text-faint)] tabular-nums">
-            {done < asked.length ? `${done} of ${asked.length} lines translated` : `${lines.length} lines`}
+            {done < asked.length ? `${done} of ${linesOf(asked.length)} translated` : linesOf(lines.length)}
           </p>
         )}
         <SmallButton onClick={onClose} className="ms-auto">Close</SmallButton>
