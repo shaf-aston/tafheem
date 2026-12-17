@@ -73,7 +73,7 @@ export default function DaleelPanel({ accent, incoming, arrival, onGo, onVisit }
   const [saved, setSaved] = useSavedState(SAVED_KEY, [])
   const toggleSave = (hit) => setSaved((all) => (all.some((h) => h.id === hit.id)
     ? all.filter((h) => h.id !== hit.id)
-    : [...all, hit]))
+    : [...all, { ...hit, root: data?.root ?? '' }]))
   // The shelf the answer is being looked through, for the question it was
   // picked on; a new question starts with every shelf again.
   const [looking, setLooking] = useState({ query: null, shelf: null })
@@ -324,7 +324,7 @@ function Quotation({ hit, onGo, accent, tidy, onRead, saved, onSave }) {
       {/* Whose words, and where in the book, at the head of the card: a heading
           of its own over every book cost a row per passage. */}
       <header className="flex items-center gap-2 flex-wrap">
-        <SourceBadge source={hit.source} />
+        <SourceBadge source={hit.source} onOpen={onRead} />
         {/* A dictionary entry is cited by the word itself, which is already the
             quotation below. Printing it again said nothing. */}
         <Locator text={hit.locator === hit.arabic ? '' : hit.locator} />

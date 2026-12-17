@@ -30,6 +30,7 @@ from backend.models.hadith import (
     UsulTermHadith,
 )
 from backend.services.core import provenance
+from backend.services.dictionary import roots
 from backend.services.hadith import loader
 from backend.services.hadith.chain import cut_of
 from backend.services.hadith import search as hadith_search
@@ -107,11 +108,13 @@ async def search(
     known = {cid for cid, *_ in await asyncio.to_thread(loader.collections)}
     chosen = tuple(dict.fromkeys(c for c in collections[:_MAX_COLLECTIONS] if c in known))
 
+    root = await asyncio.to_thread(roots.query_root, query)
     found = await asyncio.to_thread(hadith_search.search, query, None, chosen)
     journal.note_search("hadith", query, [f"{h.collection}:{h.number}" for h in found.hits[:_LOGGED_HITS]],
                         collections=chosen, corrected=found.corrected)
     return HadithSearchResponse(
         query=query,
+        root=root,
         collections=list(found.collections),
         corrected=[Correction(typed=t, used=u) for t, u in found.corrected],
         unmatched=found.unmatched,

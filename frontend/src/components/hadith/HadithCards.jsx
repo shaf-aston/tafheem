@@ -38,7 +38,7 @@ import HadithReference from './HadithReference'
 import HadithText from '../ui/text/HadithText'
 import NarrationFamily from './family/NarrationFamily'
 import NarratorSheet from './narrators/NarratorSheet'
-export default function HadithCards({ items, accent, collection, columns = false, onNarrator, onHadith }) {
+export default function HadithCards({ items, accent, collection, columns = false, root = '', onNarrator, onHadith }) {
   const [hideChain] = useHideChain()
   const { isFavorite, toggle } = useHadithFavorites()
   const { of } = useHadithCollections()
@@ -110,7 +110,7 @@ export default function HadithCards({ items, accent, collection, columns = false
                     </Chip>
                   )}
                   <CopyButton small label="Copy" text={[h.arabic, h.english].filter(Boolean).join('\n\n')} />
-                  <FavoriteStar on={isFavorite(h)} onClick={() => toggle(h)} />
+                  <FavoriteStar on={isFavorite(h)} onClick={() => toggle(root ? { ...h, root } : h)} />
                 </span>
               )}
             />

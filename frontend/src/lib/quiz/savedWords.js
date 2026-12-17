@@ -30,7 +30,7 @@ export function tableWordFor(lemma, words, coverage) {
 }
 
 /** The saved entry for a Qur'an word and the table word it is. */
-export const savedEntry = (word, match) => ({ key: match.meaningKey, lemma: word.lemma })
+export const savedEntry = (word, match) => ({ key: match.meaningKey, lemma: word.lemma, root: word.root ?? '' })
 
 /**
  * The saved words Review asks besides what the store says is due: any the

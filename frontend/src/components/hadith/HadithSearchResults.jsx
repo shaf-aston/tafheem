@@ -201,7 +201,7 @@ export default function HadithSearchResults({ accent, incoming = null, arrival, 
       {data && data.hits.length > 0 && (
         <>
           <HadithOptions accent={accent} />
-          <HadithCards items={data.hits} accent={accent} onNarrator={onNarrator} onHadith={onHadith} />
+          <HadithCards items={data.hits} root={data.root} accent={accent} onNarrator={onNarrator} onHadith={onHadith} />
         </>
       )}
     </div>

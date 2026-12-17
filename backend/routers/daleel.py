@@ -14,6 +14,7 @@ from backend.models.daleel import DaleelBook, DaleelHit, DaleelResponse
 from backend.services.core import provenance
 from backend.services.daleel import catalogue, search
 from backend.services.daleel.index.connection import is_built
+from backend.services.dictionary import roots
 from backend.utils import Timings, search_query
 
 router = APIRouter(prefix="/api/daleel", tags=["daleel"])
@@ -61,8 +62,9 @@ async def find(
     if not query:
         return DaleelResponse(query="", hits=[], ready=is_built())
 
+    root = await asyncio.to_thread(roots.query_root, query)
     if not is_built():
-        return DaleelResponse(query=query, hits=[], ready=False)
+        return DaleelResponse(query=query, hits=[], ready=False, root=root)
 
     timings = Timings()
     with timings.step("books"):
@@ -87,6 +89,7 @@ async def find(
 
     return DaleelResponse(
         query=query,
+        root=root,
         books=list(chosen),
         # A full page may have more behind it; a short one was all there was.
         more=len(hits) >= limit and limit < settings.daleel_result_limit_max,

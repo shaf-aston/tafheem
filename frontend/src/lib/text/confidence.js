@@ -20,8 +20,8 @@
 export const CONFIDENCE = {
   verified: { color: 'var(--success)', say: 'Checked by a person' },
   derived: { color: 'var(--primary)', say: 'Worked out by a fixed rule' },
-  translated: { color: 'var(--primary)', say: 'AI translated' },
-  guessed: { color: 'var(--warn)', say: 'A guess, can be wrong' },
+  translated: { color: 'var(--primary)', say: 'AI translated', machine: true },
+  guessed: { color: 'var(--warn)', say: 'A guess, can be wrong', machine: true },
 }
 
 /** The level a source claims, or the weakest one if it claims something unknown. */

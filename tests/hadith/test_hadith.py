@@ -221,6 +221,15 @@ def test_router_search(db, client):
     assert [h["number"] for h in body["hits"]] == [3]
 
 
+def test_search_returns_the_root_of_a_one_word_arabic_query_and_none_for_english(db, client, monkeypatch):
+    from backend.services.dictionary import roots
+
+    monkeypatch.setattr(roots, "root_of", lambda word: "نور")
+    assert client.get("/api/hadith/search", params={"q": "نُورٌ"}).json()["root"] == "نور"
+    assert client.get("/api/hadith/search", params={"q": "light"}).json()["root"] == ""
+    assert client.get("/api/hadith/search", params={"q": "الصلاة نور"}).json()["root"] == ""
+
+
 def test_every_search_is_kept_in_the_search_log_with_what_it_found(db, client):
     client.get("/api/hadith/search", params={"q": "light"})
     client.get("/api/hadith/search", params={"q": "light"})

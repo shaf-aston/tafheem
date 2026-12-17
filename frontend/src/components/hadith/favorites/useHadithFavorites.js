@@ -42,10 +42,10 @@ onReplaced(() => show(read()))
 /** Star or unstar; a newly starred hadith goes first. Exported for the test. */
 export function toggleFavorite(hadith) {
   const key = favoriteKey(hadith)
-  const { collection, book, number, part = '', arabic, english = '', grades = [], cite = '', cut = null } = hadith
+  const { collection, book, number, part = '', arabic, english = '', grades = [], cite = '', cut = null, root = '' } = hadith
   save(items.some((h) => favoriteKey(h) === key)
     ? items.filter((h) => favoriteKey(h) !== key)
-    : [{ collection, book, number, part, arabic, english, grades, cite, cut }, ...items])
+    : [{ collection, book, number, part, arabic, english, grades, cite, cut, root }, ...items])
 }
 
 export function useHadithFavorites() {
