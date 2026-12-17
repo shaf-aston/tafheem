@@ -2,7 +2,8 @@
 better than the current ear beyond chance on the set that decides, both in AUC
 and in slips caught when it marks as many right words red as the current ear
 does (its own cut, which ships with it), and is not surely worse at that cut on
-any set: F1 surely lower or more right words surely red each refuse it. Every
+any set: F1 surely lower, more right words surely red or fewer slips surely
+caught at the same right words red each refuse it. Every
 test is on a 95% range of new minus current, so noise neither passes nor blocks an ear. Pure, no I/O.
 """
 from __future__ import annotations
@@ -44,6 +45,9 @@ def harms(base: Grade, new: Grade, gains: Gains) -> list[str]:
     why = []
     if gains.f1[1] < 0:
         why.append(f"F1 surely lower: {new.f1:.3f} vs {base.f1:.3f}, change {gains.f1[0]:+.3f} to {gains.f1[1]:+.3f}")
+    if gains.caught[1] < 0:
+        why.append(f"surely catches fewer slips at the same right words red: "
+                   f"change {gains.caught[0]:+.3f} to {gains.caught[1]:+.3f}")
     if gains.false_red[0] > 0:
         why.append(f"surely marks more right words red: {new.false_red:.3f} vs {base.false_red:.3f}, "
                    f"change {gains.false_red[0]:+.3f} to {gains.false_red[1]:+.3f}")
