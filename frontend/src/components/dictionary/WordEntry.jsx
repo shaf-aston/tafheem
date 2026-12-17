@@ -7,6 +7,7 @@ import { plainPronunciation } from '../../lib/speech/pronounce'
 import { isArabic } from '../../lib/text/arabicText'
 import { useSetting } from '../../lib/store/settings'
 
+import SaveWord from '../grammar/SaveWord'
 import SenseBands from './SenseBands'
 import WordGrid from './WordGrid'
 import ArabicText from '../ui/text/ArabicText'
@@ -161,6 +162,7 @@ function Entry({ entry, accent, onGo, onLookup, refs, badge }) {
       <div className="flex flex-wrap items-center gap-2">
         {/* showRoot=false: the root already prints above under "جذر:". */}
         {entry.root && <RootActions root={entry.root} onGo={onGo} exclude="dict" showRoot={false} />}
+        <SaveWord word={{ lemma: entry.arabic, root: entry.root }} />
         <span className="ms-auto">{badge}</span>
       </div>
     </div>

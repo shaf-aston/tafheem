@@ -8,6 +8,7 @@
  * the Qur'an's recitation bar is.
  */
 import ArabicText from '../ui/text/ArabicText'
+import SaveWord from '../grammar/SaveWord'
 
 export default function PageWordBar({ word, accent, onLookup }) {
   const lemma = word?.lemma && word.lemma !== word.arabic ? word.lemma : ''
@@ -30,6 +31,8 @@ export default function PageWordBar({ word, accent, onLookup }) {
               </span>
             )}
           </div>
+          {/* Saved as its dictionary form when the reader knows it, so Review can find it. */}
+          <SaveWord word={{ lemma: word.lemma || word.base || word.arabic, root: word.root }} />
           {onLookup && (
             <button
               type="button"
