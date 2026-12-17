@@ -17,7 +17,7 @@ SEED = 7  # torch, numpy and LoRA's starting numbers, set once by run.py
 
 # The champion: the best tuned ear so far, "repo@revision". Every run starts from it and must beat it.
 # cloud.py --ship moves it, and points the app's recitation_model at it, only when ear_bench keeps it.
-CHAMPION = 'shafTheG/quran-ear@0034c0bd1dc1037b0571a5e8702d90128671fb7a'
+CHAMPION = 'shafTheG/quran-ear@ba7b9dca9db7dfce83de409c44a5a65d30950a0f'
 
 # --- the judge (judge.py) ---
 # A group's margin is the smallest change that counts, either way. A candidate is kept (handed back for ear_bench

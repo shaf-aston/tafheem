@@ -264,7 +264,7 @@ class Listening(BaseSettings):
     #   LISTENING_EARS=here          (else Groq answers first and the folder is only the fallback)
     # The tuned champion since 2026-11-07: on IqraEval at wrong-below 0.1, F1 0.68 to 0.73 and right words red
     # 12.3% to 7.2% against OdyAsh/faster-whisper-base-ar-quran (ear_bench KEEP). Reverting this line serves OdyAsh again.
-    recitation_model: str = "shafTheG/quran-ear@0034c0bd1dc1037b0571a5e8702d90128671fb7a"
+    recitation_model: str = "shafTheG/quran-ear@ba7b9dca9db7dfce83de409c44a5a65d30950a0f"
     # An ear on trial: a learner who picks "On trial" under Settings > Word checker has each word checked by it;
     # Groq still writes the words down. Empty hides the choice. Loaded like recitation_model and set by hand;
     # scripts/recitation/finetune_ear/cloud.py --ship serves a kept ear as recitation_model instead.
