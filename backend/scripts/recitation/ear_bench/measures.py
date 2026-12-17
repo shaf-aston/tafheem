@@ -73,6 +73,20 @@ def at_cut(words: Iterable[Word], cut: float) -> AtCut:
     return AtCut(p, r, f, _div(len(red) - tp, rights))
 
 
+def matched_cut(words: Iterable[Word], red: float) -> float:
+    """The cut at which `words` mark `red` of their right words red, so two ears compare at one cost."""
+    rights = sorted(w.sure for w in words if not w.slip)
+    k = round(red * len(rights))
+    return rights[k] if k < len(rights) else rights[-1] + 1e-9
+
+
+def caught_at_red(base: list[Word], new: list[Word], cut: float) -> float:
+    """Slips `new` catches minus slips `base` catches, `base` at `cut` and `new` at the cut that reds as many
+    of its right words as `base` does there."""
+    old = at_cut(base, cut)
+    return at_cut(new, matched_cut(new, old.false_red)).recall - old.recall
+
+
 def best_f1(words: Iterable[Word]) -> tuple[float, float]:
     ws = list(words)
     best = (0.0, 0.0)
@@ -121,7 +135,15 @@ def gain(
     base: Iterable[Word], new: Iterable[Word],
     metric: Callable[[list[Word]], float], draws: int, seed: int,
 ) -> tuple[float, float]:
+    return paired(base, new, lambda b, n: metric(n) - metric(b), draws, seed)
+
+
+def paired(
+    base: Iterable[Word], new: Iterable[Word],
+    stat: Callable[[list[Word], list[Word]], float], draws: int, seed: int,
+) -> tuple[float, float]:
+    """95% range of stat(base, new) over recordings drawn the same for both ears."""
     b, n = unique(base), unique(new)
     if {(w.recording, w.at) for w in b} != {(w.recording, w.at) for w in n}:
         raise ValueError("base and new cover different words")
-    return _resample([b, n], draws, seed, lambda d: metric(d[1]) - metric(d[0]))
+    return _resample([b, n], draws, seed, lambda d: stat(d[0], d[1]))

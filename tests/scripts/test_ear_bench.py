@@ -54,7 +54,7 @@ def test_gain_against_itself_is_zero():
 FEWEST = 20
 BASE, NEW = keep.Grade(0.80, 0.50, 0.05, 30), keep.Grade(0.90, 0.60, 0.05, 30)
 # 95% ranges of new minus current: AUC surely up, F1 surely up, right words red surely down.
-SURE_WIN = keep.Gains(auc=(0.05, 0.15), f1=(0.01, 0.1), false_red=(-0.02, -0.01))
+SURE_WIN = keep.Gains(auc=(0.05, 0.15), f1=(0.01, 0.1), false_red=(-0.02, -0.01), caught=(0.01, 0.05))
 
 
 def test_verdict_keeps_clear_winner():
@@ -69,6 +69,30 @@ def test_verdict_too_few_slips_single_reason():
 def test_verdict_refuses_when_gain_includes_zero():
     ok, why = keep.verdict(BASE, NEW, SURE_WIN._replace(auc=(-0.02, 0.1)), FEWEST)
     assert not ok and len(why) == 1 and why[0].startswith("AUC gain could be chance")
+
+
+def test_verdict_refuses_when_caught_gain_includes_zero():
+    ok, why = keep.verdict(BASE, NEW, SURE_WIN._replace(caught=(-0.01, 0.05)), FEWEST)
+    assert not ok and len(why) == 1 and why[0].startswith("slips caught at the same right words red")
+
+
+# A surer ear: every word moved toward 1, so at the old cut it reds fewer right words and catches fewer slips.
+RIGHTS = [0.2, 0.4, 0.6, 0.8]
+OLD = _words([(s, False) for s in RIGHTS] + [(0.1, True), (0.3, True), (0.5, True)])
+SURER = _words([(s + 0.15, False) for s in RIGHTS] + [(0.2, True), (0.6, True), (0.7, True)])
+
+
+def test_matched_cut_reds_the_same_share():
+    red = measures.at_cut(OLD, 0.5).false_red  # 0.2 and 0.4: half the right words
+    cut = measures.matched_cut(SURER, red)
+    assert measures.at_cut(SURER, cut).false_red == red == 0.5
+
+
+def test_caught_at_red_sees_past_the_cut():
+    # At the old cut the surer ear looks worse (2 slips of 3 down to 1); at the same right words red (cut 0.75)
+    # it catches all 3, a gain the shared cut hides.
+    assert measures.at_cut(SURER, 0.5).recall < measures.at_cut(OLD, 0.5).recall
+    assert measures.caught_at_red(OLD, SURER, 0.5) == pytest.approx(1 / 3)
 
 
 def test_verdict_refuses_surely_more_right_words_red():
