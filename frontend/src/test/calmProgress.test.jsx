@@ -6,7 +6,7 @@ import { screen, within } from '@testing-library/react'
 import { renderScreen } from './render'
 import ProfileView from '../components/profile/ProfileView'
 import StatsRail from '../components/home/StatsRail'
-import ProfileDialog from '../components/profile/ProfileDialog'
+import ProfileSheet from '../components/profile/ProfileSheet'
 import { dayKey } from '../lib/learner/week'
 
 const today = new Date().toISOString()
@@ -59,7 +59,7 @@ describe('calm progress', () => {
   })
 
   it('shows a guest this device’s own week and understanding over the log-in', async () => {
-    renderScreen(<ProfileDialog onClose={() => {}} />, { routes: ROUTES })
+    renderScreen(<ProfileSheet onClose={() => {}} />, { routes: ROUTES })
     const week = screen.getByRole('region', { name: 'This week' })
     expect(await within(week).findByText('42')).toBeTruthy()
     expect(inOrder(week, screen.getByRole('region', { name: 'How much you understand' }), screen.getByText('Username'))).toBe(true)

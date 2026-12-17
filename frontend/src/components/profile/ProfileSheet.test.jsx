@@ -6,7 +6,7 @@ import { AxiosError } from 'axios'
 import { fireEvent, screen, waitFor } from '@testing-library/react'
 
 import { renderScreen } from '../../test/render'
-import ProfileDialog from './ProfileDialog'
+import ProfileSheet from './ProfileSheet'
 
 const refused = (config, status, detail) => {
   throw new AxiosError('refused', AxiosError.ERR_BAD_REQUEST, config, null,
@@ -40,7 +40,7 @@ describe('logging in with a recovery code', () => {
 
   it('asks for the code only when refused, then shows the next one before logging in', async () => {
     const onClose = vi.fn()
-    renderScreen(<ProfileDialog onClose={onClose} />, { routes })
+    renderScreen(<ProfileSheet onClose={onClose} />, { routes })
     fireEvent.change(screen.getByLabelText('Username'), { target: { value: 'amina' } })
     expect(screen.queryByLabelText('Recovery code')).toBeNull()
     fireEvent.click(submit())
@@ -68,7 +68,7 @@ describe('logging in with a recovery code', () => {
     sessionStorage.setItem('tafheem-logged-out', 'amina: Log in again on this device.')
     vi.resetModules()
     // A fresh page: the note is read once per load. The fake backend is the fresh page's too.
-    const { default: Dialog } = await import('./ProfileDialog')
+    const { default: Dialog } = await import('./ProfileSheet')
     const fresh = await import('../../test/render')
     fresh.renderScreen(<Dialog onClose={() => {}} />, { routes })
     expect(screen.getByRole('alert').textContent).toBe('amina: Log in again on this device.')
@@ -91,7 +91,7 @@ describe('a new recovery code from the profile', () => {
       'GET /progress/leaderboard': { rows: [], you: null },
       'POST /progress/recovery': { code: 'NEXT-NEXT-NEXT-NEXT' },
     }
-    renderScreen(<ProfileDialog onClose={onClose} />, { routes })
+    renderScreen(<ProfileSheet onClose={onClose} />, { routes })
     fireEvent.click(await screen.findByRole('button', { name: 'New recovery code' }))
     expect((await screen.findByTestId('recovery-code')).textContent).toBe('NEXT-NEXT-NEXT-NEXT')
     const close = screen.getByRole('button', { name: /close/i, hidden: true })
