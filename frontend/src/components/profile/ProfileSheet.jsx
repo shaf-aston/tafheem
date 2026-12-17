@@ -23,6 +23,7 @@ import BottomSheet from '../ui/overlays/BottomSheet'
 import SheetHeader from '../ui/overlays/SheetHeader'
 import PrimaryButton from '../ui/buttons/PrimaryButton'
 import ProfileView from './ProfileView'
+import SavedByRoot from './SavedByRoot'
 import RecoveryCode from './RecoveryCode'
 import { GuestProgress } from './CalmProgress'
 import SearchBox from '../ui/inputs/SearchBox'
@@ -46,6 +47,8 @@ export default function ProfileDialog({ onClose }) {
       </SheetHeader>
       {/* A guest sees this device's own week first; logging in keeps it on any device. */}
       {name ? <ProfileView name={name} onHold={setHeld} /> : <><GuestProgress /><SignIn onHold={setHeld} /></>}
+      {/* Saved words are kept on the device for a guest too, so the list shows either way. */}
+      <SavedByRoot />
     </BottomSheet>
   )
 }

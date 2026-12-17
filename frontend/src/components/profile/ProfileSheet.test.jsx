@@ -7,6 +7,8 @@ import { fireEvent, screen, waitFor } from '@testing-library/react'
 
 import { renderScreen } from '../../test/render'
 import ProfileSheet from './ProfileSheet'
+import { writeSaved } from '../../lib/store/stored'
+import { SAVED_WORDS } from '../../lib/quiz/savedWords'
 
 const refused = (config, status, detail) => {
   throw new AxiosError('refused', AxiosError.ERR_BAD_REQUEST, config, null,
@@ -102,5 +104,16 @@ describe('a new recovery code from the profile', () => {
     expect(screen.queryByTestId('recovery-code')).toBeNull()
     fireEvent.click(close)
     expect(onClose).toHaveBeenCalledOnce()
+  })
+})
+
+describe('saved words in the sheet', () => {
+  beforeEach(() => localStorage.clear())
+
+  it('lists a guest\'s saved words by root, as the Save button promises', async () => {
+    writeSaved(SAVED_WORDS, [{ key: null, lemma: 'حَاسُوب', root: 'حسب' }])
+    renderScreen(<ProfileSheet onClose={() => {}} />, { routes: { 'GET /progress/summary': { items: [] } } })
+    expect(await screen.findByText('حَاسُوب')).toBeTruthy()
+    expect(screen.getByText('حسب')).toBeTruthy()
   })
 })
