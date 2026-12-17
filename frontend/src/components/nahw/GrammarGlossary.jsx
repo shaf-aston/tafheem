@@ -5,14 +5,14 @@
  * the English is: a reader who needs it opens it once, a reader who does not
  * never sees a paragraph under every tag. Every term comes from grammar.json.
  */
-import { GLOSSARY } from '../../lib/nahw/grammarTerms'
+import { GLOSSARY } from '../../lib/grammarTerms'
 
-import ArabicText from '../ui/text/ArabicText'
-import Disclosure from '../ui/overlays/Disclosure'
+import ArabicText from '../ui/ArabicText'
+import Disclosure from '../ui/Disclosure'
 
 export default function GrammarGlossary() {
   return (
-    <Disclosure ruled label="What the terms mean" hint="The grammar words in English">
+    <Disclosure label="What the terms mean">
       {/* One grid shared by every section (subgrid), so every meaning on the
           list starts on the same edge however long the term. */}
       <div className="grid gap-y-5 sm:grid-cols-[auto_1fr]">

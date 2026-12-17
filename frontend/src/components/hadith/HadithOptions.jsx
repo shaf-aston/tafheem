@@ -1,12 +1,11 @@
-import { useHideChain } from './useHideChain'
-import { useSideBySide } from './useSideBySide'
+import { useHideChain } from '../../lib/useHideChain'
+import { useSideBySide } from '../../lib/useSideBySide'
 
-import ReadingOptions from '../ui/inputs/ReadingOptions'
-import WordsLink from './WordsLink'
+import ReadingOptions from '../ui/ReadingOptions'
 
 /**
  * The reading options for a list that has no bar of its own (search hits, Starred), so
- * the chain can be hidden, and its words looked up, wherever hadiths are read, not only inside a book.
+ * the chain can be hidden wherever hadiths are read, not only inside a book.
  */
 export default function HadithOptions({ accent }) {
   const [sideBySide, setSideBySide] = useSideBySide()
@@ -17,7 +16,6 @@ export default function HadithOptions({ accent }) {
         { label: 'Side by side', on: sideBySide, set: setSideBySide, only: 'wide' },
         { label: 'Hide the chain', on: hideChain, set: setHideChain },
       ]} />
-      <WordsLink accent={accent} />
     </div>
   )
 }

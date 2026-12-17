@@ -10,9 +10,9 @@
  */
 import { useMemo } from 'react'
 
-import { bankOf } from '../../../lib/colloquial/answer'
-import { shuffled } from '../../../lib/text/shuffle'
-import ArabicText from '../../ui/text/ArabicText'
+import { bankOf } from '../../../lib/colloquialAnswer'
+import { shuffled } from '../../../lib/shuffle'
+import ArabicText from '../../ui/ArabicText'
 
 /**
  * The tiles in a fixed scrambled order for this exercise. Fixed, because a new
@@ -23,10 +23,7 @@ import ArabicText from '../../ui/text/ArabicText'
 const scramble = (exercise) => {
   let seed = [...exercise.id].reduce((total, letter) => total * 31 + letter.charCodeAt(0), 7) % 2147483647
   const next = () => (seed = (seed * 48271) % 2147483647) / 2147483647
-  const bank = bankOf(exercise)
-  const tiles = shuffled(bank, next)
-  // A shuffle that lands in the answer's own order is no puzzle: turn it by one.
-  return tiles.length > 1 && tiles.join(' ') === exercise.answer ? [...tiles.slice(1), tiles[0]] : tiles
+  return shuffled(bankOf(exercise), next)
 }
 
 function Tile({ word, onClick, dim }) {
@@ -74,16 +71,7 @@ export default function ReorderExercise({ exercise, value, onChange, status }) {
           <Tile
             key={`${word}-${place}`}
             word={word}
-            onClick={answered ? null : (event) => {
-              // This tile leaves the sentence; focus goes to the one now in its place, else the bank.
-              const sentence = event.currentTarget.closest('ol')
-              const host = sentence?.closest('[data-exercise]')
-              requestAnimationFrame(() => {
-                const left = sentence?.querySelectorAll('button')
-                ;(left?.[Math.min(place, left.length - 1)] ?? host?.querySelector('ul button:not([disabled])'))?.focus()
-              })
-              onChange(chosen.filter((_, i) => i !== place))
-            }}
+            onClick={answered ? null : () => onChange(chosen.filter((_, i) => i !== place))}
           />
         ))}
       </ol>
@@ -93,14 +81,7 @@ export default function ReorderExercise({ exercise, value, onChange, status }) {
             key={at}
             word={word}
             dim={used[at]}
-            onClick={answered || used[at] ? null : (event) => {
-              // This tile is about to be disabled; focus moves on to the next free one,
-              // or, with the bank used up, to Check.
-              const column = event.currentTarget.closest('ul')
-              requestAnimationFrame(() => (column?.querySelector('button:not([disabled])')
-                ?? column?.closest('[data-exercise]')?.querySelector('button.cta'))?.focus())
-              onChange([...chosen, word])
-            }}
+            onClick={answered || used[at] ? null : () => onChange([...chosen, word])}
           />
         ))}
       </ul>

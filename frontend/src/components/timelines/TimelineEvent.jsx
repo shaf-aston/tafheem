@@ -6,24 +6,18 @@
  * it is told sit behind one "Sources" pill.
  *
  * Where a reference opens is TimelineRefs, shared with those steps.
- *
- * The pinned year: once the header has scrolled up out of sight, the event's
- * year and title stay pinned at the top of the screen (.tl-year-pin), so a reader
- * deep in the steps still knows when they are.
  */
 import { useMemo, useState } from 'react'
 
-import ArabicText from '../ui/text/ArabicText'
-import { useInView } from '../../lib/motion/useInView'
-import { useHeaderHeight } from '../../lib/shell/headerHeight'
-import Chip from '../ui/inputs/Chip'
-import TopicIcon from '../ui/display/TopicIcon'
+import ArabicText from '../ui/ArabicText'
+import Chip from '../ui/Chip'
+import TopicIcon from '../ui/TopicIcon'
 import TimelineHadith from './TimelineHadith'
-import TimelineRefs from '../ui/text/TimelineRefs'
+import TimelineRefs from '../TimelineRefs'
 import TimelineSteps from './TimelineSteps'
 import TimelineWhere from './TimelineWhere'
-import { printedBy } from '../../lib/hadith/hadithWords'
-import { NO_DATE, TRAD, isDated, sectionLook } from '../../lib/timelines/look'
+import { printedBy } from '../../lib/hadithWords'
+import { NO_DATE, TRAD, isDated, sectionLook } from '../../lib/timelineLayout'
 
 export default function TimelineEvent({ section, event, library, accent, onGo, here, onHere, onPick, at }) {
   const place = event.place ? library.places[event.place] : null
@@ -35,27 +29,17 @@ export default function TimelineEvent({ section, event, library, accent, onGo, h
   const cautions = event.flags?.filter((f) => f !== TRAD)
   const facts = [
     event.when,
-    // "624 CE, 2 AH" already says 2 AH; a second chip saying it again said nothing.
-    event.hijri && !event.when?.includes(event.hijri) ? event.hijri : null,
+    event.hijri && event.hijri !== event.when ? event.hijri : null,
     place ? `${place.name}${traditional ? `, ${library.flags[TRAD]}` : ''}` : null,
   ].filter(Boolean)
   // One hadith often tells the event and its steps alike; whoever cites it
   // first prints its words and the rest keep their number alone.
   const prints = useMemo(() => printedBy(event), [event])
   const refs = event.refs ?? []
-  // The header counts as gone once it is under the app's own pinned header,
-  // however tall that is now (it rewraps on a resize).
-  const [head, headInView] = useInView({ once: false, margin: `-${useHeaderHeight()}px 0px 0px 0px` })
-  const year = event.when ?? event.hijri
 
   return (
     <article className="tl-reader">
-      {year && (
-        <div className="tl-year-pin" data-on={!headInView} aria-hidden="true">
-          <div><span className="tl-year-pin-year">{year}</span><span className="tl-year-pin-title">{event.title}</span></div>
-        </div>
-      )}
-      <header ref={head} className="tl-head">
+      <header className="tl-head">
         <span className="tl-clip"><TopicIcon topic={sectionLook(section.id).icon} className="tl-ico" /></span>
         <TimelineWhere section={section} event={event} here={here} onHere={onHere} onPick={onPick} />
         <h3>{event.title}</h3>

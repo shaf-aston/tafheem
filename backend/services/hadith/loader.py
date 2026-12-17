@@ -1,6 +1,6 @@
 """Read hadith.db: collections, their books, and the hadiths in each book.
 
-The only reader of hadith.db. Built by scripts/hadith/build_hadith_index.py, never
+The only reader of hadith.db. Built by scripts/build_hadith_index.py, never
 written while serving. Missing is a valid state, same as daleel.db before it
 is built: the router says so rather than pretending the collection is empty.
 """
@@ -10,8 +10,8 @@ import json
 from functools import lru_cache, wraps
 
 from backend.config import data_path
-from backend.services.text.arabic_text import has_arabic
-from backend.services.core.readonly_db import ReadOnlyDb
+from backend.services.arabic_text import has_arabic
+from backend.services.readonly_db import ReadOnlyDb
 
 
 def is_built() -> bool:
@@ -55,18 +55,6 @@ def share(word: str) -> float:
         return 0.0
     row = db().execute("SELECT n FROM word WHERE lang = ? AND spelling = ?", (lang, word)).fetchone()
     return row[0] / whole if row else 0.0
-
-
-@_per_build({}, maxsize=1)
-def shelved() -> dict[str, dict]:
-    """The further books, those standing on the bookshelf rather than the tab's own shelf: each one's shelf
-    and how many hadiths it holds, by id. None from a build before the bookshelf."""
-    if not any(column[1] == "shelf" for column in db().execute("PRAGMA table_info(collection)")):
-        return {}
-    return {cid: {"shelf": shelf, "count": count}
-            for cid, shelf, count in db().execute(
-                "SELECT c.id, c.shelf, count(h.rowid) FROM collection c "
-                "LEFT JOIN hadith h ON h.collection_id = c.id WHERE c.shelf != '' GROUP BY c.id ORDER BY c.rowid")}
 
 
 def collection_name(collection_id: str) -> str | None:

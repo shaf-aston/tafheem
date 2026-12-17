@@ -5,13 +5,13 @@
  */
 import { useMemo, useState } from 'react'
 
-import { answerParts, doubtsOf, labelOf, rowName } from '../../lib/nahw/tamreen'
-import { tagMatches } from '../../lib/nahw/tamreenSearch'
+import { answerParts, doubtsOf, labelOf, rowName } from '../../lib/tamreen'
+import { tagMatches } from '../../lib/tamreenSearch'
 
-import SearchBox from '../ui/inputs/SearchBox'
-import Disclosure from '../ui/overlays/Disclosure'
-import EmptyState from '../ui/feedback/EmptyState'
-import ArabicText from '../ui/text/ArabicText'
+import SearchBox from '../ui/SearchBox'
+import Disclosure from '../ui/Disclosure'
+import EmptyState from '../ui/EmptyState'
+import ArabicText from '../ui/ArabicText'
 import TamreenAnswerNote from './TamreenAnswerNote'
 import TamreenSentence from './TamreenSentence'
 
@@ -90,7 +90,7 @@ export default function TamreenBrowse({ exercises, tags, coverage, accent }) {
       ) : (
         <section className="space-y-4 min-w-0">
           <div>
-            <h3 className="flex items-baseline gap-2 type-heading font-semibold">
+            <h3 className="flex items-baseline gap-2 text-lg font-semibold">
               <ArabicText size="base">{selected.ar}</ArabicText>
               <span>{selected.en}</span>
             </h3>

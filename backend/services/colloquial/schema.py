@@ -34,16 +34,8 @@ class Phrase(Word):
     image: str = ""
 
 
-class Sentence(Word):
-    """An example sentence of a word topic: a spine slot, said by the dialect. `uses`: the topic's word ids in it."""
-    slot: str
-    uses: list[str] = []
-
-
 class DialogueLine(Phrase):
     speaker: str
-    # Whose voice says it: loader._cast's seat, handed back to /api/speak as `cast`.
-    cast: str
 
 
 class Drill(BaseModel):
@@ -58,8 +50,6 @@ class VocabWord(Word):
     category: str = ""
     # A picture of the word, under images/, when one was chosen; shared by every dialect.
     image: str = ""
-    # Taught by an earlier topic (course order): met before, so shown apart from this topic's new words.
-    met: bool = False
 
 
 class ComingLesson(BaseModel):
@@ -78,13 +68,9 @@ class Lesson(BaseModel):
     written: Literal[True] = True
     # A topic that is only a word list has just its vocabulary.
     phrases: list[Phrase] = []
-    # A word topic's example sentences: its words said in full, everyday sentences, after the words.
-    sentences: list[Sentence] = []
     dialogue: list[DialogueLine] = []
     de_book: list[Drill] = []
     vocabulary: list[VocabWord] = []
-    # A topic of opposites: its word ids two by two, each beside its other (spine `pairs`).
-    pairs: list[list[str]] | None = None
     culture: str = ""
     exercises: list[AnyExercise] = []
 
@@ -117,60 +103,22 @@ class Cover(BaseModel):
     image: str
 
 
-class Sample(BaseModel):
-    """A word a word-only unit's card shows, to say what the unit teaches."""
-    arabic: str
-    english: str
-    image: str | None = None
-
-
-class TopicCard(BaseModel):
-    """A topic as its unit's list shows it: counts and a picture, not its lessons."""
-    lesson: str
-    title: str
-    section: str | None = None
-    written: bool
-    words: int = 0
-    # Of `words`, those no earlier topic taught: what this topic teaches new.
-    new_words: int = 0
-    phrases: int = 0
-    sentences: int = 0
-    # Its first picture, phrase or word, for the card.
-    picture: str | None = None
-
-
 class UnitCard(BaseModel):
     """A unit as the list shows it, before it is opened."""
     unit: str
     title: str
     # False while the dialect has not written this spine unit yet: shown as coming.
     written: bool
-    lessons: list[TopicCard]
+    lessons: list[dict]
     # None while no phrase in the unit has a picture: the card shows its title only.
     cover: Cover | None = None
-    # A unit of words alone (no topic has phrases): a word from each of its first
-    # topics, and how many different words it teaches. Empty and 0 for a talk unit.
-    samples: list[Sample] = []
-    words: int = 0
-
-
-class City(BaseModel):
-    name: str
-    at: tuple[float, float]  # [longitude, latitude]
 
 
 class DialectCard(BaseModel):
-    """A dialect as its card shows it. The one list of what reaches the page from its
-    dialects.json entry: the loader builds the card through this model, never by naming
-    fields, so a field added here and in the data reaches the page with no other edit."""
     key: str
     label: str
     arabic: str
     where: str
-    gloss: str | None = None
-    # Where it is spoken (ISO alpha-2) and its named cities, for the card's map and flags.
-    countries: list[str] = []
-    cities: list[City] = []
     units: list[UnitCard]
 
 

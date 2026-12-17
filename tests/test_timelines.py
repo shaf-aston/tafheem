@@ -13,8 +13,7 @@ from fastapi.testclient import TestClient
 
 from backend.config import data_path
 from backend.main import app
-from backend.services import timelines
-from backend.services.quran import asbab
+from backend.services import asbab, timelines
 
 LIBRARY = {
     "sciences": [{"key": "seerah", "name": "Seerah", "arabic": "السيرة"}],

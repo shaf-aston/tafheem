@@ -12,21 +12,14 @@ class HadithCollection(BaseModel):
     id: str
     name: str
     short: str = ""
-    arabic: str = ""
     # Every hadith in it is graded sahih, so none carries a grade of its own.
     sahih: bool = False
-    # A further book stands on this shelf of the bookshelf, not with the six on the tab's own shelf.
-    shelf: str = ""
-    # How many hadiths it holds. Only a shelved book says.
-    count: int = 0
 
 
 class HadithGrade(BaseModel):
     """One scholar's verdict on one hadith, e.g. Al-Albani: Hasan Sahih."""
     by: str
     grade: str
-    # Where a borrowed verdict was given: "Tirmidhi 1655", the twin the grade is read from. "" for a hadith's own.
-    of: str = ""
 
 
 class HadithBook(BaseModel):

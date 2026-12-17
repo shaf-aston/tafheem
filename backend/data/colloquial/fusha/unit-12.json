@@ -1239,6 +1239,16 @@
           "transliteration": "hal ladayka raqmee?"
         },
         {
+          "slot": "thanks-a-lot",
+          "arabic": "شُكْرًا جَزِيلًا",
+          "transliteration": "shukran jazeelan",
+          "reply": {
+            "arabic": "عَفْوًا",
+            "transliteration": "3afwan",
+            "english": "You're welcome."
+          }
+        },
+        {
           "slot": "good-that-i-didn-t-waste-your-time",
           "arabic": "جَيِّدٌ أَنَّنِي لَمْ أُضَيِّعْ وَقْتَكَ",
           "transliteration": "jayyidun annanee lam udayyi3 waqtaka"
@@ -1298,15 +1308,12 @@
         },
         {
           "speaker": "Dina",
-          "arabic": "شُكْرًا جَزِيلًا",
-          "transliteration": "shukran jazeelan",
-          "english": "Thanks a lot."
+          "slot": "thanks-a-lot"
         },
         {
           "speaker": "Omar",
-          "arabic": "عَفْوًا",
-          "transliteration": "3afwan",
-          "english": "You're welcome."
+          "slot": "thanks-a-lot",
+          "reply": true
         },
         {
           "speaker": "Dina",

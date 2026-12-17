@@ -44,10 +44,6 @@ class RootOccurrence(BaseModel):
     surah: int
     ayah: int
     arabic: str
-    # Which word of the ayah it is (1-based), and the whole ayah, so a list of one root's
-    # places reads as places, not the same word fifty times.
-    word: int = 0
-    ayah_text: str = ""
     grammar: list[str] = Field(default_factory=list)
 
 
@@ -68,7 +64,7 @@ class SurahAyah(BaseModel):
     # The page of the 604-page Madani mushaf this ayah begins on. None where the
     # layout has never been built, which is what tells a reader to fall back to
     # sizing a page by word count rather than printing a page number that is a
-    # guess. See services/quran/layout.py.
+    # guess. See services/quran_layout.py.
     page: int | None = None
 
 
@@ -112,7 +108,7 @@ class Printing(BaseModel):
 
 class MushafPage(BaseModel):
     """One printed page, line by line. A line is ["ayah", [[surah, ayah, "words"], …]],
-    ["surah", surah] for a surah's name, or ["basmala"] (scripts/quran/build_mushaf.py)."""
+    ["surah", surah] for a surah's name, or ["basmala"] (scripts/build_mushaf.py)."""
     page: int
     lines: list[list]
 

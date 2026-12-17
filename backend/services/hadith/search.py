@@ -24,11 +24,11 @@ from collections import Counter
 from dataclasses import dataclass, field
 
 from backend.config import get_settings
-from backend.services.text import fts
-from backend.services.text.arabic_text import has_arabic
+from backend.services import fts
+from backend.services.arabic_text import has_arabic
 from backend.services.hadith import meaning, reference, repair, words
 from backend.services.hadith.lemma import lemma
-from backend.services.hadith.loader import books, db, is_built, numbered, share, shelved
+from backend.services.hadith.loader import books, db, is_built, numbered, share
 from backend.services.hadith.loader import collections as collections_of
 
 logger = logging.getLogger(__name__)
@@ -106,17 +106,13 @@ def search(query: str, limit: int | None = None, collections: tuple[str, ...] = 
     if not typed:
         return Result()
 
-    # Searching everywhere means the six: the bookshelf's books mostly retell them, so each would come back
-    # twice. A shelved book is searched when it is named or picked.
-    further = shelved()
-    scope = collections or tuple(cid for cid, *_ in collections_of() if cid not in further)
-    only, params = fts.only_in("h.collection_id", scope)
+    only, params = fts.only_in("h.collection_id", collections)
     conn = db()
     try:
         content = _content(typed, settings)[:_MAX_TERMS]
         # An index built before dictionary forms were stored still answers, by spelling alone.
         forms = any(row[1] == "lemma" for row in conn.execute("PRAGMA table_info(hadith_fts)"))
-        terms, corrected, unmatched = _terms(conn, content, forms, settings)
+        terms, corrected, unmatched = _terms(conn, content, forms)
         rows, partial, pool = [], False, limit * _CHAPTER_SAMPLE_FACTOR
         if terms:
             rows = _rows(conn, " AND ".join(terms), only, params, pool)
@@ -128,7 +124,7 @@ def search(query: str, limit: int | None = None, collections: tuple[str, ...] = 
                 swapped = {words.bare(typed): used for typed, used in corrected}
                 meant = " ".join(swapped.get(words.bare(w), w) for w in asked.rest.split())
                 try:
-                    near = meaning.nearest(meant, pool, scope)
+                    near = meaning.nearest(meant, pool, collections)
                 except Exception:
                     # A model that cannot load (no network for the first fetch) costs meaning, not search.
                     logger.exception("hadith meaning search failed; answering by words alone")
@@ -150,13 +146,12 @@ def _content(typed, settings) -> list[tuple[str, str]]:
     return [(t, f) for t, f in typed if f not in framing] or typed
 
 
-def _terms(conn, content, forms: bool, settings) -> tuple[list[str], list[tuple[str, str]], list[str]]:
+def _terms(conn, content, forms: bool) -> tuple[list[str], list[tuple[str, str]], list[str]]:
     """Index terms for each word, swapping in the likeliest meant word where the typed one matches nothing."""
     terms, corrected, unmatched = [], [], []
     for typed, folded in content:
-        term = _term(folded, forms, _kin(conn, folded, settings))
-        if _matches(conn, term):
-            terms.append(term)
+        if _matches(conn, _term(folded, forms)):
+            terms.append(_term(folded, forms))
             continue
         lang = "ar" if has_arabic(folded) else "en"
         near = None if words.is_number(folded) else repair.nearest(conn, folded, lang)
@@ -166,20 +161,6 @@ def _terms(conn, content, forms: bool, settings) -> tuple[list[str], list[tuple[
         else:
             unmatched.append(typed)
     return terms, corrected, unmatched
-
-
-def _kin(conn, folded: str, settings) -> list[str]:
-    """English words one ending from `folded` that the stemmer keeps apart (anger, angry), where the hadith use them."""
-    if has_arabic(folded) or len(folded) < settings.hadith_kin_min_letters:
-        return []
-    swaps = [*settings.hadith_kin_endings, *((b, a) for a, b in settings.hadith_kin_endings)]
-    near = {folded[:len(folded) - len(a)] + b for a, b in swaps if folded.endswith(a)} - {folded}
-    near = [w for w in near if len(w) >= settings.hadith_kin_min_letters]
-    if not near:
-        return []
-    rows = conn.execute(f"SELECT spelling FROM word WHERE lang = 'en' AND n >= ? AND spelling IN ({','.join('?' * len(near))})",
-                        (settings.hadith_kin_min_hadith, *near)).fetchall()
-    return sorted(w for w, in rows)
 
 
 def _matches(conn, term: str) -> bool:
@@ -226,11 +207,11 @@ def _chapters(rows, top: int) -> list[Chapter]:
     return out
 
 
-def _term(folded: str, forms: bool = True, kin: list[str] = ()) -> str:
-    """One folded word as an index term: as written, or its dictionary form, or its kin, or a number however written."""
+def _term(folded: str, forms: bool = True) -> str:
+    """One folded word as an index term: as written, or its dictionary form, or a number however written."""
     if words.is_number(folded):
         return "(" + " OR ".join(fts.quoted(*p) for p in words.number_phrases(folded) if p) + ")"
-    alternatives = [fts.quoted(folded), *map(fts.quoted, kin)]
+    alternatives = [fts.quoted(folded)]
     if forms and has_arabic(folded):
         # A final ه may be a ة typed plainly (بالنيه for بالنية); both readings are asked.
         readings = (folded, folded[:-1] + "ة") if folded.endswith("ه") else (folded,)

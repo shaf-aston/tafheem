@@ -1,10 +1,6 @@
-/* Shared UI
-   The shared pieces every tab draws: the page's controls, role colouring, hover lift and press, the glide and options, pop-up dialogs, the loading skeleton and the pen's ink line, cards and tiles and the call-to-action pill, the sideways rails, the folding question form. A rule for one tab's own screen belongs in that tab's file below, not here. */
-
-
 /* ── Chrome controls ────────────────────────────────────────────────────────
    A square button in the page furniture rather than inside a panel: the settings
-   gear, the pen that opens the command line. One class and one size token, so the
+   gear, the pen that opens the launcher. One class and one size token, so the
    two ends of the header row line up instead of being two lookalikes that drift
    apart the first time one of them is edited. */
 .icon-button {
@@ -75,7 +71,7 @@
 .lift:hover,
 .lift:focus-visible,
 .lift:has(> .stretch:focus-visible) {
-  transform: translateY(calc(var(--motion-lift-px) * -1px));
+  transform: translateY(-2px);
   box-shadow: var(--shadow-pop);
 }
 
@@ -98,7 +94,6 @@
 .press:active {
   transform: scale(0.98);
 }
-
 
 .press:has(> .stretch):active:not(:has(> .stretch:active)) {
   transform: none;
@@ -140,30 +135,18 @@ details:not([open]) > .glide {
    message, and every part of it runs on the shared motion tokens. */
 .option {
   transition:
-    transform calc(var(--motion-base-ms) * 1ms) ease,
-    border-color calc(var(--motion-base-ms) * 1ms) ease,
-    background-color calc(var(--motion-base-ms) * 1ms) ease,
-    color calc(var(--motion-base-ms) * 1ms) ease,
-    opacity calc(var(--motion-base-ms) * 1ms) ease,
-    filter calc(var(--motion-base-ms) * 1ms) ease;
+    transform calc(var(--motion-base-ms) * 1ms) ease-out,
+    border-color calc(var(--motion-base-ms) * 1ms) ease-out,
+    background-color calc(var(--motion-base-ms) * 1ms) ease-out,
+    color calc(var(--motion-base-ms) * 1ms) ease-out;
 }
 
 
 .option:not(:disabled):hover,
 .option:not(:disabled):focus-visible {
-  transform: translateY(calc(var(--motion-lift-px) * -1px));
+  transform: translateY(-2px);
   background-color: color-mix(in srgb, var(--c) 7%, var(--surface-hi));
   border-color: var(--c);
-}
-
-
-/* A wrong pick sinks: pressed a little into the page and greyed, its verdict
-   still riding its border. No shake: the shake said "error" louder than the
-   answer said what was right. */
-.option[data-verdict='wrong'] {
-  transform: translateY(1px) scale(0.98);
-  filter: grayscale(0.6);
-  opacity: 0.75;
 }
 
 
@@ -179,22 +162,25 @@ dialog {
 
 
 /* Every pop-up arrives the same way: its box rises in and its scrim fades, over
-   base-ms like a tab, so two taps in the same header feel like one app. A
-   sheet pinned to the bottom of a phone (.phone-sheet there, a BottomSheet's
-   mt-auto) slides up instead, from where the finger is. */
+   base-ms like a tab. Settings and All sections used to appear fully formed
+   while the launcher sprang in, so two taps in the same header felt like two
+   apps. The launcher is left out: its ring has its own arrival (.dance), and
+   its scrim already fades in command.css. A sheet pinned to the bottom of a
+   phone (.sections-menu there, a BottomSheet's mt-auto) slides up instead,
+   from where the finger is. */
 /* :where(), so the leave rule below, plainer, still wins while leaving. */
-dialog:where([open]) > * {
+dialog:where([open]:not(.sh-dialog)) > * {
   animation: rise-in calc(var(--motion-base-ms) * 1ms) var(--motion-slide-ease) backwards;
 }
 
 
-dialog:where([open])::backdrop {
+dialog:where([open]:not(.sh-dialog))::backdrop {
   animation: fade-in calc(var(--motion-base-ms) * 1ms) ease;
   --fade-from: 0;
 }
 
 
-/* The way out, every pop-up alike (lib/hooks/useModal.js sets data-leaving): the box
+/* The way out, every pop-up alike (lib/useModal.js sets data-leaving): the box
    and its scrim fade over instant-ms, then the dialog closes. */
 /* A tap during the fade would land on the scrim and be lost. */
 dialog[data-leaving] { pointer-events: none; }
@@ -205,42 +191,15 @@ dialog[data-leaving] > * {
 }
 
 
-/* A pop-up arrives as one piece: its tiles ride the box's rise instead of
-   springing in one by one after it (All sections flickered, 15 pops). */
-dialog:where([open]) .rise-in { animation: none; }
-
-
 dialog[data-leaving]::backdrop {
   animation: fade-out calc(var(--motion-instant-ms) * 1ms) ease forwards;
 }
 
 
-/* On a phone, More and Settings (.phone-sheet) and every BottomSheet rise on a
-   light spring, the page behind softens out of focus a little, and the sheet's
-   tiles follow it up one after another. Phones only: on a wide screen these are
-   dialogs in the middle of the page, and arrive as one piece like the rest. */
 @media (max-width: 39.99rem) {
-  dialog:where(.phone-sheet[open]) > *,
+  dialog:where(.sections-menu[open]) > *,
   dialog:where(.mt-auto[open]) > * {
-    animation: sheet-up calc(var(--motion-spring-ms) * 1ms) var(--motion-spring-ease) backwards;
-  }
-  dialog:where(.phone-sheet[open], .mt-auto[open])::backdrop {
-    backdrop-filter: blur(calc(var(--motion-soften-px) * 1px));
-  }
-  dialog:where(.phone-sheet[open]) .rise-in {
-    --rise-uncover: 0%;
-    animation: rise-in calc(var(--motion-base-ms) * 1ms) var(--motion-settle-ease)
-      calc((var(--motion-base-ms) + min(var(--i, 0), var(--motion-reveal-cap)) * var(--motion-stagger-ms)) * 1ms) backwards;
-  }
-  /* The kept sheet (BottomSheet `open`: Settings, All sections) sits on the foot of the screen
-     with room for the home bar, its top corners round. */
-  .phone-sheet {
-    margin: auto 0 0;
-    max-width: 100vw;
-  }
-  .phone-sheet > div {
-    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
-    padding-bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
+    animation-name: sheet-up;
   }
 }
 
@@ -253,68 +212,297 @@ dialog::backdrop {
 /* Shown only after patience-ms: fade-in with no length is a switch that flips late. */
 .late { opacity: 0; animation: fade-in 0s calc(var(--motion-patience-ms) * 1ms) forwards; }
 
-
-/* A tint of the text, not surface on surface: that shimmer all but vanished on plain parchment (the Quiz)
-   and read only on a coloured card. A tint of the ink reads on any ground, in every look. */
 .skeleton {
-  --skeleton-base: color-mix(in srgb, var(--text) 7%, transparent);
-  --skeleton-hi: color-mix(in srgb, var(--text) 12%, transparent);
   background: linear-gradient(
     90deg,
-    var(--skeleton-base) 25%,
-    var(--skeleton-hi) 50%,
-    var(--skeleton-base) 75%
+    var(--surface) 25%,
+    var(--surface-hi) 50%,
+    var(--surface) 75%
   );
   background-size: 200% 100%;
-  animation: shimmer calc(var(--loop-shimmer-ms) * var(--motion-scale) * 1ms) infinite;
+  animation: shimmer calc(1.4s * var(--motion-scale)) infinite;
   border-radius: var(--radius-sm);
 }
 
 
-/* The qalam writing (ui/feedback/Skeleton InkLine): pen and line share one
-   duration and curve, so the gold appears exactly under the nib. ease-in-out,
-   not the settle curve: settle front-loads the move, and the pen darted across
-   in a third of the pass then sat still, which read as a flick, not writing. Right to left,
-   as Arabic is written. Multiplied by --motion-scale like the shimmer, so the
-   Animations setting stills it, the line then sitting whole. */
-.ink-line {
-  --ink-ms: calc(var(--motion-ink-ms) * var(--motion-scale) * 1ms);
+/* Sibling dimming: hovering one word pushes the rest back so the pair you are
+   comparing stands out. Pure CSS, so it costs nothing per keystroke.
+
+   Deliberately gentle. At 0.45 opacity the rest of the ayah read as switched
+   off, and an ayah is a sentence: the words around the one under the cursor are
+   the context that makes it mean anything. This is a half-step back, enough to
+   see which word is being pointed at and not enough to stop reading the rest. */
+.peer-dim:has(.word:hover) .word:not(:hover),
+.peer-dim:has(.word:focus-visible) .word:not(:focus-visible) {
+  opacity: 0.72;
+  filter: saturate(0.85);
+}
+
+
+/* A word's English while the pointer rests on it, in the reading view.
+   The same idea as .peer-dim above and deliberately quieter: there, one word is
+   being studied; here, a surah is being read, and a page that reacts loudly to
+   every word the pointer crosses is a page nobody can read.
+   Only while a word is under the pointer: the line is the row's full width, so
+   resting in the empty space beside a short ayah dimmed it with nothing to show.
+   Not while the button is down in the row: that is a drag-select across words,
+   and a gloss or a dimming on every word it crosses is noise over the selection. */
+.surah-row:not(:active) .gloss-line:has(.gloss-word:hover) .gloss-word:not(:hover),
+.surah-row:not(:active) .gloss-line:has(.gloss-word:focus-visible) .gloss-word:not(:focus-visible) {
+  color: var(--text-dim);
+}
+
+
+/* One ayah of the reading view. Rows off the screen are not laid out until they
+   scroll near it: al-Baqarah is 286 rows and 27,000 elements, and laying all of
+   them out at once was a full second of the two the surah took to appear.
+   The intrinsic size is a guess at a row's height, only used for the scrollbar
+   while a row is skipped. */
+.surah-row {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 8rem;
+}
+
+
+/* A box of its own, not the inline span the glyphs sit in: an inline span is as
+   tall as its font's ascent plus descent (2em for the mushaf faces, far above
+   the letters), so a gloss hung off it floated away from its word, and the lit
+   highlight covered twice the word's height. Here the height is the one number
+   below, whatever the face. The line itself keeps its own, taller, line-height,
+   so nothing about the spacing between lines moves. */
+.gloss-word {
+  --gloss-box: 1.5;
   position: relative;
-  width: min(16rem, 70%);
-  height: 1.5rem; /* the h-6 bar it stands in for, so the placeholder keeps its height */
+  display: inline-block;
+  line-height: var(--gloss-box);
+  border-radius: var(--radius-sm);
+  transition:
+    color calc(var(--motion-instant-ms) * 1ms) ease,
+    background calc(var(--motion-instant-ms) * 1ms) ease;
 }
 
 
-.ink-line-trail {
+.gloss-word:hover,
+.gloss-word:focus-visible {
+  color: var(--text);
+}
+
+
+/* The word being recited. Read at arm's length while the recitation runs, so it
+   is a lit background rather than a colour change: a tinted word is hard to
+   pick out of a line of the same colour, and the reader is following along, not
+   inspecting one word. The transition is short on purpose, at three or four
+   words a second a slow fade never finishes before the next word starts. */
+.gloss-word-lit,
+.surah-row:not(:active) .gloss-line:has(.gloss-word:hover) .gloss-word-lit:not(:hover),
+.surah-row:not(:active) .gloss-line:has(.gloss-word:focus-visible) .gloss-word-lit:not(:focus-visible) {
+  color: var(--bg);
+  background: var(--c);
+}
+
+
+/* Hover-only text is generated content, which a selection never copies. */
+.tip-bubble::after {
+  content: attr(data-tip);
+}
+
+
+/* Isolated left to right, or "(is) for Allah" has its bracket flipped.
+   Under its word, where "Show all meanings" puts the same English. Above it, a
+   gloss on a first line went under the sticky header, and on every row it was
+   clipped by the row's paint containment (.surah-row); under the last line it
+   lands in the row's own translation, which is never clipped. */
+.gloss-word[data-gloss]::after {
+  content: attr(data-gloss);
+  direction: ltr;
+  unicode-bidi: isolate;
   position: absolute;
-  inset: auto 0 0.2rem 0;
-  height: 2px;
-  border-radius: var(--radius-pill);
-  background: linear-gradient(to left, var(--palette-gold), color-mix(in srgb, var(--palette-gold) 40%, transparent));
-  transform-origin: right;
-  animation: ink-write var(--ink-ms) ease-in-out infinite;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%) translateY(-4px);
+  opacity: 0;
+  pointer-events: none;
+  z-index: var(--layer-raised);
+  background: var(--c);
+  color: var(--bg);
+  font-family: var(--font-ui);
+  font-size: var(--type-small);
+  line-height: 1;
+  white-space: nowrap;
+  padding: 0.4rem 0.55rem;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-pop);
+  transition:
+    opacity calc(var(--motion-instant-ms) * 1ms) ease,
+    transform calc(var(--motion-instant-ms) * 1ms) ease;
 }
 
 
-.ink-line-pen {
-  position: absolute;
-  bottom: 0;
-  right: 0;
-  --c: var(--palette-gold);
-  animation: ink-pen var(--ink-ms) ease-in-out infinite;
+/* Focus reveals the gloss exactly as the pointer does. The words are buttons, so
+   a keyboard reaches every one of them; without this it reached them and was
+   shown nothing. */
+.surah-row:not(:active) .gloss-word[data-gloss]:hover::after,
+.surah-row:not(:active) .gloss-word[data-gloss]:focus-visible::after,
+.gloss-word-peek[data-gloss]::after {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
 }
 
 
-@keyframes ink-write {
-  0% { transform: scaleX(0); opacity: 1; }
-  70% { transform: scaleX(1); opacity: 1; }
-  100% { transform: scaleX(1); opacity: 0; }
+
+/* A learnt word: a soft underline, the colour the quiz uses for right. */
+.gloss-word-learnt {
+  text-decoration: underline var(--success-edge) 2px;
+  text-underline-offset: 0.5em;
 }
 
 
-@keyframes ink-pen {
-  0% { right: 0; }
-  70%, 100% { right: calc(100% - 1rem); }
+/* "Show all meanings": every gloss sits under its word, always on. After the
+   hover rules, so hovering a word does not float its gloss back up. */
+.gloss-all .gloss-word {
+  line-height: inherit;
+}
+.gloss-all .gloss-word[data-gloss] {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: top;
+}
+.gloss-all .gloss-word[data-gloss]::after {
+  position: static;
+  opacity: 1;
+  transform: none;
+  /* transform snaps, never eases: eased from the floating gloss's offset, it left
+     every English stuck half its width to the left once the meanings came on. The
+     lean on hover is `translate`, a property of its own, so it can ease both ways. */
+  transition-property: opacity, translate;
+  transition-duration: calc(var(--motion-base-ms) * 1ms);
+  background: none;
+  box-shadow: none;
+  color: var(--text-dim);
+  white-space: normal;
+  max-width: 7rem;
+  text-align: center;
+  padding: 0.2rem 0 0.6rem;
+}
+/* Pointed at, the English leans a little toward where the reading goes. */
+.surah-row:not(:active) .gloss-all .gloss-word[data-gloss]:is(:hover, :focus-visible)::after {
+  transform: none;
+  translate: calc(var(--motion-nudge-px) * -1px) 0;
+}
+/* An underline would run through the English too, so a learnt word's English
+   carries the mark instead. */
+.gloss-all .gloss-word-learnt[data-gloss] {
+  text-decoration: none;
+}
+.gloss-all .gloss-word-learnt[data-gloss]::after {
+  color: var(--success);
+}
+
+.word {
+  transition:
+    opacity calc(var(--motion-instant-ms) * 1ms) ease,
+    filter calc(var(--motion-instant-ms) * 1ms) ease,
+    transform calc(var(--motion-instant-ms) * 1ms) ease,
+    box-shadow calc(var(--motion-instant-ms) * 1ms) ease;
+}
+
+
+.word:hover,
+.word:focus-visible {
+  transform: translateY(-3px);
+}
+
+
+/* The word you opened. It grows a little and lifts, so the detail panel hanging
+   below it reads as belonging to a particular word rather than floating over
+   the row; and the word itself comes up a shade, because the one you are
+   reading about should be the one your eye returns to. Both are small on
+   purpose: the row still has to scan as a row of equals. */
+.word-open,
+.word-open:hover {
+  transform: translateY(-3px) scale(1.06);
+}
+
+
+/* Only the button, never the whole chip: the panel is a child of it, and
+   brightening that too washed out the text it exists to show. */
+.word-open > button {
+  filter: brightness(1.15);
+}
+
+
+/* The header bar. The tint ratio lives here with every other surface mix
+   rather than inlined in the component. */
+.app-header {
+  border-bottom: 1px solid var(--border);
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(8px);
+}
+
+
+/* One tab on the strip, and the lit line under the chosen one. */
+.tab-btn {
+  transition: color calc(var(--motion-base-ms) * 1ms) ease;
+}
+
+
+.tab-line {
+  transition:
+    background-color calc(var(--motion-base-ms) * 1ms) ease,
+    box-shadow calc(var(--motion-base-ms) * 1ms) ease;
+}
+
+
+/* An unselected tab already hints at the colour it will turn, enough to tell
+   Sarf's red from Quran's teal at a glance, not enough to compete with the tab
+   you are actually on. How much of the hint shows is a theme.json knob. */
+/* Home's number-key hint (KeyHint.jsx): keyboards only (a phone has no number keys). */
+.key-hint {
+  position: absolute; top: calc(100% + 0.25rem); translate: -50% 0; z-index: 1;
+  display: none; flex-direction: column; align-items: center; pointer-events: none;
+  opacity: 0.35;
+  transition: left calc(var(--motion-spring-ms) * 1.6 * 1ms) var(--motion-spring-ease), opacity calc(var(--motion-base-ms) * 1ms);
+}
+@media (hover: hover) and (pointer: fine) { .key-hint { display: flex; } }
+.key-hint-host:hover .key-hint { opacity: 1; }
+.key-hint-arrow { width: 0; height: 0; border: 6px solid transparent; border-bottom-color: var(--text-faint); }
+.key-hint-key {
+  min-width: 1.5rem; height: 1.5rem; padding-inline: 0.375rem; display: grid; place-items: center;
+  border-radius: var(--radius-sm); border: 1px solid var(--text-faint); box-shadow: 0 2px 0 var(--text-faint);
+  background: var(--bg); color: var(--text); font: 600 var(--type-tiny) / 1 ui-monospace, monospace;
+  animation: key-tap calc(var(--motion-spring-ms) * 1ms) ease;
+}
+@keyframes key-tap { 50% { transform: translateY(2px); box-shadow: 0 0 0 var(--text-faint); } }
+.tab-idle {
+  color: color-mix(in srgb, var(--c) var(--tabstrip-idle-tint), var(--text-faint));
+}
+
+
+.tab-idle:hover {
+  color: color-mix(in srgb, var(--c) var(--tabstrip-hover-tint), var(--text));
+}
+
+
+/* ── The book picker's list ─────────────────────────────────────────────────
+   Two columns of books, some named in Arabic and some in English, each with a
+   quieter English name under it. Arabic carries the reading line-height, which
+   is nearly twice as tall as the English label beside it, so no two names on a
+   row began on the same line and the list came out ragged.
+
+   Both names sit on one rung here, and the rung under it is kept even where a
+   book has no English name, so every row is the same height whatever it holds
+   and the eye can run down either column. Set on the rows rather than on the
+   Arabic ladder, because the ladder is right everywhere else: it is only in a
+   list beside English that Arabic has something to line up with. */
+.book-name {
+  line-height: 1.6rem;
+}
+
+
+.book-sub {
+  line-height: 1.1rem;
+  min-height: 1.1rem;
 }
 
 
@@ -323,13 +511,112 @@ dialog::backdrop {
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
-    /* No stagger either: a `backwards` fill held each card half-faded through its
-       delay, so a still list still arrived card by card (measured: ~250ms at 60%). */
-    animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+
+  .word:hover,
+  .word:focus-visible {
+    transform: none;
+  }
 }
+
+
+/* command.css sets the satellite caption in --text-faint, which fails AA
+   against the satellite background (about 3.4:1). --text-dim clears AA
+   comfortably; the unselected dimming stays, it runs on opacity, not colour. */
+.sh-sat-arabic { color: var(--text-dim); }
+
+
+/* ui/WheelPicker: a pill, and the floating wheel it opens. */
+.wheel-pill {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  justify-content: space-between;
+  padding: 0.375rem 0.75rem;
+  font-size: 0.875rem;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+
+.wheel-pill:hover:not(:disabled) { border-color: var(--border-hi); }
+
+
+/* Disabled reads by its dashed edge, not by fading the words: half-opacity text-dim measured 3.3:1 on the card. */
+.wheel-pill:disabled { color: var(--text-dim); border-style: dashed; cursor: not-allowed; }
+
+
+.wheel-card {
+  position: absolute;
+  z-index: var(--layer-popover);
+  top: calc(100% + 0.375rem);
+  left: 0;
+  /* Grows to its longest choice, between 16rem and 24rem; WheelPicker keeps it on screen. */
+  width: max-content;
+  min-width: 16rem;
+  max-width: min(24rem, calc(100vw - 2rem));
+  padding: 0.5rem;
+  background: var(--surface-hi);
+  border: 1px solid var(--border-hi);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-pop);
+}
+
+
+.wheel-card-narrow { width: 9rem; min-width: 0; }
+
+
+.wheel-type {
+  width: 100%;
+  padding: 0.375rem 0.625rem;
+  font-size: 0.875rem;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+
+.wheel-type:focus { outline: none; border-color: var(--c); }
+
+
+/* Five rows show; the middle band marks the one Enter picks. */
+.wheel-window {
+  --wheel-row: 2.25rem;
+  position: relative;
+}
+
+
+.wheel-type + .wheel-window { margin-top: 0.5rem; }
+
+
+.wheel-window::before {
+  content: '';
+  position: absolute;
+  inset: calc(var(--wheel-row) * 2) 0 auto;
+  height: var(--wheel-row);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--c) 14%, transparent);
+  pointer-events: none;
+}
+
+
+.wheel-list {
+  height: calc(var(--wheel-row) * 5);
+  overflow-y: auto;
+  padding-block: calc(var(--wheel-row) * 2);
+  scroll-snap-type: y mandatory;
+  scrollbar-width: none;
+  mask-image: linear-gradient(transparent, #000 35%, #000 65%, transparent);
+}
+
+
+.wheel-list::-webkit-scrollbar { display: none; }
 
 
 /* A picture set into a card's lower-left corner: it meets the border solid and
@@ -343,6 +630,54 @@ dialog::backdrop {
   mask-image: var(--soft-edge-x), var(--soft-edge-y);
   mask-composite: intersect;
 }
+
+
+.wheel-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  height: var(--wheel-row);
+  padding-inline: 0.625rem;
+  scroll-snap-align: center;
+  font-size: 0.875rem;
+  color: var(--text-dim);
+  cursor: pointer;
+}
+
+
+.wheel-item[aria-selected='true'] { color: var(--text); font-weight: 600; }
+
+
+.wheel-item[aria-disabled='true'] { color: var(--text-faint); cursor: not-allowed; }
+
+
+.wheel-list:focus { outline: none; }
+
+
+.wheel-hint { color: var(--text-faint); white-space: nowrap; flex-shrink: 0; }
+
+
+.wheel-card-up { top: auto; bottom: calc(100% + 0.375rem); }
+
+
+/* Memorise's missing word: the same wheel, its pill drawn as a blank in the line. */
+.memorise-gap { display: inline-block; }
+
+
+.memorise-gap .wheel-pill,
+.memorise-gap .wheel-pill:hover:not(:disabled) {
+  justify-content: center;
+  padding: 0 0.25rem;
+  color: var(--gap-text, var(--text));
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid var(--gap-border);
+  border-radius: 0;
+}
+
+
+.memorise-gap .wheel-pill:focus-visible:not(:disabled) { outline: none; border-bottom-color: var(--c); box-shadow: 0 2px 0 0 color-mix(in srgb, var(--c) 40%, transparent); }
 
 
 /* Every tab's outer column: one gap between its blocks, from theme.json space.panel. */
@@ -370,7 +705,7 @@ dialog::backdrop {
   border-radius: var(--radius-pill);
   font-weight: 700;
   background: var(--cta-fill, var(--primary-hi));
-  color: var(--on-accent);
+  color: var(--bg);
   transition:
     transform calc(var(--motion-base-ms) * 1ms) var(--motion-spring-ease),
     filter calc(var(--motion-base-ms) * 1ms) ease,
@@ -389,9 +724,7 @@ dialog::backdrop {
   /* Times motion.scale, like every ambient loop, so the Animations setting stops it. */
   animation: sheen calc(var(--motion-spring-ms) * var(--cta-sheen-beats) * var(--motion-scale) * 1ms) ease-in-out infinite;
 }
-/* Disabled still reads as a button, waiting: an inset outline (no border, so turning on moves nothing)
-   on the ground, not cream on cream, which read as empty space. */
-.cta:disabled { background: transparent; box-shadow: inset 0 0 0 1px var(--border-hi); color: var(--text-dim); cursor: not-allowed; }
+.cta:disabled { background: var(--surface); color: var(--text-faint); cursor: not-allowed; }
 .cta:disabled::after { display: none; }
 .cta-arrow { transition: transform calc(var(--motion-base-ms) * 1ms) var(--motion-spring-ease); }
 .cta:hover .cta-arrow { transform: translateX(calc(var(--cta-nudge-px) * 1px)); }
@@ -405,8 +738,6 @@ dialog::backdrop {
 .cta-quiet:hover { background: color-mix(in srgb, var(--primary) var(--cta-quiet-wash), transparent); border-color: var(--primary); filter: none; }
 .cta-quiet::after { display: none; }
 }
-
-
 /* Reduced motion stops the passing light and the hover moves. */
 @media (prefers-reduced-motion: reduce) {
   .cta, .cta-arrow { transition: none; }
@@ -449,7 +780,97 @@ button.tile:hover { border-color: var(--c); }
 }
 
 
-/* ── a sideways strip's round arrows (lib/motion/useRail) ─────────────
+/* The phone tab bar (shell/BottomNav): pinned at the bottom, clear of the home
+   indicator, and the page keeps room under it so nothing hides behind. */
+.bottom-nav {
+  box-sizing: border-box;
+  height: calc(var(--layout-nav) + env(safe-area-inset-bottom, 0px));
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  border-top: 1px solid var(--border);
+  background: color-mix(in srgb, var(--bg) 96%, transparent);
+  backdrop-filter: blur(8px);
+}
+
+
+.bottom-nav-mark {
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 1.75rem;
+  border-radius: 999px;
+  transition: background-color calc(var(--motion-base-ms) * 1ms) ease;
+}
+
+
+.bottom-nav-on {
+  background: color-mix(in srgb, currentColor 18%, transparent);
+}
+
+
+/* The reader's player: held to the bottom of the screen while the reader is
+   on it, settling at the reader's end. Above the phone's bottom bar there. */
+.reader-dock {
+  position: sticky;
+  bottom: 0;
+  z-index: var(--layer-sticky);
+}
+
+@media (max-width: 39.99rem) {
+  .bottom-nav-room {
+    padding-bottom: calc(var(--layout-nav) + env(safe-area-inset-bottom, 0px));
+  }
+  .reader-dock { bottom: calc(var(--layout-nav) + env(safe-area-inset-bottom, 0px)); }
+  /* Phones keep the top bar to pen, search and settings; these move into More. */
+  .phone-hide {
+    display: none;
+  }
+  /* More opens as a sheet rising from the bottom, where the finger already is. */
+  .sections-menu {
+    margin: auto 0 0;
+    max-width: 100vw;
+  }
+  .sections-menu > div {
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    padding-bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+
+/* ── Chain drawing ─────────────────────────────────────────────────────────
+   hadith/ChainDrawing. A rung is a one-pixel line; a row of strands that split
+   from one narrator (chain-split) or meet at one (chain-merge) gets a bar
+   across the tops or feet of its columns, from the middle of the first to the
+   middle of the last, so the lines read as one tree. */
+.chain-line {
+  background: var(--border-hi);
+}
+.chain-split > *,
+.chain-merge > * {
+  position: relative;
+}
+.chain-split > *::before,
+.chain-merge > *::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  border-top: 1px solid var(--border-hi);
+}
+.chain-split > *::before {
+  top: 0;
+}
+.chain-merge > *::after {
+  bottom: 0;
+}
+.chain-split > :first-child::before,
+.chain-merge > :first-child::after {
+  inset-inline-start: 50%;
+}
+.chain-split > :last-child::before,
+.chain-merge > :last-child::after {
+  inset-inline-end: 50%;
+}
+
+/* ── a sideways strip's round arrows (lib/useRail) ─────────────
    The timeline's rail and the tarkeeb chart. Each hides at its end;
    a strip sets --rail-acc and --rail-ink to its own accent. */
 .rail-arrow {
@@ -467,96 +888,182 @@ button.tile:hover { border-color: var(--c); }
   color: var(--rail-ink);
   border: 1px solid color-mix(in srgb, var(--rail-acc) 35%, var(--border));
   box-shadow: var(--shadow-pop);
-  font-size: var(--type-heading);
+  font-size: 1.1rem;
   font-weight: 700;
   transition: opacity calc(var(--motion-base-ms) * 1ms) ease;
 }
-
-
 .tl-hue .rail-arrow { --rail-acc: var(--tl-acc); --rail-ink: var(--tl-ink); }
-
-
 .rail-arrow-l { left: -0.375rem; }
-
-
 .rail-arrow-r { right: -0.375rem; }
-
-
 .rail-arrow[disabled] { opacity: 0; pointer-events: none; }
+/* A phone swipes; the arrows would cover what they page. */
+@media (max-width: 520px) { .rail-arrow { display: none; } }
 
 
-/* A touch screen swipes; the arrows would cover what they page. */
-@media (pointer: coarse) { .rail-arrow { display: none; } }
-
-
+/* ── scrolling, drawn in the page's own colours ─────────────────
+   .scroll-pane: a pane that scrolls on its own (the Quran reader's surah and
+   study). A thin thumb in the border colour, no track, and scrolling stops at
+   its ends rather than carrying the page with it. Relative, so what is placed
+   absolutely inside (a screen-reader label) is clipped with it, never left
+   hanging below the page.
+   .strip-x: a sideways strip of choices (the ayat rail, the reciters). No bar
+   at all, the ends fade to say there is more, and a wheel turns it sideways
+   (lib/useWheelX). */
+.scroll-pane {
+  position: relative;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-hi) transparent;
+}
+.strip-x {
+  display: flex;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  scroll-padding-inline: 2rem;
+  mask-image: linear-gradient(90deg, transparent, #000 1.5rem, #000 calc(100% - 1.5rem), transparent);
+}
+.strip-x::-webkit-scrollbar { display: none; }
 /* A frame that scrolls sideways, its far edge dissolving to say there is more that way (the Terms tree). */
 .scroll-fade-x { overflow-x: auto; mask-image: linear-gradient(90deg, #000 calc(100% - 2rem), transparent); }
 
-
-/* ── QuestionForm (ui/inputs/QuestionForm): every tab's question form, kept whole ──
-   minmax(0, 1fr): a grid track is as wide as its widest content by default, and a
-   side-scrolling chip row is wide, so the form pushed the page sideways on a phone. */
-.question-form {
-  max-width: var(--layout-field);
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 0.75rem;
+/* Level ring on the profile button (profile/LevelRing.jsx). */
+.level-ring { position: relative; display: inline-flex; width: 20px; height: 20px; flex-shrink: 0; }
+.level-ring-n {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  font-size: 9px; font-weight: 700; color: var(--text-dim); font-variant-numeric: tabular-nums;
+}
+.level-ring-fill { transition: stroke-dasharray calc(var(--motion-enter-ms) * 1ms * var(--motion-scale)) ease-out; }
+.level-ring-gain {
+  position: absolute; left: 50%; bottom: 100%; pointer-events: none;
+  font-size: 10px; font-weight: 700; color: var(--palette-lime); white-space: nowrap;
+  animation: level-gain calc(var(--motion-enter-ms) * 2 * 1ms * var(--motion-scale)) ease-out both;
+}
+@keyframes level-gain {
+  from { opacity: 0; transform: translate(-50%, 6px); }
+  25% { opacity: 1; }
+  to { opacity: 0; transform: translate(-50%, -10px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .level-ring-fill { transition: none; }
+  .level-ring-gain { animation: none; opacity: 0; }
 }
 
-
-/* ── A search tab's top (.panel-search on the tab's .panel) ──
-   On a wide screen the question form takes the right-hand column on the title's
-   own line: Arabic is typed from the right, and the right half sat empty while the
-   box, three rows down in the left half, pushed every answer below the fold. The
-   title, and the one line of facts about the answer (.panel-facts), take the left.
-   The panel itself is the grid, so nothing has to be wrapped to take part: a
-   section that draws its own form (Nahw's IraabAnalyzer) marks its root
-   .search-flow, which steps out of the way (display: contents) so the form inside
-   it is a cell of this grid. Everything else spans both columns, in DOM order,
-   under the two. A phone stacks the same DOM: title, box, facts, answer.
-   Row 2 is 1fr so a tall form's extra height lands under the facts, not between
-   the title and them. */
-@media (min-width: 64rem) {
-  .panel-search {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, var(--layout-search-side));
-    grid-template-rows: auto 1fr;
-    column-gap: 3rem;
-    row-gap: var(--space-panel);
-    align-items: start;
-  }
-  .panel-search > *,
-  .panel-search .search-flow > * { grid-column: 1 / -1; margin-block: 0; }
-  .panel-search .search-flow { display: contents; }
-  .panel-search > .section-head { grid-column: 1; grid-row: 1; }
-  .panel-search .question-form { grid-column: 2; grid-row: 1 / span 2; max-width: none; gap: 0.5rem; }
-  .panel-search > .panel-facts { grid-column: 1; grid-row: 2; }
-
-  /* The way back and a section's own switch (Nahw's views) go under the line
-     that says what the tab is for: the right of the title line is the box's now. */
-  .panel-search .section-head > .section-sub { order: 2; }
-  .panel-search .section-head > .section-aside { order: 3; flex-basis: 100%; justify-content: flex-start; margin-inline-start: 0; margin-top: 0.75rem; }
-
-  /* A slim bar, level with the title: its label is still there for a screen reader
-     and the placeholder says what to type, but a row above the box is a row the
-     answer starts under. */
-  .panel-search .search-label {
-    position: absolute; width: 1px; height: 1px; overflow: hidden;
-    clip-path: inset(50%); white-space: nowrap;
-  }
-  .panel-search .search-field { padding-block: 0.5rem; }
-  .panel-search .search-field.arabic-lg { font-size: calc(var(--arabic-chart-rem) * 1rem); }
+/* Profile XP card (XpCard): the bar fills on sight, the rank path rises step by step. */
+.xp-bar { height: 0.6rem; border-radius: 999px; background: var(--border); overflow: hidden; }
+.xp-bar > span {
+  display: block; height: 100%; border-radius: inherit; background: var(--xp-tone);
+  transform-origin: left; transform: scaleX(var(--xp-share));
+  animation: xp-fill calc(var(--motion-enter-ms) * 2 * 1ms * var(--motion-scale)) var(--motion-slide-ease) both;
+}
+@keyframes xp-fill { from { transform: scaleX(0); } }
+.xp-path { display: flex; justify-content: space-between; gap: 0.25rem; position: relative; padding-top: 0.5rem; }
+.xp-path::before { content: ''; position: absolute; top: 1.05rem; inset-inline: 0.6rem; height: 2px; background: var(--border); }
+.xp-step {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 0.15rem; flex: 1;
+  color: var(--text-faint); animation: rise-in calc(var(--motion-enter-ms) * 1ms * var(--motion-scale)) ease-out both;
+  --rise-from: 0; --rise-scale: 1;
+  animation-delay: calc(var(--i) * var(--motion-stagger-ms) * 2 * 1ms * var(--motion-scale)); /* one after another, Seed to Fruit */
+}
+.xp-dot { width: 0.9rem; height: 0.9rem; border-radius: 999px; background: var(--surface); border: 2px solid var(--border); }
+.xp-done { color: var(--text-dim); }
+.xp-done .xp-dot { background: var(--xp-tone); border-color: var(--xp-tone); }
+.xp-now { color: var(--text); }
+.xp-now .xp-dot { border-color: var(--xp-tone); background: var(--xp-tone); animation: xp-pulse 1.6s ease-in-out infinite; }
+@keyframes xp-pulse { 50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--xp-tone) 25%, transparent); } }
+@media (prefers-reduced-motion: reduce) {
+  .xp-bar > span, .xp-step, .xp-now .xp-dot { animation: none; }
 }
 
-/* A header's aside with nothing in it (no switch, no way back yet) takes no room. */
-.section-aside:empty { display: none; }
+/* The player's "back to the ayah being recited" chip: faded until pointed at,
+   so it says where the voice is without covering the reading. */
+.now-chip { opacity: 0.75; transition: opacity calc(var(--motion-base-ms) * 1ms) ease; }
+.now-chip:hover, .now-chip:focus-visible { opacity: 1; }
 
-/* The one line of facts about an answer (DictionaryPanel): what the word was read
-   as, how many entries, the way down to the books. Three rows of them sat between
-   the box and the answer. */
-.panel-facts {
+
+/* ── The Qur'an reader's page view (components/quran/MushafPages) ────────────
+   A printed page, line for line. Each line is one row that never wraps: its
+   words spread to both edges as the print's do, and the page's font size (set
+   on the section, lib/mushafFit) is the largest its widest line fits at. The
+   face is the printing's: data-script names it, and only here is it mapped. */
+@font-face {
+  font-family: 'QPC Hafs';
+  /* The King Fahd Complex's Uthmanic Hafs, as published, unmodified (its licence). */
+  src: url('/fonts/qpc-hafs.woff2') format('woff2');
+  font-display: block;
+}
+.mushaf {
+  max-width: var(--mushaf-page);
+  margin-inline: auto;
+}
+.mushaf[data-script="qpc-hafs"] {
+  font-family: 'QPC Hafs', var(--font-quran);
+}
+.mushaf-page {
+  line-height: var(--mushaf-line-height);
+  padding-block: 1rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+}
+.mushaf-line {
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.25rem 1rem;
+  justify-content: space-between;
+  gap: calc(var(--mushaf-gap-em) * 1em);
+  white-space: nowrap;
 }
+.mushaf-page[data-centred] .mushaf-line {
+  justify-content: center;
+}
+.mushaf-name,
+.mushaf-basmala {
+  justify-content: center;
+}
+.mushaf-name > span {
+  font-size: calc(var(--mushaf-name-em) * 1em);
+  padding-inline: 2em;
+  border: 1px solid color-mix(in oklab, var(--c) 45%, transparent);
+  border-radius: var(--radius-sm);
+  color: var(--c);
+}
+/* The ayah being studied is coloured, as a finger on the page would mark it;
+   a tinted box the height of the line hid the words of the line above. */
+.mushaf-word {
+  cursor: pointer;
+  transition: color calc(var(--motion-base-ms) * 1ms);
+}
+.mushaf-word:hover,
+.mushaf-word[data-open] {
+  color: var(--c);
+}
+button.mushaf-word {
+  font: inherit;
+  color: var(--c);
+}
+.mushaf-folio {
+  text-align: center;
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  line-height: 2;
+  color: var(--text-faint);
+}
+
+/* ui/StatStrip: figures side by side in one bordered strip, hairlines between. */
+.stat-strip {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(5.5rem, 1fr)); gap: 1px;
+  background: var(--border); border: 1px solid var(--border); border-radius: var(--radius-sm); overflow: hidden;
+}
+.stat-strip > div { background: var(--surface); padding: 0.6rem 0.75rem; min-width: 0; }
+.stat-strip dd { font-size: var(--type-ui); font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
+.stat-strip dt { font-size: var(--type-small); color: var(--text-faint); }
+
+/* ui/DataRows: one grid, each row's cells sharing its columns. */
+.data-rows { display: grid; grid-template-columns: minmax(0, 1fr) repeat(var(--data-cols), auto); column-gap: 1rem; }
+.data-rows > li { display: contents; }
+.data-rows span {
+  padding-block: 0.4rem; border-bottom: 1px solid var(--border); font-size: var(--type-small);
+  color: var(--text-dim); font-variant-numeric: tabular-nums; min-width: 0;
+}
+.data-rows span:first-child { color: var(--text); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.data-rows > li:last-child span { border-bottom: 0; }
+.data-rows > .data-row-mine span { color: var(--palette-gold); font-weight: 700; }

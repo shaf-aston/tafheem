@@ -6,11 +6,11 @@
  * that names the column it asks hides that column. Nothing here changes the
  * note: `hidden` and `revealed` decide what shows, the text stays the text.
  */
-import { isArabic } from '../../lib/text/arabicText'
-import { parseMarked, stripMarks } from '../../lib/nahw/notes'
+import { isArabic } from '../../lib/arabicText'
+import { parseMarked, stripMarks } from '../../lib/notes'
 import { notePageUrl } from '../../api'
 
-import ArabicText from '../ui/text/ArabicText'
+import ArabicText from '../ui/ArabicText'
 
 const pieceKey = (blockId, field, at) => `${blockId}:${field}:${at}`
 
@@ -34,7 +34,7 @@ function Blank({ text, what, onReveal }) {
       type="button"
       onClick={onReveal}
       aria-label={`Hidden ${what}, press to show`}
-      className="inline-block min-w-[4ch] px-1 mx-0.5 rounded-[var(--radius-xs)] border border-dashed border-[var(--c)]
+      className="inline-block min-w-[4ch] px-1 mx-0.5 rounded border border-dashed border-[var(--c)]
         text-transparent select-none bg-[color-mix(in_srgb,var(--c)_8%,transparent)] hover:bg-[color-mix(in_srgb,var(--c)_16%,transparent)]
         transition-colors align-baseline"
     >
@@ -100,7 +100,7 @@ export default function NoteBlock({ topicId, block, testing, hidden, revealed, o
         {english && block.en && <English>{marked('en')}</English>}
       </div>
     ) : (
-      <h3 className="type-heading font-semibold">{marked('en')}</h3>
+      <h3 className="text-lg font-semibold">{marked('en')}</h3>
     ),
     rule: (
       <div className="space-y-1.5">

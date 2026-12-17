@@ -1,6 +1,6 @@
 """Sound in, words out, done on somebody else's machine.
 
-The same job as whisper.py and the same one function, so the two are swappable:
+The same job as listen.py and the same one function, so the two are swappable:
 whoever calls `transcribe` cannot tell which of them answered. This one sends the
 recording to Groq, who run `listening_model`. Free, and nothing here is paid
 for.
@@ -29,22 +29,19 @@ from __future__ import annotations
 
 import io
 import logging
-import unicodedata
-import wave
 from functools import lru_cache
 
-import numpy as np
-
 from backend.config import get_settings
-from backend.services.recitation import loudness
 from backend.services.recitation.recording import kind_of
 
 log = logging.getLogger(__name__)
 
-# Each language config's `dictation_languages` may name: how Groq's reply spells it, and the alphabet its letters
-# are named for in Unicode. Groq picks the language itself, and about 1 single word in 10 it picks wrong (72 synthetic
-# search words, 2026-11-17: "Moses" as Japanese, رحمة as German, "mercy" as French).
-_LANGUAGES = {"ar": ("arabic", "ARABIC"), "en": ("english", "LATIN")}
+# What the reader may be speaking. Groq works the language out for itself, which
+# is better than this machine can do, but "works it out" includes working it out
+# wrong: one English word has been heard as Urdu and written in Urdu letters. So
+# an answer in neither language is asked again, said to be Arabic, which is what
+# this app is mostly for. Full names because that is how the reply spells them.
+_EXPECTED = {"arabic": "ar", "english": "en"}
 
 
 def is_available(key: str) -> bool:
@@ -52,81 +49,18 @@ def is_available(key: str) -> bool:
     return get_settings().listening_hosted and bool(key)
 
 
-def transcribe(audio: bytes, key: str, language: str | None = None, hint: str = "", languages: list[str] | None = None) -> str:
+def transcribe(audio: bytes, key: str, language: str | None = None, hint: str = "") -> str:
     """Words said, heard on `key`'s account. Raises rather than guessing.
 
-    `language`: hear it in that one; none lets Groq pick, held to `languages` or else whisper.dictation_languages().
+    `language`: hear it in that one; none lets Groq pick within the two above.
     `hint`: text Whisper reads first, sets register. Empty sends none.
     """
-    said = []
-    for piece in _pieces(audio):
-        # Later pieces keep the first piece's language and read the words before them, as Whisper does
-        # across its own 30s windows: guessed afresh, one Qur'an piece came back translated into English,
-        # and with no words before it another began with an invented "Surah Al-Fatihah".
-        heard, language = _hear(piece, key, language, said[-1] if said else hint, languages)
-        said.append(heard)
-    return " ".join(filter(None, said))
+    heard, spoken = _ask(audio, key, language, hint)
+    if language or spoken in _EXPECTED.values():
+        return heard
 
-
-def _hear(audio: bytes, key: str, language: str | None, hint: str, languages: list[str] | None) -> tuple[str, str | None]:
-    """One piece heard and its language. Unnamed, the answer is always in an allowed language and its alphabet."""
-    from backend.services.recitation import whisper
-
-    heard, spoken, _ = _ask(audio, key, language, hint)
-    if language:
-        return heard, language
-    allowed = languages or whisper.dictation_languages()
-    if spoken in allowed and _written_in(heard, spoken):
-        return heard, spoken
-    if not any(c.isalpha() for c in heard):
-        return heard, None  # silence or a number: no letters to judge, and asking again costs two requests
-
-    # Heard again in each allowed language. Named Arabic, "Moses" still came back in Japanese letters, so only an
-    # answer in its own alphabet counts; of those the surer wins (the 7 misheard words: every Arabic one stayed Arabic).
-    log.info("heard as %s, so hearing it again in %s", spoken, ", ".join(allowed))
-    kept = []
-    for code in allowed:
-        text, _, sure = _ask(audio, key, code, hint)
-        if _written_in(text, code):
-            kept.append((sure, text, code))
-    if not kept:
-        return "", None
-    _, heard, spoken = max(kept)
-    return heard, spoken
-
-
-def _written_in(text: str, code: str) -> bool:
-    """True when `text` has letters and every one is in `code`'s alphabet. Vowel marks and digits are not letters.
-
-    The alphabet is Unicode's: Persian and Urdu letters (پ, ک) are named ARABIC, so they pass as Arabic.
-    """
-    letters = [c for c in text if c.isalpha()]
-    return bool(letters) and all(unicodedata.name(c, "").startswith(_LANGUAGES[code][1]) for c in letters)
-
-
-def _pieces(audio: bytes) -> list[bytes]:
-    """The recording as is when it fits Groq's 30s, else cut at quiet moments into 16kHz WAV pieces."""
-    from backend.services.recitation import whisper
-
-    settings = get_settings()
-    sound = whisper.sound_of(audio)
-    cuts = loudness.quiet_cuts(sound, loudness.SAMPLE_RATE, settings.listening_piece_s,
-                               settings.listening_cut_search_s, settings.listening_cut_window_s)
-    if not cuts:
-        return [audio]
-    log.info("cut a %.1fs recording into %d pieces", len(sound) / loudness.SAMPLE_RATE, len(cuts) + 1)
-    return [_wav(piece) for piece in np.split(sound, cuts)]
-
-
-def _wav(sound) -> bytes:
-    """Mono 16-bit WAV of decoded sound."""
-    out = io.BytesIO()
-    with wave.open(out, "wb") as file:
-        file.setnchannels(1)
-        file.setsampwidth(2)
-        file.setframerate(loudness.SAMPLE_RATE)
-        file.writeframes((np.clip(sound, -1, 1) * 32767).astype("<i2").tobytes())
-    return out.getvalue()
+    log.info("heard as %s, which is neither, so reading it again as Arabic", spoken)
+    return _ask(audio, key, "ar", hint)[0]
 
 
 # One client per key, kept: the ears take turns, and a cache of one rebuilt
@@ -149,8 +83,8 @@ def _client(api_key: str, timeout: float):
     return Groq(api_key=api_key, timeout=timeout, max_retries=0)
 
 
-def _ask(audio: bytes, key: str, language: str | None, hint: str) -> tuple[str, str, float]:
-    """One request. The words, the language they were taken to be in, and how sure (mean log-probability)."""
+def _ask(audio: bytes, key: str, language: str | None, hint: str) -> tuple[str, str]:
+    """One request. The words, and the language they were taken to be in."""
     settings = get_settings()
     client = _client(key, settings.listening_timeout_s)
 
@@ -164,14 +98,11 @@ def _ask(audio: bytes, key: str, language: str | None, hint: str) -> tuple[str, 
     answer = client.audio.transcriptions.create(
         file=handle,
         model=settings.listening_model,
-        # Asked for so the reply says which language it decided on, and how sure it was. Without it
+        # Asked for so the reply says which language it decided on. Without it
         # the text comes back alone and there is nothing to check it against.
         response_format="verbose_json",
         **({"language": language} if language else {}),
         **({"prompt": hint} if hint else {}),
     )
     said = str(getattr(answer, "language", "") or "").strip().lower()
-    spoken = next((code for code, (name, _) in _LANGUAGES.items() if name == said), said)
-    segments = getattr(answer, "segments", None) or []
-    sure = sum(s["avg_logprob"] for s in segments) / len(segments) if segments else float("-inf")
-    return (answer.text or "").strip(), spoken, sure
+    return (answer.text or "").strip(), _EXPECTED.get(said, said)

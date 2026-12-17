@@ -11,11 +11,11 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 
 import { mushafPagesQuery } from '../../api'
-import surahs from '../../lib/quran/surahs.json'
-import { isCentred, pageFontPx, wordsOf } from '../../lib/quran/mushafFit'
+import surahs from '../../data/surahs.json'
+import { isCentred, pageFontPx, wordsOf } from '../../lib/mushafFit'
 import { themeVariable } from '../../theme'
-import ErrorAlert from '../ui/feedback/ErrorAlert'
-import { Skeleton } from '../ui/feedback/Skeleton'
+import ErrorAlert from '../ui/ErrorAlert'
+import { Skeleton } from '../ui/Skeleton'
 
 const knob = (key) => Number(themeVariable(`--mushaf-${key}`))
 const BASMALA = 'بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ'

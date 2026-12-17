@@ -1,12 +1,12 @@
 import { useMemo } from 'react'
-import { useQuery } from '@tanstack/react-query'
+import { useQuery, useQueryClient } from '@tanstack/react-query'
 
 import { similarAyahQuery, similarSurahQuery } from '../../api'
-import { summaryQuery, useRecord } from '../../lib/learner/record'
-import { pairsOf } from '../../lib/similar/similar'
-import copy from '../../config/similar.json'
+import { fetchSummary, recordAttempt } from '../../lib/progress'
+import { pairsOf } from '../../lib/similar'
+import copy from '../../similar.json'
 
-/** Every pair to learn in one surah (lib/similar/similar.js pairsOf). */
+/** Every pair to learn in one surah (lib/similar.js pairsOf). */
 export function useSurahPairs(surah) {
   const query = useQuery(similarSurahQuery(surah))
   const pairs = useMemo(() => pairsOf(query.data, surah), [query.data, surah])
@@ -23,14 +23,14 @@ export function usePair(pair) {
 
 /** Each pair's standing in the progress store, and the way to file a finished drill. */
 export function useMastery() {
-  const record = useRecord()
-  const summary = useQuery({ ...summaryQuery(copy.module), retry: false })
+  const client = useQueryClient()
+  const key = ['progress', copy.module]
+  const summary = useQuery({ queryKey: key, queryFn: () => fetchSummary(copy.module), retry: false })
   const byId = useMemo(() => new Map((summary.data ?? []).map((row) => [row.item, row])), [summary.data])
   const standing = (id) => (byId.get(id)?.due ? 'due' : byId.get(id)?.known ? 'known' : 'new')
   const file = async (id, correct) => {
-    // A drill is over once filed, so its standing is re-read at once.
-    await record.file({ module: copy.module, item: id, correct })
-    record.refresh(copy.module)
+    await recordAttempt({ module: copy.module, item: id, correct })
+    client.invalidateQueries({ queryKey: key })
   }
   return { standing, file }
 }

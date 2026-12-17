@@ -1,13 +1,13 @@
 import { useMemo, useState } from 'react'
 
 import { colorFor } from '../../theme'
-import { makeRandom } from '../../lib/memorise/memorise'
-import { drillOf, fill, whereOf } from '../../lib/similar/similar'
-import copy from '../../config/similar.json'
+import { makeRandom } from '../../lib/memorise'
+import { drillOf, fill, whereOf } from '../../lib/similar'
+import copy from '../../similar.json'
 
-import ArabicText from '../ui/text/ArabicText'
-import EmptyState from '../ui/feedback/EmptyState'
-import PrimaryButton from '../ui/buttons/PrimaryButton'
+import ArabicText from '../ui/ArabicText'
+import EmptyState from '../ui/EmptyState'
+import PrimaryButton from '../ui/PrimaryButton'
 
 const COLOR = { self: colorFor('similar', 'mine'), other: colorFor('similar', 'twin') }
 

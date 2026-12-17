@@ -1,7 +1,5 @@
 /**
- * A section's events as one horizontal rail of cards. The time bar above is
- * the line through time; the rail follows it, the card under a drag (`nearId`)
- * brought into view and edged, so the two never point at different events.
+ * A section's events as one horizontal rail of cards, dots on a line above.
  *
  * No scrollbar: the edges fade and round arrows page it, hiding at the ends
  * (a phone just swipes). The opened event's card is brought into view on
@@ -13,29 +11,28 @@
 import { useEffect } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
 
-import ArabicText from '../ui/text/ArabicText'
+import ArabicText from '../ui/ArabicText'
 import TileCard from './TileCard'
 import { asbabQuery } from '../../api'
-import { useRail } from '../../lib/motion/useRail'
-import { onHover } from '../../lib/api/warm'
-import { NO_DATE, eventIcon, isDated, sectionLook } from '../../lib/timelines/look'
+import { useRail } from '../../lib/useRail'
+import { onHover } from '../../lib/warm'
+import { NO_DATE, eventIcon, isDated, sectionLook } from '../../lib/timelineLayout'
 
 const WEAK = 'weakchain'
 
-export default function TimelineRail({ section, library, chosenId, nearId = null, onPick }) {
+export default function TimelineRail({ section, library, chosenId, onPick }) {
   const { strip, ends, measure, page } = useRail(section.id)
   const client = useQueryClient()
   const { hue } = sectionLook(section.id)
   const dated = isDated(section)
 
-  // Centre the opened card, or the one under a drag, in the strip only:
-  // scrollIntoView would move the page too.
+  // Centre the opened card in the strip only: scrollIntoView would move the page too.
   useEffect(() => {
     const el = strip.current
-    const card = el?.querySelector(nearId ? `[data-event="${nearId}"]` : '[aria-current="true"]')
+    const card = el?.querySelector('[aria-current="true"]')
     if (!card) return
     el.scrollTo({ left: card.offsetLeft - (el.clientWidth - card.offsetWidth) / 2 })
-  }, [chosenId, nearId, section.id, strip])
+  }, [chosenId, section.id, strip])
 
   return (
     <div className="tl-rail tl-hue" style={{ '--h': hue }}>
@@ -52,8 +49,7 @@ export default function TimelineRail({ section, library, chosenId, nearId = null
               <TileCard
                 key={event.id}
                 variant="event"
-                className={`tl-rail-card${weak ? ' tl-weak' : ''}${event.id === nearId ? ' tl-near' : ''}`}
-                data-event={event.id}
+                className={`tl-rail-card${weak ? ' tl-weak' : ''}`}
                 hue={hue}
                 icon={eventIcon(i)}
                 index={i}

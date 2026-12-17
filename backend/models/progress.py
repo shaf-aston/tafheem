@@ -6,8 +6,6 @@ import json
 
 from pydantic import BaseModel, Field, field_validator
 
-from backend.models.common import ID_MAX
-
 
 
 # ── Progress: what a learner has answered ────────────────────────────────────
@@ -26,9 +24,6 @@ class AttemptIn(BaseModel):
     or a clock change, and storing it would poison every average made from it."""
     tz: int = Field(default=0, ge=-720, le=840)
     """Minutes east of UTC, so XP days are the learner's. Default UTC."""
-    ago_ms: int = Field(default=0, ge=0)
-    """How long ago it was given: an answer that waited on the phone for a signal. A span on the phone's own
-    clock, not a time, so a phone set wrong still says it right. Capped by the server (progress_late_answer_max_ms)."""
     context: dict | None = None
     """Small free-form note about the round it came from, kept for later
     questions nobody has asked yet ("am I worse on Arabic to English?"). Capped
@@ -43,7 +38,7 @@ class AttemptIn(BaseModel):
 
 
 class Rewards(BaseModel):
-    """XP and level (services/learner/rewards.py)."""
+    """XP and level (services/rewards.py)."""
 
     xp: int
     xpToday: int
@@ -66,18 +61,11 @@ class AttemptSaved(BaseModel):
 
 
 class FeedbackIn(BaseModel):
-    """A note from the page about something that looks wrong, or an idea, from the footer.
-
-    A note needs a message, unless it is only someone asking for updates (an email and
-    `updates`). The router checks that, after stripping, so "   " is no message."""
+    """A note from the page about something that looks wrong."""
     module: str = Field(min_length=1, max_length=32)
     item: str | None = Field(default=None, max_length=200)
     """The question it is about, when there is one."""
-    message: str = Field(default="", max_length=2000)
-    email: str | None = Field(default=None, max_length=254, pattern=r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
-    """Where to reply, when the writer gave one. Never required."""
-    updates: bool = False
-    """The writer asked for the occasional update at that email."""
+    message: str = Field(min_length=1, max_length=2000)
 
 
 class Forgotten(BaseModel):
@@ -91,23 +79,6 @@ class SignUpIn(BaseModel):
 
     keep: bool = False
     """Move the guest's answers onto this name."""
-
-    shows_code: bool = False
-    """The page will show a new recovery code. Pages from before codes never did: for them, while claims are
-    open, no code is made (a code nobody saw would lock the account to this browser); the page that shows
-    codes claims the account on its next load instead."""
-
-
-class LogInIn(BaseModel):
-    """Logging in to the username in the profile header."""
-
-    code: str | None = Field(None, max_length=40)
-    """The account's recovery code; needed once the account is claimed, unless this browser holds its token."""
-
-    shows_code: bool = False
-    """The page will show a new recovery code. Pages from before codes never did: for them, while claims are
-    open, no code is made (a code nobody saw would lock the account to this browser); the page that shows
-    codes claims the account on its next load instead."""
 
 
 class Shelf(BaseModel):
@@ -123,34 +94,6 @@ class Account(BaseModel):
     joined: str
     answers: int
     public: bool
-    proven: bool = True
-    """This browser holds the account's device token. False only for an account from before tokens, read by
-    name while claims are open: the page then logs in, which claims it (services/learner/tokens.py)."""
-    has_code: bool = True
-    """False for an account signed up from a page that never showed a code: this browser holds it, and the
-    page asks for its first code (POST /recovery) and shows it."""
-
-
-class SignedIn(Account):
-    """Sign-up's and log-in's answer: the account, and the recovery code when a new one was made (shown once:
-    only its seal is kept). The device token itself goes in an HttpOnly cookie, never to the page."""
-
-    recovery: str | None = None
-
-
-class RecoveryIn(BaseModel):
-    """Asking for a new recovery code: the current one, unless this device logged in moments ago."""
-
-    code: str | None = Field(default=None, max_length=40)
-    first: bool = False
-    """Only the account's first code (the page's load-time ask): another tab that made it first gets a 409, not
-    a second code that would kill the one already on screen."""
-
-
-class Recovery(BaseModel):
-    """A new recovery code, shown once; the old one no longer works."""
-
-    code: str
 
 
 class AccountNames(BaseModel):
@@ -164,13 +107,13 @@ class CircleIn(BaseModel):
 
     name: str = Field(min_length=1, max_length=200)
     kind: str = Field(min_length=1, max_length=32)
-    parent: int | None = Field(default=None, ge=1, le=ID_MAX)
+    parent: int | None = None
 
 
 class ParentIn(BaseModel):
     """The circle to move a circle inside, or None to stand it on its own."""
 
-    parent: int | None = Field(default=None, ge=1, le=ID_MAX)
+    parent: int | None = None
 
 
 class InviteIn(BaseModel):
@@ -285,8 +228,6 @@ class Overview(BaseModel):
     correct: int
     learnt: int
     streak: int
-    # The learner's local days answered in over the last two weeks, newest first ("2026-11-07").
-    days: list[str] = []
 
 
 class ReviewList(BaseModel):

@@ -11,22 +11,21 @@ import { useEffect, useMemo, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 
 import { notesQuery } from '../../api'
-import { NOTES, cardsOf, rolesUsed } from '../../lib/nahw/notes'
-import { scrollToEl } from '../../lib/motion/scrollToEl'
-import { readViewParam, writeViewParams } from '../../lib/nav/tabUrl'
-import { useRemembered, useRememberedFlag } from '../../lib/store/useRemembered'
+import { NOTES, cardsOf, rolesUsed } from '../../lib/notes'
+import { scrollToEl } from '../../lib/scrollToEl'
+import { readViewParam, writeViewParams } from '../../lib/tabUrl'
+import { useRemembered, useRememberedFlag } from '../../lib/useRemembered'
 
 import NoteBlock from './NoteBlock'
 import NoteCards from './NoteCards'
-import { TopicList, TopicSelect, TopicSteps } from './NoteTopics'
-import ArabicText from '../ui/text/ArabicText'
-import Chip from '../ui/inputs/Chip'
-import EmptyState from '../ui/feedback/EmptyState'
-import FlagButton from '../ui/buttons/FlagButton'
-import ErrorAlert from '../ui/feedback/ErrorAlert'
-import Segmented from '../ui/inputs/Segmented'
-import { AnalyzerSkeleton } from '../ui/feedback/Skeleton'
-import SmallButton from '../ui/buttons/SmallButton'
+import ArabicText from '../ui/ArabicText'
+import Chip from '../ui/Chip'
+import EmptyState from '../ui/EmptyState'
+import FlagButton from '../ui/FlagButton'
+import ErrorAlert from '../ui/ErrorAlert'
+import Segmented from '../ui/Segmented'
+import { AnalyzerSkeleton, Skeleton } from '../ui/Skeleton'
+import SmallButton from '../ui/SmallButton'
 
 const MODES = [
   { id: 'read', label: 'Read' },
@@ -41,9 +40,7 @@ export default function NotesPanel({ accent, topic: asked, onTamreen }) {
 
   const [savedMode, rememberMode] = useRemembered('notes-mode', MODE_IDS)
   const [mode, setModeNow] = useState(() => readViewParam('notes-mode', MODE_IDS) ?? savedMode)
-  // Set when a card sent the reader into the notes, so a way back sits beside them.
-  const [fromCards, setFromCards] = useState(false)
-  const setMode = (id) => { setModeNow(id); rememberMode(id); setFromCards(false) }
+  const setMode = (id) => { setModeNow(id); rememberMode(id) }
 
   const [savedTopic, rememberTopic] = useRemembered('notes-topic')
   const [topicId, setTopicNow] = useState(() => asked ?? readViewParam('note') ?? savedTopic)
@@ -76,11 +73,22 @@ export default function NotesPanel({ accent, topic: asked, onTamreen }) {
   const used = useMemo(() => (topic ? rolesUsed(topic) : new Set()), [topic])
   const cards = useMemo(() => (topic ? cardsOf(topic, [...hidden]) : []), [topic, hidden])
 
-  // Everything that needs no data is drawn as it will be, so little moves when the notes arrive.
+  // Everything that needs no data is drawn as it will be, and the topic chips
+  // are held open by blanks, so nothing moves when the notes arrive.
   if (isPending) {
     return (
       <div className="space-y-4" style={{ '--c': accent }}>
-        <NoteModes mode={mode} onMode={setMode} english={english} onEnglish={setEnglish} accent={accent} />
+        <div className="flex flex-wrap gap-1.5" aria-hidden="true">
+          {[0, 1, 2, 3].map((i) => <Skeleton key={i} className="h-[var(--layout-chip)] w-14 rounded-full" />)}
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
+          <Segmented label="How to use the notes" options={MODES} value={mode} onChange={setMode} accent={accent} />
+          {mode !== 'cards' && (
+            <FlagButton value={english} onChange={setEnglish} accent={accent} title="Show the English under each line">
+              English
+            </FlagButton>
+          )}
+        </div>
         <AnalyzerSkeleton />
       </div>
     )
@@ -99,26 +107,9 @@ export default function NotesPanel({ accent, topic: asked, onTamreen }) {
     return next
   })
   const reveal = (key) => setShownNow({ scope, keys: new Set(NOTES.revealStays ? [...revealed, key] : [key]) })
-  const backToCards = () => {
-    setModeNow('cards')
-    setFromCards(false)
-    requestAnimationFrame(() => {
-      const deck = document.getElementById('note-deck')
-      scrollToEl(deck, 'top')
-      const main = deck?.querySelector('[data-main] button') ?? deck?.querySelector('[data-main]')
-      main?.focus({ preventScroll: true })
-    })
-  }
   const goToPage = (page) => {
-    // A look, not a choice: the saved mode stays the cards.
-    setModeNow('read')
-    setFromCards(true)
-    // Focus goes with the scroll: the button pressed is now hidden.
-    requestAnimationFrame(() => {
-      const el = document.getElementById(`note-page-${page}`)
-      scrollToEl(el, 'top')
-      el?.focus({ preventScroll: true })
-    })
+    setMode('read')
+    requestAnimationFrame(() => scrollToEl(document.getElementById(`note-page-${page}`), 'top'))
   }
 
   const offered = data.roles.filter((role) => used.has(role.key))
@@ -131,21 +122,30 @@ export default function NotesPanel({ accent, topic: asked, onTamreen }) {
   const blocks = repeatsTitle ? topic.blocks.slice(1) : topic.blocks
 
   return (
-    <div className="lg:grid lg:grid-cols-[17rem_minmax(0,1fr)] lg:gap-8" style={{ '--c': accent }}>
-      <TopicList topics={topics} current={topic.id} onPick={setTopic} />
-      <div className="space-y-4 min-w-0">
-      <TopicSelect topics={topics} current={topic.id} onPick={setTopic} />
+    <div className="space-y-4" style={{ '--c': accent }}>
+      <div className="flex flex-wrap gap-1.5" role="group" aria-label="Topic">
+        {topics.map((t) => (
+          <Chip key={t.id} accent={accent} arabic selected={t.id === topic.id} title={t.title} onClick={() => setTopic(t.id)}>
+            {t.arabic}
+          </Chip>
+        ))}
+      </div>
 
-      <NoteModes mode={mode} onMode={setMode} english={english} onEnglish={setEnglish} accent={accent}>
+      <div className="flex flex-wrap items-center gap-2">
+        <Segmented label="How to use the notes" options={MODES} value={mode} onChange={setMode} accent={accent} />
+        {mode !== 'cards' && (
+          <FlagButton value={english} onChange={setEnglish} accent={accent} title="Show the English under each line">
+            English
+          </FlagButton>
+        )}
         {topic.tamreen.length > 0 && onTamreen && (
           <SmallButton onClick={onTamreen} className="ms-auto">Practise this in Tamreen</SmallButton>
         )}
-      </NoteModes>
+      </div>
 
       {mode !== 'read' && (
         <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label={mode === 'cards' ? 'What to ask' : 'What to hide'}>
           <span className="type-small text-[var(--text-faint)] me-1">{mode === 'cards' ? 'Ask me' : 'Hide'}</span>
-          {offered.length === 0 && <span className="type-small text-[var(--text-faint)]">{mode === 'cards' ? 'This note marks no parts to ask about.' : 'This note marks no parts to hide.'}</span>}
           {offered.map((role) => (
             <Chip key={role.key} accent={accent} selected={hidden.has(role.key)} title={`${role.en}: ${role.hint}`} onClick={() => toggle(role.key)}>
               {role.en}
@@ -162,23 +162,21 @@ export default function NotesPanel({ accent, topic: asked, onTamreen }) {
             above are Arabic only, so without it the heading is the one place
             the two names never meet. */}
         <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
-          <h3 id="note-topic" tabIndex={-1} className="type-heading font-semibold scroll-mt-24 outline-none">{topic.title}</h3>
+          <h3 className="text-lg font-semibold">{topic.title}</h3>
           {topic.arabic && <ArabicText size="lg" className="font-semibold text-[var(--text-dim)]">{topic.arabic}</ArabicText>}
         </div>
         <p className="type-small text-[var(--text-faint)]">{topic.pages} {topic.pages === 1 ? 'page' : 'pages'} of the teacher&apos;s notes</p>
       </header>
 
-      {/* Kept mounted while reading, so "See it in the notes" and back keeps the deck's place. */}
-      <div id="note-deck" hidden={mode !== 'cards'}>
-        <NoteCards key={`${topic.id}:${hiddenKey}`} cards={cards} canPick={offered.length > 0} accent={accent} onPage={goToPage} />
-      </div>
-      {mode !== 'cards' && (
+      {mode === 'cards' ? (
+        <NoteCards key={`${topic.id}:${hiddenKey}`} cards={cards} accent={accent} onPage={goToPage} />
+      ) : (
         <div className="space-y-5">
           {blocks.map((block) => {
             const anchor = firstOfPage.has(block.page) ? undefined : `note-page-${block.page}`
             firstOfPage.add(block.page)
             return (
-              <div key={block.id} id={anchor} tabIndex={anchor ? -1 : undefined} className="scroll-mt-24 outline-none">
+              <div key={block.id} id={anchor} className="scroll-mt-24">
                 <NoteBlock
                   topicId={topic.id}
                   block={block}
@@ -193,29 +191,6 @@ export default function NotesPanel({ accent, topic: asked, onTamreen }) {
           })}
         </div>
       )}
-      {fromCards && mode === 'read' && (
-        <div className="sticky bottom-4 flex justify-end">
-          <SmallButton onClick={backToCards}>Back to the cards</SmallButton>
-        </div>
-      )}
-      <TopicSteps topics={topics} current={topic.id} onPick={setTopic} />
-      </div>
-    </div>
-  )
-}
-
-
-/** How the notes are used (read, test, cards) and the English switch: drawn the same while they load, so nothing moves when they arrive. */
-function NoteModes({ mode, onMode, english, onEnglish, accent, children }) {
-  return (
-    <div className="flex flex-wrap items-center gap-2">
-      <Segmented label="How to use the notes" options={MODES} value={mode} onChange={onMode} accent={accent} />
-      {mode !== 'cards' && (
-        <FlagButton value={english} onChange={onEnglish} accent={accent} title="Show the English under each line">
-          English
-        </FlagButton>
-      )}
-      {children}
     </div>
   )
 }

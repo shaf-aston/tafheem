@@ -25,11 +25,9 @@ from backend.models.morphology import (
     MorphologyResponse,
 
 )
-from backend.services.sarf import conjugation
-from backend.services.core import provenance
-from backend.services.sarf import answer as sarf_word
-from backend.services.sarf import word_meaning
-from backend.utils import arabic_word, normalize_text, require_arabic
+from backend.services import ai as ai_service
+from backend.services import conjugation, morphology, provenance, sarf_word
+from backend.utils import call_service, normalize_text, require_arabic
 
 logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/api/morphology", tags=["morphology"])
@@ -53,22 +51,33 @@ async def analyze_meaning(request: MeaningRequest) -> MeaningResponse:
     waits on this, the table is already on screen by the time the frontend
     fires this request, so the wait is felt only by the one field that needs it.
     """
-    word = arabic_word(request.word, "Word")
+    word = normalize_text(request.word, "Word")
+    require_arabic(word, "Word")
 
-    ai_result = await asyncio.to_thread(word_meaning.of, word)
-    if ai_result is None:
+    if not await asyncio.to_thread(ai_service.is_ai_available):
         return MeaningResponse()
 
-    # Text or nothing: a model that answers a field with a list or a number is wrong, not a 500.
-    def text(key: str, longest: int) -> str | None:
-        value = ai_result.get(key)
-        return (value.strip()[:longest] or None) if isinstance(value, str) else None
+    tag = await asyncio.to_thread(morphology.analyze_word, word)
+    tags_str = morphology.tags_as_string([tag])
+    # Optional enrichment: a failure here is never worth an error screen over a
+    # table the reader already has, so it degrades to "no meaning" instead.
+    try:
+        ai_result = await call_service(
+            ai_service.analyze_sarf,
+            word,
+            tags_str,
+            operation="Sarf AI analysis",
+            timeout_msg="AI service timed out.",
+        )
+    except HTTPException as exc:
+        logger.warning("Sarf AI failed for '%s': %s", word, exc.detail)
+        return MeaningResponse()
 
-    meaning = text("meaning", 300)
+    meaning = ai_result.get("meaning") or None
     return MeaningResponse(
         meaning=meaning,
         meaning_source=provenance.of("ai") if meaning else None,
-        verb_class=text("verb_class", 60),
+        verb_class=ai_result.get("verb_class"),
     )
 
 

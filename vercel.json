@@ -3,62 +3,21 @@
   "installCommand": "cd frontend && npm ci",
   "buildCommand": "cd frontend && npm run build",
   "outputDirectory": "frontend/dist",
-  "trailingSlash": false,
-  "routes": [
-    {
-      "src": "/api/(.*)",
-      "dest": "https://79-72-72-134.sslip.io/api/$1",
-      "transforms": [
-        {
-          "type": "request.headers",
-          "op": "set",
-          "target": {
-            "key": "x-origin-secret"
-          },
-          "args": "$ORIGIN_SECRET",
-          "env": [
-            "ORIGIN_SECRET"
-          ]
-        }
-      ]
-    }
-  ],
   "rewrites": [
     {
       "source": "/app",
       "destination": "/app.html"
     },
     {
-      "source": "/:tab(home|nahw|sarf|quran|daleel|hadith|dict|dictionary|mem|memorise|similar|reader|grow|quiz|timelines|dawah|colloq|colloquial|map|kit|iraab|tarkeeb)/:place*",
+      "source": "/app/:tab/:place*",
       "destination": "/app.html"
+    },
+    {
+      "source": "/api/:path*",
+      "destination": "https://152-67-130-63.sslip.io/api/:path*"
     }
   ],
   "headers": [
-    {
-      "source": "/((?!api(?:/|$)).*)",
-      "headers": [
-        {
-          "key": "X-Content-Type-Options",
-          "value": "nosniff"
-        },
-        {
-          "key": "X-Frame-Options",
-          "value": "DENY"
-        },
-        {
-          "key": "Referrer-Policy",
-          "value": "strict-origin-when-cross-origin"
-        },
-        {
-          "key": "Permissions-Policy",
-          "value": "microphone=(self), camera=(), geolocation=(), payment=(), usb=()"
-        },
-        {
-          "key": "Cross-Origin-Opener-Policy",
-          "value": "same-origin"
-        }
-      ]
-    },
     {
       "source": "/assets/(.*)",
       "headers": [
@@ -74,12 +33,5 @@
       "claude/*": false
     }
   },
-  "ignoreCommand": "git cat-file -e ${VERCEL_GIT_PREVIOUS_SHA:-HEAD^} 2>/dev/null || exit 1; git diff --quiet ${VERCEL_GIT_PREVIOUS_SHA:-HEAD^} HEAD -- frontend vercel.json backend/data/hadith/chain.json",
-  "redirects": [
-    {
-      "source": "/app/:path+",
-      "destination": "/:path+",
-      "permanent": true
-    }
-  ]
+  "ignoreCommand": "git diff --quiet HEAD^ HEAD -- frontend vercel.json backend/data/hadith/chain.json"
 }

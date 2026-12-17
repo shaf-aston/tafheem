@@ -12,39 +12,50 @@
  * prints the letters that were actually searched.
  */
 import { useState } from 'react'
-import { useQuery, useQueryClient } from '@tanstack/react-query'
+import { useQuery } from '@tanstack/react-query'
 
-import { getRootMeaning } from '../../api'
-import config from '../../config/dictionary.json'
-import { ENGLISH, englishQuery, shownView } from '../../lib/dictionary/entryEnglish'
-import { BROKEN, MISSING, READY } from '../../lib/dictionary/loadStatus'
-import { useHealth } from '../../lib/api/useHealth'
-import { useRemembered } from '../../lib/store/useRemembered'
-import { useMedia, WIDE } from '../../lib/hooks/useMedia'
-
+import { getRootEntryEnglish, getRootEntryLines, getRootMeaning } from '../../api'
+import config from '../../dictionary.json'
+import { BROKEN, MISSING, READY } from '../../lib/loadStatus'
+import { useHealth } from '../../lib/useHealth'
+import { useRemembered } from '../../lib/useRemembered'
 
 import { Lines } from './EntryArabic'
-import EntryEnglish from './EntryEnglish'
-import ArabicText from '../ui/text/ArabicText'
-import ShowRest from '../ui/buttons/ShowRest'
-import ErrorAlert from '../ui/feedback/ErrorAlert'
-import Segmented from '../ui/inputs/Segmented'
-import SmallButton from '../ui/buttons/SmallButton'
-import { Skeleton } from '../ui/feedback/Skeleton'
-import BookHeader from './BookHeader'
-import MachineEnglish from './MachineEnglish'
+import { LinePage, LineSpotlight } from './EntryLines'
+import ArabicText from '../ui/ArabicText'
+import ShowRest from '../ui/ShowRest'
+import ErrorAlert from '../ui/ErrorAlert'
+import Segmented from '../ui/Segmented'
+import { Skeleton } from '../ui/Skeleton'
+import SourceBadge from '../ui/SourceBadge'
 
 /** Said when the backend stops answering mid-visit. */
 const STOPPED = 'The backend may have stopped since this page was opened.'
 
 /**
- * The ways to read the rest of the entry; the first is the default. Word by
- * word replaced Line by line: the same Arabic, cut where the words change
- * rather than at every full stop, with each word named.
+ * The rest of the entry in English, in two shapes (read three ways, see VIEWS).
+ * Both cost a model call, so neither retries: the message offers to try again.
  */
+const ENGLISH = {
+  together: {
+    key: 'root-entry-english',
+    get: getRootEntryEnglish,
+    failed: "Couldn't put this into English",
+    fallback: 'The Arabic below is unaffected.',
+  },
+  lines: {
+    key: 'root-entry-lines',
+    get: getRootEntryLines,
+    failed: "Couldn't line the English up",
+    fallback: STOPPED,
+    after: ' The Together view above still shows the whole entry.',
+  },
+}
+
+/** The ways to read the rest of the entry; the first is the default. */
 const VIEWS = [
-  { id: 'words', label: 'Word by word' },
   { id: 'together', label: 'Together' },
+  { id: 'lines', label: 'Line by line' },
   { id: 'one', label: 'One at a time' },
 ]
 
@@ -64,12 +75,27 @@ export default function RootMeaningCard({ root: asked, hasAlternates, accent }) 
   if (!asked) return null
 
   return (
-    <section className="space-y-3" aria-label="Classical root sense">
-      {/* The badge is the book's name here, as on every book under it: the
-          badge names the source, so a heading saying the same two lines above
-          it was the book's name printed twice. Until it arrives the heading
-          stands in, so the block is never nameless. */}
-      <BookHeader {...config['root-meaning'].book} source={data?.source} />
+    <section
+      className="p-4 rounded-[var(--radius-md)] bg-[var(--surface)] border border-[var(--border)] space-y-3"
+      aria-label="Classical root sense"
+    >
+      <div className="flex items-start justify-between gap-3 flex-wrap">
+        <div>
+          {/* The book's name is in the heading, not only in the badge: a reader
+              scanning the page for classical dictionaries counted three below and
+              missed this one, which is the fourth. */}
+          <h3 className="type-body font-medium text-[var(--text)]">
+            Classical root sense: Maqayees al-Lugha (Ibn Faris)
+          </h3>
+        </div>
+        {/* The same badge every other panel names its source with, rather than
+            this card's own wording for the same thing, one shape to learn, and
+            the book's standing is stated in the same terms as everyone else's.
+            Every source on the card wears that badge and nothing else: a mark
+            beside one of them and not the others read as a difference in
+            standing that is not there. */}
+        <SourceBadge source={data?.source} className="shrink-0" />
+      </div>
 
       {/* The body swaps between three different answers, and swaps again when
           the root above is changed. Announced politely so the change is not
@@ -105,45 +131,18 @@ function Body({
 }) {
   // Whether the rest of the entry is open. The English below it is
   // fetched on that alone, so a root looked up and never opened costs nothing.
-  const [pressed, setOpened] = useState(false)
-  // A wide screen opens English already kept (no model call) beside the Arabic at once; else it waits for the press.
-  const wide = useMedia(WIDE)
-  const opened = pressed || (wide && Boolean(data?.english_kept))
-  // Whether the Arabic of the rest is shown whole. Held here, not in ShowRest:
-  // the paired views take ShowRest off the page, and coming back to Together
-  // folded the Arabic away again. Unset, it follows the English.
-  const [chosenWhole, setWhole] = useState(null)
-  const whole = chosenWhole ?? opened
-  const queryClient = useQueryClient()
-  // Both shapes are asked for on the press that opens the rest, not on the
-  // press that switches view: fetched on the switch, every first change of
-  // view sat on a loading bar.
-  // Asking for the English opens the Arabic whole too: the English that comes is
-  // the whole entry, and under three lines of Arabic it ran far past the text it
-  // translates.
-  // One at a time's lines wait for that view: fetched here too, every press
-  // cost two model calls for a root whose English is not kept.
-  const open = () => {
-    setOpened(true)
-    setWhole(true)
-    for (const english of [ENGLISH.together, ENGLISH.words]) queryClient.prefetchQuery(englishQuery(english, data.root))
-  }
+  const [opened, setOpened] = useState(false)
 
   // How the panel reads: the book whole with its English after it, one flowing
   // page with the English of the line you touch, or one line at a time.
   // Together is the default because it is the book as printed; the pairings
   // are a convenience. Remembered, so a reader who prefers one keeps it.
-  const [chosenView, setView] = useRemembered('dict.entry-view', VIEWS.map((v) => v.id))
-  // Opened on its own (a wide screen), the card shows only English already
-  // kept (lib/dictionary/entryEnglish.shownView). Choosing a view is a press:
-  // without it, choosing one not kept left Together on screen.
-  const view = shownView(chosenView, pressed, data)
-  const choose = (next) => { setOpened(true); setView(next) }
+  const [view, setView] = useRemembered('dict.entry-view', VIEWS.map((v) => v.id))
   const paired = view !== 'together'
 
   // Asked and got no answer at all. Say so, rather than showing a loading bar
   // that never ends because nothing is still on its way.
-  if (healthFailed && !data?.meaning) {
+  if (healthFailed) {
     return (
       <ErrorAlert title="Couldn't reach the backend" onRetry={onRetryHealth}>
         Nothing can be said about <Letters value={asked} /> until the backend answers.
@@ -158,7 +157,8 @@ function Body({
     return (
       <Note>
         The Maqayees al-Lugha entries aren't on this machine yet, so there is nothing to show
-        here. This is not a statement about <Letters value={asked} />.
+        here. This is not a statement about <Letters value={asked} />. Put the extracted file
+        in place, restart the backend, then reload this page.
       </Note>
     )
   }
@@ -222,13 +222,7 @@ function Body({
   const { core_meaning, sarf_pattern, variances, rest, english } = data.meaning
 
   return (
-    // One reading column for the Arabic and its English alike. Held to the
-    // width the English already had, the Arabic ran to the far edge of a wide
-    // screen and each line sat a whole screen away from its meaning.
     <div className="space-y-3">
-      {/* With its English, the origin sense takes the card's width on a wide
-          screen (the pair below sits side by side); the rest keeps the column. */}
-      <div className={`space-y-3 max-w-[var(--lexicon-reading-w)] ${english ? 'lg:max-w-none' : ''}`}>
       <div>
         <div className="type-small text-[var(--text-faint)] mb-1">
           Origin sense of <Letters value={asked} />
@@ -244,31 +238,20 @@ function Body({
         )}
         {/* The sense itself sometimes ends on a line of verse the book cites,
             so it is laid out line by line for the same reason the rest is. */}
-        {/* On a wide screen the Arabic on the right, where it starts, and its
-            English on the left facing it, as Together sets the rest of the
-            entry below; stacked, the English sat under a half-empty line and the
-            card's right half stood blank. One column again on anything narrower,
-            the book first. */}
-        <div className={english ? 'space-y-3 lg:space-y-0 lg:grid lg:grid-cols-2 lg:gap-8 lg:items-start' : ''}>
-          {/* A thin rule in the accent at the edge the Arabic starts from sets
-              the book's words off, where a box round them would be one more box. */}
-          <div dir="rtl" className="dict-quote space-y-1 lg:col-start-2 lg:row-start-1" style={{ '--c': accent }}>
-            <Lines text={core_meaning} style={{ color: accent }} />
-          </div>
-
-          {/* The English sits under its own badge, not the card's. The Arabic
-              was typed by a person; this was read off a photograph of the page by
-              a machine, and one badge covering both would lend the weaker the
-              standing of the stronger. */}
-          {english && (
-            <div className="lg:col-start-1 lg:row-start-1 min-w-0">
-              <MachineEnglish source={data.english_source}>
-                <p className="type-body text-[var(--text-dim)]">{english}</p>
-              </MachineEnglish>
-            </div>
-          )}
+        <div className="space-y-1">
+          <Lines text={core_meaning} style={{ color: accent }} />
         </div>
       </div>
+
+      {/* The English sits under its own badge, not the card's. The Arabic above
+          was typed by a person; this was read off a photograph of the page by a
+          machine, and one badge covering both would lend the weaker the standing
+          of the stronger. */}
+      {english && (
+        <MachineEnglish source={data.english_source}>
+          <p className="type-body text-[var(--text-dim)]">{english}</p>
+        </MachineEnglish>
+      )}
 
       {sarf_pattern && (
         <div className="flex items-baseline gap-1.5 flex-wrap">
@@ -294,7 +277,6 @@ function Body({
           </ol>
         </div>
       )}
-      </div>
 
       {/* The rest of the entry: Ibn Faris's examples, the verses he cites with
           their references, the poetry. Kept whole and shown as prose, he marks
@@ -307,69 +289,111 @@ function Body({
           book spoke. A snippet answers "is this what I came for" without the
           press.
 
-          The English, and the view toggle (Word by word, Together, One at a
+          The English, and the view toggle (Together, Line by line, One at a
           time), arrive on that press.
           Reading it costs a call to a model, so it waits to be asked for; the
           Arabic beside it costs nothing and is already there. */}
       {rest && (
-        <div className="space-y-3 text-[var(--text-dim)] max-w-[var(--lexicon-reading-w)] lg:max-w-none">
+        <div className="space-y-3 text-[var(--text-dim)]">
           <h4 className="type-small text-[var(--text-faint)]">The rest of the entry</h4>
 
           {opened && (
             <Segmented
               label="How to read the entry"
               accent={accent}
-              compact
-              className="w-fit"
               options={VIEWS}
               value={view}
-              onChange={choose}
+              onChange={setView}
             />
           )}
 
-          {/* Paired views carry the Arabic in their own lines; Together keeps it here.
-              The English is its own press, beside Show all rather than behind
-              it: a rest short enough to need no cut had no button at all, and
-              its English and its views were out of reach. */}
-          {/* Together on a wide screen: the Arabic on the right and its English
-              on the left, each half facing the other, where one column left a
-              third of the card empty and put the English a screen below its
-              Arabic. One column again on anything narrower. */}
-          {/* Word by word lays out its own two halves per row, so it takes the card's width. */}
-          <div className={`space-y-3 ${opened && !paired
-            ? 'lg:space-y-0 lg:grid lg:grid-cols-2 lg:gap-8 lg:items-start'
-            : opened && view === 'words' ? '' : 'lg:max-w-[var(--lexicon-reading-w)]'}`}>
+          {/* Paired views carry the Arabic in their own lines; Together keeps it here. */}
           {!(opened && paired) && (
-            <div className="lg:col-start-2 lg:row-start-1">
-            <ShowRest
-              lines={config['root-meaning']['rest-lines']}
-              accent={accent}
-              onOpen={open}
-              open={whole}
-              onOpenChange={setWhole}
-              beside={!opened && <SmallButton onClick={open}>Read in English</SmallButton>}
-            >
+            <ShowRest lines={config['root-meaning']['rest-lines']} accent={accent} onOpen={() => setOpened(true)}>
               {/* The book first, its English under it. This panel is the
                   book's own words; the English is what a machine made of them,
                   and printing the machine first put a retelling where the
                   reader came looking for the text. */}
               <Lines text={rest} />
             </ShowRest>
-            </div>
           )}
 
-          {opened && (
-            <div className="lg:col-start-1 lg:row-start-1 min-w-0">
-              <EntryEnglish view={view} root={data.root} accent={accent} />
-            </div>
-          )}
-          </div>
+          {opened && <EntryEnglish view={view} root={data.root} accent={accent} />}
         </div>
       )}
 
     </div>
   )
 }
+
+/**
+ * The rest of the entry in English, fetched when the reader opens it.
+ *
+ * Together: the entry retold as prose under the Arabic. Lines and one: one English
+ * line for each Arabic line; the backend does the pairing and refuses an answer it
+ * could not line up, so every English line belongs to the Arabic above it.
+ * Either carries its own badge saying a machine wrote it, and never replaces
+ * the Arabic beside it.
+ */
+function EntryEnglish({ view, root, accent }) {
+  // 'lines' and 'one' are two ways to read the same pairs: one entry, one query.
+  const english = ENGLISH[view === 'one' ? 'lines' : view]
+  const { data, isFetching, isError, error, refetch } = useQuery({
+    queryKey: [english.key, root],
+    queryFn: () => english.get(root),
+    retry: false,
+  })
+
+  if (isFetching) {
+    return (
+      <div className="space-y-2">
+        <Skeleton className="h-4 w-3/4" />
+        <Skeleton className="h-3 w-1/2" />
+      </div>
+    )
+  }
+
+  if (isError) {
+    return (
+      <ErrorAlert title={english.failed} error={error} fallback={english.fallback} onRetry={refetch}>
+        {english.after}
+      </ErrorAlert>
+    )
+  }
+
+  if (!(data?.english || data?.lines?.length)) return null
+
+  return (
+    <MachineEnglish source={data.source}>
+      {/* The longest entries run past what the model is handed. Saying so is the
+          difference between a short retelling and a retelling that stops. */}
+      {data.truncated && (
+        <p className="type-small text-[var(--text-faint)]">
+          The entry was longer than could be read at once, so this covers its opening.
+        </p>
+      )}
+      {view === 'lines' && <LinePage lines={data.lines} accent={accent} />}
+      {view === 'one' && <LineSpotlight lines={data.lines} accent={accent} />}
+      {view === 'together' && (
+        <p className="type-body text-[var(--text)] whitespace-pre-line">
+          {data.english}
+        </p>
+      )}
+    </MachineEnglish>
+  )
+}
+
+/**
+ * English a machine made, with the badge that says so. The badge is pushed to
+ * the edge the card's own badge sits on, so the two read as one column of
+ * sources rather than one label adrift in the middle of the card.
+ */
+const MachineEnglish = ({ source, children }) => (
+  <div className="space-y-1.5">
+    {children}
+    <SourceBadge source={source} className="ms-auto flex" />
+  </div>
+)
 
 /** Explanatory prose. Body text, so it keeps the reading size the panels use. */
 const Note = ({ children }) => <p className="type-body text-[var(--text-dim)]">{children}</p>

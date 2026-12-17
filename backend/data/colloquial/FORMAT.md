@@ -16,13 +16,8 @@ the tab lists them as coming. It may not leave half a lesson.
 ```json
 { "units": [ { "unit": "unit-01", "title": "First Conversations",
   "lessons": [ { "lesson": "lesson-01", "title": "Greetings and Names",
-    "phrases": [ { "slot": "hello", "english": "Hello.", "search_term": "welcome sign" } ] } ] } ] }
+    "phrases": [ { "slot": "hello", "english": "Hello.", "search_term": "person waving hello" } ] } ] } ] }
 ```
-
-A `search_term` is what the picture fetcher looks for. Lesson pictures may not be photographs of people,
-or of alcohol, pork, or another faith's building or symbol (`services/colloquial/picture_rules.py`): the
-fetcher leaves such a slot or word without a picture, and a test fails if a saved photo is named for one.
-Give a person-word an emoji (`emoji/<codepoint>.svg`) or leave it to the plain tile.
 
 A lesson's `words` lists the ids of the words that topic teaches, in order: every
 common word of the scene, not only those in its phrases. See "Words" below.
@@ -96,18 +91,16 @@ A dialect gives its Arabic in its own `<dialect>/words.json`, once per id:
 - A topic is all or none: a dialect that has written a lesson says every word of
   it, or none yet. Two words of one topic never share their Arabic.
 - A topic teaches 8 or more words (`least-topic-words` in `colloquial.json`), and never a filler to reach 8.
-- A word list with `"pairs": true` teaches its words two by two (`easy`, `difficult`, `rich`, `poor` ...),
-  and shows each word beside its pair. It must list an even number.
 - A topic with `"phrases": []` in the spine is a word list: no phrases, conversation or exercises, only its words,
   learnt as cards, match, quiz and review. A unit made only of word lists needs no challenge.
-- Units 20 to 27 are word units: one theme each, its topics one plain run with no `section`
-  headings (a heading over two or three topics is clutter, not a guide). Put a new
+- Units 20 to 27 are word units: one theme each, its topics in `section`s that read as
+  its sub-themes (small words, numbers and dates; animals, plants and land ...). Put a new
   word topic in the unit of its theme, and start a new unit only for a new theme. The
   phrase units keep their own word lists: a word taught by a phrase topic and by a word
   unit is one id in both.
 
 The loader checks all of this on start and stops on any fault. To review a
-dialect's words, `python -m backend.scripts.colloquial.colloquial_word_bank dump <dialect>`
+dialect's words, `python -m backend.scripts.colloquial_word_bank dump <dialect>`
 prints them topic by topic, `id | english | arabic | transliteration`, each word
 once. Edit the last two columns and `load <dialect> <file>` puts it back, checked
 as above, all or nothing.

@@ -16,8 +16,7 @@
     "oo": "و طويلة",
     "3a": "عَ",
     "3e": "عِ",
-    "3o": "عُ",
-    "g": "ق (تُنطق g)"
+    "3o": "عُ"
   },
   "lessons": [
     {
@@ -25,8 +24,8 @@
       "phrases": [
         {
           "slot": "what-do-you-do-to-a-man",
-          "arabic": "إيش تشتغِل أنت؟",
-          "transliteration": "eesh tshtaghil inta?",
+          "arabic": "شنو تشتغِل أنت؟",
+          "transliteration": "shinu tshtaghil inta?",
           "reply": {
             "arabic": "أشتغِل مهندِس",
             "transliteration": "ashtghil muhannidis",
@@ -35,8 +34,8 @@
         },
         {
           "slot": "what-do-you-do-to-a-woman",
-          "arabic": "إيش تشتغِلين؟",
-          "transliteration": "eesh tshtaghileen?",
+          "arabic": "شنو تشتغِلين؟",
+          "transliteration": "shinu tshtaghileen?",
           "reply": {
             "arabic": "أشتغِل معلمة",
             "transliteration": "ashtghil mu3allima",
@@ -46,7 +45,7 @@
         {
           "slot": "where-do-you-work",
           "arabic": "وين تشتغِل؟",
-          "transliteration": "ween tshtaghil?",
+          "transliteration": "wain tshtaghil?",
           "reply": {
             "arabic": "أشتغِل بشركة كبيرة",
             "transliteration": "ashtghil bisharka kabeera",
@@ -65,8 +64,8 @@
         },
         {
           "slot": "what-do-you-study",
-          "arabic": "إيش تدرِس؟",
-          "transliteration": "eesh tidris?",
+          "arabic": "شنو تدرِس؟",
+          "transliteration": "shinu tidris?",
           "reply": {
             "arabic": "أدرِس طِب",
             "transliteration": "adris Tib",
@@ -105,11 +104,11 @@
         },
         {
           "slot": "what-would-you-like-to-work-as",
-          "arabic": "إيش تشتي تشتغِل؟",
-          "transliteration": "eesh tishti tshtaghil?",
+          "arabic": "شنو تبي تشتغِل؟",
+          "transliteration": "shinu tibi tshtaghil?",
           "reply": {
-            "arabic": "أشتي أشتغِل دكتور",
-            "transliteration": "ashti ashtghil doktor",
+            "arabic": "أبي أشتغِل دكتور",
+            "transliteration": "abi ashtghil doktor",
             "english": "I want to work as a doctor."
           }
         }
@@ -117,8 +116,8 @@
       "dialogue": [
         {
           "speaker": "علي",
-          "arabic": "السلام عليكم أحمد، إيش أخبارك؟ إيش تشتغِل ذلحين؟",
-          "transliteration": "assalam alaykum ahmad, eesh akhbarak? eesh tshtaghil dhal7een?",
+          "arabic": "السلام عليكم أحمد، شنو أخبارك؟ شنو تشتغِل الحين؟",
+          "transliteration": "assalam alaykum ahmad, shinu akhbarak? shinu tshtaghil il7een?",
           "english": "Peace be upon you Ahmad, how are you? What do you do now?"
         },
         {
@@ -165,8 +164,8 @@
         },
         {
           "speaker": "علي",
-          "arabic": "الله يخليك، هذا بيساعدني كثير.",
-          "transliteration": "allah ykhalliyak, hadha bysa3idni kathiir.",
+          "arabic": "الله يخليك، هذا بيساعدني كتير.",
+          "transliteration": "allah ykhalliyak, hadha bysa3idni kteer.",
           "english": "God keep you, that would help me a lot."
         },
         {
@@ -179,8 +178,8 @@
       "de_book": [
         {
           "pair": {
-            "arabic": "إيش تشتغِل؟",
-            "transliteration": "eesh tshtaghil?",
+            "arabic": "شنو تشتغِل؟",
+            "transliteration": "shinu tshtaghil?",
             "english": "What do you do?"
           },
           "response": {
@@ -192,7 +191,7 @@
         {
           "pair": {
             "arabic": "وين تدرِس؟",
-            "transliteration": "ween tidris?",
+            "transliteration": "wain tidris?",
             "english": "Where do you study?"
           },
           "response": {
@@ -208,8 +207,8 @@
             "english": "Do you like your job?"
           },
           "response": {
-            "arabic": "إيه، أحب شغِلي كثير.",
-            "transliteration": "eeh, a7ib shughliy kathiir.",
+            "arabic": "أي، أحب شغِلي كتير.",
+            "transliteration": "ayya, a7ib shughliy kteer.",
             "english": "Yes, I like my job a lot."
           }
         },
@@ -231,7 +230,7 @@
         {
           "id": "unit-08.lesson-01.reply.01",
           "type": "reply",
-          "prompt": "حد سألك: إيش تشتغِل؟ إيش بتجاوب؟",
+          "prompt": "حد سألك: شنو تشتغِل؟ شنو بتجاوب؟",
           "answer": "أشتغِل مهندِس",
           "accepted": [
             "أشتغِل مهندِس",
@@ -267,7 +266,7 @@
           "answer": "وين تشتغِل؟",
           "accepted": [
             "وين تشتغِل؟",
-            "ween tshtaghil?",
+            "wain tshtaghil?",
             "وين شغِلك؟"
           ],
           "too_formal": {
@@ -280,21 +279,21 @@
           "id": "unit-08.lesson-01.choose.01",
           "type": "choose",
           "prompt": "كيف بتسأل حد عن شغِله؟",
-          "answer": "إيش تشتغِل؟",
+          "answer": "شنو تشتغِل؟",
           "accepted": [
-            "إيش تشتغِل؟"
+            "شنو تشتغِل؟"
           ],
           "options": [
-            "إيش تشتغِل؟",
+            "شنو تشتغِل؟",
             "كيفك أنت؟",
             "وين بتروح؟",
-            "كم الساعة ذلحين؟"
+            "كم الساعة الحين؟"
           ],
           "too_formal": {
             "item": "ما هي مهنتك؟",
-            "feedback": "فصحى رسمية، يمني يسأل إيش تشتغِل"
+            "feedback": "فصحى رسمية، يمني يسأل شنو تشتغِل"
           },
-          "tip": "إيش = what"
+          "tip": "شنو = what"
         },
         {
           "id": "unit-08.lesson-01.reorder.01",
@@ -413,15 +412,15 @@
           "arabic": "السلام عليكم، بتجي الاجتماع؟",
           "transliteration": "assalam alaykum, btaji il-ijtimaa3?",
           "reply": {
-            "arabic": "وعليكم السلام، إيه، جاي ذلحين",
-            "transliteration": "wa alaykum assalam, eeh, jaay dhal7een",
+            "arabic": "وعليكم السلام، أي، جاي الحين",
+            "transliteration": "wa alaykum assalam, ayya, jaay il-7een",
             "english": "Yes, coming now."
           }
         },
         {
           "slot": "the-manager-wants-to-talk-to-you",
-          "arabic": "المدير يشتي يحكيك",
-          "transliteration": "il-mudeer yishti y7akiik"
+          "arabic": "المدير بيبي يحكيك",
+          "transliteration": "il-mudeer bybi y7akiik"
         },
         {
           "slot": "i-received-your-email",
@@ -432,6 +431,11 @@
           "slot": "i-haven-t-finished-the-report-yet",
           "arabic": "ما خلصت التقرير بعد",
           "transliteration": "ma khallaSt it-tagreer ba3d"
+        },
+        {
+          "slot": "i-have-a-meeting-at-ten-o-clock",
+          "arabic": "عندي اجتماع الساعة عشرة",
+          "transliteration": "3indi ijtimaa3 is-saa3a 3ashara"
         },
         {
           "slot": "my-colleague-at-the-office-is-very-nice",
@@ -445,8 +449,8 @@
         },
         {
           "slot": "my-boss-is-very-demanding",
-          "arabic": "مديري كثير يطلب",
-          "transliteration": "mudeeri kathiir yaTlab"
+          "arabic": "مديري كتير يطلب",
+          "transliteration": "mudeeri kteer yaTlab"
         },
         {
           "slot": "i-took-two-days-off",
@@ -463,8 +467,8 @@
           "arabic": "فيه ساعات إضافية اليوم؟",
           "transliteration": "fee sa3aat idaafya il-yoom?",
           "reply": {
-            "arabic": "إيه، لحتى الساعة سبعة",
-            "transliteration": "eeh, la7atta is-saa3a sab3a",
+            "arabic": "أي، لحتى الساعة سبعة",
+            "transliteration": "ayya, la7atta is-saa3a sab3a",
             "english": "Yes, until seven o'clock."
           }
         },
@@ -477,20 +481,20 @@
       "dialogue": [
         {
           "speaker": "فاطمة",
-          "arabic": "صباح الخير فهد، إيش أخبارك؟ بتجي الاجتماع؟",
-          "transliteration": "Sabaa7 il-khair fahad, eesh akhbarak? btaji il-ijtimaa3?",
+          "arabic": "صباح الخير فهد، شنو أخبارك؟ بتجي الاجتماع؟",
+          "transliteration": "Sabaa7 il-khair fahad, shinu akhbarak? btaji il-ijtimaa3?",
           "english": "Good morning Fahad, how are you? Are you coming to the meeting?"
         },
         {
           "speaker": "فهد",
           "arabic": "صباح النور، الحمد لله، أي بجي. بس وصِلتني رسالة من المدير.",
-          "transliteration": "Sabaa7 in-noor, il7amdulillah, eeh bji. bass waSilni risala min il-mudeer.",
+          "transliteration": "Sabaa7 in-noor, il7amdulillah, ayya bji. bass waSilni risala min il-mudeer.",
           "english": "Good morning, thank God, yes I'm coming. But I got a message from the manager."
         },
         {
           "speaker": "فاطمة",
-          "arabic": "إيش يشتي المدير؟",
-          "transliteration": "eesh yishti il-mudeer?",
+          "arabic": "شنو بيبي المدير؟",
+          "transliteration": "shinu bybi il-mudeer?",
           "english": "What does the manager want?"
         },
         {
@@ -507,8 +511,8 @@
         },
         {
           "speaker": "فهد",
-          "arabic": "إيه، وأنا معتم أخلصه قبل العصر.",
-          "transliteration": "eeh, w ana maa3tam akhlaSah 2abl il-3aSr.",
+          "arabic": "أي، وأنا معتم أخلصه قبل العصر.",
+          "transliteration": "ayya, w ana maa3tam akhlaSah 2abl il-3aSr.",
           "english": "Yes, and I'm determined to finish it before afternoon."
         },
         {
@@ -564,7 +568,7 @@
         {
           "pair": {
             "arabic": "وين المديرية؟",
-            "transliteration": "ween il-mudirya?",
+            "transliteration": "wain il-mudirya?",
             "english": "Where is the office?"
           },
           "response": {
@@ -580,8 +584,8 @@
             "english": "Do you need overtime today?"
           },
           "response": {
-            "arabic": "لا شكراً، أشتي أروح للبيت بدري.",
-            "transliteration": "la shukran, ashti aroo7 lil-bait badri.",
+            "arabic": "لا شكراً، بدي روح للبيت بدري.",
+            "transliteration": "la shukran, biddi roo7 lil-bait badri.",
             "english": "No thanks, I want to go home early."
           }
         }
@@ -591,12 +595,12 @@
         {
           "id": "unit-08.lesson-02.reply.01",
           "type": "reply",
-          "prompt": "المدير يشتي يحكيك، إيش بتقول؟",
-          "answer": "حاضِر، جاي ذلحين",
+          "prompt": "المدير بيبي يحكيك، شنو بتقول؟",
+          "answer": "حاضِر، جاي الحين",
           "accepted": [
-            "حاضِر، جاي ذلحين",
-            "hadir, jaay dhal7een",
-            "إيه، بجي"
+            "حاضِر، جاي الحين",
+            "hadir, jaay il-7een",
+            "أي، بجي"
           ],
           "too_formal": {
             "item": "حسناً، سآتي الآن",
@@ -639,7 +643,7 @@
         {
           "id": "unit-08.lesson-02.choose.01",
           "type": "choose",
-          "prompt": "إيش معنى 'مديري كثير يطلب'؟",
+          "prompt": "شنو معنى 'مديري كتير يطلب'؟",
           "answer": "my boss is very demanding",
           "accepted": [
             "my boss is very demanding"
@@ -680,11 +684,11 @@
           "id": "unit-08.lesson-02.reply.02",
           "type": "reply",
           "prompt": "أخذت إجازة يومين؟",
-          "answer": "إيه، أخذت",
+          "answer": "أي، أخذت",
           "accepted": [
-            "إيه، أخذت",
-            "eeh, akhadt",
-            "إيه، أخذت يومين"
+            "أي، أخذت",
+            "ayya, akhadt",
+            "أي، أخذت يومين"
           ],
           "too_formal": {
             "item": "نعم، أخذت",
@@ -734,7 +738,7 @@
           ],
           "options": [
             "فيه ساعات إضافية اليوم؟",
-            "الساعة كم ذلحين؟",
+            "الساعة كم الحين؟",
             "وين المكتب؟",
             "مين المدير؟"
           ],
@@ -785,8 +789,8 @@
         },
         {
           "slot": "what-s-your-major",
-          "arabic": "إيش تخصصك؟",
-          "transliteration": "eesh takhaSS-oSak?",
+          "arabic": "شنو تخصصك؟",
+          "transliteration": "shinu takhaSS-oSak?",
           "reply": {
             "arabic": "تخصصي طِب",
             "transliteration": "takhaSS-oSi Tib",
@@ -805,8 +809,8 @@
         },
         {
           "slot": "i-have-to-study-a-lot-this-semester",
-          "arabic": "لازم أدرِس كثير هالفصل",
-          "transliteration": "laazim adris kathiir hal-faSl"
+          "arabic": "لازم أدرِس كتير هالفصل",
+          "transliteration": "laazim adris kteer hal-faSl"
         },
         {
           "slot": "the-exam-result-came-out-good",
@@ -835,8 +839,8 @@
         },
         {
           "slot": "i-want-to-register-more-courses-next-semester",
-          "arabic": "أشتي أسجل مواد أكتر الفصل الجاي",
-          "transliteration": "ashti asajjil mawaad akthar il-faSl il-jaay"
+          "arabic": "أبي أسجل مواد أكتر الفصل الجاي",
+          "transliteration": "abi asajjil mawaad akthar il-faSl il-jaay"
         }
       ],
       "dialogue": [
@@ -866,14 +870,14 @@
         },
         {
           "speaker": "محمد",
-          "arabic": "أنا عندي محاضرة الساعة تسعة بكرة، لكن بقدِر أساعدك ذلحين.",
-          "transliteration": "ana 3indi mu7aaDra is-saa3a tis3a bukra, lakin bagdir asa3dik dhal7een.",
+          "arabic": "أنا عندي محاضرة الساعة تسعة بكرة، لكن بقدِر أساعدك الحين.",
+          "transliteration": "ana 3indi mu7aaDra is-saa3a tis3a bukra, lakin bagdir asa3dik il-7een.",
           "english": "I have a lecture at nine tomorrow, but I can help you now."
         },
         {
           "speaker": "سارة",
-          "arabic": "ياله، شكراً كثير.",
-          "transliteration": "yalah, shukran kathiir.",
+          "arabic": "ياله، شكراً كتير.",
+          "transliteration": "yalah, shukran kteer.",
           "english": "Wow, thank you so much."
         },
         {
@@ -910,8 +914,8 @@
       "de_book": [
         {
           "pair": {
-            "arabic": "إيش تخصصك؟",
-            "transliteration": "eesh takhaSS-oSak?",
+            "arabic": "شنو تخصصك؟",
+            "transliteration": "shinu takhaSS-oSak?",
             "english": "What's your major?"
           },
           "response": {
@@ -927,8 +931,8 @@
             "english": "Do you have an exam?"
           },
           "response": {
-            "arabic": "إيه، بكرة الصبح.",
-            "transliteration": "eeh, bukra is-Saba7.",
+            "arabic": "أي، بكرة الصبح.",
+            "transliteration": "ayya, bukra is-Saba7.",
             "english": "Yes, tomorrow morning."
           }
         },
@@ -947,7 +951,7 @@
         {
           "pair": {
             "arabic": "وين المكتبة؟",
-            "transliteration": "ween il-maktaba?",
+            "transliteration": "wain il-maktaba?",
             "english": "Where is the library?"
           },
           "response": {
@@ -962,7 +966,7 @@
         {
           "id": "unit-08.lesson-03.reply.01",
           "type": "reply",
-          "prompt": "إيش تخصصك؟",
+          "prompt": "شنو تخصصك؟",
           "answer": "تخصصي طِب",
           "accepted": [
             "تخصصي طِب",
@@ -1010,7 +1014,7 @@
         {
           "id": "unit-08.lesson-03.choose.01",
           "type": "choose",
-          "prompt": "إيش معنى 'لازم أسلّم الواجب'؟",
+          "prompt": "شنو معنى 'لازم أسلّم الواجب'؟",
           "answer": "I must submit the assignment",
           "accepted": [
             "I must submit the assignment"
@@ -1098,7 +1102,7 @@
         {
           "id": "unit-08.lesson-03.choose.02",
           "type": "choose",
-          "prompt": "مين بيدرِس بالجامعة، مش بيشتغِل؟",
+          "prompt": "مين بيدرِس بالجامعة، مو بيشتغِل؟",
           "answer": "طالب",
           "accepted": [
             "طالب"
@@ -1143,18 +1147,18 @@
       "phrases": [
         {
           "slot": "what-do-you-plan-to-do-after-you-graduate",
-          "arabic": "إيش ناوي تسوي بعد ما تتخرج؟",
-          "transliteration": "eesh naawi tsawwi ba3d ma titkarraj?",
+          "arabic": "شنو ناوي تسوي بعد ما تتخرج؟",
+          "transliteration": "shinu naawi tsawwi ba3d ma titkarraj?",
           "reply": {
-            "arabic": "أشتي أدُور على شغِل بمجالي",
-            "transliteration": "ashti adoor 3ala shaghul bimajaali",
+            "arabic": "أبي أدُور على شغِل بمجالي",
+            "transliteration": "abi adoor 3ala shaghul bimajaali",
             "english": "I want to look for a job in my field."
           }
         },
         {
           "slot": "i-want-to-continue-my-studies-for-a-master-s",
-          "arabic": "أشتي أكمل دراستي بالماجستير",
-          "transliteration": "ashti akammil diraasti bil-majesteer"
+          "arabic": "أبي أكمل دراستي بالماجستير",
+          "transliteration": "abi akammil diraasti bil-majesteer"
         },
         {
           "slot": "i-intend-to-start-my-own-project",
@@ -1169,7 +1173,7 @@
         {
           "slot": "in-five-years-where-will-you-be",
           "arabic": "بعد خمس سنين وين بتكون؟",
-          "transliteration": "ba3d khams sneen ween bitkoon?"
+          "transliteration": "ba3d khams sneen wain bitkoon?"
         },
         {
           "slot": "i-ll-try-to-enter-a-phd-program",
@@ -1183,13 +1187,13 @@
         },
         {
           "slot": "i-haven-t-decided-yet-what-i-ll-do",
-          "arabic": "لما قررت بعد إيش بسوي",
-          "transliteration": "lamma garrart ba3d eesh basawwi"
+          "arabic": "لما قررت بعد شنو بسوي",
+          "transliteration": "lamma garrart ba3d shinu basawwi"
         },
         {
           "slot": "i-want-to-settle-down-and-get-married-after-i-wo",
-          "arabic": "أشتي أستقِر وأتجوز بعد ما أشتغِل شوي",
-          "transliteration": "ashti astatgir w atzawwaz ba3d ma ashtghil shwai"
+          "arabic": "أبي أستقِر وأتجوز بعد ما أشتغِل شوي",
+          "transliteration": "abi astatgir w atzawwaz ba3d ma ashtghil shwai"
         },
         {
           "slot": "i-ll-apply-for-a-job-at-a-big-company",
@@ -1210,8 +1214,8 @@
       "dialogue": [
         {
           "speaker": "علياء",
-          "arabic": "حسن، إيش ناوي تسوي بعد ما تتخرج؟",
-          "transliteration": "hasan, eesh naawi tsawwi ba3d ma titkarraj?",
+          "arabic": "حسن، شنو ناوي تسوي بعد ما تتخرج؟",
+          "transliteration": "hasan, shinu naawi tsawwi ba3d ma titkarraj?",
           "english": "Hassan, what do you plan to do after you graduate?"
         },
         {
@@ -1240,8 +1244,8 @@
         },
         {
           "speaker": "حسن",
-          "arabic": "إيه، لكن بعد سنين برجع وأفتح مشروعي الخاص هنا.",
-          "transliteration": "eeh, lakin ba3d sneen brija3 w aftah7 mashroo3i il-khaaS hina.",
+          "arabic": "أي، لكن بعد سنين برجع وأفتح مشروعي الخاص هنا.",
+          "transliteration": "ayya, lakin ba3d sneen brija3 w aftah7 mashroo3i il-khaaS hina.",
           "english": "Yes, but after years I'll come back and open my own project here."
         },
         {
@@ -1264,8 +1268,8 @@
         },
         {
           "speaker": "حسن",
-          "arabic": "صدق كثير، الفلوس مهمة لكن مش كل شي.",
-          "transliteration": "Sidg kathiir, il-floos muhimma lakin mish kil shi.",
+          "arabic": "صدق كتير، الفلوس مهمة لكن مو كل شي.",
+          "transliteration": "Sidg kteer, il-floos muhimma lakin mu kil shi.",
           "english": "Very true, money is important but not everything."
         },
         {
@@ -1278,13 +1282,13 @@
       "de_book": [
         {
           "pair": {
-            "arabic": "إيش ناوي تسوي بعد التخرج؟",
-            "transliteration": "eesh naawi tsawwi ba3d it-takharruj?",
+            "arabic": "شنو ناوي تسوي بعد التخرج؟",
+            "transliteration": "shinu naawi tsawwi ba3d it-takharruj?",
             "english": "What do you plan to do after graduation?"
           },
           "response": {
-            "arabic": "أشتي أدُور على شغِل بمجالي.",
-            "transliteration": "ashti adoor 3ala shaghul bimajaali.",
+            "arabic": "أبي أدُور على شغِل بمجالي.",
+            "transliteration": "abi adoor 3ala shaghul bimajaali.",
             "english": "I want to look for a job in my field."
           }
         },
@@ -1295,15 +1299,15 @@
             "english": "Are you thinking of traveling to work abroad?"
           },
           "response": {
-            "arabic": "إيه، بفكر فيها شوي.",
-            "transliteration": "eeh, bfakkir feeha shwai.",
+            "arabic": "أي، بفكر فيها شوي.",
+            "transliteration": "ayya, bfakkir feeha shwai.",
             "english": "Yes, I'm thinking about it a little."
           }
         },
         {
           "pair": {
-            "arabic": "إيش حلمك؟",
-            "transliteration": "eesh 7ilmak?",
+            "arabic": "شنو حلمك؟",
+            "transliteration": "shinu 7ilmak?",
             "english": "What's your dream?"
           },
           "response": {
@@ -1315,7 +1319,7 @@
         {
           "pair": {
             "arabic": "وين بتكون بعد خمس سنين؟",
-            "transliteration": "ween bitkoon ba3d khams sneen?",
+            "transliteration": "wain bitkoon ba3d khams sneen?",
             "english": "Where will you be in five years?"
           },
           "response": {
@@ -1325,32 +1329,33 @@
           }
         }
       ],
-      "culture": "لما حد يمني بيحكي عن مستقبله يقول 'إن شاء الله' بعد كل خطة، حتى لو كانت أكيدة، لأن المستقبل بإيد الله. الحلم بفتح مشروع أو مطعم شايع كثير بين الشباب اليمني للاستقلال والثقة بالنفس. والراتب والفلوس مهمة، لكن الاستقرار والسعادة بالشغِل أهم.",
+      "culture": "لما حد يمني بيحكي عن مستقبله يقول 'إن شاء الله' بعد كل خطة، حتى لو كانت أكيدة، لأن المستقبل بإيد الله. الحلم بفتح مشروع أو مطعم شايع كتير بين الشباب اليمني للاستقلال والثقة بالنفس. والراتب والفلوس مهمة، لكن الاستقرار والسعادة بالشغِل أهم.",
       "exercises": [
         {
           "id": "unit-08.lesson-04.reply.01",
           "type": "reply",
-          "prompt": "إيش ناوي تسوي بعد ما تتخرج؟",
-          "answer": "أشتي أدُور على شغِل بمجالي",
+          "prompt": "شنو ناوي تسوي بعد ما تتخرج؟",
+          "answer": "أبي أدُور على شغِل بمجالي",
           "accepted": [
-            "أشتي أدُور على شغِل بمجالي",
-            "ashti adoor 3ala shaghul bimajaali",
-            "أشتي ألقى شغِل بمجالي"
+            "أبي أدُور على شغِل بمجالي",
+            "abi adoor 3ala shaghul bimajaali",
+            "أبي ألقى شغِل بمجالي"
           ],
           "too_formal": {
             "item": "أريد البحث عن عمل في مجالي",
-            "feedback": "فصحى، يمني يقول أشتي أدُور"
+            "feedback": "فصحى، يمني يقول أبي أدُور"
           },
-          "tip": "أشتي = I want"
+          "tip": "أبي = I want"
         },
         {
           "id": "unit-08.lesson-04.fill_blank.01",
           "type": "fill_blank",
-          "prompt": "أشتي ____ دراستي بالماجستير (continue)",
+          "prompt": "أبي ____ دراستي بالماجستير (continue)",
           "answer": "أكمل",
           "accepted": [
             "أكمل",
-            "akammil"
+            "akammil",
+            "أكمل"
           ],
           "too_formal": {
             "item": "أواصل",
@@ -1377,7 +1382,7 @@
         {
           "id": "unit-08.lesson-04.choose.01",
           "type": "choose",
-          "prompt": "إيش معنى 'ناوي'؟",
+          "prompt": "شنو معنى 'ناوي'؟",
           "answer": "intending / planning to",
           "accepted": [
             "intending / planning to"
@@ -1453,7 +1458,8 @@
           "answer": "بقدّم على وظيفة بشركة كبيرة",
           "accepted": [
             "بقدّم على وظيفة بشركة كبيرة",
-            "baqdim 3ala wazeefa bisharka kabeera"
+            "baqdim 3ala wazeefa bisharka kabeera",
+            "بقدّم على وظيفة بشركة كبيرة"
           ],
           "too_formal": {
             "item": "سأتقدم لوظيفة في شركة كبيرة",
@@ -1464,7 +1470,7 @@
         {
           "id": "unit-08.lesson-04.choose.02",
           "type": "choose",
-          "prompt": "إيش بيقول الإنسان اليمني بعد ما يحكي عن خطة مستقبلية؟",
+          "prompt": "شنو بيقول الإنسان اليمني بعد ما يحكي عن خطة مستقبلية؟",
           "answer": "إن شاء الله",
           "accepted": [
             "إن شاء الله"
@@ -1502,736 +1508,17 @@
           "tip": "أتجوز = to get married"
         }
       ]
-    },
-    {
-      "lesson": "lesson-05",
-      "phrases": [
-        {
-          "slot": "which-grade-are-you-in-to-a-boy",
-          "arabic": "في أيّ صف أنت؟",
-          "transliteration": "fi ayy Saff ant?",
-          "reply": {
-            "arabic": "أنا في خامس ابتدائي",
-            "transliteration": "ana fi khaamis ibtidaa2i",
-            "english": "I'm in fifth grade."
-          }
-        },
-        {
-          "slot": "where-is-my-school-bag",
-          "arabic": "وين شنطة المدرسة حقي؟",
-          "transliteration": "ween shanTat al-madrasa 7aggi?"
-        },
-        {
-          "slot": "the-teacher-is-in-the-classroom",
-          "arabic": "الأستاذ في الفصل",
-          "transliteration": "al-ustaadh fi l-faSl"
-        },
-        {
-          "slot": "open-your-book-to-page-ten-to-a-boy",
-          "arabic": "افتح كتابك على صفحة عشرة",
-          "transliteration": "ifta7 kitaabak 3ala Saf7a 3ashara"
-        },
-        {
-          "slot": "write-the-lesson-on-the-board-to-a-boy",
-          "arabic": "اكتب الدرس على السبّورة",
-          "transliteration": "uktub ad-dars 3ala s-sabboora"
-        },
-        {
-          "slot": "did-you-do-your-homework-to-a-boy",
-          "arabic": "حلّيت الواجب؟",
-          "transliteration": "7allayt al-waajib?",
-          "reply": {
-            "arabic": "إيه، حلّيته أمس",
-            "transliteration": "eeh, 7allaytuh ams",
-            "english": "Yes, I did it yesterday."
-          }
-        },
-        {
-          "slot": "i-forgot-my-pen",
-          "arabic": "نسيت قلمي",
-          "transliteration": "niseet galami"
-        },
-        {
-          "slot": "the-break-is-at-ten-o-clock",
-          "arabic": "الفسحة الساعة عشر",
-          "transliteration": "al-fus7a as-saa3a 3ashar"
-        },
-        {
-          "slot": "may-i-go-to-the-bathroom-to-a-teacher",
-          "arabic": "ممكن أسير الحمّام يا أستاذ؟",
-          "transliteration": "mumkin aseer al-7ammaam yaa ustaadh?",
-          "reply": {
-            "arabic": "ناهي، سِر",
-            "transliteration": "naahi, sir",
-            "english": "OK, go."
-          }
-        },
-        {
-          "slot": "when-does-the-school-day-end",
-          "arabic": "متى يخلص الدوام؟",
-          "transliteration": "mata yikhlaS ad-dawaam?",
-          "reply": {
-            "arabic": "الساعة وحدة الظهر",
-            "transliteration": "as-saa3a wa7da aDH-DHuhr",
-            "english": "At one in the afternoon."
-          }
-        },
-        {
-          "slot": "don-t-forget-the-school-uniform-to-a-boy",
-          "arabic": "لا تنساش الزيّ المدرسي",
-          "transliteration": "la tinsaash az-zayy al-madrasi"
-        },
-        {
-          "slot": "my-son-is-a-diligent-student",
-          "arabic": "ابني طالب مجتهد",
-          "transliteration": "ibni Taalib mujtahid"
-        }
-      ],
-      "dialogue": [
-        {
-          "speaker": "الأستاذ",
-          "arabic": "صباح الخير يا جهّال!",
-          "transliteration": "Sabaa7 al-khayr yaa juhhaal!",
-          "english": "Good morning, children!"
-        },
-        {
-          "speaker": "الأستاذ",
-          "slot": "open-your-book-to-page-ten-to-a-boy"
-        },
-        {
-          "speaker": "أحمد",
-          "arabic": "يا أستاذ، كتابي في الشنطة.",
-          "transliteration": "yaa ustaadh, kitaabi fi sh-shanTa.",
-          "english": "Sir, my book is in the bag."
-        },
-        {
-          "speaker": "أحمد",
-          "slot": "where-is-my-school-bag"
-        },
-        {
-          "speaker": "الأستاذ",
-          "arabic": "هي تحت الكرسي حقك.",
-          "transliteration": "hi ta7t al-kursi 7aggak.",
-          "english": "It's under your chair."
-        },
-        {
-          "speaker": "الأستاذ",
-          "slot": "did-you-do-your-homework-to-a-boy"
-        },
-        {
-          "speaker": "أحمد",
-          "slot": "did-you-do-your-homework-to-a-boy",
-          "reply": true
-        },
-        {
-          "speaker": "أحمد",
-          "slot": "i-forgot-my-pen"
-        },
-        {
-          "speaker": "الأستاذ",
-          "arabic": "خذ هذا القلم.",
-          "transliteration": "khudh haadha l-galam.",
-          "english": "Take this pen."
-        },
-        {
-          "speaker": "الأستاذ",
-          "slot": "write-the-lesson-on-the-board-to-a-boy"
-        },
-        {
-          "speaker": "أحمد",
-          "slot": "may-i-go-to-the-bathroom-to-a-teacher"
-        },
-        {
-          "speaker": "الأستاذ",
-          "slot": "may-i-go-to-the-bathroom-to-a-teacher",
-          "reply": true
-        }
-      ],
-      "de_book": [
-        {
-          "pair": {
-            "arabic": "في أيّ صف أنت؟",
-            "transliteration": "fi ayy Saff ant?",
-            "english": "Which grade are you in?"
-          },
-          "response": {
-            "arabic": "أنا في خامس ابتدائي.",
-            "transliteration": "ana fi khaamis ibtidaa2i.",
-            "english": "I'm in fifth grade."
-          }
-        },
-        {
-          "pair": {
-            "arabic": "حلّيت الواجب؟",
-            "transliteration": "7allayt al-waajib?",
-            "english": "Did you do your homework?"
-          },
-          "response": {
-            "arabic": "إيه، حلّيته أمس.",
-            "transliteration": "eeh, 7allaytuh ams.",
-            "english": "Yes, I did it yesterday."
-          }
-        },
-        {
-          "pair": {
-            "arabic": "متى يخلص الدوام؟",
-            "transliteration": "mata yikhlaS ad-dawaam?",
-            "english": "When does the school day end?"
-          },
-          "response": {
-            "arabic": "الساعة وحدة الظهر.",
-            "transliteration": "as-saa3a wa7da aDH-DHuhr.",
-            "english": "At one in the afternoon."
-          }
-        },
-        {
-          "pair": {
-            "arabic": "ممكن أسير الحمّام يا أستاذ؟",
-            "transliteration": "mumkin aseer al-7ammaam yaa ustaadh?",
-            "english": "May I go to the bathroom, sir?"
-          },
-          "response": {
-            "arabic": "ناهي، سِر.",
-            "transliteration": "naahi, sir.",
-            "english": "OK, go."
-          }
-        }
-      ],
-      "culture": "Yemeni schools usually start early, around seven, and finish soon after midday, so families can eat lunch together. Many children also study Qur'an in the afternoon at the mosque. Pupils call a male teacher \"يا أستاذ\" and a female teacher \"يا أستاذة\", and in Sana'a a child is often called \"جاهل\" (plural \"جهّال\"), which simply means \"kid\".",
-      "exercises": [
-        {
-          "id": "unit-08.lesson-05.reply.01",
-          "type": "reply",
-          "prompt": "The teacher asks: \"حلّيت الواجب؟\" Say yes, you did it yesterday.",
-          "answer": "إيه، حلّيته أمس",
-          "accepted": [
-            "إيه، حلّيته أمس",
-            "إيه حليته أمس",
-            "ايه حليته امس",
-            "إيه، حلّيته",
-            "eeh, 7allaytuh ams"
-          ],
-          "tip": "Homework is \"solved\" in Yemen: \"حلّيت الواجب\"."
-        },
-        {
-          "id": "unit-08.lesson-05.reply.02",
-          "type": "reply",
-          "prompt": "A boy asks his teacher: \"ممكن أسير الحمّام يا أستاذ؟\" As the teacher, say OK, go.",
-          "answer": "ناهي، سِر",
-          "accepted": [
-            "ناهي، سِر",
-            "ناهي سر",
-            "ناهي",
-            "إيه، سِر",
-            "naahi, sir"
-          ],
-          "tip": "\"سار\" means \"to go\" in Sana'a; \"سِر\" is \"go!\" to a boy."
-        },
-        {
-          "id": "unit-08.lesson-05.reply.03",
-          "type": "reply",
-          "prompt": "A boy asks you: \"في أيّ صف أنت؟\" Say you are in fifth grade.",
-          "answer": "أنا في خامس ابتدائي",
-          "accepted": [
-            "أنا في خامس ابتدائي",
-            "في خامس ابتدائي",
-            "انا في خامس ابتدائي",
-            "أنا في الصف الخامس",
-            "ana fi khaamis ibtidaa2i"
-          ],
-          "tip": "Grades are said with the number: \"خامس ابتدائي\"."
-        },
-        {
-          "id": "unit-08.lesson-05.fill_blank.01",
-          "type": "fill_blank",
-          "prompt": "Complete: \"_____ شنطة المدرسة حقي؟\" (Where is my school bag?)",
-          "answer": "وين",
-          "accepted": [
-            "وين",
-            "ween"
-          ],
-          "too_formal": {
-            "item": "أين",
-            "feedback": "\"أين\" is formal; say \"وين\"."
-          },
-          "tip": "\"وين\" is \"where\"."
-        },
-        {
-          "id": "unit-08.lesson-05.fill_blank.02",
-          "type": "fill_blank",
-          "prompt": "Complete: \"الفسحة الساعة _____.\" (The break is at ten o'clock.)",
-          "answer": "عشر",
-          "accepted": [
-            "عشر",
-            "عشرة",
-            "3ashar"
-          ],
-          "tip": "With \"الساعة\", ten is \"عشر\"."
-        },
-        {
-          "id": "unit-08.lesson-05.translate_to_arabic.01",
-          "type": "translate_to_arabic",
-          "prompt": "Translate: \"I forgot my pen.\"",
-          "answer": "نسيت قلمي",
-          "accepted": [
-            "نسيت قلمي",
-            "نسيت القلم حقي",
-            "niseet galami"
-          ],
-          "tip": "\"ق\" is said \"g\": \"galam\"."
-        },
-        {
-          "id": "unit-08.lesson-05.translate_to_arabic.02",
-          "type": "translate_to_arabic",
-          "prompt": "Translate: \"The teacher is in the classroom.\" (a male teacher)",
-          "answer": "الأستاذ في الفصل",
-          "accepted": [
-            "الأستاذ في الفصل",
-            "الاستاذ في الفصل",
-            "المدرّس في الفصل",
-            "al-ustaadh fi l-faSl"
-          ],
-          "tip": "In Yemen a classroom is \"فصل\"."
-        },
-        {
-          "id": "unit-08.lesson-05.translate_to_arabic.03",
-          "type": "translate_to_arabic",
-          "prompt": "Translate: \"Don't forget the school uniform.\" (to a boy)",
-          "answer": "لا تنساش الزيّ المدرسي",
-          "accepted": [
-            "لا تنساش الزيّ المدرسي",
-            "لا تنساش الزي المدرسي",
-            "لا تنسى الزيّ المدرسي",
-            "لا تنسى الزي المدرسي",
-            "la tinsaash az-zayy al-madrasi"
-          ],
-          "tip": "Sana'ani often closes a \"don't\" with \"ـش\": \"لا تنساش\"."
-        },
-        {
-          "id": "unit-08.lesson-05.choose.01",
-          "type": "choose",
-          "prompt": "Which sentence means \"My son is a diligent student\"?",
-          "answer": "ابني طالب مجتهد",
-          "options": [
-            "ابني طالب مجتهد",
-            "الأستاذ في الفصل",
-            "نسيت قلمي",
-            "في أيّ صف أنت؟"
-          ],
-          "accepted": [
-            "ابني طالب مجتهد",
-            "ibni Taalib mujtahid"
-          ],
-          "tip": "\"مجتهد\" is hard-working."
-        },
-        {
-          "id": "unit-08.lesson-05.choose.02",
-          "type": "choose",
-          "prompt": "How do you tell a boy \"Open your book to page ten\"?",
-          "answer": "افتح كتابك على صفحة عشرة",
-          "options": [
-            "افتح كتابك على صفحة عشرة",
-            "اكتب الدرس على السبّورة",
-            "لا تنساش الزيّ المدرسي",
-            "وين شنطة المدرسة حقي؟"
-          ],
-          "accepted": [
-            "افتح كتابك على صفحة عشرة",
-            "ifta7 kitaabak 3ala Saf7a 3ashara"
-          ],
-          "tip": "\"افتح\" is \"open!\" to a boy; \"كتابك\" is \"your book\"."
-        },
-        {
-          "id": "unit-08.lesson-05.reorder.01",
-          "type": "reorder",
-          "prompt": "Put the words in order: \"الدرس / السبّورة / اكتب / على\".",
-          "answer": "اكتب الدرس على السبّورة",
-          "accepted": [
-            "اكتب الدرس على السبّورة",
-            "اكتب الدرس على السبورة",
-            "uktub ad-dars 3ala s-sabboora"
-          ],
-          "tip": "Start with the command \"اكتب\"."
-        }
-      ]
-    },
-    {
-      "lesson": "lesson-06",
-      "phrases": [
-        {
-          "slot": "please-introduce-yourself-to-a-man",
-          "arabic": "عرّفنا بنفسك، لو سمحت",
-          "transliteration": "3arrifna bi-nafsak, law sama7t",
-          "reply": {
-            "arabic": "أنا خالد، مهندس من صنعاء",
-            "transliteration": "ana khaalid, muhandis min San3aa",
-            "english": "I'm Khalid, an engineer from Sana'a."
-          }
-        },
-        {
-          "slot": "this-is-my-cv",
-          "arabic": "هذي سيرتي الذاتية",
-          "transliteration": "haadhi seerati adh-dhaatiyya"
-        },
-        {
-          "slot": "i-graduated-from-the-faculty-of-engineering",
-          "arabic": "تخرّجت من كلية الهندسة",
-          "transliteration": "takharrajt min kulliyyat al-handasa"
-        },
-        {
-          "slot": "how-many-years-of-experience-do-you-have-to-a-ma",
-          "arabic": "كم معك سنين خبرة؟",
-          "transliteration": "kam ma3ak sineen khibra?",
-          "reply": {
-            "arabic": "معي خمس سنين",
-            "transliteration": "ma3i khams sineen",
-            "english": "I have five years."
-          }
-        },
-        {
-          "slot": "why-do-you-want-to-work-with-us-to-a-man",
-          "arabic": "للمه تشتي تشتغل معانا؟",
-          "transliteration": "lilmah tishti tishtaghil ma3aana?"
-        },
-        {
-          "slot": "what-are-your-strengths-to-a-man",
-          "arabic": "إيش هي نقاط القوة حقك؟",
-          "transliteration": "eesh hi nigaaT al-guwwa 7aggak?",
-          "reply": {
-            "arabic": "أنا منظّم وأتعلّم بسرعة",
-            "transliteration": "ana munaDHDHam w ata3allam bi-sur3a",
-            "english": "I'm organised and I learn quickly."
-          }
-        },
-        {
-          "slot": "i-work-well-with-the-team",
-          "arabic": "أشتغل تمام مع الفريق",
-          "transliteration": "ashtaghil tamaam ma3 al-fareeg"
-        },
-        {
-          "slot": "what-salary-do-you-expect-to-a-man",
-          "arabic": "كم تتوقّع الراتب؟",
-          "transliteration": "kam titwagga3 ar-raatib?"
-        },
-        {
-          "slot": "when-can-you-start-to-a-man",
-          "arabic": "متى تقدر تبدأ؟",
-          "transliteration": "mata tigdar tibda?",
-          "reply": {
-            "arabic": "من أول الشهر",
-            "transliteration": "min awwal ash-shahr",
-            "english": "From the start of the month."
-          }
-        },
-        {
-          "slot": "we-will-call-you-next-week",
-          "arabic": "شانتصل بك الأسبوع الجاي",
-          "transliteration": "shaa-nittaSil bak al-usboo3 al-jaay"
-        },
-        {
-          "slot": "thank-you-for-your-time-to-a-man",
-          "arabic": "شكراً على وقتك",
-          "transliteration": "shukran 3ala wagtak"
-        }
-      ],
-      "dialogue": [
-        {
-          "speaker": "المدير",
-          "arabic": "قوّيت يا خالد، تفضّل اقعد.",
-          "transliteration": "gawwayt yaa khaalid, tfaDDal ug3ud.",
-          "english": "Welcome, Khalid, please sit down."
-        },
-        {
-          "speaker": "خالد",
-          "arabic": "عافاك.",
-          "transliteration": "3aafaak.",
-          "english": "Thank you."
-        },
-        {
-          "speaker": "المدير",
-          "slot": "please-introduce-yourself-to-a-man"
-        },
-        {
-          "speaker": "خالد",
-          "slot": "please-introduce-yourself-to-a-man",
-          "reply": true
-        },
-        {
-          "speaker": "خالد",
-          "slot": "this-is-my-cv"
-        },
-        {
-          "speaker": "المدير",
-          "slot": "how-many-years-of-experience-do-you-have-to-a-ma"
-        },
-        {
-          "speaker": "خالد",
-          "slot": "how-many-years-of-experience-do-you-have-to-a-ma",
-          "reply": true
-        },
-        {
-          "speaker": "المدير",
-          "slot": "why-do-you-want-to-work-with-us-to-a-man"
-        },
-        {
-          "speaker": "خالد",
-          "arabic": "شركتكم مشهورة، وأشتي أتعلّم أكثر.",
-          "transliteration": "sharikatkum mashhoora, w ashti ata3allam akthar.",
-          "english": "Your company is well known, and I want to learn more."
-        },
-        {
-          "speaker": "المدير",
-          "slot": "when-can-you-start-to-a-man"
-        },
-        {
-          "speaker": "خالد",
-          "slot": "when-can-you-start-to-a-man",
-          "reply": true
-        },
-        {
-          "speaker": "المدير",
-          "slot": "we-will-call-you-next-week"
-        },
-        {
-          "speaker": "خالد",
-          "slot": "thank-you-for-your-time-to-a-man"
-        }
-      ],
-      "de_book": [
-        {
-          "pair": {
-            "arabic": "عرّفنا بنفسك، لو سمحت.",
-            "transliteration": "3arrifna bi-nafsak, law sama7t.",
-            "english": "Please introduce yourself."
-          },
-          "response": {
-            "arabic": "أنا خالد، مهندس من صنعاء.",
-            "transliteration": "ana khaalid, muhandis min San3aa.",
-            "english": "I'm Khalid, an engineer from Sana'a."
-          }
-        },
-        {
-          "pair": {
-            "arabic": "كم معك سنين خبرة؟",
-            "transliteration": "kam ma3ak sineen khibra?",
-            "english": "How many years of experience do you have?"
-          },
-          "response": {
-            "arabic": "معي خمس سنين.",
-            "transliteration": "ma3i khams sineen.",
-            "english": "I have five years."
-          }
-        },
-        {
-          "pair": {
-            "arabic": "إيش هي نقاط القوة حقك؟",
-            "transliteration": "eesh hi nigaaT al-guwwa 7aggak?",
-            "english": "What are your strengths?"
-          },
-          "response": {
-            "arabic": "أنا منظّم وأتعلّم بسرعة.",
-            "transliteration": "ana munaDHDHam w ata3allam bi-sur3a.",
-            "english": "I'm organised and I learn quickly."
-          }
-        },
-        {
-          "pair": {
-            "arabic": "متى تقدر تبدأ؟",
-            "transliteration": "mata tigdar tibda?",
-            "english": "When can you start?"
-          },
-          "response": {
-            "arabic": "من أول الشهر.",
-            "transliteration": "min awwal ash-shahr.",
-            "english": "From the start of the month."
-          }
-        },
-        {
-          "pair": {
-            "arabic": "للمه تشتي تشتغل معانا؟",
-            "transliteration": "lilmah tishti tishtaghil ma3aana?",
-            "english": "Why do you want to work with us?"
-          },
-          "response": {
-            "arabic": "أشتي أتعلّم أكثر.",
-            "transliteration": "ashti ata3allam akthar.",
-            "english": "I want to learn more."
-          }
-        }
-      ],
-      "culture": "In a Sana'a office a guest is greeted with \"قوّيت\" and answers \"عافاك\". Interviews start with tea or a short chat about family and home town before any questions, and it is polite to speak respectfully to an older interviewer and not to rush the conversation.",
-      "exercises": [
-        {
-          "id": "unit-08.lesson-06.reply.01",
-          "type": "reply",
-          "prompt": "The manager says: \"عرّفنا بنفسك، لو سمحت.\" Say you are Khalid, an engineer from Sana'a.",
-          "answer": "أنا خالد، مهندس من صنعاء",
-          "accepted": [
-            "أنا خالد، مهندس من صنعاء",
-            "أنا خالد مهندس من صنعاء",
-            "انا خالد، مهندس من صنعاء",
-            "ana khaalid, muhandis min San3aa"
-          ],
-          "tip": "Start with \"أنا\" + your name."
-        },
-        {
-          "id": "unit-08.lesson-06.reply.02",
-          "type": "reply",
-          "prompt": "The manager asks: \"كم معك سنين خبرة؟\" Say you have five years.",
-          "answer": "معي خمس سنين",
-          "accepted": [
-            "معي خمس سنين",
-            "خمس سنين",
-            "معي خمس سنوات",
-            "ma3i khams sineen"
-          ],
-          "too_formal": {
-            "item": "لديّ خبرة خمس سنوات",
-            "feedback": "\"لديّ\" is formal; say \"معي\"."
-          },
-          "tip": "\"معي\" means \"I have\"."
-        },
-        {
-          "id": "unit-08.lesson-06.reply.03",
-          "type": "reply",
-          "prompt": "The manager asks: \"متى تقدر تبدأ؟\" Say from the start of the month.",
-          "answer": "من أول الشهر",
-          "accepted": [
-            "من أول الشهر",
-            "من اول الشهر",
-            "أول الشهر",
-            "min awwal ash-shahr"
-          ],
-          "tip": "\"أول\" is \"the start of\"."
-        },
-        {
-          "id": "unit-08.lesson-06.fill_blank.01",
-          "type": "fill_blank",
-          "prompt": "Complete: \"_____ تشتي تشتغل معانا؟\" (Why do you want to work with us?)",
-          "answer": "للمه",
-          "accepted": [
-            "للمه",
-            "ليش",
-            "lilmah"
-          ],
-          "too_formal": {
-            "item": "لماذا",
-            "feedback": "\"لماذا\" is formal; Sana'a says \"للمه\"."
-          },
-          "tip": "\"للمه\" is the Sana'ani \"why\"."
-        },
-        {
-          "id": "unit-08.lesson-06.fill_blank.02",
-          "type": "fill_blank",
-          "prompt": "Complete: \"_____ بك الأسبوع الجاي.\" (We will call you next week.)",
-          "answer": "شانتصل",
-          "accepted": [
-            "شانتصل",
-            "شنتصل",
-            "shaa-nittaSil"
-          ],
-          "tip": "Sana'a marks the future for \"I\" and \"we\" with \"شا\"."
-        },
-        {
-          "id": "unit-08.lesson-06.translate_to_arabic.01",
-          "type": "translate_to_arabic",
-          "prompt": "Translate: \"I graduated from the faculty of engineering.\"",
-          "answer": "تخرّجت من كلية الهندسة",
-          "accepted": [
-            "تخرّجت من كلية الهندسة",
-            "تخرجت من كلية الهندسة",
-            "takharrajt min kulliyyat al-handasa"
-          ],
-          "tip": "\"كلية\" is a faculty or college."
-        },
-        {
-          "id": "unit-08.lesson-06.translate_to_arabic.02",
-          "type": "translate_to_arabic",
-          "prompt": "Translate: \"Thank you for your time.\" (to a man)",
-          "answer": "شكراً على وقتك",
-          "accepted": [
-            "شكراً على وقتك",
-            "شكرا على وقتك",
-            "مشكور على وقتك",
-            "shukran 3ala wagtak"
-          ],
-          "tip": "\"وقت\" is said \"wagt\"."
-        },
-        {
-          "id": "unit-08.lesson-06.translate_to_arabic.03",
-          "type": "translate_to_arabic",
-          "prompt": "Translate: \"I speak Arabic and English.\"",
-          "answer": "أتكلم عربي وإنجليزي",
-          "accepted": [
-            "أتكلم عربي وإنجليزي",
-            "اتكلم عربي وانجليزي",
-            "أتكلم عربي وانجليزي",
-            "atkallam 3arabi w ingleezi"
-          ],
-          "too_formal": {
-            "item": "أتحدث اللغة العربية والإنجليزية",
-            "feedback": "This is formal; say \"أتكلم عربي وإنجليزي\"."
-          },
-          "tip": "Languages are said without \"ال\": \"عربي\", \"إنجليزي\"."
-        },
-        {
-          "id": "unit-08.lesson-06.choose.01",
-          "type": "choose",
-          "prompt": "Which question asks a man about the salary he expects?",
-          "answer": "كم تتوقّع الراتب؟",
-          "options": [
-            "كم تتوقّع الراتب؟",
-            "متى تقدر تبدأ؟",
-            "كم معك سنين خبرة؟",
-            "إيش هي نقاط القوة حقك؟"
-          ],
-          "accepted": [
-            "كم تتوقّع الراتب؟",
-            "kam titwagga3 ar-raatib?"
-          ],
-          "tip": "\"راتب\" is salary."
-        },
-        {
-          "id": "unit-08.lesson-06.choose.02",
-          "type": "choose",
-          "prompt": "Which sentence means \"This is my CV\"?",
-          "answer": "هذي سيرتي الذاتية",
-          "options": [
-            "هذي سيرتي الذاتية",
-            "أشتغل تمام مع الفريق",
-            "تخرّجت من كلية الهندسة",
-            "شكراً على وقتك"
-          ],
-          "accepted": [
-            "هذي سيرتي الذاتية",
-            "haadhi seerati adh-dhaatiyya"
-          ],
-          "tip": "\"سيرة ذاتية\" is a CV; it is feminine, so \"هذي\"."
-        },
-        {
-          "id": "unit-08.lesson-06.reorder.01",
-          "type": "reorder",
-          "prompt": "Put the words in order: \"مع / أشتغل / الفريق / تمام\".",
-          "answer": "أشتغل تمام مع الفريق",
-          "accepted": [
-            "أشتغل تمام مع الفريق",
-            "اشتغل تمام مع الفريق",
-            "ashtaghil tamaam ma3 al-fareeg"
-          ],
-          "tip": "The verb comes first."
-        }
-      ]
     }
   ],
   "challenge": {
     "title": "حدّث عن شغِلك أو دراستك",
     "instructions": "اكتب واحكي حوار قصير بالعربية اليمنية يستمر على الأقل 10 أسطر عن شغِلك أو دراستك وخططك للمستقبل. استخدم على الأقل 8 عبارات من الوحدة 8 وركز على أسلوب يمني حقيقي.",
     "required_elements": [
-      "سؤال عن المهنة باستخدام إيش تشتغِل أو إيش تشتغِلين",
+      "سؤال عن المهنة باستخدام شنو تشتغِل أو شنو تشتغِلين",
       "جواب فيه ذكر المهنة أو مجال الدراسة",
       "سؤال عن المكان باستخدام وين",
       "ذكر سنين الخبرة أو السنة الدراسية",
-      "خطة مستقبلية باستخدام أشتي أو ناوي أو بـ",
+      "خطة مستقبلية باستخدام أبي أو ناوي أو بـ",
       "ذكر طموح أو حلم باستخدام طموحي أو حلمي",
       "عبارة إن شاء الله بعد خطة مستقبلية",
       "تبادل ختامي مثل الله يوفقك أو ولا تقلق"
@@ -2240,8 +1527,8 @@
       "dialogue": [
         {
           "speaker": "فاضل",
-          "arabic": "السلام عليكم نور، إيش تشتغِلين ذلحين؟",
-          "transliteration": "assalam alaykum noor, eesh tshtaghileen dhal7een?",
+          "arabic": "السلام عليكم نور، شنو تشتغِلين الحين؟",
+          "transliteration": "assalam alaykum noor, shinu tshtaghileen il-7een?",
           "english": "Peace be upon you Noor, what do you do now?"
         },
         {
@@ -2270,8 +1557,8 @@
         },
         {
           "speaker": "نور",
-          "arabic": "ممتاز، وإيش طموحك بعد التخرج؟",
-          "transliteration": "mumtaaz, w eesh tamoo7ak ba3d it-takharruj?",
+          "arabic": "ممتاز، وشنو طموحك بعد التخرج؟",
+          "transliteration": "mumtaaz, w shinu tamoo7ak ba3d it-takharruj?",
           "english": "Great, and what's your ambition after graduation?"
         },
         {

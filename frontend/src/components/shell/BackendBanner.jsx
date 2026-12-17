@@ -1,7 +1,7 @@
 import { useState } from 'react'
 
-import ErrorAlert from '../ui/feedback/ErrorAlert'
-import { copy, noSignal } from '../../lib/shell/offline'
+import ErrorAlert from '../ui/ErrorAlert'
+import { copy, noSignal } from '../../lib/offline'
 
 // Telling a visitor to start a server on their own machine only makes sense on
 // the machine the server would run on.
@@ -26,7 +26,7 @@ export default function BackendBanner({ status }) {
                 it, so it moves behind a summary instead of leading. */}
             <details className="mt-2">
               <summary className="cursor-pointer">The command, if you run it yourself</summary>
-              <code className="mt-1 block px-1 rounded-[var(--radius-xs)] bg-[var(--surface-hi)] text-[var(--text)]">
+              <code className="mt-1 block px-1 rounded bg-[var(--surface-hi)] text-[var(--text)]">
                 python -m uvicorn backend.main:app --reload
               </code>
             </details>
@@ -42,7 +42,7 @@ export default function BackendBanner({ status }) {
         type="button"
         aria-label="Dismiss backend warning"
         onClick={() => setDismissed(true)}
-        className="absolute top-4 right-4 min-w-[calc(var(--layout-tap-min)*1px)] min-h-[calc(var(--layout-tap-min)*1px)] grid place-items-center hover:opacity-70 type-ui"
+        className="absolute top-4 right-4 min-w-[calc(var(--layout-tap-min)*1px)] min-h-[calc(var(--layout-tap-min)*1px)] grid place-items-center hover:opacity-70 text-sm"
       >
         {/* The visible disc stays small; the button around it is the finger's target. */}
         <span

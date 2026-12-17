@@ -7,16 +7,16 @@
 import { useMemo, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 
-import { shareOf, surahShares } from '../../lib/quiz/coverage'
-import { surahCoverageQuery, surahList } from '../../lib/quiz/quizBanks'
+import { shareOf, surahShares } from '../../lib/coverage'
+import { surahCoverage, surahList } from '../../lib/quizBanks'
 
-import ArabicText from '../ui/text/ArabicText'
-import Disclosure from '../ui/overlays/Disclosure'
-import { Skeleton } from '../ui/feedback/Skeleton'
+import ArabicText from '../ui/ArabicText'
+import Disclosure from '../ui/Disclosure'
+import { Skeleton } from '../ui/Skeleton'
 
 export default function SurahCoverage({ words, covering, learnt, say, language }) {
   const [open, setOpen] = useState(false)
-  const bySurah = useQuery({ ...surahCoverageQuery, enabled: open })
+  const bySurah = useQuery({ queryKey: ['quiz-surah-coverage'], queryFn: surahCoverage, enabled: open })
   const surahs = useQuery({ queryKey: ['quiz-surahs'], queryFn: surahList, enabled: open })
   const shares = useMemo(
     () => (bySurah.data ? surahShares(words, covering, learnt, bySurah.data) : null),

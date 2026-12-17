@@ -1,0 +1,336 @@
+{
+ "حور": [
+  {
+   "examples": [],
+   "gloss": "intense white of the eye within intense black",
+   "lines": [
+    0,
+    0
+   ],
+   "say": "al-ḥawar",
+   "word": "الْحَوَرُ"
+  },
+  {
+   "examples": [],
+   "gloss": "the eye is all black like gazelles and cattle",
+   "lines": [
+    1,
+    2
+   ],
+   "say": "al-ḥawar",
+   "word": "الْحَوَرُ"
+  },
+  {
+   "examples": [],
+   "gloss": "no ḥawar among humans",
+   "lines": [
+    3,
+    3
+   ],
+   "say": "ḥawar",
+   "word": "حَوَرٌ"
+  },
+  {
+   "examples": [
+    {
+     "arabic": "قَالَ وَإِنَّمَا قِيلَ لِلنِّسَاءِ حُورُ الْعُيُونِ، لِأَنَّهُنَّ شُبِّهْنَ بِالظِّبَاءِ وَالْبَقَرِ",
+     "english": "it is said for women ‘ḥūr al‑ʿuyūn’ because they are likened to gazelles and cattle",
+     "line": 4,
+     "say": "qāla wa-innamā qīla lil-nisāʾi ḥūr al-ʿuyūni, li‑annahunna shubbihna bi‑aẓ‑ẓibāʾi wa‑al‑baqar"
+    },
+    {
+     "arabic": "مَا أَدْرِي مَا الْحَوَرُ فِي الْعَيْنِ",
+     "english": "I do not know what al‑ḥawar is in the eye",
+     "line": 4,
+     "say": "mā adrī mā al‑ḥawar fī al‑ʿayn"
+    }
+   ],
+   "gloss": "women called ‘white‑eyed’ because they are likened to gazelles and cattle",
+   "lines": [
+    4,
+    4
+   ],
+   "say": "ḥūr",
+   "word": "حُورُ"
+  },
+  {
+   "examples": [
+    {
+     "arabic": "وَيُقَالُ حَوَّرَتِ الثِّيَابَ، أَيْ بَيَّضْتُهَا",
+     "english": "‘ḥawwarat al‑thiyāb’ means I whitened the clothes",
+     "line": 5,
+     "say": "yuqālu ḥawwarati al‑thiyāb, ay baḍḍtu‑hā"
+    }
+   ],
+   "gloss": "to whiten (clothes)",
+   "lines": [
+    5,
+    5
+   ],
+   "say": "ḥawwara",
+   "word": "حَوَّرَ"
+  },
+  {
+   "examples": [],
+   "gloss": "helper",
+   "lines": [
+    6,
+    6
+   ],
+   "say": "ḥawārī",
+   "word": "حَوَارِيٌّ"
+  },
+  {
+   "examples": [],
+   "gloss": "my helper from my community",
+   "lines": [
+    7,
+    7
+   ],
+   "say": "ḥawārīyī",
+   "word": "حَوَارِيِّي"
+  },
+  {
+   "examples": [],
+   "gloss": "white women",
+   "lines": [
+    8,
+    8
+   ],
+   "say": "al-ḥawāriyyāt",
+   "word": "الْحَوَارِيَّاتُ"
+  },
+  {
+   "examples": [],
+   "gloss": "Report introduction",
+   "lines": [
+    9,
+    10
+   ],
+   "say": "",
+   "word": ""
+  },
+  {
+   "examples": [],
+   "gloss": "what has been whitened",
+   "lines": [
+    11,
+    11
+   ],
+   "say": "al-ḥuwārā",
+   "word": "الْحُوَّارَى"
+  },
+  {
+   "examples": [],
+   "gloss": "to turn white",
+   "lines": [
+    12,
+    12
+   ],
+   "say": "iḥwarra",
+   "word": "احْوَرَّ"
+  },
+  {
+   "examples": [],
+   "gloss": "Report closing",
+   "lines": [
+    13,
+    13
+   ],
+   "say": "",
+   "word": ""
+  },
+  {
+   "examples": [
+    {
+     "arabic": "يَا وَرْدُ إِنِّي سَأَمُوتُ مَرَّهْ ... فَمَنْ حَلِيفُ الْجَفْنَةِ الْمُحَوَرَّهْ",
+     "english": "O Rose, I shall die one day … then who is the ally of the whitened eyelid?",
+     "line": 14,
+     "say": "yā wardu innī saʾamūtu marrah ... faman ḥalīfu al‑jafnah al‑muḥawarrah"
+    }
+   ],
+   "gloss": "whitened with fat",
+   "lines": [
+    14,
+    15
+   ],
+   "say": "al-muḥawarrah",
+   "word": "الْمُحَوَرَّهْ"
+  },
+  {
+   "examples": [
+    {
+     "arabic": "وَبَعْضُ الْعَرَبِ يُسَمِّي النَّجْمَ الَّذِي يُقَالُ لَهُ الْمُشْتَرِي \" الْأَحْوَرَ \".",
+     "english": "Some Arabs call the star that is called al‑muštari “al‑aḥwar.”",
+     "line": 16,
+     "say": "wa baʿḍu al‑ʿarab yusammī al‑najma al‑lladhī yuqālu lahu al‑muštari \"al‑aḥwar\""
+    }
+   ],
+   "gloss": "the star called al‑muštari",
+   "lines": [
+    16,
+    16
+   ],
+   "say": "al-aḥwar",
+   "word": "الْأَحْوَرَ"
+  },
+  {
+   "examples": [
+    {
+     "arabic": "وَيُمْكِنُ أَنْ يُحْمَلَ عَلَى هَذَا الْأَصْلِ الْحَوَرُ، وَهُوَ مَا دُبِغَ مِنَ الْجُلُودِ بِغَيْرِ الْقَرَظِ وَيَكُونُ لَيِّنًا، وَلَعَلَّ ثَمَّ أَيْضًا لَوْنًا.",
+     "english": "It can be said that al‑ḥawar is hide tanned without qaraẓ, soft, perhaps also colored.",
+     "line": 17,
+     "say": "wa yumkinu an yuhmala ʿalā hādhā al‑aṣl al‑ḥawar, wa huwa mā dubiġa mina al‑julūd bi‑ghayri al‑qaraẓ wa yakūnu layyinān, wa laʿalla thamma ayḍan lawnan"
+    }
+   ],
+   "gloss": "tanned leather, soft",
+   "lines": [
+    17,
+    17
+   ],
+   "say": "al-ḥawar",
+   "word": "الْحَوَرُ"
+  },
+  {
+   "examples": [],
+   "gloss": "Qaul al‑ʿAjjāj",
+   "lines": [
+    18,
+    19
+   ],
+   "say": "",
+   "word": ""
+  },
+  {
+   "examples": [],
+   "gloss": "falcon",
+   "lines": [
+    20,
+    20
+   ],
+   "say": "al-bāzī",
+   "word": "الْبَازِي"
+  },
+  {
+   "examples": [
+    {
+     "arabic": "وَأَمَّا الرُّجُوعُ، فَيُقَالُ حَارَ، إِذَا رَجَعَ.",
+     "english": "As for returning, it is said ḥāra when he returned.",
+     "line": 21,
+     "say": "wa‑ammā al‑rujūʿ, fayuqālu ḥāra, idhā rajaʿa"
+    }
+   ],
+   "gloss": "to return",
+   "lines": [
+    21,
+    21
+   ],
+   "say": "ḥāra",
+   "word": "حَارَ"
+  },
+  {
+   "examples": [
+    {
+     "arabic": "قَالَ اللَّهُ تَعَالَى: {إِنَّهُ ظَنَّ أَنْ لَنْ يَحُورَ بَلَى} [الانشقاق: 14] وَالْعَرَبُ تَقُولُ: \" الْبَاطِلُ فِي حُورٍ \" أَيْ رَجْعٍ وَنَقْصٍ، وَكُلُّ نَقْصٍ وَرُجُوعٍ حُورٌ.",
+     "english": "God says … and the Arabs say “falsehood is in ḥūr,” i.e., returning and loss; every loss and return is ḥūr.",
+     "line": 22,
+     "say": "qāla Allāhu taʿālā: {innahu ẓanna an lan yaḥūra balā} ... wa al‑ʿarab taqūlu \"al‑bāṭilu fī ḥūr\" ay rajʿin wa naqsin, wa kullu naqsin wa ruǧūʿin ḥūr"
+    }
+   ],
+   "gloss": "return, loss",
+   "lines": [
+    22,
+    22
+   ],
+   "say": "ḥūr",
+   "word": "حُورَ"
+  },
+  {
+   "examples": [
+    {
+     "arabic": "وَالذَّمُّ يَبْقَى وَزَادُ الْقَوْمِ فِي حُورِ",
+     "english": "The blame remains, and the people's provision is gone to nothing.",
+     "line": 24,
+     "say": "wa al‑ḍamm yabqā wa zādu al‑qawmi fī ḥūr"
+    }
+   ],
+   "gloss": "blame",
+   "lines": [
+    23,
+    24
+   ],
+   "say": "al-ḍamm",
+   "word": "الذَّمُّ"
+  },
+  {
+   "examples": [
+    {
+     "arabic": "وَالْحَوْرُ: مَصْدَرُ حَارَ حَوْرًا رَجَعَ.",
+     "english": "Al‑ḥawr: the verbal noun of ḥāra, he returned.",
+     "line": 25,
+     "say": "wal‑ḥawr: maṣdar ḥāra ḥawran rajaʿa"
+    },
+    {
+     "arabic": "وَيُقَالُ: \" [نُعُوذُ بِاللَّهِ] مِنَ الْحَوْرِ بَعْدَ الْكَوْرِ \".",
+     "english": "It is said: “We seek refuge with God from al‑ḥawr after al‑kawr.”",
+     "line": 26,
+     "say": "wa yuqālu: \"[naʿūdhu bi‑Allāhi] mina al‑ḥawr baʿda al‑kawr\""
+    }
+   ],
+   "gloss": "verbal noun of return",
+   "lines": [
+    25,
+    26
+   ],
+   "say": "al-ḥawr",
+   "word": "الْحَوْرُ"
+  },
+  {
+   "examples": [],
+   "gloss": "decrease after increase",
+   "lines": [
+    27,
+    29
+   ],
+   "say": "al-nuqṣān",
+   "word": "النُّقْصَانُ"
+  },
+  {
+   "examples": [],
+   "gloss": "the piece of wood on which the pulley turns",
+   "lines": [
+    30,
+    30
+   ],
+   "say": "al-miḥwar",
+   "word": "الْمِحْوَرُ"
+  },
+  {
+   "examples": [
+    {
+     "arabic": "حَوَّرْتُ الْخُبْزَةَ تَحْوِيرًا",
+     "english": "I whitened the bread as bleaching",
+     "line": 31,
+     "say": "ḥawwartu al-khubzata taḥwīran"
+    }
+   ],
+   "gloss": "when you shape the dough and make it round to put it in the hot ashes",
+   "lines": [
+    31,
+    31
+   ],
+   "say": "ḥawwartu",
+   "word": "حَوَّرْتُ"
+  },
+  {
+   "examples": [],
+   "gloss": "its young one (of a she‑camel)",
+   "lines": [
+    32,
+    32
+   ],
+   "say": "ḥuwār",
+   "word": "حُوَارُ"
+  }
+ ]
+}

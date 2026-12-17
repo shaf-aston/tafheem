@@ -10,9 +10,9 @@
  */
 import { Suspense, memo } from 'react'
 
-import { AnalyzerSkeleton } from '../ui/feedback/Skeleton'
+import { AnalyzerSkeleton } from '../ui/Skeleton'
 
-const TabPane = memo(function TabPane({ tab, handoff, accent, onGo, onVisit, onProgress }) {
+export default memo(function TabPane({ tab, handoff, accent, onGo, onVisit, onProgress }) {
   const Panel = tab.Component
   return (
     <div className={tab.study ? 'study fade-in' : 'fade-in'}>
@@ -21,7 +21,6 @@ const TabPane = memo(function TabPane({ tab, handoff, accent, onGo, onVisit, onP
           accent={accent}
           incoming={handoff?.value ?? null}
           arrival={handoff?.at ?? null}
-          handed={handoff?.handed ?? false}
           onGo={onGo}
           onVisit={onVisit}
           onProgress={onProgress}
@@ -30,5 +29,3 @@ const TabPane = memo(function TabPane({ tab, handoff, accent, onGo, onVisit, onP
     </div>
   )
 })
-
-export default TabPane

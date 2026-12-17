@@ -14,11 +14,11 @@
  * rows is drawn first (AyahList), and rows off the screen are not laid out
  * (.surah-row).
  */
-import { learntWords } from '../../lib/quiz/coverage'
-import { FIRST_SURAH, LAST_SURAH } from '../../lib/quran/surahRef'
-import { useMushaf } from '../../lib/quran/useMushaf'
-import { useSurahPlace } from '../../lib/quran/useSurahPlace'
-import { useSurahReading } from '../../lib/quran/useSurahReading'
+import { learntWords } from '../../lib/coverage'
+import { FIRST_SURAH, LAST_SURAH } from '../../lib/surahRef'
+import { useMushaf } from '../../lib/useMushaf'
+import { useSurahPlace } from '../../lib/useSurahPlace'
+import { useSurahReading } from '../../lib/useSurahReading'
 
 import AyahList from './AyahList'
 import AyahRail from './AyahRail'
@@ -28,14 +28,14 @@ import MushafPages from './MushafPages'
 import RecitationBar, { Glyph, PLAY } from './RecitationBar'
 import SplitBar from './SplitBar'
 import { NoTouchButton, ScrollPad } from './NoTouchReading'
-import ArabicText from '../ui/text/ArabicText'
-import ReadingOptions from '../ui/inputs/ReadingOptions'
-import CloseButton from '../ui/buttons/CloseButton'
-import ErrorAlert from '../ui/feedback/ErrorAlert'
-import Segmented from '../ui/inputs/Segmented'
-import Stepper from '../ui/inputs/Stepper'
-import { Skeleton } from '../ui/feedback/Skeleton'
-import SourcesChip from '../ui/feedback/SourcesChip'
+import ArabicText from '../ui/ArabicText'
+import ReadingOptions from '../ui/ReadingOptions'
+import CloseButton from '../ui/CloseButton'
+import ErrorAlert from '../ui/ErrorAlert'
+import Segmented from '../ui/Segmented'
+import Stepper from '../ui/Stepper'
+import { Skeleton } from '../ui/Skeleton'
+import SourceBadge from '../ui/SourceBadge'
 
 /** The English under one ayah: the chosen translation once it has arrived,
  *  the corpus's word-by-word gloss before that, so nothing is credited to a
@@ -52,7 +52,7 @@ export default function QuranReader({ place, accent, onGo, onPlace, onClose }) {
   } = useSurahReading(surah)
   const {
     twoPanes, stacked, list, here, setHere, tapped, panes, share, setShare,
-    goTo, open, shut, changeSurah, swipe, slide, sheet, resting,
+    goTo, open, shut, changeSurah, swipe, slide, sheet,
   } = useSurahPlace(place, data, onPlace, onClose)
   const mushaf = useMushaf()
 
@@ -67,7 +67,8 @@ export default function QuranReader({ place, accent, onGo, onPlace, onClose }) {
     <>
       {data && <span className="type-small text-[var(--text-faint)] tabular-nums">{data.ayah_count} ayahs</span>}
       {/* The Arabic is the corpus's; the English may not be. Both are named. */}
-      <SourcesChip sources={[translation.ready && translation.book?.source, data?.source]} />
+      {translation.ready && translation.book?.source && <SourceBadge source={translation.book.source} />}
+      {data?.source && <SourceBadge source={data.source} />}
     </>
   )
 
@@ -122,15 +123,6 @@ export default function QuranReader({ place, accent, onGo, onPlace, onClose }) {
         <CloseButton onClick={onClose} aria-label="Close the surah" className="shrink-0" />
       </header>
 
-      {/* How far through the surah the reading is: a 2px line that fills as the
-          ayah in view moves on, held under the app's header so it is always
-          there and never in the way (.read-line in components.css). */}
-      {data && (
-        <div className="read-line" role="progressbar" aria-label="How far through the surah"
-          aria-valuemin={1} aria-valuemax={data.ayah_count} aria-valuenow={here}
-          style={{ '--read': Math.min(1, here / data.ayah_count) }}><i /></div>
-      )}
-
       {/* Not on a phone: the Surah, Ayah and Juz pickers above already jump to an
           ayah, and the strip cost the reading a row. */}
       {data && !phone && !mushaf.printing && <AyahRail key={`rail ${surah}`} count={data.ayah_count} here={here} open={ayah} onPick={goTo} />}
@@ -162,7 +154,7 @@ export default function QuranReader({ place, accent, onGo, onPlace, onClose }) {
           )}
           {data && !mushaf.printing && (
             <div className={`flex ${stacked ? 'h-full' : 'h-[var(--layout-pane)]'}`}>
-              <AyahList listRef={list} ayahs={data.ayahs} target={ayah ? (ayah === tapped ? null : ayah) : resting} still={noTouch} onScrolled={setHere}>
+              <AyahList listRef={list} ayahs={data.ayahs} target={ayah === tapped ? null : ayah} still={noTouch} onScrolled={setHere}>
                 {(row) => (
                   <AyahRow
                     key={row.ayah}

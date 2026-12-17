@@ -1,25 +1,25 @@
 /**
  * All sections: every tab under its group, opened from the end of the strip.
- * A kept-mounted BottomSheet, as Settings is: Esc, backdrop and focus trap come free, and Edit bar survives a close.
+ * Native <dialog>, as in SettingsPanel: Esc, backdrop and focus trap come free.
  */
 import { useState } from 'react'
 
-import { ahead } from '../../lib/api/warm'
-import { useDrag } from '../../lib/shell/useDrag'
-import BottomSheet from '../ui/overlays/BottomSheet'
-import ArabicText from '../ui/text/ArabicText'
-import CloseButton from '../ui/buttons/CloseButton'
-import TabGroups from '../ui/inputs/TabGroups'
-import Tile from '../ui/display/Tile'
+import { ahead } from '../../lib/warm'
+import { useDrag } from '../../lib/useDrag'
+import { closeOnBackdrop, useModal } from '../../lib/useModal'
+import ArabicText from '../ui/ArabicText'
+import TabGroups from '../ui/TabGroups'
+import Tile from '../ui/Tile'
 import DockSlots from './DockSlots'
 
-// `dock` is the ids on the phone bar, `onDock(id, slot)` changes it (lib/nav/dock.js);
-// both left out, there is no bar to edit; `size` is how many tab places the bar has.
-// Editing is the phone's: the strip a wider screen has is its own rule.
-export default function SectionsMenu({ open, onClose, groups, tabs, colorOf, onGo, here, dock, onDock, size: places = 0, onHover, children }) {
+// `dock` is the ids on the phone bar, `onDock(id, slot)` changes it (lib/dock.js);
+// both left out, there is no bar to edit. Editing is the phone's: the strip a
+// wider screen has is its own rule.
+export default function SectionsMenu({ open, onClose, groups, tabs, colorOf, onGo, here, dock, onDock, onHover, children }) {
+  const dialog = useModal(open)
   const [editing, setEditing] = useState(false)
   const editable = Boolean(dock)
-  const size = editable ? Math.max(dock.length, places) : 0
+  const size = editable ? Math.max(dock.length, 4) : 0
   const onBar = (id) => dock?.includes(id)
   const { drag, grip } = useDrag((id, slot) => onDock(id, slot === 'more' ? null : Number(slot)))
 
@@ -35,15 +35,20 @@ export default function SectionsMenu({ open, onClose, groups, tabs, colorOf, onG
   const tap = (id) => (!editing ? go(id) : onBar(id) ? onDock(id, null) : dock.length < size && onDock(id, dock.length))
 
   return (
-    <BottomSheet
-      open={open}
+    <dialog
+      ref={dialog}
       onClose={close}
-      labelledBy="sections-title"
-      width="wide"
-      className="p-5 space-y-5 max-h-[88dvh] overflow-y-auto"
+      onClick={closeOnBackdrop(close)}
+      aria-labelledby="sections-title"
+      className="sections-menu m-auto p-0 bg-transparent max-w-[min(var(--sheet-wide),92vw)] w-full"
     >
+      <div
+        className="rounded-[var(--radius-lg)] bg-[var(--surface)] border border-[var(--border)]
+          p-5 space-y-5 max-h-[88dvh] overflow-y-auto"
+        onClick={(e) => e.stopPropagation()}
+      >
         <div className="flex items-center justify-between gap-2">
-          <h2 id="sections-title" className="type-head type-lead font-bold text-[var(--text)]">All sections</h2>
+          <h2 id="sections-title" className="type-head text-base font-bold text-[var(--text)]">All sections</h2>
           <div className="flex items-center">
             {editable && (
               <button
@@ -55,12 +60,11 @@ export default function SectionsMenu({ open, onClose, groups, tabs, colorOf, onG
                 {editing ? 'Done' : 'Edit bar'}
               </button>
             )}
-            {/* The round ✕ every other sheet closes with (Settings, Study, the profile). */}
-            <CloseButton onClick={close} />
+            <button type="button" onClick={close} className="tap min-h-11 px-3 type-small font-semibold text-[var(--text-dim)]">Close</button>
           </div>
         </div>
         {editing && (
-          <section className="sm:hidden sticky top-0 z-[var(--layer-sticky)] -mt-2 pt-2 pb-3 space-y-2 bg-[var(--surface)] border-b border-[var(--border)]">
+          <section className="sm:hidden sticky top-0 z-10 -mt-2 pt-2 pb-3 space-y-2 bg-[var(--surface)] border-b border-[var(--border)]">
             <h3 className="type-small text-[var(--text-faint)]">On the bar</h3>
             <DockSlots size={size} tabs={dock.map((id) => tabs.find((tab) => tab.id === id))} colorOf={colorOf} drag={drag} grip={grip} />
             <p className="type-small text-[var(--text-faint)]">Drag a tab to a place on the bar, or back down to leave it. Or tap one to pin it.</p>
@@ -109,16 +113,17 @@ export default function SectionsMenu({ open, onClose, groups, tabs, colorOf, onG
           </TabGroups>
           {children}
         </div>
+      </div>
       {drag && (
         <div
           aria-hidden="true"
           style={{ left: drag.x, top: drag.y, '--c': colorOf(drag.id) }}
-          className="fixed z-[var(--layer-tip)] -translate-x-1/2 -translate-y-full pointer-events-none px-3 py-1.5 rounded-[var(--radius-sm)]
+          className="fixed z-50 -translate-x-1/2 -translate-y-full pointer-events-none px-3 py-1.5 rounded-[var(--radius-sm)]
             border border-[var(--c)] bg-[var(--surface-hi)] text-[var(--c)] type-small font-semibold shadow-[var(--shadow-lift)]"
         >
           {tabs.find((tab) => tab.id === drag.id)?.label}
         </div>
       )}
-    </BottomSheet>
+    </dialog>
   )
 }

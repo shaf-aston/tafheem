@@ -1,14 +1,14 @@
 /**
  * Render a whole screen (or one hook) in a test: a fresh query cache and a fake backend.
  *
- * Every backend request goes through api/client.js's one axios client, so the fake
+ * Every backend request goes through api.js's one axios client, so the fake
  * sits at its adapter and no api function is mocked one by one. `routes` maps
  * 'GET /path' to the data it answers (or a function of the request); a
  * request not listed fails as a 404, the way a backend that is down would,
  * so a screen's error state is part of what a smoke test sees. A plain fetch
  * is for the app's own static files (the word banks), so it is answered from
  * public/ on disk: the screen gets the real files it would get in the browser,
- * a book world's split index and parts included (lib/grow/bookSplit.js).
+ * a book world's split index and parts included (lib/bookSplit.js).
  *
  * Needs `// @vitest-environment happy-dom` at the top of the test file; the
  * rest of the suite stays on node.
@@ -21,7 +21,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { cleanup, render, renderHook } from '@testing-library/react'
 
 import { api } from '../api'
-import { servedFile } from '../lib/grow/bookSplit'
+import { servedFile } from '../lib/bookSplit'
 
 afterEach(cleanup)
 

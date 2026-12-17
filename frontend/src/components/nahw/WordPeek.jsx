@@ -7,20 +7,27 @@
  */
 import { useEffect, useRef } from 'react'
 
-import { useDismiss } from '../../lib/hooks/useDismiss'
-import { describeWord } from '../../lib/nahw/describeWord'
-import Gloss from '../grammar/Gloss'
-import ArabicText from '../ui/text/ArabicText'
-import CloseButton from '../ui/buttons/CloseButton'
+import { caseLabel } from '../../lib/grammarTerms'
+import { roleVar } from '../../lib/roleColors'
+import ArabicText from '../ui/ArabicText'
+import CloseButton from '../ui/CloseButton'
 
 // "… القاعدة: …" restates the reason as a rule; the popup keeps the reason itself.
 const reasonOnly = (reason) => (reason ?? '').split('. القاعدة')[0]
 
 export default function WordPeek({ word, english, at, onClose, onMore, onLookup }) {
   const box = useRef(null)
-  const d = describeWord(word)
-  useDismiss(box, onClose)
-  useEffect(() => { box.current?.focus() }, [])
+  useEffect(() => {
+    const outside = (event) => { if (!box.current?.contains(event.target)) onClose() }
+    const escape = (event) => { if (event.key === 'Escape') onClose() }
+    document.addEventListener('pointerdown', outside)
+    document.addEventListener('keydown', escape)
+    box.current?.focus()
+    return () => {
+      document.removeEventListener('pointerdown', outside)
+      document.removeEventListener('keydown', escape)
+    }
+  }, [onClose])
 
   return (
     <div
@@ -28,8 +35,8 @@ export default function WordPeek({ word, english, at, onClose, onMore, onLookup 
       role="dialog"
       aria-label={`${word.word}: ${word.role ?? ''}`}
       tabIndex={-1}
-      className="rise-in crisp absolute z-[var(--layer-tip)] w-[min(18rem,calc(100vw-2rem))] -translate-x-1/2 p-3 space-y-1.5
-        rounded-[var(--radius-md)] bg-[var(--surface-hi)] border border-[var(--border-hi)] shadow-[var(--shadow-pop)] outline-none"
+      className="rise-in absolute z-[var(--layer-tip)] w-[min(18rem,calc(100vw-2rem))] -translate-x-1/2 p-3 space-y-1.5
+        rounded-[var(--radius-md)] bg-[var(--surface-hi)] border border-[var(--border-hi)] shadow-xl outline-none"
       style={{ left: at.x, top: at.y }}
     >
       <div className="flex items-start justify-between gap-2">
@@ -39,13 +46,12 @@ export default function WordPeek({ word, english, at, onClose, onMore, onLookup 
         </div>
         <CloseButton onClick={onClose} />
       </div>
-      <p className="type-ui" dir="rtl" lang="ar">
-        <span style={{ color: d.color }}>{d.label}</span>
-        {word.case && <span className="text-[var(--text-dim)]"> · {d.caseText}{word.sign ? ` (${word.sign})` : ''}</span>}
+      <p className="text-sm" dir="rtl" lang="ar">
+        <span style={{ color: roleVar(word.role_key) }}>{word.name ?? word.role}</span>
+        {word.case && <span className="text-[var(--text-dim)]"> · {caseLabel(word.case)}{word.sign ? ` (${word.sign})` : ''}</span>}
       </p>
-      <Gloss>{[d.roleGloss, d.caseGloss].filter(Boolean).join(' · ')}</Gloss>
-      {word.reason && <p className="type-label text-[var(--text-dim)] leading-relaxed" dir="rtl" lang="ar">{reasonOnly(word.reason)}</p>}
-      <div className="flex gap-3 pt-1 type-label">
+      {word.reason && <p className="text-xs text-[var(--text-dim)] leading-relaxed" dir="rtl" lang="ar">{reasonOnly(word.reason)}</p>}
+      <div className="flex gap-3 pt-1 text-xs">
         <button type="button" className="underline text-[var(--text-dim)] hover:text-[var(--text)]" onClick={onMore}>Full card</button>
         <button type="button" className="underline text-[var(--text-dim)] hover:text-[var(--text)]" onClick={onLookup}>Dictionary</button>
       </div>

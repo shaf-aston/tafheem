@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-import { GoButton } from '../ui/buttons/RootActions'
+import { GoButton } from '../ui/RootActions'
 import Evidence from './Evidence'
 
 // The reasoning as a numbered path. Step by step reveals one point per press,
@@ -18,7 +18,7 @@ export default function Argument({ points, library, accent, mode, copy, onGo }) 
             )}
             <span
               aria-hidden="true"
-              className="relative shrink-0 w-[1.6rem] h-[1.6rem] grid place-items-center rounded-full type-tiny font-semibold text-[var(--on-accent)]"
+              className="relative shrink-0 w-[1.6rem] h-[1.6rem] grid place-items-center rounded-full type-tiny font-semibold text-[var(--bg)]"
               style={{ background: accent }}
             >
               {i + 1}

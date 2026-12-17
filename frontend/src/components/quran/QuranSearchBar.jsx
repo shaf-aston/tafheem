@@ -4,23 +4,21 @@
  *
  * Which of the two a line is, is lib/quranIntent's call; this only draws it and
  * hands the answer back. The line under the box says what Enter will do before
- * it is pressed, so the reading is never a surprise. Once that line has been
- * acted on (`answered`), the hint and the near misses step aside for the answer;
- * a problem still shows. It is the same SearchBox
+ * it is pressed, so the reading is never a surprise. It is the same SearchBox
  * and MicButton the Dictionary and Daleel use.
  */
 import { useMemo } from 'react'
 
-import { hasDiacritics } from '../../lib/text/arabicText'
-import { KIND, readQuranQuery } from '../../lib/quran/quranIntent'
-import { ayahProblem } from '../../lib/quran/surahRef'
+import { hasDiacritics } from '../../lib/arabicText'
+import { KIND, readQuranQuery } from '../../lib/quranIntent'
+import { ayahProblem } from '../../lib/surahRef'
 
-import ArabicText from '../ui/text/ArabicText'
-import MicButton from '../ui/buttons/MicButton'
-import { GoButton } from '../ui/buttons/RootActions'
-import SearchBox from '../ui/inputs/SearchBox'
+import ArabicText from '../ui/ArabicText'
+import MicButton from '../ui/MicButton'
+import { GoButton } from '../ui/RootActions'
+import SearchBox from '../ui/SearchBox'
 
-export default function QuranSearchBar({ value, onChange, onClear, onOpen, onSearch, onHeard, busy, accent, answered = false }) {
+export default function QuranSearchBar({ value, onChange, onClear, onOpen, onSearch, onHeard, busy, accent }) {
   const { kind, surahs, ayah, problem } = useMemo(() => readQuranQuery(value), [value])
   const isPlace = kind === KIND.ayah || kind === KIND.surah
 
@@ -37,7 +35,7 @@ export default function QuranSearchBar({ value, onChange, onClear, onOpen, onSea
         id="quran-search"
         label="Surah, ayah or Arabic text"
         hint="Enter to search, or recite it"
-        placeholder="2:255 or الحمد"
+        placeholder="Nisa 45, 2:255 or الحمد لله"
         value={value}
         onChange={onChange}
         onSubmit={submit}
@@ -51,7 +49,7 @@ export default function QuranSearchBar({ value, onChange, onClear, onOpen, onSea
       {problem ? (
         <p className="type-small" style={{ color: 'var(--danger)' }}>{problem}</p>
       ) : (
-        kind !== KIND.none && !answered && (
+        kind !== KIND.none && (
           <p className="text-[var(--text-faint)] type-small">
             {kind === KIND.text
               ? 'Enter searches the Qur’an for these words.'
@@ -65,7 +63,7 @@ export default function QuranSearchBar({ value, onChange, onClear, onOpen, onSea
 
       {/* The words were read, but they are also a surah's exact name: offered
           on the side, never opened by Enter. */}
-      {kind === KIND.text && surahs.length > 0 && !answered && (
+      {kind === KIND.text && surahs.length > 0 && (
         <div className="flex flex-wrap gap-2">
           {surahs.map((m) => (
             <GoButton key={m.n} onClick={() => onOpen(m, null)} style={{ '--c': accent }}>
@@ -76,7 +74,7 @@ export default function QuranSearchBar({ value, onChange, onClear, onOpen, onSea
       )}
 
       {/* A place: the closest is Enter's, the rest are near misses to pick. */}
-      {isPlace && surahs.length > 0 && !answered && (
+      {isPlace && surahs.length > 0 && (
         <ul className="space-y-1.5" aria-label="Matching surahs">
           {surahs.map((m, i) => (
             <li key={m.n}>
@@ -85,7 +83,7 @@ export default function QuranSearchBar({ value, onChange, onClear, onOpen, onSea
                 onClick={() => open(m)}
                 disabled={Boolean(ayahProblem(m, ayah))}
                 style={{ '--i': i, '--c': accent }}
-                className="rise-in crisp w-full flex items-center justify-between gap-3 text-left px-3 py-2
+                className="rise-in w-full flex items-center justify-between gap-3 text-left px-3 py-2
                   rounded-[var(--radius-md)] bg-[var(--surface)] border border-[var(--border)]
                   hover:border-[var(--c)] transition-colors disabled:opacity-50"
               >

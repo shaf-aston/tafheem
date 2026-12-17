@@ -18,10 +18,10 @@
  */
 import { Fragment } from 'react'
 
-import { plainPronunciation } from '../../lib/speech/pronounce'
-import { synonymGloss } from '../../lib/dictionary/synonymGloss'
+import { plainPronunciation } from '../../lib/pronounce'
+import { synonymGloss } from '../../lib/synonymGloss'
 
-import ArabicText from '../ui/text/ArabicText'
+import ArabicText from '../ui/ArabicText'
 
 /** Consecutive senses whose synonym lists are identical, in the entry's order. */
 function band(definitions, synonyms = []) {
@@ -62,11 +62,12 @@ export default function SenseBands({ definitions, synonyms, accent, onLookup }) 
             style={{ borderColor: b.words.length ? accent : 'transparent' }}
             className="flex flex-col justify-center gap-1.5 ps-3 border-s-2 leading-snug"
           >
-            {b.words.map(({ word, meaning }) => { const Word = meaning ? 'button' : 'span'; return (
-              /* A word with no entry would only search into "No entries", so it is plain text. */
-              <Word
+            {b.words.map(({ word, meaning }) => (
+              <button
                 key={word}
-                {...(meaning ? { type: 'button', onClick: () => onLookup(word), title: meaning } : {})}
+                type="button"
+                onClick={() => onLookup(word)}
+                title={meaning || 'No entry for this word; press to search for it'}
                 /* No underline: a dotted line under every word made the column
                    a wall of stitching. The pointer and the brightening on
                    hover say it is pressable, like the chips do. */
@@ -79,8 +80,8 @@ export default function SenseBands({ definitions, synonyms, accent, onLookup }) 
                 <span className={`type-body text-[var(--text-faint)] group-hover:text-[var(--text-dim)] group-focus-visible:text-[var(--text-dim)] transition-colors ${meaning ? '' : 'italic'}`}>
                   {plainPronunciation(synonymGloss(meaning)) || 'not in the dictionary'}
                 </span>
-              </Word>
-            )})}
+              </button>
+            ))}
           </div>
         </Fragment>
       ))}

@@ -14,10 +14,7 @@
     "oo": "و طويلة",
     "3a": "عَ",
     "3e": "عِ",
-    "3o": "عُ",
-    "g": "ق (تُنطق g)",
-    "dh": "ذ",
-    "th": "ث"
+    "3o": "عُ"
   },
   "lessons": [
     {
@@ -25,8 +22,8 @@
       "phrases": [
         {
           "slot": "what-s-the-weather-like-today",
-          "arabic": "إِيش الجَوّ الْيَوْم؟",
-          "transliteration": "eesh ijjaw ilyawm?",
+          "arabic": "شنُو الجَوّ الْيَوْم؟",
+          "transliteration": "shnu ijjaw ilyawm?",
           "reply": {
             "arabic": "الجَوّ حِلْو وَفِيهِ شَمْس",
             "transliteration": "ijjaw 7ilw w fiih shams",
@@ -35,8 +32,8 @@
         },
         {
           "slot": "the-weather-s-very-hot",
-          "arabic": "الجَوّ حَاار كَثِير",
-          "transliteration": "ijjaw 7aarr katheer"
+          "arabic": "الجَوّ حَاار كْتِير",
+          "transliteration": "ijjaw 7aarr ktiir"
         },
         {
           "slot": "it-s-cold-today",
@@ -55,8 +52,8 @@
         },
         {
           "slot": "there-s-a-lot-of-wind-today",
-          "arabic": "فِي هَوَا كَثِير الْيَوْم",
-          "transliteration": "fi hawa katheer ilyawm"
+          "arabic": "فِي هَوَا كْتِير الْيَوْم",
+          "transliteration": "fi hawa ktiir ilyawm"
         },
         {
           "slot": "the-weather-s-humid-today",
@@ -65,8 +62,8 @@
         },
         {
           "slot": "what-do-you-think-is-it-going-to-rain-tomorrow",
-          "arabic": "إِيش رَايِك، عَتِمْطُر بُكْرَة؟",
-          "transliteration": "eesh raayik, 3a-timTur bukra?",
+          "arabic": "شِنُو رَايِك، رَاح تِمْطُر بُكْرَة؟",
+          "transliteration": "shnu raayik, raa7 timTur bukra?",
           "reply": {
             "arabic": "ما أَدْرِي، بَس الْجَوّ غَيِّم",
             "transliteration": "ma adri, bas ijjaw ghayyyim",
@@ -80,8 +77,8 @@
         },
         {
           "slot": "it-s-cold-out-right-now",
-          "arabic": "الدُّنْيَا بَارِدَة ذَلْحِين",
-          "transliteration": "idduunya baarda dhal7een"
+          "arabic": "الدُّنْيَا بَارِدَة هَسْع",
+          "transliteration": "idduunya baarda has3"
         },
         {
           "slot": "you-need-to-take-an-umbrella-with-you",
@@ -97,8 +94,8 @@
       "dialogue": [
         {
           "speaker": "نور",
-          "arabic": "صَبَاح الْخَيْر يَا سَعِيد، إِيش الْجَوّ الْيَوْم بِرَايِك؟",
-          "transliteration": "Sabaa7 ilkheer ya sa3iid, eesh ijjaw ilyawm biraayik?",
+          "arabic": "صَبَاح الْخَيْر يَا سَعِيد، شِنُو الْجَوّ الْيَوْم بِرَايِك؟",
+          "transliteration": "Sabaa7 ilkheer ya sa3iid, shnu ijjaw ilyawm biraayik?",
           "english": "Good morning Said, what do you think the weather's like today?"
         },
         {
@@ -109,14 +106,14 @@
         },
         {
           "speaker": "نور",
-          "arabic": "يَعْنِي عَتِمْطُر بِرَايِك؟",
-          "transliteration": "ya3ni 3a-timTur biraayik?",
+          "arabic": "يَعْنِي رَاح تِمْطُر بِرَايِك؟",
+          "transliteration": "ya3ni raa7 timTur biraayik?",
           "english": "So do you think it'll rain?"
         },
         {
           "speaker": "سعيد",
-          "arabic": "مَا أَدْرِي، بَس فِي هَوَا كَثِير مِن الصَّبَّاح",
-          "transliteration": "ma adri, bas fi hawa katheer min iSSabbaa7",
+          "arabic": "مَا أَدْرِي، بَس فِي هَوَا كْتِير مِن الصَّبَّاح",
+          "transliteration": "ma adri, bas fi hawa ktiir min iSSabbaa7",
           "english": "I don't know, but there's been a lot of wind since morning."
         },
         {
@@ -165,8 +162,8 @@
       "de_book": [
         {
           "pair": {
-            "arabic": "إِيش الْجَوّ الْيَوْم؟",
-            "transliteration": "eesh ijjaw ilyawm?",
+            "arabic": "شِنُو الْجَوّ الْيَوْم؟",
+            "transliteration": "shnu ijjaw ilyawm?",
             "english": "What's the weather like today?"
           },
           "response": {
@@ -177,8 +174,8 @@
         },
         {
           "pair": {
-            "arabic": "عِم تِمْطُر ذَلْحِين؟",
-            "transliteration": "3im timTur dhal7een?",
+            "arabic": "عِم تِمْطُر هَسْع؟",
+            "transliteration": "3im timTur has3?",
             "english": "Is it raining right now?"
           },
           "response": {
@@ -189,8 +186,8 @@
         },
         {
           "pair": {
-            "arabic": "الْجَوّ بَارِد كَثِير؟",
-            "transliteration": "ijjaw barid katheer?",
+            "arabic": "الْجَوّ بَارِد كْتِير؟",
+            "transliteration": "ijjaw barid ktiir?",
             "english": "Is it very cold?"
           },
           "response": {
@@ -206,18 +203,18 @@
             "english": "Is it windy today?"
           },
           "response": {
-            "arabic": "إِي، هَوَا كَثِير مِن الصَّبَّاح",
-            "transliteration": "ii, hawa katheer min iSSabbaa7",
+            "arabic": "إِي، هَوَا كْتِير مِن الصَّبَّاح",
+            "transliteration": "ii, hawa ktiir min iSSabbaa7",
             "english": "Yes, a lot of wind since morning."
           }
         }
       ],
-      "culture": "بِصَنْعَاء النَّاس تِتْحَاكَى عَنِ الْجَوّ كَثِير كِنَوْع مِنَ الْحَدِيث الْخَفِيف، خَاصَّة أَوَّل الصَّبَّاح وَقُبْل مَا تِطْلُع مِنَ الْبَيْت. كَلِمَة \"الدُّنْيَا\" تِنِسْتَخْدَم بِدَل \"الْجَوّ\" كَثِير.",
+      "culture": "بِصَنْعَاء النَّاس تِتْحَاكَى عَنِ الْجَوّ كْتِير كِنَوْع مِنَ الْحَدِيث الْخَفِيف، خَاصَّة أَوَّل الصَّبَّاح وَقُبْل مَا تِطْلُع مِنَ الْبَيْت. كَلِمَة \"الدُّنْيَا\" تِنِسْتَخْدَم بِدَل \"الْجَوّ\" كْتِير.",
       "exercises": [
         {
           "id": "unit-10.lesson-01.reply.01",
           "type": "reply",
-          "prompt": "صَاحِبُك بِيْسَأَلُك: \"إِيش الْجَوّ الْيَوْم؟\". جَاوِبُ إِنُّو الْجَوّ حِلْو وَفِيهِ شَمْس.",
+          "prompt": "صَاحِبُك بِيْسَأَلُك: \"شِنُو الْجَوّ الْيَوْم؟\". جَاوِبُ إِنُّو الْجَوّ حِلْو وَفِيهِ شَمْس.",
           "answer": "الجو حلو وفيه شمس",
           "accepted": [
             "الجو حلو وفيه شمس",
@@ -233,7 +230,7 @@
         {
           "id": "unit-10.lesson-01.reply.02",
           "type": "reply",
-          "prompt": "حَدّ سَأَلَك: \"عِم تِمْطُر ذَلْحِين؟\" وَأَنْتَ شَائِف الشَّمْس. جَاوِبْ بِاللاَّ.",
+          "prompt": "حَدّ سَأَلَك: \"عِم تِمْطُر هَسْع؟\" وَأَنْتَ شَائِف الشَّمْس. جَاوِبْ بِاللاَّ.",
           "answer": "لا، الشمس طالعة",
           "accepted": [
             "لا، الشمس طالعة",
@@ -265,7 +262,7 @@
         {
           "id": "unit-10.lesson-01.fill_blank.02",
           "type": "fill_blank",
-          "prompt": "كَمِّل الْجُمْلَة: \"لاَزِم تَاخِذ _____ مَعَاك، عَتِمْطُر.\" الْمَعْنَى: You need to take an umbrella with you, it's going to rain.",
+          "prompt": "كَمِّل الْجُمْلَة: \"لاَزِم تَاخِذ _____ مَعَاك، رَاح تِمْطُر.\" الْمَعْنَى: You need to take an umbrella with you, it's going to rain.",
           "answer": "شمسية",
           "accepted": [
             "شمسية",
@@ -282,11 +279,11 @@
           "id": "unit-10.lesson-01.translate_to_arabic.01",
           "type": "translate_to_arabic",
           "prompt": "تَرْجِم لِلْهِجَة الْيَمَنِيَّة: \"The weather is very cold today.\"",
-          "answer": "الجو بارد كثير اليوم",
+          "answer": "الجو بارد كتير اليوم",
           "accepted": [
-            "الجو بارد كثير اليوم",
-            "الجو برد كثير اليوم",
-            "اليوم الجو بارد كثير"
+            "الجو بارد كتير اليوم",
+            "الجو برد كتير اليوم",
+            "اليوم الجو بارد كتير"
           ],
           "too_formal": {
             "item": "الطَّقْس شَدِيد الْبُرُودَة الْيَوْم",
@@ -298,11 +295,11 @@
           "id": "unit-10.lesson-01.translate_to_arabic.02",
           "type": "translate_to_arabic",
           "prompt": "تَرْجِم لِلْهِجَة الْيَمَنِيَّة: \"There's a lot of wind today.\"",
-          "answer": "في هوا كثير اليوم",
+          "answer": "في هوا كتير اليوم",
           "accepted": [
-            "في هوا كثير اليوم",
-            "فيه هوا كثير اليوم",
-            "اليوم في هوا كثير"
+            "في هوا كتير اليوم",
+            "فيه هوا كتير اليوم",
+            "اليوم في هوا كتير"
           ],
           "too_formal": {
             "item": "الرِّيَاح شَدِيدَة الْيَوْم",
@@ -313,7 +310,7 @@
         {
           "id": "unit-10.lesson-01.choose.01",
           "type": "choose",
-          "prompt": "إِيش مَعْنَى \"الْجَوّ غَيِّم\"؟",
+          "prompt": "شِنُو مَعْنَى \"الْجَوّ غَيِّم\"؟",
           "answer": "الجو فيه غيوم",
           "accepted": [
             "الجو فيه غيوم",
@@ -323,7 +320,7 @@
             "الجو فيه غيوم",
             "الجو حار",
             "الجو صحو",
-            "في مطر ذلحين"
+            "في مطر هسع"
           ],
           "too_formal": {
             "item": "السَّمَاء مَلْبَدَة بِالْغُيُوم",
@@ -334,7 +331,7 @@
         {
           "id": "unit-10.lesson-01.choose.02",
           "type": "choose",
-          "prompt": "إِيش بِتْقُول لِحَدّ لاَزِم يَاخِذ شَمْسِيَّة مَعْهُ؟",
+          "prompt": "شِنُو بِتْقُول لِحَدّ لاَزِم يَاخِذ شَمْسِيَّة مَعْهُ؟",
           "answer": "لازم تاخذ شمسية معاك",
           "accepted": [
             "لازم تاخذ شمسية معاك",
@@ -342,9 +339,9 @@
           ],
           "options": [
             "لازم تاخذ شمسية معاك",
-            "الجو حار كثير",
+            "الجو حار كتير",
             "الشمس طالعة",
-            "في هوا كثير"
+            "في هوا كتير"
           ],
           "too_formal": {
             "item": "يَتَوَجَّب عَلَيْك اصْطِحَاب مِظَلَّة",
@@ -400,8 +397,8 @@
       "phrases": [
         {
           "slot": "what-s-your-favorite-season",
-          "arabic": "إِيش أَحْلَى فَصْل عِنْدَك؟",
-          "transliteration": "eesh a7la faSl 3indak?",
+          "arabic": "شِنُو أَحْلَى فَصْل عِنْدَك؟",
+          "transliteration": "shnu a7la faSl 3indak?",
           "reply": {
             "arabic": "بِحِبّ الصَّيْف",
             "transliteration": "bi7ibb iSSayf",
@@ -410,8 +407,8 @@
         },
         {
           "slot": "in-winter-it-gets-very-cold-in-damascus",
-          "arabic": "بِالشِّتَا بِصِير بَرْد كَثِير بِصَنْعَاء",
-          "transliteration": "bishshita biSiir bard katheer biSan3aa",
+          "arabic": "بِالشِّتَا بِصِير بَرْد كْتِير بِصَنْعَاء",
+          "transliteration": "bishshita biSiir bard ktiir biSan3aa",
           "english": "In winter it gets very cold in Sana'a."
         },
         {
@@ -436,16 +433,16 @@
         },
         {
           "slot": "i-don-t-like-winter-because-it-gets-very-cold",
-          "arabic": "مَا بِحِبّ الشِّتَا لأَنُّو بِيْبِرِد كَثِير",
-          "transliteration": "ma bi7ibb ishshita la2annu byibrid katheer"
+          "arabic": "مَا بِحِبّ الشِّتَا لأَنُّو بِيْبِرِد كْتِير",
+          "transliteration": "ma bi7ibb ishshita la2annu byibrid ktiir"
         },
         {
           "slot": "what-season-is-it-now",
-          "arabic": "ذَلْحِين إِيش الْفَصْل؟",
-          "transliteration": "dhal7een eesh ilfaSl?",
+          "arabic": "هَسْع شِنُو الْفَصْل؟",
+          "transliteration": "has3 shnu ilfaSl?",
           "reply": {
-            "arabic": "ذَلْحِين صَيْف",
-            "transliteration": "dhal7een Sayf",
+            "arabic": "هَسْع صَيْف",
+            "transliteration": "has3 Sayf",
             "english": "It's summer now."
           }
         },
@@ -456,8 +453,8 @@
         },
         {
           "slot": "the-weather-changes-a-lot-between-the-seasons",
-          "arabic": "الْجَوّ بِيْتِغَيَّر كَثِير بَيْن الْفُصُول",
-          "transliteration": "ijjaw byitghayyar katheer beyn ilfuSuul"
+          "arabic": "الْجَوّ بِيْتِغَيَّر كْتِير بَيْن الْفُصُول",
+          "transliteration": "ijjaw byitghayyar ktiir beyn ilfuSuul"
         },
         {
           "slot": "i-like-the-smell-of-rain-in-spring",
@@ -474,14 +471,14 @@
       "dialogue": [
         {
           "speaker": "سارة",
-          "arabic": "إِيش أَحْلَى فَصْل عِنْدَك يَا مُحَمَّد؟",
-          "transliteration": "eesh a7la faSl 3indak ya mu7ammad?",
+          "arabic": "شِنُو أَحْلَى فَصْل عِنْدَك يَا مُحَمَّد؟",
+          "transliteration": "shnu a7la faSl 3indak ya mu7ammad?",
           "english": "What's your favorite season, Muhammad?"
         },
         {
           "speaker": "محمد",
-          "arabic": "بِحِبّ الرَّبِيع كَثِير، الْجَوّ بِيْكُون مَعْتَدِل",
-          "transliteration": "bi7ibb irrabii3 katheer, ijjaw bykuun mu3tadil",
+          "arabic": "بِحِبّ الرَّبِيع كْتِير، الْجَوّ بِيْكُون مَعْتَدِل",
+          "transliteration": "bi7ibb irrabii3 ktiir, ijjaw bykuun mu3tadil",
           "english": "I really like spring, the weather's mild."
         },
         {
@@ -492,8 +489,8 @@
         },
         {
           "speaker": "محمد",
-          "arabic": "بَس بِالصَّيْف الْجَوّ بِيْكُون جَافّ كَثِير بِصَنْعَاء",
-          "transliteration": "bas biSSayf ijjaw bykuun jaff katheer biSan3aa",
+          "arabic": "بَس بِالصَّيْف الْجَوّ بِيْكُون جَافّ كْتِير بِصَنْعَاء",
+          "transliteration": "bas biSSayf ijjaw bykuun jaff ktiir biSan3aa",
           "english": "But in summer the weather's really dry in Sana'a."
         },
         {
@@ -504,8 +501,8 @@
         },
         {
           "speaker": "محمد",
-          "arabic": "أَنَا مَا بِحِبّ الشِّتَا خَالِص، بِيْبِرِد كَثِير",
-          "transliteration": "ana ma bi7ibb ishshita khaliS, byibrid katheer",
+          "arabic": "أَنَا مَا بِحِبّ الشِّتَا خَالِص، بِيْبِرِد كْتِير",
+          "transliteration": "ana ma bi7ibb ishshita khaliS, byibrid ktiir",
           "english": "I don't like winter at all, it gets very cold."
         },
         {
@@ -516,14 +513,14 @@
         },
         {
           "speaker": "محمد",
-          "arabic": "صَحِيح، مَرَّة طَلَعْنَا عَالْجِبْل بِالشِّتَا وَكَانَ حِلْو كَثِير",
-          "transliteration": "Sa7ii7, marra Tala3na 3aljib bishshita w kaan 7ilw katheer",
+          "arabic": "صَحِيح، مَرَّة طَلَعْنَا عَالْجِبْل بِالشِّتَا وَكَانَ حِلْو كْتِير",
+          "transliteration": "Sa7ii7, marra Tala3na 3aljib bishshita w kaan 7ilw ktiir",
           "english": "True, once we went up the mountain in winter and it was really nice."
         },
         {
           "speaker": "سارة",
-          "arabic": "وَإِيش رَايِك بِالْخَرِيف؟",
-          "transliteration": "w eesh raayik bilkhariif?",
+          "arabic": "وَشِنُو رَايِك بِالْخَرِيف؟",
+          "transliteration": "w shnu raayik bilkhariif?",
           "english": "And what do you think about fall?"
         },
         {
@@ -542,8 +539,8 @@
       "de_book": [
         {
           "pair": {
-            "arabic": "إِيش أَحْلَى فَصْل عِنْدَك؟",
-            "transliteration": "eesh a7la faSl 3indak?",
+            "arabic": "شِنُو أَحْلَى فَصْل عِنْدَك؟",
+            "transliteration": "shnu a7la faSl 3indak?",
             "english": "What's your favorite season?"
           },
           "response": {
@@ -554,8 +551,8 @@
         },
         {
           "pair": {
-            "arabic": "بِيْمْطُر كَثِير بِالشِّتَا؟",
-            "transliteration": "bymTur katheer bishshita?",
+            "arabic": "بِيْمْطُر كْتِير بِالشِّتَا؟",
+            "transliteration": "bymTur ktiir bishshita?",
             "english": "Does it rain a lot in winter?"
           },
           "response": {
@@ -566,13 +563,13 @@
         },
         {
           "pair": {
-            "arabic": "إِيش رَايِك بِحَاار الصَّيْف؟",
-            "transliteration": "eesh raayik bi7aarr iSSayf?",
+            "arabic": "شِنُو رَايِك بِحَاار الصَّيْف؟",
+            "transliteration": "shnu raayik bi7aarr iSSayf?",
             "english": "What do you think of the summer heat?"
           },
           "response": {
-            "arabic": "بِحِبُّو، بَس بِيْصِير جَافّ كَثِير أَحْيَان",
-            "transliteration": "bi7ibbu, bas biSiir jaff katheer a7yaan",
+            "arabic": "بِحِبُّو، بَس بِيْصِير جَافّ كْتِير أَحْيَان",
+            "transliteration": "bi7ibbu, bas biSiir jaff ktiir a7yaan",
             "english": "I like it, but it gets too dry sometimes."
           }
         },
@@ -594,11 +591,11 @@
         {
           "id": "unit-10.lesson-02.reply.01",
           "type": "reply",
-          "prompt": "حَدّ سَأَلَك: \"إِيش أَحْلَى فَصْل عِنْدَك؟\". جَاوِبْ إِنَّك بِتْحِبّ الصَّيْف.",
+          "prompt": "حَدّ سَأَلَك: \"شِنُو أَحْلَى فَصْل عِنْدَك؟\". جَاوِبْ إِنَّك بِتْحِبّ الصَّيْف.",
           "answer": "بحب الصيف",
           "accepted": [
             "بحب الصيف",
-            "بحب الصيف كثير",
+            "بحب الصيف كتير",
             "أنا بحب الصيف"
           ],
           "too_formal": {
@@ -610,18 +607,18 @@
         {
           "id": "unit-10.lesson-02.reply.02",
           "type": "reply",
-          "prompt": "حَدّ سَأَلَك: \"ذَلْحِين إِيش الْفَصْل؟\" وَأَنْتَ بِمِنْتَصِف دِيسِمْبِر. جَاوِبْ إِنُّو الشِّتَا.",
-          "answer": "ذلحين شتا",
+          "prompt": "حَدّ سَأَلَك: \"هَسْع شِنُو الْفَصْل؟\" وَأَنْتَ بِمِنْتَصِف دِيسِمْبِر. جَاوِبْ إِنُّو الشِّتَا.",
+          "answer": "هسع شتا",
           "accepted": [
-            "ذلحين شتا",
-            "ذلحين الشتا",
-            "شتا ذلحين"
+            "هسع شتا",
+            "هسع الشتا",
+            "شتا هسع"
           ],
           "too_formal": {
             "item": "نَحْنُ حَالِياً فِي فَصْل الشِّتَاء",
             "feedback": "This is grammatically fine but far more formal than how the answer is normally given."
           },
-          "tip": "جَوَاب سَرِيع: \"ذَلْحِين + اسْم الْفَصْل\"."
+          "tip": "جَوَاب سَرِيع: \"هَسْع + اسْم الْفَصْل\"."
         },
         {
           "id": "unit-10.lesson-02.fill_blank.01",
@@ -659,11 +656,11 @@
           "id": "unit-10.lesson-02.translate_to_arabic.01",
           "type": "translate_to_arabic",
           "prompt": "تَرْجِم لِلْهِجَة الْيَمَنِيَّة: \"I don't like winter because it gets very cold.\"",
-          "answer": "ما بحب الشتا لأنو بيبرد كثير",
+          "answer": "ما بحب الشتا لأنو بيبرد كتير",
           "accepted": [
-            "ما بحب الشتا لأنو بيبرد كثير",
-            "ما بحب الشتا لأنه بيبرد كثير",
-            "أنا ما بحب الشتا لأنو بيبرد كثير"
+            "ما بحب الشتا لأنو بيبرد كتير",
+            "ما بحب الشتا لأنه بيبرد كتير",
+            "أنا ما بحب الشتا لأنو بيبرد كتير"
           ],
           "too_formal": {
             "item": "لاَ أُحِبّ فَصْل الشِّتَاء لأَنَّ الْجَوّ يَصِير بَارِداً جِداً",
@@ -711,7 +708,7 @@
         {
           "id": "unit-10.lesson-02.choose.02",
           "type": "choose",
-          "prompt": "إِيش مَعْنَى \"الْجَوّ جَافّ\"؟",
+          "prompt": "شِنُو مَعْنَى \"الْجَوّ جَافّ\"؟",
           "answer": "ما في رطوبة بالجو",
           "accepted": [
             "ما في رطوبة بالجو",
@@ -719,9 +716,9 @@
           ],
           "options": [
             "ما في رطوبة بالجو",
-            "الجو برد كثير",
+            "الجو برد كتير",
             "عم تمطر",
-            "في هوا كثير"
+            "في هوا كتير"
           ],
           "too_formal": {
             "item": "اِنْعِدَام الرُّطُوبَة فِي الْجَوّ",
@@ -752,17 +749,17 @@
         {
           "id": "unit-10.lesson-02.reorder.02",
           "type": "reorder",
-          "prompt": "رَتِّب الْكَلِمَات: \"كَثِير / بِصَنْعَاء / طَوِيل / بِيْكُون / الصَّيْف\"",
-          "answer": "الصيف بصنعاء بيكون طويل كثير",
+          "prompt": "رَتِّب الْكَلِمَات: \"كْتِير / بِصَنْعَاء / طَوِيل / بِيْكُون / الصَّيْف\"",
+          "answer": "الصيف بصنعاء بيكون طويل كتير",
           "accepted": [
-            "الصيف بصنعاء بيكون طويل كثير"
+            "الصيف بصنعاء بيكون طويل كتير"
           ],
           "words": [
             "الصيف",
             "بصنعاء",
             "بيكون",
             "طويل",
-            "كثير"
+            "كتير"
           ],
           "too_formal": {
             "item": "يَكُون فَصْل الصَّيْف فِي صَنْعَاء طَوِيلاً جِداً",
@@ -777,8 +774,8 @@
       "phrases": [
         {
           "slot": "what-should-i-wear-today",
-          "arabic": "إِيش لاَزِم أِلْبَس الْيَوْم؟",
-          "transliteration": "eesh lazim albas ilyawm?",
+          "arabic": "شِنُو لاَزِم أِلْبَس الْيَوْم؟",
+          "transliteration": "shnu lazim albas ilyawm?",
           "reply": {
             "arabic": "اِلْبَس شَيْء ثِقِيل، الْجَوّ بَارِد",
             "transliteration": "ilbas shay thaqiil, ijjaw barid",
@@ -787,8 +784,8 @@
         },
         {
           "slot": "take-an-umbrella-with-you-it-s-going-to-rain",
-          "arabic": "خُذ مَعَاك شَمْسِيَّة، عَتِمْطُر",
-          "transliteration": "khudh ma3aak shamsiyya, 3a-timTur"
+          "arabic": "خُذ مَعَاك شَمْسِيَّة، رَاح تِمْطُر",
+          "transliteration": "khudh ma3aak shamsiyya, raa7 timTur"
         },
         {
           "slot": "wear-a-sweater-it-s-cold",
@@ -807,8 +804,8 @@
         },
         {
           "slot": "you-need-boots-in-winter-because-it-rains-a-lot",
-          "arabic": "لاَزِم بُوت بِالشِّتَا لأَنُّو بِيْمْطُر كَثِير",
-          "transliteration": "lazim boot bishshita la2annu bymTur katheer"
+          "arabic": "لاَزِم بُوت بِالشِّتَا لأَنُّو بِيْمْطُر كْتِير",
+          "transliteration": "lazim boot bishshita la2annu bymTur ktiir"
         },
         {
           "slot": "i-didn-t-wear-a-jacket-and-i-got-cold",
@@ -822,8 +819,8 @@
         },
         {
           "slot": "what-s-your-favorite-color-in-sweaters",
-          "arabic": "إِيش لَوْنُك الْمُفَضَّل بِالْكِنَز؟",
-          "transliteration": "eesh lawnuk ilmufa22al bilkinz?"
+          "arabic": "شِنُو لَوْنُك الْمُفَضَّل بِالْكِنَز؟",
+          "transliteration": "shnu lawnuk ilmufa22al bilkinz?"
         },
         {
           "slot": "in-fall-i-wear-a-light-jacket",
@@ -832,8 +829,8 @@
         },
         {
           "slot": "wear-something-comfortable-because-we-re-going-t",
-          "arabic": "اِلْبَس شَيْء مَرِيح لأَنُّو شَانِمْشِي كَثِير",
-          "transliteration": "ilbas shay mrii7 la2annu shaa-nimshi katheer"
+          "arabic": "اِلْبَس شَيْء مَرِيح لأَنُّو رَاح نِمْشِي كْتِير",
+          "transliteration": "ilbas shay mrii7 la2annu raa7 nimshi ktiir"
         },
         {
           "slot": "i-forgot-the-raincoat-at-home",
@@ -844,8 +841,8 @@
       "dialogue": [
         {
           "speaker": "فاطمة",
-          "arabic": "إِيش لاَزِم أِلْبَس الْيَوْم؟ مَا بِأَعْرِف إِيش الْجَوّ",
-          "transliteration": "eesh lazim albas ilyawm? ma bia3raf eesh ijjaw",
+          "arabic": "شِنُو لاَزِم أِلْبَس الْيَوْم؟ مَا بِأَعْرِف شِنُو الْجَوّ",
+          "transliteration": "shnu lazim albas ilyawm? ma bia3raf shnu ijjaw",
           "english": "What should I wear today? I don't know what the weather's like."
         },
         {
@@ -862,20 +859,20 @@
         },
         {
           "speaker": "علي",
-          "arabic": "إِي، عَتِمْطُر بَعِد الظُّهْر حَسِب النَّشْرَة",
-          "transliteration": "ii, 3a-timTur ba3id iDDuh r 7asab innashra",
+          "arabic": "إِي، رَاح تِمْطُر بَعِد الظُّهْر حَسِب النَّشْرَة",
+          "transliteration": "ii, raa7 timTur ba3id iDDuh r 7asab innashra",
           "english": "Yes, it's going to rain in the afternoon according to the forecast."
         },
         {
           "speaker": "فاطمة",
-          "arabic": "طَيِّب شَالْبَس بُوت كَمَان، مَا بِأَحِبّ رِجْلِي تِصِير مَبْلُولَة",
-          "transliteration": "Tayyib shaa-lbas boot kamaan, ma bia7ibb rijli tiSiir mablula",
+          "arabic": "طَيِّب رَاح أِلْبَس بُوت كَمَان، مَا بِأَحِبّ رِجْلِي تِصِير مَبْلُولَة",
+          "transliteration": "Tayyib raa7 albas boot kamaan, ma bia7ibb rijli tiSiir mablula",
           "english": "Ok I'll wear boots too, I don't like my feet getting wet."
         },
         {
           "speaker": "علي",
-          "arabic": "فِكْرَة مَنِيحَة، وَخُذِي جَاكِيت لأَنُّو عَيِبِرِد بِالْلَّيْل",
-          "transliteration": "fikra manii7a, w khudhi jaakeet la2annu 3a-yibrid billeel",
+          "arabic": "فِكْرَة مَنِيحَة، وَخُذِي جَاكِيت لأَنُّو رَاح يِبِرِد بِالْلَّيْل",
+          "transliteration": "fikra manii7a, w khudhi jaakeet la2annu raa7 yibrid billeel",
           "english": "Good idea, and take a jacket because it'll get cold at night."
         },
         {
@@ -886,34 +883,34 @@
         },
         {
           "speaker": "علي",
-          "arabic": "وَلاَ يِهِمَّك، ذَلْحِين ذَكَّرْتِك، خُذِيهَا مَعَاك",
-          "transliteration": "w la yhimmak, dhal7een dhakkartak, khudihaa ma3aak",
+          "arabic": "وَلاَ يِهِمَّك، هَسْع ذَكَّرْتِك، خُذِيهَا مَعَاك",
+          "transliteration": "w la yhimmak, has3 dhakkartak, khudihaa ma3aak",
           "english": "Don't worry, I just reminded you, take it with you."
         },
         {
           "speaker": "فاطمة",
-          "arabic": "شُكْرَاً، وَإِيش رَايِك بِهَاذَا اللَّون؟ مِنَاسِب لِلْجَوّ؟",
-          "transliteration": "shukran, w eesh raayik bhaadha illawn? mnaasib lijjaw?",
+          "arabic": "شُكْرَاً، وَشِنُو رَايِك بِهَاذَا اللَّون؟ مِنَاسِب لِلْجَوّ؟",
+          "transliteration": "shukran, w shnu raayik bhaadha illawn? mnaasib lijjaw?",
           "english": "Thanks, and what do you think of this color? Is it suitable for the weather?"
         },
         {
           "speaker": "علي",
-          "arabic": "إِي مِنَاسِب، بَس خُذِي نَضَّارَتُك الشَّمْس كَمَان لأَنُّو الشَّمْس عَتِطْلُع بَعِدَيْن",
-          "transliteration": "ii mnaasib, bas khudhi naDDaartak ishshams kamaan la2annu ishshams 3a-tiTla3 ba3adeyn",
+          "arabic": "إِي مِنَاسِب، بَس خُذِي نَضَّارَتُك الشَّمْس كَمَان لأَنُّو الشَّمْس رَاح تِطْلُع بَعِدَيْن",
+          "transliteration": "ii mnaasib, bas khudhi naDDaartak ishshams kamaan la2annu ishshams raa7 tiTla3 ba3adeyn",
           "english": "Yes it's fine, but take your sunglasses too because the sun will come out later."
         },
         {
           "speaker": "فاطمة",
-          "arabic": "تَمَام، جَهَّزْت كُلّ شَيْء ذَلْحِين",
-          "transliteration": "tamaam, jahhazit kull shay dhal7een",
+          "arabic": "تَمَام، جَهَّزْت كُلّ شَيْء هَسْع",
+          "transliteration": "tamaam, jahhazit kull shay has3",
           "english": "Great, I've got everything ready now."
         }
       ],
       "de_book": [
         {
           "pair": {
-            "arabic": "إِيش لاَزِم أِلْبَس، الْجَوّ بَارِد؟",
-            "transliteration": "eesh lazim albas, ijjaw barid?",
+            "arabic": "شِنُو لاَزِم أِلْبَس، الْجَوّ بَارِد؟",
+            "transliteration": "shnu lazim albas, ijjaw barid?",
             "english": "What should I wear, it's cold?"
           },
           "response": {
@@ -929,15 +926,15 @@
             "english": "Do I need an umbrella today?"
           },
           "response": {
-            "arabic": "إِي، عَتِمْطُر بَعِد الظُّهْر",
-            "transliteration": "ii, 3a-timTur ba3id iDDuh r",
+            "arabic": "إِي، رَاح تِمْطُر بَعِد الظُّهْر",
+            "transliteration": "ii, raa7 timTur ba3id iDDuh r",
             "english": "Yes, it's going to rain in the afternoon."
           }
         },
         {
           "pair": {
-            "arabic": "إِيش بِتِلْبَسِي بِالصَّيْف؟",
-            "transliteration": "eesh bitilbasi biSSayf?",
+            "arabic": "شِنُو بِتِلْبَسِي بِالصَّيْف؟",
+            "transliteration": "shnu bitilbasi biSSayf?",
             "english": "What do you wear in summer?"
           },
           "response": {
@@ -953,8 +950,8 @@
             "english": "Why do you need boots in winter?"
           },
           "response": {
-            "arabic": "لأَنُّو بِيْمْطُر كَثِير وَتِصِير الأَرْض مَبْلُولَة",
-            "transliteration": "la2annu bymTur katheer w tiSiir il2arD mablula",
+            "arabic": "لأَنُّو بِيْمْطُر كْتِير وَتِصِير الأَرْض مَبْلُولَة",
+            "transliteration": "la2annu bymTur ktiir w tiSiir il2arD mablula",
             "english": "Because it rains a lot and the ground gets wet."
           }
         }
@@ -964,7 +961,7 @@
         {
           "id": "unit-10.lesson-03.reply.01",
           "type": "reply",
-          "prompt": "صَاحِبَتُك سَأَلَتْك: \"إِيش لاَزِم أِلْبَس الْيَوْم؟\" وَأَنْتِ عَارِفَة الْجَوّ بَارِد. جَاوِبِيهَا.",
+          "prompt": "صَاحِبَتُك سَأَلَتْك: \"شِنُو لاَزِم أِلْبَس الْيَوْم؟\" وَأَنْتِ عَارِفَة الْجَوّ بَارِد. جَاوِبِيهَا.",
           "answer": "البس شي ثقيل الجو بارد",
           "accepted": [
             "البس شي ثقيل الجو بارد",
@@ -980,10 +977,9 @@
         {
           "id": "unit-10.lesson-03.reply.02",
           "type": "reply",
-          "prompt": "حَدّ سَأَلَك: \"لاَزِم شَمْسِيَّة الْيَوْم؟\" وَأَنْتَ عَارِف عَتِمْطُر. جَاوِبْ بِالإِيجَاب.",
-          "answer": "إي عتمطر",
+          "prompt": "حَدّ سَأَلَك: \"لاَزِم شَمْسِيَّة الْيَوْم؟\" وَأَنْتَ عَارِف رَاح تِمْطُر. جَاوِبْ بِالإِيجَاب.",
+          "answer": "إي راح تمطر",
           "accepted": [
-            "إي عتمطر",
             "إي راح تمطر",
             "إي خذ شمسية",
             "إي أكيد لازم"
@@ -1030,11 +1026,11 @@
           "id": "unit-10.lesson-03.translate_to_arabic.01",
           "type": "translate_to_arabic",
           "prompt": "تَرْجِم لِلْهِجَة الْيَمَنِيَّة: \"You need boots in winter because it rains a lot.\"",
-          "answer": "لازم بوت بالشتا لأنو بيمطر كثير",
+          "answer": "لازم بوت بالشتا لأنو بيمطر كتير",
           "accepted": [
-            "لازم بوت بالشتا لأنو بيمطر كثير",
-            "لازم بوت بالشتا لأنه بيمطر كثير",
-            "بالشتا لازم بوت لأنو بيمطر كثير"
+            "لازم بوت بالشتا لأنو بيمطر كتير",
+            "لازم بوت بالشتا لأنه بيمطر كتير",
+            "بالشتا لازم بوت لأنو بيمطر كتير"
           ],
           "too_formal": {
             "item": "يَجِب اِرْتِدَاء الأَحْذِيَة الْمُطْرِيَّة فِي الشِّتَاء لأَنَّ الأَمْطَار تَهْطُل كَثِيراً",
@@ -1061,7 +1057,7 @@
         {
           "id": "unit-10.lesson-03.choose.01",
           "type": "choose",
-          "prompt": "إِيش بِتِلْبَسِي بِالصَّيْف عَادَة؟",
+          "prompt": "شِنُو بِتِلْبَسِي بِالصَّيْف عَادَة؟",
           "answer": "شورت وقميص",
           "accepted": [
             "شورت وقميص",
@@ -1091,8 +1087,8 @@
           "options": [
             "لأنو الشمس قوية",
             "لأنو الجو بارد",
-            "لأنو عتمطر",
-            "لأنو في هوا كثير"
+            "لأنو رح تمطر",
+            "لأنو في هوا كتير"
           ],
           "too_formal": {
             "item": "لأَنَّ أَشْعَّة الشَّمْس قَوِيَّة",
@@ -1103,17 +1099,17 @@
         {
           "id": "unit-10.lesson-03.reorder.01",
           "type": "reorder",
-          "prompt": "رَتِّب الْكَلِمَات: \"مَعَاك / شَمْسِيَّة / عَتِمْطُر / خُذ\"",
-          "answer": "خذ معاك شمسية عتمطر",
+          "prompt": "رَتِّب الْكَلِمَات: \"مَعَاك / شَمْسِيَّة / تِمْطُر / رَاح / خُذ\"",
+          "answer": "خذ معاك شمسية رح تمطر",
           "accepted": [
-            "خذ معاك شمسية عتمطر",
             "خذ معاك شمسية رح تمطر"
           ],
           "words": [
             "خذ",
             "معاك",
             "شمسية",
-            "عتمطر"
+            "رح",
+            "تمطر"
           ],
           "too_formal": {
             "item": "خُذْ مَعَك مِظَلَّة لأَنَّ الأَمْطَار سَتَهْطُل",
@@ -1152,16 +1148,16 @@
         },
         {
           "slot": "the-weather-s-not-good-we-need-to-cancel-the-out",
-          "arabic": "الْجَوّ مِش مَنِيح، نِشْتِي نِلْغِي الطَّلْعَة",
-          "transliteration": "ijjaw mish manii7, nishti nilghi iTTal3a"
+          "arabic": "الْجَوّ مِش مَنِيح، بِدْنَا نِلْغِي الطَّلْعَة",
+          "transliteration": "ijjaw mish manii7, bidna nilghi iTTal3a"
         },
         {
           "slot": "what-do-you-think-about-staying-home-today",
-          "arabic": "إِيش رَايِك نِقْعُد بِالْبَيْت الْيَوْم؟",
-          "transliteration": "eesh raayik nig3ud bilbayt ilyawm?",
+          "arabic": "شِنُو رَايِك نِقْعُد بِالْبَيْت الْيَوْم؟",
+          "transliteration": "shnu raayik nig3ud bilbayt ilyawm?",
           "reply": {
-            "arabic": "حَاسِن، الْجَوّ بَارِد كَثِير",
-            "transliteration": "7aasin, ijjaw barid katheer",
+            "arabic": "حَاسِن، الْجَوّ بَارِد كْتِير",
+            "transliteration": "7aasin, ijjaw barid ktiir",
             "english": "Ok, it's very cold."
           }
         },
@@ -1177,18 +1173,18 @@
         },
         {
           "slot": "i-can-t-go-out-it-s-too-hot",
-          "arabic": "مَا فِيّ أِطْلُع، الْجَوّ حَاار كَثِير",
-          "transliteration": "ma fii iTla3, ijjaw 7aarr katheer"
+          "arabic": "مَا فِيّ أِطْلُع، الْجَوّ حَاار كْتِير",
+          "transliteration": "ma fii iTla3, ijjaw 7aarr ktiir"
         },
         {
           "slot": "we-ll-sit-on-the-balcony-tonight-the-weather-s-p",
-          "arabic": "شَانِقْعُد عَالشُّرُفَة الْلَّيْلَة، الْجَوّ لَطِيف",
-          "transliteration": "shaa-nig3ud 3ashshurfa illeela, ijjaw laTiif"
+          "arabic": "رَاح نِقْعُد عَالشُّرُفَة الْلَّيْلَة، الْجَوّ لَطِيف",
+          "transliteration": "raa7 nig3ud 3ashshurfa illeela, ijjaw laTiif"
         },
         {
           "slot": "since-it-s-going-to-rain-let-s-postpone-the-even",
-          "arabic": "لأَنُّو عَتِمْطُر، خَلِّينَا نِأَجِّل السَّهْرَة",
-          "transliteration": "la2annu 3a-timTur, khalliina ni2ajjil issahra"
+          "arabic": "لأَنُّو رَاح تِمْطُر، خَلِّينَا نِأَجِّل السَّهْرَة",
+          "transliteration": "la2annu raa7 timTur, khalliina ni2ajjil issahra"
         },
         {
           "slot": "the-weather-doesn-t-allow-us-to-play-outside",
@@ -1210,8 +1206,8 @@
           "arabic": "شُفْت نَشْرَة الْجَوّ؟",
           "transliteration": "shift nashrit ijjaw?",
           "reply": {
-            "arabic": "إِي، قَالُو عَتِمْطُر بَعِد الظُّهْر",
-            "transliteration": "ii, 2aalu 3a-timTur ba3id iDDuh r",
+            "arabic": "إِي، قَالُو رَاح تِمْطُر بَعِد الظُّهْر",
+            "transliteration": "ii, 2aalu raa7 timTur ba3id iDDuh r",
             "english": "Yes, they said it'll rain in the afternoon."
           }
         }
@@ -1219,26 +1215,26 @@
       "dialogue": [
         {
           "speaker": "هناء",
-          "arabic": "إِيش رَايِك نِطْلُع الْحَدِيقَة الْيَوْم؟",
-          "transliteration": "eesh raayik niTla3 il7adeega ilyawm?",
+          "arabic": "شِنُو رَايِك نِطْلُع الْحَدِيقَة الْيَوْم؟",
+          "transliteration": "shnu raayik niTla3 il7adeega ilyawm?",
           "english": "What do you think about going to the park today?"
         },
         {
           "speaker": "محمود",
-          "arabic": "شُفْتِ نَشْرَة الْجَوّ؟ أَنَا سِمِعْت عَتِمْطُر بَعِد الظُّهْر",
-          "transliteration": "shifti nashrit ijjaw? ana simi3t 3a-timTur ba3id iDDuh r",
+          "arabic": "شُفْتِ نَشْرَة الْجَوّ؟ أَنَا سِمِعْت رَاح تِمْطُر بَعِد الظُّهْر",
+          "transliteration": "shifti nashrit ijjaw? ana simi3t raa7 timTur ba3id iDDuh r",
           "english": "Did you see the weather forecast? I heard it's going to rain in the afternoon."
         },
         {
           "speaker": "هناء",
-          "arabic": "لاَ مَا شُفْتِهَا، بَس الْجَوّ ذَلْحِين حِلْو كَثِير",
-          "transliteration": "la ma shiftiha, bas ijjaw dhal7een 7ilw katheer",
+          "arabic": "لاَ مَا شُفْتِهَا، بَس الْجَوّ هَسْع حِلْو كْتِير",
+          "transliteration": "la ma shiftiha, bas ijjaw has3 7ilw ktiir",
           "english": "No I didn't see it, but the weather's really nice right now."
         },
         {
           "speaker": "محمود",
-          "arabic": "إِذَا الْجَوّ مَنِيح ذَلْحِين، يَلاَّ نِطْلُع بِسُرْعَة قُبْل مَا يِتِغَيَّر",
-          "transliteration": "idha ijjaw manii7 dhal7een, yalla niTla3 bisr3a 2abil ma yitghayyar",
+          "arabic": "إِذَا الْجَوّ مَنِيح هَسْع، يَلاَّ نِطْلُع بِسُرْعَة قُبْل مَا يِتِغَيَّر",
+          "transliteration": "idha ijjaw manii7 has3, yalla niTla3 bisr3a 2abil ma yitghayyar",
           "english": "If the weather's good for now, let's go out quickly before it changes."
         },
         {
@@ -1249,8 +1245,8 @@
         },
         {
           "speaker": "محمود",
-          "arabic": "حَاسِن. وَإِيش نِعْمِل إِذَا الْجَوّ مَا يِسْمَح؟",
-          "transliteration": "7aasin. w eesh ni3mil idha ijjaw ma yismah?",
+          "arabic": "حَاسِن. وَشِنُو نِعْمِل إِذَا الْجَوّ مَا يِسْمَح؟",
+          "transliteration": "7aasin. w shnu ni3mil idha ijjaw ma yismah?",
           "english": "Alright. And what will we do if the weather doesn't allow it?"
         },
         {
@@ -1273,8 +1269,8 @@
         },
         {
           "speaker": "محمود",
-          "arabic": "طَيِّب وَالرَّحْلَة لِلْجِبْل يَوْم الْجُمُعَة، إِيش رَايِك؟",
-          "transliteration": "Tayyib w irri7la liljib yawm iljum3a, eesh raayik?",
+          "arabic": "طَيِّب وَالرَّحْلَة لِلْجِبْل يَوْم الْجُمُعَة، شِنُو رَايِك؟",
+          "transliteration": "Tayyib w irri7la liljib yawm iljum3a, shnu raayik?",
           "english": "Ok and the trip to the mountain on Friday, what do you think?"
         },
         {
@@ -1299,13 +1295,13 @@
         },
         {
           "pair": {
-            "arabic": "لِيشْ تِشْتُوا تِلْغُو الطَّلْعَة؟",
-            "transliteration": "leesh tishtu tilghu iTTal3a?",
+            "arabic": "لِيشْ بِدُّكُم تِلْغُو الطَّلْعَة؟",
+            "transliteration": "leesh baddukom tilghu iTTal3a?",
             "english": "Why do you want to cancel the outing?"
           },
           "response": {
-            "arabic": "لأَنُّو الْجَوّ مِش مَنِيح وَعَتِمْطُر",
-            "transliteration": "la2annu ijjaw mish manii7 w 3a-timTur",
+            "arabic": "لأَنُّو الْجَوّ مِش مَنِيح وَرَاح تِمْطُر",
+            "transliteration": "la2annu ijjaw mish manii7 w raa7 timTur",
             "english": "Because the weather's not good and it's going to rain."
           }
         },
@@ -1328,8 +1324,8 @@
             "english": "The weather doesn't allow us to play outside?"
           },
           "response": {
-            "arabic": "إِي، حَاار كَثِير وَفِي ريح قَوِيَّة",
-            "transliteration": "ii, 7aarr katheer w fi rii7 gawiyyah",
+            "arabic": "إِي، حَاار كْتِير وَفِي ريح قَوِيَّة",
+            "transliteration": "ii, 7aarr ktiir w fi rii7 gawiyyah",
             "english": "Yes, it's very hot and the wind is strong."
           }
         }
@@ -1339,7 +1335,7 @@
         {
           "id": "unit-10.lesson-04.reply.01",
           "type": "reply",
-          "prompt": "صَاحِبُك سَأَلَك: \"إِيش رَايِك نِطْلُع الْحَدِيقَة؟\" وَالْجَوّ حِلْو. جَاوِبْهُ بِالْمَوَافَقَة.",
+          "prompt": "صَاحِبُك سَأَلَك: \"شِنُو رَايِك نِطْلُع الْحَدِيقَة؟\" وَالْجَوّ حِلْو. جَاوِبْهُ بِالْمَوَافَقَة.",
           "answer": "إي، الجو حلو وإن شاء الله",
           "accepted": [
             "إي، الجو حلو وإن شاء الله",
@@ -1355,10 +1351,10 @@
         {
           "id": "unit-10.lesson-04.reply.02",
           "type": "reply",
-          "prompt": "حَدّ سَأَلَك: \"إِيش رَايِك نِقْعُد بِالْبَيْت الْيَوْم؟\" وَالْجَوّ بَارِد. جَاوِبْ بِالْمَوَافَقَة.",
-          "answer": "حاسن الجو بارد كثير",
+          "prompt": "حَدّ سَأَلَك: \"شِنُو رَايِك نِقْعُد بِالْبَيْت الْيَوْم؟\" وَالْجَوّ بَارِد. جَاوِبْ بِالْمَوَافَقَة.",
+          "answer": "حاسن الجو بارد كتير",
           "accepted": [
-            "حاسن الجو بارد كثير",
+            "حاسن الجو بارد كتير",
             "حاسن، ما في مشكلة",
             "تمام، الجو برد"
           ],
@@ -1435,7 +1431,7 @@
         {
           "id": "unit-10.lesson-04.choose.01",
           "type": "choose",
-          "prompt": "إِيش تِقُول إِذَا الْجَوّ مَنِيح وَتَبِّ تِطْلُع؟",
+          "prompt": "شِنُو تِقُول إِذَا الْجَوّ مَنِيح وَتَبِّ تِطْلُع؟",
           "answer": "الجو حلو يلا نطلع",
           "accepted": [
             "الجو حلو يلا نطلع",
@@ -1457,7 +1453,7 @@
         {
           "id": "unit-10.lesson-04.choose.02",
           "type": "choose",
-          "prompt": "الْرَّحْلَة لِلْجِبْل إِيش تِعْتِمِد عَلَيْهِ؟",
+          "prompt": "الْرَّحْلَة لِلْجِبْل شِنُو تِعْتِمِد عَلَيْهِ؟",
           "answer": "الجو",
           "accepted": [
             "الجو",
@@ -1501,16 +1497,16 @@
         {
           "id": "unit-10.lesson-04.reorder.02",
           "type": "reorder",
-          "prompt": "رَتِّب الْكَلِمَات: \"الْجَوّ / نِلْغِي / الطَّلْعَة / مِش / مَنِيح / نِشْتِي\"",
-          "answer": "الجو مش منيح نشتي نلغي الطلعة",
+          "prompt": "رَتِّب الْكَلِمَات: \"الْجَوّ / نِلْغِي / الطَّلْعَة / مِش / مَنِيح / بِدْنَا\"",
+          "answer": "الجو مش منيح بدنا نلغي الطلعة",
           "accepted": [
-            "الجو مش منيح نشتي نلغي الطلعة"
+            "الجو مش منيح بدنا نلغي الطلعة"
           ],
           "words": [
             "الجو",
             "مش",
             "منيح",
-            "نشتي",
+            "بدنا",
             "نلغي",
             "الطلعة"
           ],
@@ -1519,729 +1515,6 @@
             "feedback": "Same meaning but formal with \"يَجِب أَنْ\" and past tense structure."
           },
           "tip": "رَتِّب الْحَالَة أَوَّلاً ثُمَّ النَّتِيجَة."
-        }
-      ]
-    },
-    {
-      "lesson": "lesson-05",
-      "phrases": [
-        {
-          "slot": "the-rain-is-heavy-today",
-          "arabic": "الْمَطَر قَوِي الْيَوْم",
-          "transliteration": "al-maTar gawi al-yawm"
-        },
-        {
-          "slot": "the-sky-is-covered-with-clouds",
-          "arabic": "السَّمَا مَلْيَانَة غَيْم",
-          "transliteration": "as-sama malyaana ghaym"
-        },
-        {
-          "slot": "the-storm-is-strong-tonight",
-          "arabic": "الْعَاصِفَة قَوِيَّة اللَّيْلَة",
-          "transliteration": "al-3aaSifa gawiyya al-layla",
-          "reply": {
-            "arabic": "اللَّه يِسْتُر",
-            "transliteration": "allaah yistur",
-            "english": "May Allah protect us."
-          }
-        },
-        {
-          "slot": "there-is-lightning-and-thunder",
-          "arabic": "الدُّنْيَا تِبْرِق وَتِرْعِد",
-          "transliteration": "ad-dunya tibrig wa tir3id",
-          "english": "It is lightning and thundering."
-        },
-        {
-          "slot": "water-flooded-the-street",
-          "arabic": "السَّيْل غَرَّق الشَّارِع",
-          "transliteration": "as-sayl gharrag ash-shaari3",
-          "english": "The flood water flooded the street."
-        },
-        {
-          "slot": "the-wind-is-strong-and-the-trees-are-shaking",
-          "arabic": "الرِّيح قَوِيَّة وَالشَّجَر يِتْهَزَّز",
-          "transliteration": "ar-ree7 gawiyya wa sh-shajar yithazzaz"
-        },
-        {
-          "slot": "the-rain-stopped",
-          "arabic": "الْمَطَر وَقَف",
-          "transliteration": "al-maTar wagaf"
-        },
-        {
-          "slot": "stay-home-until-the-storm-passes",
-          "arabic": "اُقْعُد فِي الْبَيْت حَتَّى تِمُرّ الْعَاصِفَة",
-          "transliteration": "ug3ud fi l-bayt 7atta timurr al-3aaSifa"
-        },
-        {
-          "slot": "i-got-soaked-by-the-rain",
-          "arabic": "تْبَلَّلْت مِن الْمَطَر",
-          "transliteration": "tballalt min al-maTar",
-          "reply": {
-            "arabic": "سَلَامَتَك، غَيِّر لِبْسَك ذَلْحِين",
-            "transliteration": "salaamatak, ghayyir libsak dhal7een",
-            "english": "Bless you, change your clothes now."
-          }
-        },
-        {
-          "slot": "the-electricity-was-cut-because-of-the-storm",
-          "arabic": "الْكَهْرَبَا طَفَت بِسَبَب الْعَاصِفَة",
-          "transliteration": "al-kahraba Tafat bi-sabab al-3aaSifa"
-        },
-        {
-          "slot": "the-road-is-slippery-after-the-rain",
-          "arabic": "الطَّرِيق زَلِق بَعْد الْمَطَر",
-          "transliteration": "aT-Tareeg zalig ba3d al-maTar"
-        },
-        {
-          "slot": "thank-allah-for-this-rain",
-          "arabic": "الْحَمْدُ لِلَّه عَلَى هَذَا الْمَطَر",
-          "transliteration": "al-7amdu lillaah 3ala haadha l-maTar",
-          "reply": {
-            "arabic": "اللَّهُمَّ صَيِّبًا نَافِعًا",
-            "transliteration": "allaahumma Sayyiban naafi3an",
-            "english": "O Allah, make it a beneficial rain."
-          }
-        }
-      ],
-      "dialogue": [
-        {
-          "speaker": "يحيى",
-          "arabic": "كَيْف الْجَوّ عِنْدَكُم يَا صَالِح؟",
-          "transliteration": "kayf al-jaw 3indakum yaa Saali7?",
-          "english": "How is the weather at your place, Saleh?"
-        },
-        {
-          "speaker": "صالح",
-          "slot": "the-rain-is-heavy-today"
-        },
-        {
-          "speaker": "صالح",
-          "slot": "there-is-lightning-and-thunder"
-        },
-        {
-          "speaker": "يحيى",
-          "slot": "the-storm-is-strong-tonight"
-        },
-        {
-          "speaker": "صالح",
-          "slot": "the-storm-is-strong-tonight",
-          "reply": true
-        },
-        {
-          "speaker": "صالح",
-          "slot": "i-got-soaked-by-the-rain"
-        },
-        {
-          "speaker": "يحيى",
-          "slot": "i-got-soaked-by-the-rain",
-          "reply": true
-        },
-        {
-          "speaker": "صالح",
-          "slot": "water-flooded-the-street"
-        },
-        {
-          "speaker": "صالح",
-          "slot": "the-electricity-was-cut-because-of-the-storm"
-        },
-        {
-          "speaker": "يحيى",
-          "arabic": "لَا قَدَّر اللَّه! عَتِسِير الشُّغْل بُكْرَة؟",
-          "transliteration": "laa gaddar allaah! 3a-tseer ash-shughl bukra?",
-          "english": "God forbid! Will you go to work tomorrow?"
-        },
-        {
-          "speaker": "صالح",
-          "arabic": "لَا، شَاقْعُد فِي الْبَيْت حَتَّى تِمُرّ الْعَاصِفَة.",
-          "transliteration": "laa, shaa-g3ud fi l-bayt 7atta timurr al-3aaSifa.",
-          "english": "No, I'll stay home until the storm passes."
-        },
-        {
-          "speaker": "يحيى",
-          "slot": "the-road-is-slippery-after-the-rain"
-        },
-        {
-          "speaker": "صالح",
-          "slot": "thank-allah-for-this-rain"
-        },
-        {
-          "speaker": "يحيى",
-          "slot": "thank-allah-for-this-rain",
-          "reply": true
-        }
-      ],
-      "de_book": [
-        {
-          "pair": {
-            "arabic": "كَيْف الْجَوّ عِنْدَكُم؟",
-            "transliteration": "kayf al-jaw 3indakum?",
-            "english": "How is the weather at your place?"
-          },
-          "response": {
-            "arabic": "الْمَطَر قَوِي الْيَوْم.",
-            "transliteration": "al-maTar gawi al-yawm.",
-            "english": "The rain is heavy today."
-          }
-        },
-        {
-          "pair": {
-            "arabic": "عَتِسِير الشُّغْل بُكْرَة؟",
-            "transliteration": "3a-tseer ash-shughl bukra?",
-            "english": "Will you go to work tomorrow?"
-          },
-          "response": {
-            "arabic": "لَا، شَاقْعُد فِي الْبَيْت.",
-            "transliteration": "laa, shaa-g3ud fi l-bayt.",
-            "english": "No, I'll stay home."
-          }
-        },
-        {
-          "pair": {
-            "arabic": "لِلْمَه الْبَيْت ظَلَام؟",
-            "transliteration": "lilmah al-bayt Dhalaam?",
-            "english": "Why is the house dark?"
-          },
-          "response": {
-            "arabic": "الْكَهْرَبَا طَفَت بِسَبَب الْعَاصِفَة.",
-            "transliteration": "al-kahraba Tafat bi-sabab al-3aaSifa.",
-            "english": "The electricity was cut because of the storm."
-          }
-        },
-        {
-          "pair": {
-            "arabic": "الْمَطَر وَقَف؟",
-            "transliteration": "al-maTar wagaf?",
-            "english": "Has the rain stopped?"
-          },
-          "response": {
-            "arabic": "إِيه، وَقَف ذَلْحِين.",
-            "transliteration": "eeh, wagaf dhal7een.",
-            "english": "Yes, it has stopped now."
-          }
-        },
-        {
-          "pair": {
-            "arabic": "تْبَلَّلْت مِن الْمَطَر.",
-            "transliteration": "tballalt min al-maTar.",
-            "english": "I got soaked by the rain."
-          },
-          "response": {
-            "arabic": "سَلَامَتَك، غَيِّر لِبْسَك ذَلْحِين.",
-            "transliteration": "salaamatak, ghayyir libsak dhal7een.",
-            "english": "Bless you, change your clothes now."
-          }
-        }
-      ],
-      "culture": "Sana'a gets most of its rain in short afternoon storms in spring and late summer, and the سَيْل (sayl, flood water) can fill the Saila, the dry channel through the old city that is used as a street the rest of the year. Rain is welcomed as a mercy: people say الْحَمْدُ لِلَّه and the Prophet's du'a اللَّهُمَّ صَيِّبًا نَافِعًا, which is said the same way in every dialect.",
-      "exercises": [
-        {
-          "id": "unit-10.lesson-05.reply.01",
-          "type": "reply",
-          "prompt": "A friend says: \"الْعَاصِفَة قَوِيَّة اللَّيْلَة.\" Answer: may Allah protect us.",
-          "answer": "الله يستر",
-          "accepted": [
-            "الله يستر",
-            "اللَّه يِسْتُر",
-            "allaah yistur",
-            "allah yistur"
-          ],
-          "tip": "\"الله يستر\" is said whenever something bad might happen."
-        },
-        {
-          "id": "unit-10.lesson-05.reply.02",
-          "type": "reply",
-          "prompt": "A friend says: \"تْبَلَّلْت مِن الْمَطَر.\" Say bless you, change your clothes now.",
-          "answer": "سلامتك، غير لبسك ذلحين",
-          "accepted": [
-            "سلامتك، غير لبسك ذلحين",
-            "سلامتك غير لبسك ذلحين",
-            "سلامتك، غيّر لبسك ذلحين",
-            "salaamatak, ghayyir libsak dhal7een"
-          ],
-          "tip": "\"ذلحين\" is \"now\" in Sana'a. To a woman: \"سلامتش، غيّري لبسش ذلحين\"."
-        },
-        {
-          "id": "unit-10.lesson-05.fill_blank.01",
-          "type": "fill_blank",
-          "prompt": "Complete: \"الْمَطَر _____ الْيَوْم.\" (The rain is heavy today.)",
-          "answer": "قوي",
-          "accepted": [
-            "قوي",
-            "قوى",
-            "gawi"
-          ],
-          "too_formal": {
-            "item": "غزير",
-            "feedback": "\"المطر غزير\" is what the news says; in Sana'a people say \"المطر قوي\"."
-          },
-          "tip": "\"قوي\" (gawi) is strong, heavy, or very."
-        },
-        {
-          "id": "unit-10.lesson-05.fill_blank.02",
-          "type": "fill_blank",
-          "prompt": "Complete: \"الْكَهْرَبَا _____ بِسَبَب الْعَاصِفَة.\" (The electricity was cut because of the storm.)",
-          "answer": "طفت",
-          "accepted": [
-            "طفت",
-            "طفيت",
-            "انطفت",
-            "Tafat"
-          ],
-          "too_formal": {
-            "item": "انقطعت",
-            "feedback": "\"انقطعت الكهرباء\" is news language; at home people say \"الكهربا طفت\"."
-          },
-          "tip": "\"طفت\" is \"went out\", like a lamp."
-        },
-        {
-          "id": "unit-10.lesson-05.translate_to_arabic.01",
-          "type": "translate_to_arabic",
-          "prompt": "Translate: \"The rain stopped.\"",
-          "answer": "المطر وقف",
-          "accepted": [
-            "المطر وقف",
-            "وقف المطر",
-            "al-maTar wagaf"
-          ],
-          "too_formal": {
-            "item": "توقف المطر",
-            "feedback": "\"توقف المطر\" is formal; say \"المطر وقف\"."
-          }
-        },
-        {
-          "id": "unit-10.lesson-05.translate_to_arabic.02",
-          "type": "translate_to_arabic",
-          "prompt": "Translate: \"The road is slippery after the rain.\"",
-          "answer": "الطريق زلق بعد المطر",
-          "accepted": [
-            "الطريق زلق بعد المطر",
-            "الطريق يزلق بعد المطر",
-            "الخط زلق بعد المطر",
-            "aT-Tareeg zalig ba3d al-maTar"
-          ],
-          "tip": "Many Yemenis also call the road \"الخط\"."
-        },
-        {
-          "id": "unit-10.lesson-05.translate_to_arabic.03",
-          "type": "translate_to_arabic",
-          "prompt": "Translate: \"Stay home until the storm passes.\" (to a man)",
-          "answer": "اقعد في البيت حتى تمر العاصفة",
-          "accepted": [
-            "اقعد في البيت حتى تمر العاصفة",
-            "اقعد بالبيت حتى تمر العاصفة",
-            "ug3ud fi l-bayt 7atta timurr al-3aaSifa"
-          ],
-          "tip": "To a woman: \"اقعدي في البيت حتى تمر العاصفة\"."
-        },
-        {
-          "id": "unit-10.lesson-05.choose.01",
-          "type": "choose",
-          "prompt": "Which sentence means \"The flood water flooded the street\"?",
-          "answer": "السيل غرق الشارع",
-          "options": [
-            "السيل غرق الشارع",
-            "المطر وقف",
-            "الطريق زلق بعد المطر",
-            "السما مليانة غيم"
-          ],
-          "accepted": [
-            "السيل غرق الشارع",
-            "as-sayl gharrag ash-shaari3"
-          ],
-          "tip": "\"سيل\" is the rush of flood water after heavy rain."
-        },
-        {
-          "id": "unit-10.lesson-05.choose.02",
-          "type": "choose",
-          "prompt": "Which sentence means \"The wind is strong and the trees are shaking\"?",
-          "answer": "الريح قوية والشجر يتهزز",
-          "options": [
-            "الريح قوية والشجر يتهزز",
-            "العاصفة قوية الليلة",
-            "الدنيا تبرق وترعد",
-            "المطر قوي اليوم"
-          ],
-          "accepted": [
-            "الريح قوية والشجر يتهزز",
-            "ar-ree7 gawiyya wa sh-shajar yithazzaz"
-          ]
-        },
-        {
-          "id": "unit-10.lesson-05.reorder.01",
-          "type": "reorder",
-          "prompt": "Put the words in order: \"غيم / مليانة / السما\".",
-          "answer": "السما مليانة غيم",
-          "accepted": [
-            "السما مليانة غيم",
-            "السماء مليانة غيم",
-            "as-sama malyaana ghaym"
-          ],
-          "tip": "Start with \"السما\", the sky."
-        },
-        {
-          "id": "unit-10.lesson-05.reorder.02",
-          "type": "reorder",
-          "prompt": "Put the words in order: \"هذا / الحمد / المطر / لله / على\".",
-          "answer": "الحمد لله على هذا المطر",
-          "accepted": [
-            "الحمد لله على هذا المطر",
-            "al-7amdu lillaah 3ala haadha l-maTar"
-          ],
-          "tip": "\"الحمد لله\" is the same in every dialect."
-        }
-      ]
-    },
-    {
-      "lesson": "lesson-06",
-      "phrases": [
-        {
-          "slot": "what-s-the-temperature-tomorrow",
-          "arabic": "كَمْ دَرَجَة الْحَرَارَة بُكْرَة؟",
-          "transliteration": "kam darajat al-7araara bukra?",
-          "reply": {
-            "arabic": "خَمْسَة وْعِشْرِين دَرَجَة",
-            "transliteration": "khamsa w 3ishreen daraja",
-            "english": "Twenty-five degrees."
-          }
-        },
-        {
-          "slot": "the-temperature-will-be-thirty-degrees",
-          "arabic": "الْحَرَارَة عَتْكُون ثَلَاثِين دَرَجَة",
-          "transliteration": "al-7araara 3a-tkoon thalaatheen daraja"
-        },
-        {
-          "slot": "the-weather-will-be-sunny-all-week",
-          "arabic": "الْجَوّ عَيْكُون مُشْمِس طُول الْأُسْبُوع",
-          "transliteration": "al-jaw 3a-ykoon mushmis Tool al-usboo3"
-        },
-        {
-          "slot": "rain-is-expected-on-friday",
-          "arabic": "يِتْوَقَّعُوا مَطَر يَوْم الْجُمْعَة",
-          "transliteration": "yitwagga3oo maTar yawm al-jum3a",
-          "english": "They expect rain on Friday."
-        },
-        {
-          "slot": "the-temperature-will-drop-at-night",
-          "arabic": "الْحَرَارَة عَتِنْزِل فِي اللَّيْل",
-          "transliteration": "al-7araara 3a-tinzil fi l-layl"
-        },
-        {
-          "slot": "the-weather-will-be-better-tomorrow",
-          "arabic": "الْجَوّ عَيْكُون أَحْسَن بُكْرَة",
-          "transliteration": "al-jaw 3a-ykoon a7san bukra"
-        },
-        {
-          "slot": "the-bulletin-says-snow-will-fall",
-          "arabic": "النَّشْرَة تِقُول إِنّ الثَّلْج عَيِنْزِل",
-          "transliteration": "an-nashra tigool inn ath-thalj 3a-yinzil"
-        },
-        {
-          "slot": "are-the-forecasts-always-accurate",
-          "arabic": "التَّوَقُّعَات دَقِيقَة دَايِم؟",
-          "transliteration": "at-tawagu3aat dageega daayim?",
-          "reply": {
-            "arabic": "مِش دَايِم",
-            "transliteration": "mish daayim",
-            "english": "Not always."
-          }
-        },
-        {
-          "slot": "i-check-the-weather-on-my-phone",
-          "arabic": "أَبْسِر الْجَوّ فِي تِلِفُونِي",
-          "transliteration": "absir al-jaw fi tilifooni",
-          "english": "I look at the weather on my phone."
-        },
-        {
-          "slot": "the-weather-will-be-cloudy-with-light-rain",
-          "arabic": "الْجَوّ عَيْكُون غَيْم مَع مَطَر خَفِيف",
-          "transliteration": "al-jaw 3a-ykoon ghaym ma3 maTar khafeef"
-        },
-        {
-          "slot": "the-humidity-is-high-this-week",
-          "arabic": "الرُّطُوبَة عَالِيَة هَذَا الْأُسْبُوع",
-          "transliteration": "ar-ruTooba 3aalya haadha l-usboo3"
-        },
-        {
-          "slot": "listen-to-the-news-bulletin-to-a-man",
-          "arabic": "اِسْمَع نَشْرَة الْأَخْبَار",
-          "transliteration": "isma3 nashrat al-akhbaar",
-          "reply": {
-            "arabic": "نَاهِي، شَاسْمَعْهَا الصُّبْح",
-            "transliteration": "naahi, shaa-sma3ha aS-Sub7",
-            "english": "OK, I'll listen to it in the morning."
-          }
-        }
-      ],
-      "dialogue": [
-        {
-          "speaker": "أحمد",
-          "slot": "what-s-the-temperature-tomorrow"
-        },
-        {
-          "speaker": "علي",
-          "slot": "what-s-the-temperature-tomorrow",
-          "reply": true
-        },
-        {
-          "speaker": "أحمد",
-          "arabic": "وَالْأُسْبُوع كُلّه؟",
-          "transliteration": "wa l-usboo3 kullih?",
-          "english": "And the whole week?"
-        },
-        {
-          "speaker": "علي",
-          "slot": "the-weather-will-be-sunny-all-week"
-        },
-        {
-          "speaker": "علي",
-          "slot": "rain-is-expected-on-friday"
-        },
-        {
-          "speaker": "أحمد",
-          "arabic": "كَيْف عِرِفْت؟",
-          "transliteration": "kayf 3irift?",
-          "english": "How did you know?"
-        },
-        {
-          "speaker": "علي",
-          "slot": "i-check-the-weather-on-my-phone"
-        },
-        {
-          "speaker": "أحمد",
-          "slot": "are-the-forecasts-always-accurate"
-        },
-        {
-          "speaker": "علي",
-          "slot": "are-the-forecasts-always-accurate",
-          "reply": true
-        },
-        {
-          "speaker": "أحمد",
-          "arabic": "وَفِي اللَّيْل؟ الْجَوّ بَارِد؟",
-          "transliteration": "wa fi l-layl? al-jaw baarid?",
-          "english": "And at night? Is it cold?"
-        },
-        {
-          "speaker": "علي",
-          "slot": "the-temperature-will-drop-at-night"
-        },
-        {
-          "speaker": "أحمد",
-          "arabic": "نَاهِي، شَاشِلّ جَاكِت مَعِي.",
-          "transliteration": "naahi, shaa-shill jaakit ma3i.",
-          "english": "OK, I'll take a jacket with me."
-        },
-        {
-          "speaker": "علي",
-          "slot": "listen-to-the-news-bulletin-to-a-man"
-        },
-        {
-          "speaker": "أحمد",
-          "slot": "listen-to-the-news-bulletin-to-a-man",
-          "reply": true
-        }
-      ],
-      "de_book": [
-        {
-          "pair": {
-            "arabic": "كَمْ دَرَجَة الْحَرَارَة بُكْرَة؟",
-            "transliteration": "kam darajat al-7araara bukra?",
-            "english": "What's the temperature tomorrow?"
-          },
-          "response": {
-            "arabic": "خَمْسَة وْعِشْرِين دَرَجَة.",
-            "transliteration": "khamsa w 3ishreen daraja.",
-            "english": "Twenty-five degrees."
-          }
-        },
-        {
-          "pair": {
-            "arabic": "إِيش تِقُول النَّشْرَة؟",
-            "transliteration": "eesh tigool an-nashra?",
-            "english": "What does the bulletin say?"
-          },
-          "response": {
-            "arabic": "يِتْوَقَّعُوا مَطَر يَوْم الْجُمْعَة.",
-            "transliteration": "yitwagga3oo maTar yawm al-jum3a.",
-            "english": "They expect rain on Friday."
-          }
-        },
-        {
-          "pair": {
-            "arabic": "التَّوَقُّعَات دَقِيقَة دَايِم؟",
-            "transliteration": "at-tawagu3aat dageega daayim?",
-            "english": "Are the forecasts always accurate?"
-          },
-          "response": {
-            "arabic": "مِش دَايِم.",
-            "transliteration": "mish daayim.",
-            "english": "Not always."
-          }
-        },
-        {
-          "pair": {
-            "arabic": "الْجَوّ عَيْكُون مُشْمِس؟",
-            "transliteration": "al-jaw 3a-ykoon mushmis?",
-            "english": "Will the weather be sunny?"
-          },
-          "response": {
-            "arabic": "إِيه، طُول الْأُسْبُوع.",
-            "transliteration": "eeh, Tool al-usboo3.",
-            "english": "Yes, all week."
-          }
-        }
-      ],
-      "culture": "Sana'a sits about 2,200 metres up, so even in summer the days are warm but the nights turn cool, and people check the night temperature before going out. The forecast on television is read in Fusha with words like يُتَوَقَّع, but people pass it on to each other in dialect: يِتْوَقَّعُوا مَطَر, عَيْكُون أَحْسَن.",
-      "exercises": [
-        {
-          "id": "unit-10.lesson-06.reply.01",
-          "type": "reply",
-          "prompt": "A friend asks: \"كَمْ دَرَجَة الْحَرَارَة بُكْرَة؟\" Say twenty-five degrees.",
-          "answer": "خمسة وعشرين درجة",
-          "accepted": [
-            "خمسة وعشرين درجة",
-            "خمسه وعشرين درجه",
-            "khamsa w 3ishreen daraja"
-          ],
-          "too_formal": {
-            "item": "خمس وعشرون درجة",
-            "feedback": "\"وعشرون\" is formal; in speech numbers end in \"ـين\"."
-          }
-        },
-        {
-          "id": "unit-10.lesson-06.reply.02",
-          "type": "reply",
-          "prompt": "A friend asks: \"التَّوَقُّعَات دَقِيقَة دَايِم؟\" Say not always.",
-          "answer": "مش دايم",
-          "accepted": [
-            "مش دايم",
-            "مش دايما",
-            "مش دائما",
-            "mish daayim"
-          ],
-          "too_formal": {
-            "item": "ليست دائما",
-            "feedback": "\"ليست\" belongs to Fusha; say \"مش دايم\"."
-          }
-        },
-        {
-          "id": "unit-10.lesson-06.reply.03",
-          "type": "reply",
-          "prompt": "Your friend says: \"اِسْمَع نَشْرَة الْأَخْبَار.\" Say OK, you'll listen to it in the morning.",
-          "answer": "ناهي، شاسمعها الصبح",
-          "accepted": [
-            "ناهي، شاسمعها الصبح",
-            "ناهي شاسمعها الصبح",
-            "ناهي، شاسمعها الصباح",
-            "naahi, shaa-sma3ha aS-Sub7"
-          ],
-          "tip": "\"ناهي\" is OK and \"شا\" marks what I will do."
-        },
-        {
-          "id": "unit-10.lesson-06.fill_blank.01",
-          "type": "fill_blank",
-          "prompt": "Complete: \"الْحَرَارَة _____ فِي اللَّيْل.\" (The temperature will drop at night.)",
-          "answer": "عتنزل",
-          "accepted": [
-            "عتنزل",
-            "عتنزّل",
-            "3a-tinzil"
-          ],
-          "tip": "\"عـ\" marks the future for he, she and you: \"عتنزل\", \"عيكون\"."
-        },
-        {
-          "id": "unit-10.lesson-06.fill_blank.02",
-          "type": "fill_blank",
-          "prompt": "Complete: \"_____ الْجَوّ فِي تِلِفُونِي.\" (I look at the weather on my phone.)",
-          "answer": "أبسر",
-          "accepted": [
-            "أبسر",
-            "ابسر",
-            "absir"
-          ],
-          "tip": "\"أبسر\" is \"I look\" in Sana'a."
-        },
-        {
-          "id": "unit-10.lesson-06.translate_to_arabic.01",
-          "type": "translate_to_arabic",
-          "prompt": "Translate: \"The weather will be better tomorrow.\"",
-          "answer": "الجو عيكون أحسن بكرة",
-          "accepted": [
-            "الجو عيكون أحسن بكرة",
-            "الجو عيكون احسن بكرة",
-            "الجو عيكون أحسن غدوة",
-            "al-jaw 3a-ykoon a7san bukra"
-          ],
-          "too_formal": {
-            "item": "سيكون الطقس أفضل غدا",
-            "feedback": "This is news Fusha; say \"الجو عيكون أحسن بكرة\"."
-          }
-        },
-        {
-          "id": "unit-10.lesson-06.translate_to_arabic.02",
-          "type": "translate_to_arabic",
-          "prompt": "Translate: \"What's the temperature tomorrow?\"",
-          "answer": "كم درجة الحرارة بكرة؟",
-          "accepted": [
-            "كم درجة الحرارة بكرة؟",
-            "كم درجة الحرارة بكرة",
-            "كم الحرارة بكرة؟",
-            "kam darajat al-7araara bukra?"
-          ]
-        },
-        {
-          "id": "unit-10.lesson-06.choose.01",
-          "type": "choose",
-          "prompt": "Which word means \"degree\"?",
-          "answer": "درجة",
-          "options": [
-            "درجة",
-            "نشرة",
-            "رطوبة",
-            "غيم"
-          ],
-          "accepted": [
-            "درجة",
-            "درجه",
-            "daraja"
-          ]
-        },
-        {
-          "id": "unit-10.lesson-06.choose.02",
-          "type": "choose",
-          "prompt": "Which sentence means \"The weather will be cloudy with light rain\"?",
-          "answer": "الجو عيكون غيم مع مطر خفيف",
-          "options": [
-            "الجو عيكون غيم مع مطر خفيف",
-            "الجو عيكون مشمس طول الأسبوع",
-            "الرطوبة عالية هذا الأسبوع",
-            "الحرارة عتنزل في الليل"
-          ],
-          "accepted": [
-            "الجو عيكون غيم مع مطر خفيف",
-            "al-jaw 3a-ykoon ghaym ma3 maTar khafeef"
-          ]
-        },
-        {
-          "id": "unit-10.lesson-06.reorder.01",
-          "type": "reorder",
-          "prompt": "Put the words in order: \"الأسبوع / مشمس / عيكون / طول / الجو\".",
-          "answer": "الجو عيكون مشمس طول الأسبوع",
-          "accepted": [
-            "الجو عيكون مشمس طول الأسبوع",
-            "al-jaw 3a-ykoon mushmis Tool al-usboo3"
-          ],
-          "tip": "Start with \"الجو\", the weather."
-        },
-        {
-          "id": "unit-10.lesson-06.reorder.02",
-          "type": "reorder",
-          "prompt": "Put the words in order: \"الجمعة / مطر / يوم / يتوقعوا\".",
-          "answer": "يتوقعوا مطر يوم الجمعة",
-          "accepted": [
-            "يتوقعوا مطر يوم الجمعة",
-            "yitwagga3oo maTar yawm al-jum3a"
-          ]
         }
       ]
     }
@@ -2259,14 +1532,14 @@
       "dialogue": [
         {
           "speaker": "أَحْمَد",
-          "arabic": "طَلَعْنَا الْحَدِيقَة أَمَس، الْجَوّ كَانَ حِلْو كَثِير",
-          "transliteration": "Tala3na il7adeega amas, ijjaw kaan 7ilw katheer",
+          "arabic": "طَلَعْنَا الْحَدِيقَة أَمَس، الْجَوّ كَانَ حِلْو كْتِير",
+          "transliteration": "Tala3na il7adeega amas, ijjaw kaan 7ilw ktiir",
           "english": "We went to the park yesterday, the weather was really nice."
         },
         {
           "speaker": "فاطمة",
-          "arabic": "إِيش الْفَصْل ذَلْحِين؟",
-          "transliteration": "eesh ilfaSl dhal7een?",
+          "arabic": "شِنُو الْفَصْل الْحِين؟",
+          "transliteration": "shnu ilfaSl il7een?",
           "english": "What season is it now?"
         },
         {
@@ -2277,8 +1550,8 @@
         },
         {
           "speaker": "فاطمة",
-          "arabic": "إِيش لِبِسْتُو؟",
-          "transliteration": "eesh libsitu?",
+          "arabic": "شِنُو لِبِسْتُو؟",
+          "transliteration": "shnu libsitu?",
           "english": "What did you wear?"
         },
         {

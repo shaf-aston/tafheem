@@ -17,18 +17,17 @@ draw nothing at all; a missing accepted list would mark every other spelling of
 the right answer wrong. Any of those stops the app and names the unit.
 
 The shape itself is written in prose in data/colloquial/FORMAT.md, and
-docs/colloquial/authoring-prompt.md is what generates a unit in that shape.
+docs/colloquial-authoring-prompt.md is what generates a unit in that shape.
 """
 from __future__ import annotations
 
 import json
 import logging
-import re
 from functools import lru_cache
 
 from backend.config import data_path
-from backend.services.core import provenance
-from backend.services.colloquial import schema, wordlist
+from backend.services import provenance
+from backend.services.colloquial import wordlist
 from backend.services.colloquial.exercises import registry
 
 logger = logging.getLogger(__name__)
@@ -71,49 +70,7 @@ def _say_slots(lesson: dict, phrases: list[dict], where: str) -> tuple[list[dict
                 continue
         lines.append({**{field: one.get(field) for field in ("arabic", "transliteration", "english")},
                       "speaker": line.get("speaker"), "slot": line["slot"]})
-    return _cast(lines), said
-
-
-# A line's seat in its scene: the speaker's sex and how many of that sex spoke before them.
-CAST = re.compile(r"(man|woman)-(\d)")
-
-
-@lru_cache(maxsize=1)
-def _women() -> frozenset[str]:
-    """Every dialogue speaker who is a woman (speakers.json); every other speaker is a man."""
-    return frozenset(json.loads((data_path("colloquial_dir") / "speakers.json").read_text(encoding="utf-8"))["women"])
-
-
-def _cast(lines: list[dict]) -> list[dict]:
-    """Each line with its `cast`: `woman-1` is the second woman to speak in this scene, so two
-    women in one scene are given two voices, and a speaker keeps hers to the end of it."""
-    seats: dict[str, str] = {}
-    for line in lines:
-        if line["speaker"] not in seats:
-            sex = "woman" if line["speaker"] in _women() else "man"
-            seats[line["speaker"]] = f"{sex}-{sum(seat.startswith(sex) for seat in seats.values())}"
-    return [{**line, "cast": seats[line["speaker"]]} for line in lines]
-
-
-_SAID_TO = re.compile(r"^(.*)\((?:to )?a (man|woman)\)\s*$")
-
-
-def _gender_faults(phrases: list[dict]) -> list[str]:
-    """A phrase said to a man and its form to a woman, heard apart but written alike.
-
-    Some dialects say both the same (Moroccan smeetek), and then both lines match; a
-    spelling that differs while the Arabic does not is a missing vowel, so the
-    learner reads the man's form for the woman's.
-    """
-    pairs: dict[str, dict] = {}
-    for phrase in phrases:
-        found = _SAID_TO.match(str(phrase.get("english") or ""))
-        if found:
-            pairs.setdefault(found.group(1).strip(), {})[found.group(2)] = phrase
-    return [f"writes {man['arabic']!r} for both {base!r} forms, though they sound {man['transliteration']!r} and {woman['transliteration']!r}"
-            for base, forms in pairs.items() if len(forms) == 2
-            for man, woman in [(forms["man"], forms["woman"])]
-            if man.get("arabic") == woman.get("arabic") and man.get("transliteration") != woman.get("transliteration")]
+    return lines, said
 
 
 def _lesson_faults(lesson: dict, seen_ids: set[str]) -> list[str]:
@@ -122,16 +79,13 @@ def _lesson_faults(lesson: dict, seen_ids: set[str]) -> list[str]:
     said = []
     if not str(lesson.get("title") or "").strip():
         said.append(f"{name} has no title")
-    for at, sentence in enumerate(lesson.get("sentences") or [], 1):
-        said.extend(_phrase_faults(sentence, f"{name} sentence {at}"))
-    if not lesson.get("phrases"):  # a word list: its words (and their sentences) are all it teaches
+    if not lesson.get("phrases"):  # a word list: its words are all it teaches
         return said
     for part in ("phrases", "dialogue", "exercises"):
         if not lesson.get(part):
             said.append(f"{name} has no {part}")
     if not str(lesson.get("culture") or "").strip():
         said.append(f"{name} has no culture note")
-    said.extend(f"{name} {why}" for why in _gender_faults(lesson["phrases"]))
     for at, phrase in enumerate(lesson.get("phrases") or [], 1):
         said.extend(_phrase_faults(phrase, f"{name} phrase {at}"))
     phrased = {_said(one.get("arabic")) for phrase in lesson.get("phrases") or []
@@ -156,41 +110,7 @@ def _lesson_faults(lesson: dict, seen_ids: set[str]) -> list[str]:
     return said
 
 
-@lru_cache(maxsize=1)
-def _first_taught() -> dict[str, str]:
-    """Each word id's first topic in course order ("unit-01/lesson-02"): a word is new there, and met
-    before in every later topic that lists it. One answer for every dialect, from the spine alone."""
-    first: dict[str, str] = {}
-    for unit in spine():
-        for lesson in unit["lessons"]:
-            for one in lesson.get("words") or []:
-                first.setdefault(one, f"{unit['unit']}/{lesson['lesson']}")
-    return first
-
-
-def _mark_met(vocabulary: list[dict], where: str) -> list[dict]:
-    """A topic's words, each saying whether an earlier topic already taught it."""
-    first = _first_taught()
-    return [{**word, "met": first.get(word["id"], where) != where} for word in vocabulary]
-
-
-def _sentences(plan: dict, lesson: dict) -> tuple[list[dict], list[str]]:
-    """A word topic's example sentences: the spine gives each slot's English (and the word ids it
-    uses), the dialect says it. Like phrases, every slot or none is a fault: a written topic says them all."""
-    name, said = f"lesson {plan['lesson']!r}", []
-    given = [one.get("slot") for one in lesson.get("sentences") or []]
-    for twice in sorted({slot for slot in given if given.count(slot) > 1}, key=str):
-        said.append(f"{name} says the sentence {twice!r} twice")
-    by_slot = {one.get("slot"): one for one in lesson.get("sentences") or []}
-    slots = [one["slot"] for one in plan.get("sentences") or []]
-    for extra in sorted(set(by_slot) - set(slots), key=str):
-        said.append(f"{name} says the sentence {extra!r}, which spine.json does not have")
-    for missing in (slot for slot in slots if slot not in by_slot):
-        said.append(f"{name} does not say the sentence {missing!r}")
-    return [{**one, **by_slot[one["slot"]]} for one in plan.get("sentences") or [] if one["slot"] in by_slot], said
-
-
-def _fill(outline: dict, written: dict, dialect_words: dict | None = None, same: frozenset = frozenset()) -> tuple[dict, list[str]]:
+def _fill(outline: dict, written: dict, dialect_words: dict | None = None) -> tuple[dict, list[str]]:
     """One dialect's unit file laid onto its spine unit: the unit a learner sees.
 
     The spine gives the titles, the sections, the order, each phrase's English and picture; the
@@ -222,51 +142,13 @@ def _fill(outline: dict, written: dict, dialect_words: dict | None = None, same:
         phrases = [{**slot, **words[slot["slot"]]} for slot in plan["phrases"] if slot["slot"] in words]
         dialogue, faults = _say_slots(lesson, phrases, f"lesson {plan['lesson']!r}")
         said.extend(faults)
-        sentences, faults = _sentences(plan, lesson)
-        said.extend(faults)
         if "vocabulary" in lesson:
             said.append(f"lesson {plan['lesson']!r} lists its own vocabulary; a dialect's words live in {wordlist.FILE}")
-        vocabulary, faults = wordlist.bank(plan.get("words") or [], dialect_words or {}, f"lesson {plan['lesson']!r}", same)
+        vocabulary, faults = wordlist.bank(plan.get("words") or [], dialect_words or {}, f"lesson {plan['lesson']!r}")
         said.extend(faults)
-        vocabulary = _mark_met(vocabulary, f"{outline.get('unit')}/{plan['lesson']}")
-        # A topic of opposites lists them two by two, each word beside its other.
-        ids = plan.get("words") or []
-        pairs = [ids[i:i + 2] for i in range(0, len(ids), 2)] if plan.get("pairs") else None
         filled.append({**lesson, "title": plan["title"], "section": plan.get("section"), "phrases": phrases,
-                       "dialogue": dialogue, "sentences": sentences, "vocabulary": vocabulary, "written": True,
-                       **({"pairs": pairs} if pairs else {})})
-    return {**written, "title": outline["title"], "cover": outline.get("cover"), "lessons": _spelt(filled)}, said
-
-
-# Marks, punctuation and the letters a learner writes either way (ة/ه, ى/ي, the alifs).
-_LOOSE = re.compile(r"[\u064B-\u0652\u0670\u0640\s،,.?؟!:]")
-_SAME = str.maketrans({"ة": "ه", "ى": "ي", "أ": "ا", "إ": "ا", "آ": "ا"})
-_ARABIC = re.compile(r"[\u0600-\u06FF]")
-
-
-def _loose(text: str) -> str:
-    return _LOOSE.sub("", text).translate(_SAME)
-
-
-def _spelt(lessons: list[dict]) -> list[dict]:
-    """A typed answer with no Latin spelling borrows the spelling of the unit's phrase
-    that says the same, so "kwayyisa, el-hamdulillah" is right wherever its Arabic is.
-    Only where the writer gave none: a written spelling is never added to."""
-    spelling: dict[str, str] = {}
-    for lesson in lessons:
-        for phrase in lesson.get("phrases") or []:
-            if phrase.get("arabic") and phrase.get("transliteration"):
-                spelling.setdefault(_loose(phrase["arabic"]), phrase["transliteration"])
-
-    def spelt(exercise: dict) -> dict:
-        accepted = exercise.get("accepted")
-        if not accepted or any(not _ARABIC.search(a) for a in accepted):
-            return exercise
-        found = [spelling[key] for key in dict.fromkeys(map(_loose, accepted)) if key in spelling]
-        return {**exercise, "accepted": [*accepted, *found]} if found else exercise
-
-    return [{**lesson, "exercises": [spelt(e) for e in lesson["exercises"]]} if lesson.get("exercises") else lesson
-            for lesson in lessons]
+                       "dialogue": dialogue, "vocabulary": vocabulary, "written": True})
+    return {**written, "title": outline["title"], "cover": outline.get("cover"), "lessons": filled}, said
 
 
 def _unit_faults(unit: dict) -> list[str]:
@@ -295,37 +177,10 @@ def _unit_faults(unit: dict) -> list[str]:
     return said
 
 
-def _laid(outline: dict, written: dict, words: dict, same: frozenset = frozenset()) -> tuple[dict, list[str]]:
+def _laid(outline: dict, written: dict, words: dict) -> tuple[dict, list[str]]:
     """A unit file laid onto its spine unit and checked: the one way a unit is read, in the app and in the scripts."""
-    unit, faults = _fill(outline, written, words, same)
+    unit, faults = _fill(outline, written, words)
     return unit, faults + _unit_faults(unit)
-
-
-# The same line in other words is still the same line: contractions spelt out, punctuation and case dropped.
-_SPELT_OUT = ((r"n't\b", " not"), (r"'re\b", " are"), (r"'m\b", " am"), (r"'ll\b", " will"), (r"'s\b", " is"),
-              (r"\bcolour", "color"))
-
-
-def _line(english: str) -> str:
-    text = str(english or "").lower().replace("’", "'")
-    for find, put in _SPELT_OUT:
-        text = re.sub(find, put, text)
-    return " ".join(re.sub(r"[^a-z ]", " ", text).split())
-
-
-def course_faults(outlines: list[dict]) -> list[str]:
-    """A phrase or example sentence is taught once in the whole course: the second topic to teach
-    it wastes the learner's time and splits its practice history. Names both topics."""
-    said, first = [], {}
-    for outline in outlines:
-        for lesson in outline["lessons"]:
-            where = f"{outline['unit']}/{lesson['lesson']}"
-            for line in (lesson.get("phrases") or []) + (lesson.get("sentences") or []):
-                key = _line(line.get("english"))
-                if key in first:
-                    said.append(f"spine {where} teaches {line.get('english')!r} again, already taught in {first[key]}")
-                first.setdefault(key, where)
-    return said
 
 
 def spine() -> list[dict]:
@@ -339,7 +194,7 @@ def unit_faults(folder: str, name: str, written: dict | None = None, words: dict
     if written is None:
         written = json.loads((data_path("colloquial_dir") / folder / f"{name}.json").read_text(encoding="utf-8"))
     outline = next(one for one in spine() if one["unit"] == name)
-    return _laid(outline, written, wordlist.said_in(folder) if words is None else words, wordlist.homonyms(folder))[1]
+    return _laid(outline, written, wordlist.said_in(folder) if words is None else words)[1]
 
 
 @lru_cache(maxsize=1)
@@ -354,7 +209,7 @@ def _content() -> dict:
     manifest = json.loads((root / "dialects.json").read_text(encoding="utf-8"))
     outlines = spine()
     meanings = wordlist.meanings()
-    dialects, broken = [], wordlist.outline_faults(outlines, meanings) + course_faults(outlines)
+    dialects, broken = [], wordlist.outline_faults(outlines, meanings)
     for dialect in sorted(manifest["dialects"], key=lambda d: d["order"]):
         folder = root / dialect["folder"]
         said = wordlist.said_in(dialect["folder"])
@@ -377,7 +232,7 @@ def _content() -> dict:
                                            "section": lesson.get("section"), "written": False}
                                           for lesson in outline["lessons"]]})
                 continue
-            unit, faults = _laid(outline, written[outline["unit"]], said, wordlist.homonyms(dialect["folder"]))
+            unit, faults = _laid(outline, written[outline["unit"]], said)
             if faults:
                 broken.append(f"{dialect['key']}/{outline['unit']}: " + "; ".join(faults))
             units.append({**unit, "written": True})
@@ -393,47 +248,10 @@ def _content() -> dict:
 def _cover(unit: dict) -> dict | None:
     """The phrase the spine names as the unit's `cover`, else (not named, or not yet
     written in this dialect) its first phrase with a picture. Every dialect fills the
-    same spine slots, so the same unit opens on the same phrase in each, said its own way.
-    A unit of words alone opens on its first word with a picture."""
-    pictured = [p for key in ("phrases", "vocabulary")
-                for lesson in unit["lessons"] for p in lesson.get(key) or [] if p.get("image")]
-    phrase = next((p for p in pictured if p.get("slot") == unit.get("cover")), pictured[0] if pictured else None)
+    same spine slots, so the same unit opens on the same phrase in each, said its own way."""
+    pictured = [p for lesson in unit["lessons"] for p in lesson.get("phrases") or [] if p.get("image")]
+    phrase = next((p for p in pictured if p["slot"] == unit.get("cover")), pictured[0] if pictured else None)
     return phrase and {"arabic": phrase["arabic"], "english": phrase["english"], "image": phrase["image"]}
-
-
-def _picture(lesson: dict) -> str | None:
-    """A topic card's picture: its first phrase picture, else its first word's."""
-    return next((one["image"] for key in ("phrases", "vocabulary")
-                 for one in lesson.get(key) or [] if one.get("image")), None)
-
-
-# A word unit's card shows one word from each of this many of its first topics.
-SAMPLES = 3
-
-
-def _words_only(unit: dict) -> dict:
-    """A unit with no phrases at all, its card's `samples` and `words`; {} for a talk unit
-    (or one not written yet), so its card keeps the cover phrase and nothing else."""
-    lessons = unit["lessons"]
-    if not lessons or not all(lesson.get("written") for lesson in lessons) \
-            or any(lesson.get("phrases") for lesson in lessons):
-        return {}
-    words = [lesson.get("vocabulary") or [] for lesson in lessons]
-    picks = [next((w for w in topic if w.get("image")), topic[0]) for topic in words[:SAMPLES] if topic]
-    return {"samples": [{"arabic": w["arabic"], "english": w["english"], "image": w.get("image")} for w in picks],
-            "words": len({w["id"] for topic in words for w in topic})}
-
-
-def _card(dialect: dict) -> dict:
-    """A dialect's card, through schema.DialectCard: its fields are named there only."""
-    units = [{**u, "cover": _cover(u), **_words_only(u),
-              "lessons": [{**lesson, "words": len(lesson.get("vocabulary") or []),
-                           "new_words": sum(1 for w in lesson.get("vocabulary") or [] if not w.get("met")),
-                           "phrases": len(lesson.get("phrases") or []), "sentences": len(lesson.get("sentences") or []),
-                           "picture": _picture(lesson)}
-                          for lesson in u["lessons"]]}
-             for u in dialect["units"]]
-    return schema.DialectCard.model_validate({**dialect, "units": units}).model_dump()
 
 
 def catalogue() -> dict:
@@ -443,31 +261,42 @@ def catalogue() -> dict:
     opened, so an unwritten unit shows as coming instead of vanishing. A lesson's
     `words` counts its word list, so a topic with one can offer it beside the phrases.
     `cover` is the phrase the unit's card says, with its picture. `countries` and
-    `cities` are where the dialect is spoken, for its card's map. A lesson's
-    `picture` is the first one it holds, for its topic card.
+    `cities` are where the dialect is spoken, for its card's map.
 
     The tab opens on this, so it stays small: a unit's own lessons are about
     sixty kilobytes and there is no reason to send fifteen of them to draw a
     list of titles.
     """
     return {
-        "dialects": [_card(dialect) for dialect in _content()["dialects"]],
+        "dialects": [
+            {
+                "key": dialect["key"],
+                "label": dialect["label"],
+                "arabic": dialect["arabic"],
+                "where": dialect["where"],
+                "gloss": dialect.get("gloss"),
+                "countries": dialect.get("countries", []),
+                "cities": dialect.get("cities", []),
+                "units": [{"unit": u["unit"], "title": u["title"], "written": u["written"],
+                           "lessons": [{"lesson": lesson["lesson"], "title": lesson["title"], "section": lesson["section"],
+                                        "written": lesson["written"], "words": len(lesson.get("vocabulary") or []),
+                                        "phrases": len(lesson.get("phrases") or [])}
+                                       for lesson in u["lessons"]],
+                           "cover": _cover(u)}
+                          for u in dialect["units"]],
+            }
+            for dialect in _content()["dialects"]
+        ],
         "source": provenance.of(SOURCE),
     }
 
 
-def voice_of(dialect: str, cast: str | None = None) -> str | None:
-    """Who says a line of `dialect` aloud: from its dialects.json `voices`, the list for the line's
-    sex at its seat (`cast`, from _cast), wrapping round a short list; a line with no cast, a phrase,
-    is said by the first man's. None when that sex has no voice there: the default voice reads it.
-    An unknown dialect or a cast not shaped like _cast's is a KeyError."""
-    seat = CAST.fullmatch(cast or "man-0")
-    if seat is None:
-        raise KeyError(f"no cast {cast!r}")
+def voice_of(dialect: str) -> str | None:
+    """Who says `dialect`'s lines aloud (dialects.json `voice`), or None for the default voice.
+    An unknown dialect is a KeyError."""
     for known in _content()["dialects"]:
         if known["key"] == dialect:
-            voices = known.get("voices", {}).get(seat[1])
-            return voices[int(seat[2]) % len(voices)] if voices else None
+            return known.get("voice")
     raise KeyError(f"no dialect {dialect!r}")
 
 
@@ -497,12 +326,10 @@ def compare(name: str, lesson: str) -> dict:
         found = next((l for l in one["lessons"] if l["lesson"] == lesson), None)
         if found is None:
             raise KeyError(f"{name} has no lesson {lesson!r}")
-        phrases = [schema.Said.model_validate(p).model_dump() for p in found["phrases"]] if one["written"] and found["written"] else None
+        phrases = [{key: p[key] for key in ("slot", "arabic", "transliteration")}
+                   for p in found["phrases"]] if one["written"] and found["written"] else None
         dialects.append({"key": known["key"], "label": known["label"], "phrases": phrases})
     return {"unit": name, "lesson": lesson, "dialects": dialects}
-
-
-PICTURE_SUFFIXES = frozenset({".jpg", ".jpeg", ".png", ".webp", ".svg"})
 
 
 def image_path(relative: str):
@@ -510,14 +337,8 @@ def image_path(relative: str):
 
     `relative` is what a phrase's `image` field holds, like
     "unit-01/greeting.jpg". Resolved and checked to still sit inside the
-    folder, so a request cannot climb out of it with "..". Only picture files
-    are served: the folder also holds bookkeeping (attribution, choices) that is
-    not for the browser, and that would be cached for a year as if it never changed.
+    folder, so a request cannot climb out of it with "..".
     """
     folder = (data_path("colloquial_dir") / "images").resolve()
-    try:
-        target = (folder / relative).resolve()
-    except (ValueError, OSError):  # an embedded NUL, or a name the system refuses
-        return None
-    inside = folder in target.parents and target.suffix.lower() in PICTURE_SUFFIXES
-    return target if inside and target.is_file() else None
+    target = (folder / relative).resolve()
+    return target if target.is_file() and folder in target.parents else None

@@ -9,15 +9,16 @@
 import { useState } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 
-import { smartError } from '../../lib/api/apiError'
-import { answerInvite, createCircle, fetchCircles } from '../../lib/learner/progress'
+import { smartError } from '../../lib/apiError'
+import { answerInvite, createCircle, fetchCircles } from '../../lib/progress'
 
 import CircleOpen from './CircleOpen'
-import SearchBox from '../ui/inputs/SearchBox'
-import ErrorAlert from '../ui/feedback/ErrorAlert'
-import { Skeleton } from '../ui/feedback/Skeleton'
-import SmallButton from '../ui/buttons/SmallButton'
-import WheelPicker from '../ui/inputs/WheelPicker'
+import SearchBox from '../ui/SearchBox'
+import ErrorAlert from '../ui/ErrorAlert'
+import { Skeleton } from '../ui/Skeleton'
+import SmallButton from '../ui/SmallButton'
+import Subsection from '../ui/Subsection'
+import WheelPicker from '../ui/WheelPicker'
 
 const ALONE = ''
 
@@ -25,6 +26,7 @@ export default function CirclesView({ name, module }) {
   const client = useQueryClient()
   const circles = useQuery({ queryKey: ['circles', 'list', name], queryFn: fetchCircles })
   const [open, setOpen] = useState(null)
+  const [making, setMaking] = useState(false)
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
 
@@ -53,8 +55,7 @@ export default function CirclesView({ name, module }) {
   return (
     <section className="space-y-3">
       {invites.length > 0 && (
-        <div className="space-y-2">
-          <h3 className="type-small font-bold text-[var(--text-dim)]">Invites</h3>
+        <Subsection title="Invites">
           <ul className="space-y-1">
             {invites.map((one) => (
               <li key={one.id} className="flex flex-wrap items-center gap-x-3 gap-y-1 px-3 py-1.5 type-small text-[var(--text-dim)]">
@@ -66,10 +67,10 @@ export default function CirclesView({ name, module }) {
               </li>
             ))}
           </ul>
-        </div>
+        </Subsection>
       )}
-      <div className="space-y-2">
-        <h3 className="type-small font-bold text-[var(--text-dim)]">Your circles</h3>
+      <Subsection title="Your circles"
+        action={!making && <SmallButton onClick={() => setMaking(true)}>+ New circle</SmallButton>}>
         {joined.length === 0 && (
           <p className="type-small text-[var(--text-faint)]">None yet. Make one, or wait for an invite.</p>
         )}
@@ -90,20 +91,20 @@ export default function CirclesView({ name, module }) {
             </li>
           ))}
         </ul>
-      </div>
+      </Subsection>
       {open !== null && (
         <CircleOpen key={open} id={open} name={name} module={module} run={run} busy={busy} circles={joined}
           onOpen={setOpen} onGone={() => setOpen(null)} />
       )}
-      <NewCircle kinds={kinds} admin={joined.filter((one) => one.role === 'admin')} run={run} busy={busy} onMade={setOpen} />
+      {making && <NewCircle kinds={kinds} admin={joined.filter((one) => one.role === 'admin')} run={run} busy={busy}
+        onDone={() => setMaking(false)} onMade={setOpen} />}
       {error && <p role="alert" className="type-small text-[var(--danger)]">{error}</p>}
     </section>
   )
 }
 
 /** The make-a-circle form, folded away until asked for. */
-function NewCircle({ kinds, admin, run, busy, onMade }) {
-  const [asking, setAsking] = useState(false)
+function NewCircle({ kinds, admin, run, busy, onDone, onMade }) {
   const [typed, setTyped] = useState('')
   const [kind, setKind] = useState(kinds[0])
   const [inside, setInside] = useState(ALONE)
@@ -111,14 +112,10 @@ function NewCircle({ kinds, admin, run, busy, onMade }) {
   const make = async () => {
     const made = await run(() => createCircle({ name: typed, kind, parent: inside === ALONE ? null : Number(inside) }))
     if (!made) return
-    setTyped('')
-    setAsking(false)
+    onDone()
     onMade(made.id)
   }
 
-  if (!asking) {
-    return <SmallButton onClick={() => setAsking(true)}>New circle</SmallButton>
-  }
   return (
     <div className="space-y-3 pt-2 border-t border-[var(--border)]">
       <SearchBox id="circle-name" label="Circle name" placeholder="e.g. Family" value={typed}
@@ -129,7 +126,7 @@ function NewCircle({ kinds, admin, run, busy, onMade }) {
           options={[{ id: ALONE, label: 'On its own' }, ...admin.map((one) => ({ id: String(one.id), label: one.name }))]} />
       )}
       <div className="flex justify-end">
-        <SmallButton onClick={() => setAsking(false)}>Cancel</SmallButton>
+        <SmallButton onClick={onDone}>Cancel</SmallButton>
       </div>
     </div>
   )

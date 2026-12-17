@@ -6,11 +6,10 @@
  */
 import { useQuery } from '@tanstack/react-query'
 
-import { sentencesQuery } from '../../lib/quiz/quizBanks'
+import { sentencesQuery } from '../../lib/quizBanks'
 
-import ArabicText from '../ui/text/ArabicText'
-import Mark from '../ui/display/Mark'
-import SpeakButton from '../ui/buttons/SpeakButton'
+import ArabicText from '../ui/ArabicText'
+import SpeakButton from '../ui/SpeakButton'
 
 export default function QuizExample({ word, accent, say }) {
   const { data } = useQuery(sentencesQuery)
@@ -27,7 +26,10 @@ export default function QuizExample({ word, accent, say }) {
       <div className="flex items-center justify-center gap-2">
         <ArabicText as="p" size="lg" className="text-[var(--text)] text-center">
           {before}
-          <Mark accent={accent}>{marked}</Mark>
+          {/* Colour and an underline, so the word is found without seeing colour. */}
+          <mark className="bg-transparent underline underline-offset-8 decoration-2" style={{ color: accent }}>
+            {marked}
+          </mark>
           {after}
         </ArabicText>
         <SpeakButton key={spoken} early text={spoken} />

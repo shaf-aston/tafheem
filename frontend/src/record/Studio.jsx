@@ -1,18 +1,17 @@
 /**
  * The recording studio. One word at a time: Record (Space) → hear it back →
  * Keep (Enter) or Redo (R). Kept takes go to POST /api/recordings, which trims
- * them; backend/scripts/speech/export_recordings.py then makes them the "person" voice.
+ * them; backend/scripts/export_recordings.py then makes them the "person" voice.
  *
  * The key is the server's recorder_key, kept in this browser only.
  */
 import { useCallback, useEffect, useRef, useState } from 'react'
 
-import { DEVICE_KEYS, readDevice, writeDevice } from '../lib/store/stored'
-import { canRecord, CANNOT_RECORD, createRecorder, openMicrophone, refusal } from '../lib/speech/microphone'
+import { canRecord, CANNOT_RECORD, createRecorder, openMicrophone, refusal } from '../lib/microphone'
 
-const KEY = DEVICE_KEYS.recorder
+const KEY = 'recorder-key'
 const BATCH = 20
-const remembered = () => readDevice(KEY)
+const remembered = () => { try { return localStorage.getItem(KEY) ?? '' } catch { return '' } }
 
 async function call(path, key, init = {}) {
   const r = await fetch(`/api/recordings${path}`, { ...init, headers: { 'X-Recorder-Key': key } })
@@ -93,8 +92,8 @@ export default function Studio() {
   if (!key) {
     return (
       <main className="mx-auto max-w-md p-4 pt-16 text-[var(--text)]">
-        <h1 className="mb-4 type-title">Recording studio</h1>
-        <form onSubmit={(e) => { e.preventDefault(); writeDevice(KEY, typed); setKey(typed) }}>
+        <h1 className="mb-4 text-xl">Recording studio</h1>
+        <form onSubmit={(e) => { e.preventDefault(); try { localStorage.setItem(KEY, typed) } catch { /* this visit only */ } setKey(typed) }}>
           <input type="password" value={typed} onChange={(e) => setTyped(e.target.value)} placeholder="Recorder key"
             className="w-full rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--surface)] p-3" />
         </form>
@@ -105,7 +104,7 @@ export default function Studio() {
   const button = 'rounded-[var(--radius-md)] border border-[var(--border-hi)] bg-[var(--surface-hi)] px-5 py-3 disabled:opacity-40'
   return (
     <main className="mx-auto flex min-h-dvh max-w-xl flex-col items-center gap-6 p-4 pt-12 text-center text-[var(--text)]">
-      {counts && <p className="type-ui text-[var(--text-dim)]">{counts.done} kept · {counts.left} to go</p>}
+      {counts && <p className="text-sm text-[var(--text-dim)]">{counts.done} kept · {counts.left} to go</p>}
       {error && <p className="text-[var(--danger)]">{error}</p>}
       {word ? (
         <>
@@ -119,7 +118,7 @@ export default function Studio() {
             <button className={button} onClick={redo} disabled={!take}>Redo (R)</button>
           </div>
           {take && <audio key={take.url} src={take.url} controls autoPlay />}
-          <p className="type-ui text-[var(--text-faint)]">Say the word once, clearly, with every ending. Quiet before and after is trimmed.</p>
+          <p className="text-sm text-[var(--text-faint)]">Say the word once, clearly, with every ending. Quiet before and after is trimmed.</p>
         </>
       ) : counts && <p>Every word is recorded.</p>}
     </main>

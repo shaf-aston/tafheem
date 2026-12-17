@@ -1,7 +1,7 @@
 /* ── Arriving as a group ────────────────────────────────────────────────────
    Things that come in together: each one small and gathered at the middle, then
-   springing out to where it belongs, one after another. Worn by anything that
-   should arrive rather than appear (Kit shows it).
+   springing out to where it belongs, one after another. Worn by the ring of tabs
+   in the launcher, and by anything else that should arrive rather than appear.
    Set --i on a thing to say where it falls in the order; leave it off and it
    arrives first. How small, how far and how long are theme.json's `dance` group.
 
@@ -80,20 +80,6 @@
 }
 
 
-/* How much of a rise is still covered on its first frame: theme.json's
-   uncover-pct unless a place says. The uncovering is for answers arriving.
-   Controls and tips wear .crisp: a tooltip, a quiz option or the tab bar's mark
-   is read the instant it is there, and one wiping in reads as a glitch. Set on
-   the element itself (inherits: false). */
-@property --rise-uncover {
-  syntax: '*';
-  inherits: false;
-}
-
-
-.crisp { --rise-uncover: 0%; }
-
-
 @property --fade-from {
   syntax: '*';
   inherits: false;
@@ -101,16 +87,8 @@
 
 
 @keyframes rise-in {
-  from {
-    opacity: var(--rise-from, var(--motion-arrive-from));
-    transform: translateY(var(--rise-y)) scale(var(--rise-scale));
-    clip-path: inset(0 0 var(--rise-uncover, calc(var(--motion-uncover-pct) * 1%)) 0);
-  }
-  /* Past the edges, not at them, so a shadow or focus ring is not cut off while
-     the move runs; then none, so a finished rise holds no clip that could cut
-     off a menu opening out of it later. */
-  99.9% { clip-path: inset(-50%); }
-  to   { opacity: 1; transform: none; clip-path: none; }
+  from { opacity: var(--rise-from, var(--motion-arrive-from)); transform: translateY(var(--rise-y)) scale(var(--rise-scale)); }
+  to   { opacity: 1; transform: none; }
 }
 
 
@@ -122,13 +100,6 @@
 
 @keyframes fade-out {
   to { opacity: 0; }
-}
-
-
-/* One full turn, for anything that circles slowly forever (a star); each wearer
-   sets its own lap from theme.json's loop group. */
-@keyframes spin {
-  to { transform: rotate(360deg); }
 }
 
 
@@ -177,17 +148,12 @@
 }
 
 
-/* A screen inside a tab (components/ui/display/Screen.jsx) fades as one piece,
-   from near full: its cards ride it rather than each rising in after the last. */
-.screen { --fade-from: var(--motion-screen-from); }
-
-
 /* ── The soft vocabulary: reveal, elevation, tilt ───────────────────────────
    Three classes, no keyframe of their own. Their knobs are theme.json's motion
    (reveal-*, tilt-*) and shadow (e1-e3) groups.
 
    .reveal waits, invisible, until it scrolls into view, then plays rise-in once
-   with the rise knobs set to the reveal tokens. landing/Reveal.jsx adds .in when the
+   with the rise knobs set to the reveal tokens. ui/Reveal.jsx adds .in when the
    element enters (an IntersectionObserver, so it also works where CSS scroll
    timelines do not, and honours the Animations switch through the same
    durations as .rise-in). --i staggers neighbours, capped at reveal-cap.
@@ -209,7 +175,7 @@
 
 
 /* A card leaning toward the pointer; --tx and --ty (-1 to 1) come from
-   lib/motion/useTilt.js. A mouse only, and never on text meant to be read. */
+   lib/useTilt.js. A mouse only, and never on text meant to be read. */
 @media (hover: hover) and (pointer: fine) {
   .tilt:hover:where(:not(:disabled)) {
     transform:
@@ -223,7 +189,7 @@
 /* ── Stepping sideways ──────────────────────────────────────────────────────
    The next card or page comes in from the side it was asked for, so a step
    reads as moving along rather than as the screen reloading. Worn through
-   useSlide in lib/motion/useSwipe.js, which picks the side; base-ms is the length, so
+   useSlide in lib/useSwipe.js, which picks the side; base-ms is the length, so
    the Animations setting stops this with everything else. */
 @keyframes slide-in {
   from { opacity: var(--motion-arrive-from); transform: translateX(var(--slide-from)); }
@@ -339,16 +305,10 @@
 }
 
 
-/* Idle, the pen is still, but watches: it leans towards the mouse from its nib
-   and its eyes follow (lib/motion/useLook writes --look-x and --look-y). No loop,
-   so it is alive only while the reader is. */
 .qalam[data-mood='idle'] .qalam-pen {
-  transform: rotate(calc(var(--look-x, 0) * 6deg));
-  transition: transform calc(var(--motion-spring-ms) * 1ms) var(--motion-settle-ease);
-}
-.qalam[data-mood='idle'] .qalam-eye {
-  transform: translate(calc(var(--look-x, 0) * 1.6px), calc(var(--look-y, 0) * 1.6px));
-  transition: transform calc(var(--motion-base-ms) * 1ms) ease;
+  /* The ambient loops each keep their own tempo, multiplied by --motion-scale
+     so the Animations setting (which drives it to 0) stops them all at once. */
+  animation: qalam-bob calc(3.4s * var(--motion-scale)) ease-in-out infinite;
 }
 
 
@@ -383,6 +343,12 @@
 }
 
 
+@keyframes qalam-bob {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-5px) rotate(2deg); }
+}
+
+
 @keyframes qalam-tap {
   0%, 100% { transform: rotate(0deg); }
   50% { transform: rotate(-14deg); }
@@ -410,6 +376,34 @@
 
 @keyframes qalam-sink {
   to { transform: translateY(10px) scale(0.92); opacity: 0.45; }
+}
+
+
+/* In the launcher the pen is not resting, it is dancing. Nothing is happening
+   in there yet, no answer is being waited for and nothing has been got right or
+   wrong, so the mood is idle and the idle bob is a pen sitting still. The orb
+   is the one place the pen has the stage to itself, so it gets a step of its
+   own: a sway from foot to foot with a turn on each side and a little lift in
+   the middle. Written against the mood as well as the place so that a real mood
+   still wins if this orb is ever given one; nothing here overrides being wrong.
+   Its tempo carries --motion-scale like every other loop, which is how the
+   Animations setting stops it with everything else. */
+.qalam[data-place='orb'][data-mood='idle'] .qalam-pen {
+  animation: qalam-dance calc(2s * var(--motion-scale)) ease-in-out infinite;
+}
+
+
+/* Six steps rather than three, and a jump between them: it leans hard onto one
+   side, springs up off it, lands leaning the other way, and comes back. The
+   scale is what makes it read as weight going into the floor and coming off it
+   again, which is the difference between a pen dancing and a pen wobbling. */
+@keyframes qalam-dance {
+  0%, 100% { transform: translate(0, 0) rotate(0deg) scale(1); }
+  15% { transform: translate(-7px, 1px) rotate(-18deg) scale(0.97); }
+  30% { transform: translate(-4px, -14px) rotate(-8deg) scale(1.04); }
+  50% { transform: translate(0, -3px) rotate(0deg) scale(1); }
+  65% { transform: translate(7px, 1px) rotate(18deg) scale(0.97); }
+  80% { transform: translate(4px, -14px) rotate(8deg) scale(1.04); }
 }
 
 
@@ -474,204 +468,3 @@
   100% { stroke-dashoffset: 0; opacity: 0; }
 }
 
-
-
-/* Home's quiet word (components/home/FahmWord.jsx; timings are theme.json's
-   fahm group). Its svg clips, so rain, plant and party stay inside the box.
-   Each duration is multiplied by --motion-scale, so the Animations setting
-   stills it. */
-.fahm { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
-.fahm svg { display: block; width: 100%; height: auto; overflow: hidden; }
-/* stylelint-disable-next-line declaration-property-value-disallowed-list -- the Fahm word is a drawing sized in px inside an SVG, not text on the page */
-.fahm-ink { font-family: var(--font-arabic); font-size: 100px; }
-.fahm-line {
-  fill: none;
-  stroke: var(--outline-c, color-mix(in srgb, var(--primary) 42%, transparent));
-  stroke-width: 1.5;
-  vector-effect: non-scaling-stroke;
-  transition: stroke calc(var(--motion-base-ms) * var(--motion-scale) * 1ms);
-}
-.fahm.is-cloudy .fahm-line, .fahm.is-bloom .fahm-line { stroke: color-mix(in srgb, var(--primary) 55%, transparent); }
-.fahm-soak { fill: color-mix(in srgb, var(--primary) 36%, transparent); }
-.fahm-level {
-  transform-box: fill-box;
-  transform-origin: bottom;
-  transform: scaleY(0);
-  transition: transform calc(var(--fahm-fill-ms) * var(--motion-scale) * 1ms) var(--motion-settle-ease);
-}
-.fahm.is-raining .fahm-level { transform: scaleY(var(--fahm-fill)); }
-
-/* At rest: the word floats, its shadow shrinking as it rises. */
-.fahm-float, .fahm-shadow { transform-box: fill-box; transform-origin: center; }
-.fahm-float { animation: fahm-bob calc(var(--fahm-bob-ms) * var(--motion-scale) * 1ms) ease-in-out infinite; }
-.fahm-shadow {
-  fill: var(--text);
-  animation: fahm-shade calc(var(--fahm-bob-ms) * var(--motion-scale) * 1ms) ease-in-out infinite;
-}
-@keyframes fahm-bob {
-  0%, 100% { transform: translateY(calc(var(--fahm-bob-px) * 0.4px)) rotate(-0.6deg); }
-  50% { transform: translateY(calc(var(--fahm-bob-px) * -1px)) rotate(0.6deg); }
-}
-@keyframes fahm-shade {
-  0%, 100% { transform: scaleX(1); opacity: 0.1; }
-  50% { transform: scaleX(0.78); opacity: 0.05; }
-}
-
-/* The shower. */
-.fahm-sky {
-  opacity: 0;
-  transform: translateY(-14px);
-  transition:
-    opacity calc(var(--motion-base-ms) * var(--motion-scale) * 1ms),
-    transform calc(var(--motion-spring-ms) * var(--motion-scale) * 1ms) var(--motion-settle-ease);
-}
-.fahm.is-cloudy .fahm-sky { opacity: 1; transform: none; }
-.fahm-cloud {
-  fill: color-mix(in srgb, var(--bg) 80%, transparent);
-  stroke: color-mix(in srgb, var(--text) 55%, transparent);
-  stroke-width: 1.2;
-  vector-effect: non-scaling-stroke;
-}
-.fahm-drop { stroke: var(--palette-blue); stroke-width: 1.4; stroke-linecap: round; opacity: 0; }
-.fahm.is-raining .fahm-drop {
-  animation: fahm-drop calc(var(--fahm-drop-ms) * var(--motion-scale) * 1ms) linear 3 both;
-  animation-delay: calc(var(--d) * var(--fahm-drop-ms) * var(--motion-scale) * 1ms);
-}
-@keyframes fahm-drop {
-  0% { opacity: 0; transform: translateY(0); }
-  15% { opacity: 0.9; }
-  100% { opacity: 0; transform: translateY(var(--fall)); }
-}
-
-/* The sprout from the هاء, and its flower. */
-.fahm-stem {
-  fill: none;
-  stroke: var(--palette-green);
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  transition: stroke-dashoffset calc(var(--motion-base-ms) * var(--motion-scale) * 1ms) ease-in;
-}
-.fahm.is-growing .fahm-stem {
-  stroke-dashoffset: 0;
-  transition: stroke-dashoffset calc(var(--motion-enter-ms) * var(--motion-scale) * 1ms) var(--motion-settle-ease);
-}
-.fahm-leaf {
-  fill: color-mix(in srgb, var(--palette-green) 75%, transparent);
-  transform: scale(0);
-  transition: transform calc(var(--motion-base-ms) * var(--motion-scale) * 1ms) ease-in;
-}
-.fahm.is-growing .fahm-leaf {
-  transform: scale(1);
-  transition: transform calc(var(--motion-enter-ms) * var(--motion-scale) * 1ms) var(--motion-spring-ease)
-    calc(var(--d) * var(--motion-enter-ms) * var(--motion-scale) * 1ms);
-}
-.fahm-petal { fill: color-mix(in srgb, var(--palette-rose) 80%, transparent); }
-.fahm-heart { fill: var(--palette-gold); }
-.fahm-flower {
-  transform: scale(0) rotate(-40deg);
-  transition: transform calc(var(--motion-base-ms) * var(--motion-scale) * 1ms) ease-in;
-}
-.fahm.is-bloom .fahm-flower {
-  transform: none;
-  transition: transform calc(var(--motion-enter-ms) * 1.2 * var(--motion-scale) * 1ms) var(--motion-spring-ease);
-}
-
-/* The party: a ring opening out, and nuqat and harakat thrown up and falling away. */
-.fahm-ring {
-  fill: none;
-  stroke: var(--primary-hi);
-  stroke-width: 1.4;
-  vector-effect: non-scaling-stroke;
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: fahm-ring calc(var(--fahm-party-ms) * 0.5 * var(--motion-scale) * 1ms) var(--motion-settle-ease) both;
-}
-@keyframes fahm-ring {
-  from { transform: scale(1); opacity: 0.9; }
-  to { transform: scale(7); opacity: 0; }
-}
-.fahm-bit {
-  opacity: 0;
-  animation: fahm-fly calc(var(--fahm-party-ms) * var(--pace) * var(--motion-scale) * 1ms) var(--motion-settle-ease) both;
-}
-@keyframes fahm-fly {
-  0% { transform: translate(var(--x), var(--y)) rotate(0deg) scale(0.4); opacity: 1; }
-  42% { transform: translate(calc(var(--x) + var(--dx)), calc(var(--y) + var(--dy))) rotate(calc(var(--spin) / 2)) scale(1); opacity: 1; }
-  100% { transform: translate(calc(var(--x) + var(--dx) * 1.25), calc(var(--y) + var(--dy) + 95px)) rotate(var(--spin)) scale(0.9); opacity: 0; }
-}
-.fahm-bit-0 { fill: var(--primary-hi); }
-.fahm-bit-1 { fill: none; stroke: var(--primary); stroke-width: 1.6; stroke-linecap: round; }
-.fahm-bit-2 { fill: none; stroke: var(--success); stroke-width: 1.4; }
-.fahm-bit-3 { fill: var(--text); }
-
-@media (prefers-reduced-motion: reduce) {
-  .fahm * { animation: none !important; transition: none !important; }
-}
-
-
-/* Similar's twin verses (ui/text/TwinCards.jsx): what both say fades back from
-   full ink to dim, and each word that differs swells once in its colour, so the
-   eye goes to the difference before it has read the rest. Once, on arrival. */
-@keyframes twin-sink {
-  from { color: var(--text); }
-}
-@keyframes twin-pulse {
-  50% { transform: scale(1.12); }
-}
-.twin-same {
-  animation: twin-sink calc(var(--motion-base-ms) * 2ms) ease-out backwards;
-}
-.twin-diff {
-  display: inline-block;
-  animation: twin-pulse calc(var(--motion-spring-ms) * 2ms) var(--motion-settle-ease) calc(var(--motion-base-ms) * 1ms) backwards;
-}
-
-
-/* An empty answer (ui/feedback/EmptyState): the dots drift in from a scatter to
-   a question mark, one after another, and the line rises in once they have. */
-@keyframes dot-gather {
-  from { transform: translate(var(--dx), var(--dy)); opacity: 0.2; }
-}
-.dots-gather circle {
-  transform-box: fill-box;
-  animation: dot-gather calc(var(--motion-spring-ms) * 1ms) var(--motion-settle-ease)
-    calc(var(--i) * var(--motion-stagger-ms) * 1ms) backwards;
-}
-.dots-gather p {
-  animation: rise-in calc(var(--motion-base-ms) * 1ms) var(--motion-settle-ease)
-    calc(var(--motion-spring-ms) * 1ms) backwards;
-}
-
-
-/* A rolling number (ui/text/Odometer.jsx). Each digit is a window one line tall
-   onto a column of 0-9, slid up to its value; a changed value slides it again,
-   so only the digits that moved, move. */
-.odometer { display: inline-flex; font-variant-numeric: tabular-nums; }
-.odometer-digit {
-  display: inline-block;
-  height: 1lh;
-  overflow: hidden;
-  vertical-align: bottom;
-}
-.odometer-digit > span {
-  display: flex;
-  flex-direction: column;
-  transform: translateY(calc(var(--d) * -1lh));
-  transition: transform calc(var(--motion-spring-ms) * 1ms) var(--motion-settle-ease);
-}
-
-
-/* ── Inside a lesson: the check moment (components/practice/LessonRunner) ──
-   On Check the pick answers at once: right, it flashes green for an instant; wrong, it shakes its head, quicker than
-   the Quiz's .shake (twice instant-ms, 240ms), while the right one is marked. Then the feedback panel rises from the
-   foot. With reduced motion asked for, the colours still say it and nothing moves. */
-@keyframes lesson-flash {
-  from { background-color: color-mix(in srgb, var(--success) 45%, var(--surface)); }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .grow-option[data-mark='right'][aria-checked='true'] { animation: lesson-flash calc(var(--motion-instant-ms) * 1ms) ease-out; }
-  .grow-option[data-mark='wrong'] { animation: shake calc(var(--motion-instant-ms) * 2 * 1ms) ease-in-out; }
-  .grow-lesson-foot[data-result] { animation: sheet-up calc(var(--motion-spring-ms) * 1ms) var(--motion-settle-ease) backwards; }
-}

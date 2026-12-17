@@ -1,9 +1,9 @@
 import { useState } from 'react'
 
-import ArabicText from '../ui/text/ArabicText'
-import Chip from '../ui/inputs/Chip'
-import RetryButton from '../ui/buttons/RetryButton'
-import WheelPicker from '../ui/inputs/WheelPicker'
+import ArabicText from '../ui/ArabicText'
+import Chip from '../ui/Chip'
+import RetryButton from '../ui/RetryButton'
+import WheelPicker from '../ui/WheelPicker'
 import BlockTitle from './BlockTitle'
 import { CONJUGATIONS } from './conjugations'
 import SarfSagheer from './SarfSagheer'
@@ -31,9 +31,6 @@ export default function Gardaan({ table, accent, form, options, onForm, swapPend
   // form until that swap resolves, which reads as the click having failed.
   const [picked, setPicked] = useState(form ?? '')
   const choose = (id) => { setPicked(id); onForm(id) }
-  // A new word, or a landed swap, brings its own form; the pick follows it.
-  const [seenForm, setSeenForm] = useState(form)
-  if (form !== seenForm) { setSeenForm(form); setPicked(form ?? '') }
 
   // A different baab can bring different columns, so the choice starts fresh
   // rather than pointing at columns that are no longer there. Reset while
@@ -72,7 +69,7 @@ export default function Gardaan({ table, accent, form, options, onForm, swapPend
               label="Verb form"
               placeholder="Choose a باب"
               options={Object.entries(options).map(([id, label]) => ({ id, label }))}
-              value={swapError ? form : (picked || form)}
+              value={picked || form}
               onChange={choose}
               disabled={swapPending}
               accent={accent}
@@ -96,8 +93,7 @@ export default function Gardaan({ table, accent, form, options, onForm, swapPend
               so the reader turns on only the ones being studied. */}
 <div role="group" aria-label="Columns to show" dir="rtl" className="flex flex-wrap items-center gap-2">
             {columns.map((c) => (
-              <Chip key={c.id} tinted accent={accent} selected={shown.includes(c.id)} onClick={() => toggle(c.id)}
-                disabled={shown.length === 1 && shown.includes(c.id)} title={shown.length === 1 && shown.includes(c.id) ? 'One column always stays on' : undefined}>
+              <Chip key={c.id} tinted accent={accent} selected={shown.includes(c.id)} onClick={() => toggle(c.id)}>
                 {c.label}
               </Chip>
             ))}
@@ -105,15 +101,9 @@ export default function Gardaan({ table, accent, form, options, onForm, swapPend
 
           {/* Arabic reads right to left, and so does the book's grid: ماضي sits on
               the right and نهي on the left. The direction lives on the scroll box so
-              a table too wide for the screen opens at ماضي, not at the passives.
-              Focusable and named, as the tarkeeb diagram's strip is: on a phone the
-              table runs off the edge, and a keyboard reader can only reach the rest
-              by scrolling a box that takes focus (axe scrollable-region-focusable). */}
+              a table too wide for the screen opens at ماضي, not at the passives. */}
           <div
             dir="rtl"
-            tabIndex={0}
-            role="region"
-            aria-label="Conjugation table, scroll sideways to see every column"
             className={`rise-in overflow-x-auto rounded-[var(--radius-md)] border border-[var(--border)] transition-opacity ${
               swapPending ? 'opacity-50' : ''
             }`}

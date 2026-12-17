@@ -7,7 +7,7 @@ Backend resolution order (auto mode):
 
 Public functions mirror the old groq/__init__.py interface so routers
 need no changes:
-    analyze_sarf, explain_root_entry, explain_root_entry_lines, explain_root_entry_senses, get_backend_name
+    analyze_sarf, explain_root_entry, explain_root_entry_lines, get_backend_name
 """
 from __future__ import annotations
 
@@ -18,8 +18,7 @@ from backend.services.ai import prompts
 from backend.services.ai.base import AIBackend
 from backend.services.ai.groq_backend import GroqBackend
 from backend.services.ai.ollama_backend import OllamaBackend
-from backend.services.core import ratelimit
-from backend.services.core.fallback import permanent_failure
+from backend.services.fallback import permanent_failure
 
 logger = logging.getLogger(__name__)
 
@@ -82,7 +81,6 @@ def _ask(user_prompt: str, max_tokens: int, system: str | None = None) -> dict:
             "No AI backend available. Set GROQ_API_KEY in .env, or install Ollama "
             "(https://ollama.com) and run: ollama pull qwen2.5:3b"
         )
-    ratelimit.AI.spend()  # raises OverBudget, before a token is spent
     try:
         return backend.complete_json(
             messages=[
@@ -124,46 +122,6 @@ def explain_root_entry(root: str, entry: str) -> dict:
     )
 
 
-def gist_lexicon_entry(book: str, root: str, entry: str) -> dict:
-    """One English line saying what a Lisan or Taj entry covers ({"gist": ...}).
-
-    Made ahead of time by the backfill script, never on a reader's press. The
-    Arabic is the app's own copy of the book, never anything a reader typed.
-    """
-    settings = get_settings()
-    return _ask(
-        prompts.LEXICON_GIST_USER.format(
-            book=book, root=root, entry=entry[: settings.lexicon_gist_entry_chars],
-        ),
-        max_tokens=settings.lexicon_gist_max_tokens,
-    )
-
-
-def read_picture(image_b64: str, media_type: str) -> dict:
-    """The Arabic in a picture as text ({"text": ...}), copied out by Groq's vision model (`read_model`).
-
-    Groq only: no other backend here takes a picture. Charged to the one AI budget like every
-    model call. Never retires the shared backend on failure, as _ask does: a vision model that is
-    missing says nothing of the text model every other answer runs on, so services/reading/vision
-    keeps its own record of whether it works.
-    """
-    settings = get_settings()
-    if not settings.has_groq or not settings.read_model.strip():
-        raise RuntimeError("No vision model: set GROQ_API_KEY and READ_MODEL")
-    ratelimit.AI.spend()
-    return _groq.complete_json(
-        messages=[
-            {"role": "system", "content": prompts.READ_SYSTEM},
-            {"role": "user", "content": [
-                {"type": "text", "text": prompts.READ_USER},
-                {"type": "image_url", "image_url": {"url": f"data:{media_type};base64,{image_b64}"}},
-            ]},
-        ],
-        max_tokens=settings.read_max_tokens,
-        model=settings.read_model.strip(),
-    )
-
-
 def translate_sentence(text: str, facts: str) -> dict:
     """A reader's Arabic phrase or sentence as one English sentence, from the grammar's facts.
 
@@ -177,18 +135,6 @@ def translate_sentence(text: str, facts: str) -> dict:
     )
 
 
-def translate_sentences(lines: list[tuple[str, str]]) -> dict:
-    """Several Arabic lines of one page, each with its grammar facts, as English ({"english": [...]}):
-    one model call, one charge to the AI budget, however many lines. Same caveats as above; the
-    caller checks the count and each answer."""
-    numbered = "\n\n".join(f"Line {n}. {text}\n{facts}" for n, (text, facts) in enumerate(lines, 1))
-    return _ask(
-        prompts.SENTENCES_USER.format(lines=numbered, count=len(lines)),
-        max_tokens=get_settings().sentence_batch_max_tokens,
-        system=prompts.SENTENCE_SYSTEM,
-    )
-
-
 def render_in_arabic(text: str) -> dict:
     """A reader's English phrase or sentence as Arabic ({"arabic": ...}); same caveats as above."""
     return _ask(
@@ -198,40 +144,18 @@ def render_in_arabic(text: str) -> dict:
     )
 
 
-def explain_root_entry_lines(root: str, lines: list[str], reference: str | None = None) -> dict:
+def explain_root_entry_lines(root: str, lines: list[str]) -> dict:
     """A Maqayees entry put into English line by line, keeping the numbering.
 
     The caller owns the split and the count check: this hands the lines over
     numbered and returns whatever came back, and the router refuses an answer
     whose count does not match rather than showing English under the wrong
     Arabic. The Arabic is the app's own copy of the book, never reader input.
-    `reference` is the whole entry's kept English, so the lines name people and
-    places the way the prose does.
     """
     numbered = "\n".join(f"{i + 1}. {line}" for i, line in enumerate(lines))
-    # Cut to what the model reads of an entry anyway: it is a word list, not a second entry.
-    shared = (prompts.ROOT_ENTRY_LINES_REFERENCE.format(english=reference[: get_settings().root_entry_truncate_chars])
-              if reference else "")
     return _ask(
-        prompts.ROOT_ENTRY_LINES_USER.format(root=root, numbered=numbered, count=len(lines), reference=shared),
+        prompts.ROOT_ENTRY_LINES_USER.format(root=root, numbered=numbered, count=len(lines)),
         max_tokens=get_settings().root_entry_max_tokens,
-    )
-
-
-def explain_root_entry_senses(root: str, lines: list[str], reference: str | None = None) -> dict:
-    """A piece of a Maqayees entry cut into the words it explains, each with its lines.
-
-    Returns the model's answer as it came; root_senses.check holds it against
-    the book before anything keeps or shows it. `reference` is the whole
-    entry's kept English: without it the model read الغرب as "west" and السمع
-    (a wolf's cub by a hyena) as "the hearing", where with it it had both right.
-    """
-    numbered = "\n".join(f"{i + 1}. {line}" for i, line in enumerate(lines))
-    shared = (prompts.ROOT_ENTRY_LINES_REFERENCE.format(english=reference[: get_settings().root_entry_truncate_chars])
-              if reference else "")
-    return _ask(
-        prompts.ROOT_ENTRY_SENSES_USER.format(root=root, numbered=numbered, count=len(lines), reference=shared),
-        max_tokens=get_settings().root_senses_max_tokens,
     )
 
 
@@ -247,8 +171,6 @@ def checked_sentence(words: list[str], passes) -> dict | None:
     for _ in range(settings.sentence_max_tries):
         try:
             reply = _ask(prompt, max_tokens=settings.sentence_max_tokens)
-        except ratelimit.OverBudget:
-            raise
         except Exception as exc:  # a failed call is a failed try, not a crash
             logger.warning("checked sentence try failed: %r", exc)
             continue

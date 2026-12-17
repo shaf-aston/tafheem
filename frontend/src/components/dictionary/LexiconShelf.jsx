@@ -24,28 +24,27 @@
  */
 import { useId, useMemo, useState } from 'react'
 import { flushSync } from 'react-dom'
+import { useQuery } from '@tanstack/react-query'
 
-import { paragraphs } from '../../lib/dictionary/entryLines'
-import { laneEntry } from '../../lib/dictionary/laneEntry'
-import { useLexicons } from '../../lib/dictionary/classicalBooks'
-import { BROKEN, MISSING, READY } from '../../lib/dictionary/loadStatus'
-import { scrollToEl } from '../../lib/motion/scrollToEl'
-import { useMedia, WIDE } from '../../lib/hooks/useMedia'
+import { getLexicons } from '../../api'
+import { paragraphs } from '../../lib/entryLines'
+import { laneEntry } from '../../lib/laneEntry'
+import { BROKEN, MISSING, READY } from '../../lib/loadStatus'
+import { scrollToEl } from '../../lib/scrollToEl'
 import { colorFor } from '../../theme'
-import { LANE, LANE_TIDY_LABEL, LANE_TIDY_TITLE, useLaneTidy } from '../../lib/dictionary/useLaneTidy'
+import { LANE, LANE_TIDY_LABEL, LANE_TIDY_TITLE, useLaneTidy } from '../../lib/useLaneTidy'
 
-import ArabicText from '../ui/text/ArabicText'
-import Fenced from '../ui/text/Fenced'
-import ErrorAlert from '../ui/feedback/ErrorAlert'
-import FlagButton from '../ui/buttons/FlagButton'
-import ShowRest from '../ui/buttons/ShowRest'
-import BookHeader from './BookHeader'
-import LaneIndex from './LaneIndex'
-import SourceBadge from '../ui/feedback/SourceBadge'
+import ArabicText from '../ui/ArabicText'
+import Chip from '../ui/Chip'
+import ErrorAlert from '../ui/ErrorAlert'
+import FlagButton from '../ui/FlagButton'
+import ShowRest from '../ui/ShowRest'
+import { Skeleton } from '../ui/Skeleton'
+import SourceBadge from '../ui/SourceBadge'
 
 /** How the three kinds of nothing are told apart. Never one sentence for all. */
 const NOTHING = {
-  [MISSING]: 'This dictionary is not available right now.',
+  [MISSING]: 'The dictionaries are not built on this machine yet. Run backend/scripts/build_lexicons.py.',
   [BROKEN]: 'The dictionaries are here but could not be read. The rest of the page is unaffected.',
   [READY]: 'None of these books has an entry under these letters.',
 }
@@ -53,41 +52,40 @@ const NOTHING = {
 /** Added to that one sentence only, and only when there is another root to try. */
 const ELSEWHERE = ' The other root above may be the one they file it under.'
 
-/**
- * `shown` is the book on screen; the others stay mounted but hidden, so a
- * book left half read, opened or tidied, is as it was when it is come back to.
- */
-export default function LexiconShelf({ root: asked, shown, hasAlternates, accent }) {
-  const { data, isError, error, refetch } = useLexicons(asked)
+export default function LexiconShelf({ root: asked, hasAlternates, accent }) {
+  const { data, isPending, isError, error, refetch } = useQuery({
+    queryKey: ['lexicons', asked],
+    queryFn: () => getLexicons(asked),
+    enabled: Boolean(asked),
+  })
 
   if (!asked) return null
   const entries = data?.entries ?? []
 
-  // Each book is a block in the caller's section, one on screen at a
-  // time; the shelf adds no frame or heading of its own. Its heading used to
-  // list the books by name, which went stale the day a root came back without one.
-  if (entries.length) {
-    return entries.map((entry) => (
-      <div key={entry.book} hidden={entry.book !== shown}>
-        <BookEntry entry={entry} root={data.root} accent={accent} />
-      </div>
-    ))
-  }
-
-  // Nothing while the books are on their way: the switch above grows their
-  // names when they land, and a grey block here only to vanish moved the page.
-  if (!data && !isError) return null
-
   return (
-    <div>
-      {isError && (
-        <ErrorAlert title="The dictionaries could not be read" error={error} onRetry={() => refetch()} />
-      )}
+    <section className="rounded-[var(--radius-md)] border border-[var(--border)] overflow-hidden">
+      <header className="px-4 py-2.5 bg-[var(--surface)]">
+        <h3 className="type-body font-medium text-[var(--text)]">
+          What the classical dictionaries say: Lisan al-Arab, Taj al-Arus, Lane
+        </h3>
+      </header>
 
-      {data && (
-        <Nothing said={NOTHING[data.status] ?? NOTHING[READY]} hasAlternates={hasAlternates} />
-      )}
-    </div>
+      <div className="p-4 space-y-3">
+        {isPending && <Skeleton className="h-24" />}
+
+        {isError && (
+          <ErrorAlert title="The dictionaries could not be read" error={error} onRetry={() => refetch()} />
+        )}
+
+        {data && entries.length === 0 && (
+          <Nothing said={NOTHING[data.status] ?? NOTHING[READY]} hasAlternates={hasAlternates} />
+        )}
+
+        {entries.map((entry) => (
+          <BookEntry key={entry.book} entry={entry} root={data.root} accent={accent} />
+        ))}
+      </div>
+    </section>
   )
 }
 
@@ -108,8 +106,6 @@ function BookEntry({ entry, root, accent }) {
   const lane = entry.book === LANE
   const [tidy, setTidy] = useLaneTidy()
   const [open, setOpen] = useState(false)
-  // Where a book uses the card's width (WIDE), the same as Ibn Faris's side by side.
-  const wide = useMedia(WIDE)
   // Lane in his own sections; the Arabic books as paragraphs (lib/entryLines).
   const shown = useMemo(() => (lane ? laneEntry(entry.text, { tidy }) : paragraphs(entry.text)), [lane, entry.text, tidy])
   const anchor = useId()
@@ -121,31 +117,33 @@ function BookEntry({ entry, root, accent }) {
   }
 
   return (
-    <article className="space-y-2">
-      <BookHeader title={entry.title} author={entry.author} died={entry.died} arabic={arabic} source={entry.source}>
+    <article className="rounded-[var(--radius-md)] border border-[var(--border)] overflow-hidden">
+      <header className="px-3 py-2 bg-[var(--surface)] flex items-baseline gap-2 flex-wrap">
+        {/* Left off where the badge at the foot already names the book (Lane):
+            the same name at the top and the bottom of one card reads as two. */}
+        {entry.title !== entry.source?.label && (arabic
+          ? <ArabicText size="sm">{entry.title}</ArabicText>
+          : <span className="type-body text-[var(--text)]">{entry.title}</span>)}
+        <span className="type-small text-[var(--text-faint)]">
+          {entry.author}{entry.died ? `, d. ${entry.died}` : ''}
+          {arabic ? '' : ' · in English'}
+        </span>
         {/* Only Lane carries the scholar's marks, so only his title has the switch. */}
         {lane && (
-          <FlagButton value={tidy} onChange={setTidy} accent={accent} title={LANE_TIDY_TITLE}>
-            {LANE_TIDY_LABEL}
-          </FlagButton>
+          <div className="ms-auto self-center">
+            <FlagButton value={tidy} onChange={setTidy} accent={accent} title={LANE_TIDY_TITLE}>
+              {LANE_TIDY_LABEL}
+            </FlagButton>
+          </div>
         )}
-      </BookHeader>
+      </header>
 
-      <div className="space-y-2">
+      <div className="p-3 space-y-2">
         {/* Said before the entry, not after: a reader who typed امر and is shown
             the book's أمر must know that before they read a word of it. */}
-        {/* One line saying what the entry covers, for a reader who cannot read
-            the Arabic below it. Not a translation, and badged as a model's. */}
-        {entry.gist && (
-          <p className="flex flex-wrap items-baseline gap-x-2 gap-y-1 type-body text-[var(--text)] max-w-[var(--lexicon-reading-w)]">
-            <span>{entry.gist}</span>
-            <SourceBadge source={entry.gist_source} />
-          </p>
-        )}
-
         {entry.book_root && (
           <p className="type-small text-[var(--text-faint)]">
-            Nothing under <ArabicText size="tiny">{root}</ArabicText>; this is the entry the book files under{' '}
+            Nothing under {root}; this is the entry the book files under{' '}
             <ArabicText size="tiny">{entry.book_root}</ArabicText>.
           </p>
         )}
@@ -154,33 +152,39 @@ function BookEntry({ entry, root, accent }) {
             own scrollbar, which hid the same words and also took the wheel off
             the page inside it. How tall the snippet stands is theme.json's
             lexicon.entry-h, the same knob that used to set the box. */}
-        {/* Three rows of the index and a box to find the rest: forty-odd
-            headwords stood half a screen deep between Lane's name and his first word. */}
-        {lane && !wide && <LaneIndex forms={shown} onJump={jump} accent={accent} />}
+        {lane && <LaneIndex forms={shown} onJump={jump} accent={accent} />}
 
-        {/* A wide screen: Lane's entry at its reading width, his index beside
-            it, held in view; the Arabic books, opened, in two columns read right
-            to left like the printed page, where one column left half the card empty. */}
-        <div className={lane && wide ? 'grid grid-cols-[minmax(0,var(--lexicon-reading-w))_minmax(14rem,1fr)] gap-8 items-start' : ''}>
-          <ShowRest height="var(--lexicon-entry-h)" open={open} onOpenChange={setOpen}>
-            {lane ? <LaneEntry forms={shown} anchor={anchor} /> : (
-              // Folded, one column at the reading width, against the right
-              // edge where Arabic starts; Lisan and the Taj ran the card's full
-              // width, 150 letters a line, and the eye lost its place.
-              <div dir="rtl" className={`space-y-2 ${wide && open
-                ? 'columns-2 gap-10 [column-rule:1px_solid_var(--border)]' : 'max-w-[var(--lexicon-reading-w)] ml-auto'}`}>
-                {shown.map((said, i) => (
-                  <ArabicText key={i} as="p" size="sm">{said}</ArabicText>
-                ))}
-              </div>
-            )}
-          </ShowRest>
-          {lane && wide && <LaneIndex forms={shown} onJump={jump} accent={accent} rail />}
-        </div>
+        <ShowRest height="var(--lexicon-entry-h)" open={open} onOpenChange={setOpen}>
+          {lane ? <LaneEntry forms={shown} anchor={anchor} /> : (
+            <div className="space-y-2">
+              {shown.map((said, i) => (
+                <ArabicText key={i} as="p" size="sm">{said}</ArabicText>
+              ))}
+            </div>
+          )}
+        </ShowRest>
+
+        <SourceBadge source={entry.source} />
       </div>
     </article>
   )
 }
+
+/**
+ * Every headword in the entry, one press from its section. Lane on a common
+ * root runs to thousands of words; this is how a reader finds the one they came
+ * for without reading down to it. Right to left, like the words themselves.
+ */
+const LaneIndex = ({ forms, onJump, accent }) => (
+  <nav dir="rtl" aria-label="Words in this entry" className="flex flex-wrap gap-1.5">
+    {forms.map((form, i) => form.word && (
+      <Chip key={i} arabic accent={accent} onClick={() => onJump(i)}
+        title={form.form ? `Form ${form.form}` : undefined}>
+        {form.word}
+      </Chip>
+    ))}
+  </nav>
+)
 
 /** Whether a section has more than one sense, so its first is numbered too. */
 const hasSenses = (form) => form.senses.some((sense) => sense.kind === 'sense' && sense.number > 1)
@@ -189,12 +193,12 @@ const hasSenses = (form) => form.senses.some((sense) => sense.kind === 'sense' &
  * Lane's entry, set the way his book sets it: a heading per verb form, the
  * senses numbered under it, the finer points stepped in under those, and the
  * authorities behind every claim held back in grey so the eye can run over
- * them. One run-on paragraph was the same words and unreadable; lib/dictionary/laneEntry
+ * them. One run-on paragraph was the same words and unreadable; lib/laneEntry
  * works out the shape, this only draws it.
  */
 function LaneEntry({ forms, anchor }) {
   return (
-    <div className="space-y-4 max-w-[var(--lexicon-reading-w)]">
+    <div className="space-y-4">
       {forms.map((form, i) => (
         // One headword per section, ruled off from the next. Lane starts a new
         // paragraph at every one and the column read as a single grey slab
@@ -246,7 +250,7 @@ function LaneEntry({ forms, anchor }) {
                         : undefined
                   }
                 >
-                  <Fenced text={piece.text} />
+                  {piece.text}
                 </span>
               ))}
             </p>

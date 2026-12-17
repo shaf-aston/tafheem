@@ -5,28 +5,28 @@
  * explanation and any doubt. Narrow to one topic, or to only the ones got
  * wrong, and jump to any question from the numbered squares, the way the Quiz
  * tab's strip works. Answers are kept in the browser, so a wrong one is still
- * there to redo tomorrow. Grading and narrowing live in lib/nahw/tamreen.
+ * there to redo tomorrow. Grading and narrowing live in lib/tamreen.
  */
-import { KINDS, SHOWS, statusOf } from '../../lib/nahw/tamreen'
-import { useTamreenPractise } from '../../lib/nahw/useTamreenPractise'
+import { KINDS, SHOWS, statusOf } from '../../lib/tamreen'
+import { useTamreenPractise } from '../../lib/useTamreenPractise'
 
-import PrimaryButton from '../ui/buttons/PrimaryButton'
-import SmallButton from '../ui/buttons/SmallButton'
-import Chip from '../ui/inputs/Chip'
-import AnswerSquare from '../ui/inputs/AnswerSquare'
-import AutoAdvanceToggle from '../ui/buttons/AutoAdvanceToggle'
-import FeedbackButton from '../ui/buttons/FeedbackButton'
-import Segmented from '../ui/inputs/Segmented'
-import Disclosure from '../ui/overlays/Disclosure'
-import EmptyState from '../ui/feedback/EmptyState'
+import PrimaryButton from '../ui/PrimaryButton'
+import SmallButton from '../ui/SmallButton'
+import Chip from '../ui/Chip'
+import AnswerSquare from '../ui/AnswerSquare'
+import AutoAdvanceToggle from '../ui/AutoAdvanceToggle'
+import FeedbackButton from '../ui/FeedbackButton'
+import Segmented from '../ui/Segmented'
+import Disclosure from '../ui/Disclosure'
+import EmptyState from '../ui/EmptyState'
 import NotesLink from './NotesLink'
-import WheelPicker from '../ui/inputs/WheelPicker'
+import WheelPicker from '../ui/WheelPicker'
 import EnterKey from './tamreen/EnterKey'
 import ExampleQuestion from './tamreen/ExampleQuestion'
 import RuleQuestion from './tamreen/RuleQuestion'
 
 const SHOW_LABEL = { all: 'All', wrong: 'Wrong', todo: 'Not done' }
-const KIND_LABEL = { all: 'All types', rule: 'Rules', example: 'Sentences' }
+const KIND_LABEL = { all: 'Both types', rule: 'Rules', example: 'Sentences' }
 const KIND_BADGE = { rule: 'Rule · tick all that are true', example: 'Sentence · tarkeeb' }
 
 export default function TamreenPractise({ exercises, tags = [], accent, onProgress, onNotes }) {
@@ -36,7 +36,7 @@ export default function TamreenPractise({ exercises, tags = [], accent, onProgre
     togglePartOption, redo, startOver,
   } = useTamreenPractise({ exercises, tags, onProgress })
 
-  // Topic up front; type and show folded under it. Each control names itself, so no separate labels.
+  // One row: topic, type, show. Each control names itself, so no separate labels.
   const controls = (
     <div className="flex flex-wrap items-center gap-2">
       <WheelPicker
@@ -50,24 +50,15 @@ export default function TamreenPractise({ exercises, tags = [], accent, onProgre
         accent={accent}
         className="min-w-0 w-full sm:w-auto sm:max-w-xs"
       />
-      {/* Type and Show are second-level choices: folded away so the question sits near the top. */}
-      <Disclosure
-        label={`Filters · ${KIND_LABEL[kind]} · ${SHOW_LABEL[show]}`}
-        defaultOpen={kind !== 'all' || show !== 'all'}
-        className="w-full"
-      >
-        <div className="flex flex-wrap items-center gap-2 pt-2">
-          <Segmented label="Question type" options={KINDS.map((id) => ({ id, label: KIND_LABEL[id] }))}
-            value={kind} accent={accent} onChange={(id) => choose(() => setKind(id))} />
-          <Segmented
-            label="Show"
-            options={SHOWS.map((id) => ({ id, label: `${SHOW_LABEL[id]} · ${counts[id]}` }))}
-            value={show}
-            accent={accent}
-            onChange={(id) => choose(() => setShow(id))}
-          />
-        </div>
-      </Disclosure>
+      <Segmented label="Question type" options={KINDS.map((id) => ({ id, label: KIND_LABEL[id] }))}
+        value={kind} accent={accent} onChange={(id) => choose(() => setKind(id))} />
+      <Segmented
+        label="Show"
+        options={SHOWS.map((id) => ({ id, label: `${SHOW_LABEL[id]} · ${counts[id]}` }))}
+        value={show}
+        accent={accent}
+        onChange={(id) => choose(() => setShow(id))}
+      />
     </div>
   )
 
@@ -104,7 +95,7 @@ export default function TamreenPractise({ exercises, tags = [], accent, onProgre
 
       {/* Where you are, what kind of question, and its topics (press one to practise only that). */}
       <div className="flex flex-wrap items-center gap-2">
-        <p className="type-ui font-medium text-[var(--text)] me-1">Question {i + 1} of {list.length}</p>
+        <p className="text-sm font-medium text-[var(--text)] me-1">Question {i + 1} of {list.length}</p>
         <span className="type-small text-[var(--text-faint)] me-auto">{KIND_BADGE[entry.kind]}</span>
         {entry.item.tags.map((key) => {
           const named = tags.find((one) => one.key === key)

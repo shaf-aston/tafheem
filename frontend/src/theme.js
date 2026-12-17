@@ -8,23 +8,26 @@
  *
  * A look is the groups as written with a named theme's overrides laid over,
  * key by key, except the toned groups (palette, pbs), which each look tones for its own grounds
- * (lib/theme/tone.js). Switching looks rewrites the same variables on :root, so
+ * (lib/tone.js). Switching looks rewrites the same variables on :root, so
  * nothing downstream knows there is more than one.
  */
-import theme from './config/theme.json'
-import { tonePalette } from './lib/theme/tone'
-import { colorScheme } from './lib/theme/colorScheme'
+import theme from './theme.json'
+import { tonePalette } from './lib/tone'
+import { colorScheme } from './lib/colorScheme'
 
 const UNPREFIXED_GROUP = 'color'
 const PRIVATE_KEY = '_'
 const PALETTE_GROUP = 'palette'
-/** Groups whose colours each look tones (lib/theme/tone.js); their other keys pass through. */
+/** Groups whose colours each look tones (lib/tone.js); their other keys pass through. */
 const TONED_GROUPS = [PALETTE_GROUP, 'pbs']
 const isColor = (value) => typeof value === 'string' && value.startsWith('#')
 const THEMES_GROUP = 'themes'
 const REFERENCE = '@'
 
-const { base: BASE_THEME, device: DEVICE, looks: LOOKS, tone: TONE } = theme[THEMES_GROUP]
+const { base: BASE_THEME, 'hint-key': HINT_KEY, device: DEVICE, looks: LOOKS, tone: TONE } = theme[THEMES_GROUP]
+
+/** The look the groups in theme.json describe, and what the landing page always wears. */
+export { BASE_THEME }
 
 /** Every look there is, in file order. Nothing else in the code names one. */
 export const THEME_NAMES = Object.keys(LOOKS)
@@ -134,6 +137,19 @@ export function applyTheme(root = document.documentElement, name = BASE_THEME) {
   root.dataset.theme = active
   root.style.colorScheme = colorScheme(schemeOf(active))
   doc.querySelector('meta[name="theme-color"]')?.setAttribute('content', variables['--bg'])
+}
+
+/**
+ * Keep the reader's choice where the next page load can see it before any script
+ * runs. Only the app calls this: the landing page always wears the dark look and
+ * must not overwrite what the reader chose here.
+ */
+export function rememberTheme(choice) {
+  try {
+    localStorage.setItem(HINT_KEY, choice)
+  } catch {
+    // Private browsing: the first paint is the dark ground, then the right one.
+  }
 }
 
 /**

@@ -23,11 +23,11 @@
  */
 import { useRef, useState } from 'react'
 
-import { plainPronunciation } from '../../lib/speech/pronounce'
+import { plainPronunciation } from '../../lib/pronounce'
 
-import ArabicText from '../ui/text/ArabicText'
-import Pronunciation from '../ui/text/Pronunciation'
-import RootActions from '../ui/buttons/RootActions'
+import ArabicText from '../ui/ArabicText'
+import Pronunciation from '../ui/Pronunciation'
+import RootActions from '../ui/RootActions'
 
 /** The sense that answered the search, and the rest of them. */
 function splitSenses(definitions, query) {
@@ -153,7 +153,7 @@ function Word({ entry, query, accent, i, open, onGo, onToggle, onToggleLine }) {
             onClick={onToggleLine}
             aria-expanded={open}
             title="Open this one and the others on its line together"
-            className="type-small leading-none px-2 min-h-6 rounded-full shrink-0 ms-auto
+            className="type-small leading-none px-2 py-1 rounded-full shrink-0 ms-auto
               border border-[var(--border)] text-[var(--text-faint)]
               hover:border-[var(--c)] hover:text-[var(--text)] transition-colors"
           >

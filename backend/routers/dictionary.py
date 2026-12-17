@@ -12,34 +12,30 @@ from backend.models.dictionary import (
     DictionaryEntry,
     DictionaryResponse,
     EntryLine,
-    EntrySense,
     LexiconEntry,
     LexiconsResponse,
     ReadAs,
     RootEntryEnglishResponse,
     RootEntryLinesResponse,
-    RootEntrySensesResponse,
     RootMeaning,
     RootMeaningResponse,
     SentenceResponse,
-    SentencesRequest,
-    SentencesResponse,
     SentenceWord,
 )
 from backend.models.morphology import VerbVerdict
-from backend.services.dictionary import service as dictionary_service
-from backend.services.dictionary import lexicons
-from backend.services.dictionary import lexicon_gists
-from backend.services.core import provenance
-from backend.services.core.ratelimit import READ
-from backend.services.dictionary import root_english
-from backend.services.dictionary import root_entry
-from backend.services.dictionary import root_gloss
-from backend.services.dictionary import root_meaning
-from backend.services.dictionary import roots
-from backend.services.dictionary import sentence_meaning
-from backend.services.sarf import verb_forms
-from backend.services.text.arabic_text import has_arabic, normalize_root, not_arabic
+from backend.services import ai as ai_service
+from backend.services import (
+    dictionary_service,
+    lexicons,
+    provenance,
+    root_english,
+    root_gloss,
+    root_meaning,
+    roots,
+    sentence_meaning,
+    verb_forms,
+)
+from backend.services.arabic_text import has_arabic, normalize_root, not_arabic
 from backend.utils import arabic_sentence, call_service, english_sentence, normalize_text, require_arabic, search_query
 
 router = APIRouter(prefix="/api/dictionary", tags=["dictionary"])
@@ -108,9 +104,9 @@ async def search_dictionary(
     )
 
 
-@router.get("/sentence", response_model=SentenceResponse, dependencies=[Depends(READ)])
+@router.get("/sentence", response_model=SentenceResponse)
 async def translate_sentence(
-    q: str = Query(..., min_length=1, max_length=get_settings().max_sentence_chars, description="Arabic or English phrase or sentence"),
+    q: str = Query(..., min_length=1, max_length=get_settings().search_max_query_chars, description="Arabic or English phrase or sentence"),
 ) -> SentenceResponse:
     """More than one word: the sense of the whole, then each word on its own.
     Arabic is read into English; English is put into Arabic."""
@@ -122,27 +118,6 @@ async def translate_sentence(
     else:
         text = arabic_sentence(q, "Sentence")
         found = await asyncio.to_thread(sentence_meaning.translate, text)
-    return _sentence(q, text, found)
-
-
-@router.post("/sentences", response_model=SentencesResponse, dependencies=[Depends(READ)])
-async def translate_sentences(body: SentencesRequest) -> SentencesResponse:
-    """A page's Arabic lines, each as /sentence answers it, with the ones the model must answer put to
-    it in one call (the page reader). At most sentence_batch_max lines, each held to a sentence's rules."""
-    settings = get_settings()
-    if not body.lines or len(body.lines) > settings.sentence_batch_max:
-        raise HTTPException(status_code=422, detail=f"Send 1 to {settings.sentence_batch_max} lines at a time.")
-    texts = []
-    for line in body.lines:
-        if len(line) > settings.max_sentence_chars or not has_arabic(line):
-            raise HTTPException(status_code=422, detail="Each line must be Arabic, and no longer than a sentence may be.")
-        texts.append(arabic_sentence(line, "Sentence"))
-    found = await asyncio.to_thread(sentence_meaning.translate_many, texts)
-    return SentencesResponse(results=[_sentence(line, text, one) for line, text, one in zip(body.lines, texts, found)])
-
-
-def _sentence(q: str, text: str, found: dict) -> SentenceResponse:
-    """What /sentence and /sentences answer for one text: `q` as sent, `text` as cleaned, `found` the service's."""
     return SentenceResponse(
         query=text,
         kind=found["kind"],
@@ -193,14 +168,7 @@ async def get_root_meaning(root: Root) -> RootMeaningResponse:
             provenance.of(entry.english_source_key)
             if entry.english_source_key else None
         ),
-        english_kept=root_english.get(root_meaning.book_root_of(root) or root) is not None,
-        senses_kept=_senses_kept(entry.meaning, root_meaning.book_root_of(root) or root),
     )
-
-
-def _senses_kept(meaning: dict, book_root: str) -> bool:
-    lines, _ = root_gloss.line_budget(root_gloss.rest_of(meaning), sys.maxsize)
-    return bool(lines) and root_english.get_senses(book_root, len(lines)) is not None
 
 
 @router.get("/lexicons", response_model=LexiconsResponse)
@@ -209,7 +177,7 @@ async def get_lexicons(root: Root) -> LexiconsResponse:
 
     The long answer to the short one root-meaning gives. Thin on purpose: which
     books exist and how a root is matched to an entry are both decided in
-    services/dictionary/lexicons.py; this hands each entry its book's source.
+    services/lexicons.py; this hands each entry its book's source.
     """
     state = lexicons.status()
     # A worker thread: a common root is a hundred kilobytes to unpack.
@@ -223,77 +191,134 @@ async def get_lexicons(root: Root) -> LexiconsResponse:
         root=root,
         status=state,
         entries=[
-            _shelf_entry(entry, lexicon_gists.get(entry["book"], entry["filed"]))
+            LexiconEntry(
+                **{field: value for field, value in entry.items() if field != "source"},
+                source=provenance.of(entry["source"]),
+            )
             for entry in found
         ],
     )
 
 
-def _shelf_entry(entry: dict, gist: str | None) -> LexiconEntry:
-    """One book's entry with its source, and its one-line gist where one is kept."""
-    return LexiconEntry(
-        **{field: value for field, value in entry.items() if field not in ("source", "filed")},
-        source=provenance.of(entry["source"]),
-        gist=gist,
-        gist_source=provenance.of("lexicon_gist") if gist else None,
+def _book_entry(root: str) -> tuple[str, dict]:
+    """(the spelling the book files it under, its entry), or 503 with no book.
+
+    Readings are kept under the book's spelling: a reader who writes هدى where
+    the book wrote هدي reaches the same entry and the same English of it.
+    """
+    if root_meaning.status() != root_meaning.READY:
+        raise HTTPException(
+            status_code=503,
+            detail="The classical entries are not loaded, so there is nothing to put into English.",
+        )
+    return root_meaning.book_root_of(root) or root, root_meaning.lookup(root) or {}
+
+
+async def _ask_ai(func, *args, operation: str) -> dict:
+    """One model call, or a plain 503 when there is no model to call."""
+    if not await asyncio.to_thread(ai_service.is_ai_available):
+        raise HTTPException(
+            status_code=503,
+            detail=f"No AI is reachable, so the entry cannot be put into English right now. {_ARABIC_UNHARMED}",
+        )
+    return await call_service(
+        func, *args, operation=operation, timeout_msg=f"The AI took too long. {_ARABIC_UNHARMED}",
     )
-
-
-_REFUSED = {
-    root_entry.Refused.NO_BOOK: (503, "The classical entries are not loaded, so there is nothing to put into English."),
-    root_entry.Refused.NO_ENTRY: (
-        404, "The book prints no entry under those letters, so there is nothing to put into English."),
-    root_entry.Refused.NO_REST: (
-        404, "The book prints nothing after the origin sense here, so there is nothing to line up."),
-    root_entry.Refused.NO_AI: (
-        503, f"No AI is reachable, so the entry cannot be put into English right now. {_ARABIC_UNHARMED}"),
-    root_entry.Refused.EMPTY: (502, "The AI answered with nothing to show."),
-    # The prose English is still there, so the card loses only this view.
-    root_entry.Refused.MISPAIRED: (
-        502, "The English could not be lined up with the Arabic this time, "
-             "so it is not shown. The English of the whole entry is unaffected."),
-}
-
-
-async def _retold(func, root: str, operation: str):
-    """`root_entry.english` or `.lines` in a worker thread; a refusal becomes its HTTP error."""
-    done = await call_service(
-        func, root, operation=operation, timeout_msg=f"The AI took too long. {_ARABIC_UNHARMED}",
-    )
-    if isinstance(done, root_entry.Refused):
-        status, detail = _REFUSED[done]
-        raise HTTPException(status_code=status, detail=detail)
-    return done
 
 
 @router.get("/root-meaning/english", response_model=RootEntryEnglishResponse)
 async def get_root_entry_english(root: Root) -> RootEntryEnglishResponse:
-    """The entry retold in English, for a reader who cannot read the Arabic. Made only when asked."""
-    done = await _retold(root_entry.english, root, "English of a Maqayees entry")
+    """The entry retold in English, for a reader who cannot read the Arabic.
+
+    Made only when the reader asks for it. The card already prints the opening
+    sentence as the origin sense, so the answer carries only what follows, the
+    way the Arabic beside it does; a one-sentence answer is kept whole rather
+    than answered with nothing.
+    """
+    book_root, entry = _book_entry(root)
+    arabic = entry.get("body", "")
+    if not arabic:
+        # Nothing to retell is not a failure of the model, and must not be
+        # reported as one: the print itself has no entry, or leaves it blank.
+        raise HTTPException(
+            status_code=404,
+            detail="The book prints no entry under those letters, so there is nothing to put into English.",
+        )
+
+    # The whole-book run has read every root. English made here, on the spot
+    # by whichever model answers, is shown under its own badge and never kept:
+    # kept, it would come back next time wearing the whole-book run's badge.
+    english, source = root_english.get(book_root), "maqayees_translation"
+    if english is None:
+        answer = await _ask_ai(
+            ai_service.explain_root_entry, root, arabic, operation="English of a Maqayees entry",
+        )
+        english, source = str(answer.get("english", "")).strip(), "ai"
+        if not english:
+            raise HTTPException(status_code=502, detail="The AI answered with nothing to show.")
+
     return RootEntryEnglishResponse(
-        root=root, english=done.english, truncated=done.truncated, source=provenance.of(done.source),
+        root=root,
+        english=english.removeprefix(root_gloss.opening_of(english)).lstrip() or english,
+        truncated=len(arabic) > get_settings().root_entry_truncate_chars,
+        source=provenance.of(source),
     )
 
 
 @router.get("/root-meaning/english/lines", response_model=RootEntryLinesResponse)
 async def get_root_entry_lines(root: Root) -> RootEntryLinesResponse:
-    """The rest of the entry with one English line under each Arabic line (the card's "rest of the entry")."""
-    done = await _retold(root_entry.lines, root, "line-by-line English of a Maqayees entry")
+    """The rest of the entry with one English line under each Arabic line.
+
+    Covers what the card's "rest of the entry" panel shows. The backend owns the
+    split and pairs the two, so the screen never lines them up itself. English
+    kept for every line of the entry (the shipped whole-book run) is answered
+    whole; only when none is kept is the opening cut to what the model can read
+    and asked for on the spot.
+    """
+    book_root, entry = _book_entry(root)
+    rest = root_gloss.rest_of(entry)
+    every_line, _ = root_gloss.line_budget(rest, sys.maxsize)
+    if not every_line:
+        raise HTTPException(
+            status_code=404,
+            detail="The book prints nothing after the origin sense here, so there is nothing to line up.",
+        )
+
+    # Trusted only while it still matches the entry line for line: a book file
+    # that has changed shape since makes the kept English a mispairing.
+    kept = root_english.get_lines(book_root, len(every_line))
+    if kept is not None:
+        return RootEntryLinesResponse(
+            root=root,
+            lines=[EntryLine(arabic=a, english=e) for a, e in zip(every_line, kept)],
+            truncated=False,
+            source=provenance.of("ai"),
+        )
+
+    lines, truncated = root_gloss.line_budget(rest, get_settings().root_entry_truncate_chars)
+    # Uncut, this is the entry already asked for above; only a cut opening can
+    # have English of its own kept.
+    kept = root_english.get_lines(book_root, len(lines)) if truncated else None
+    if kept is None:
+        answer = await _ask_ai(
+            ai_service.explain_root_entry_lines, root, lines,
+            operation="line-by-line English of a Maqayees entry",
+        )
+        made = answer.get("lines")
+        kept = [str(line).strip() for line in made] if isinstance(made, list) else []
+        if len(kept) != len(lines) or not all(kept):
+            # English under the wrong Arabic is a false claim about the book;
+            # the prose English is still there, so the card loses only this view.
+            raise HTTPException(
+                status_code=502,
+                detail="The English could not be lined up with the Arabic this time, "
+                       "so it is not shown. The English of the whole entry is unaffected.",
+            )
+        await asyncio.to_thread(root_english.put_lines, book_root, kept)
+
     return RootEntryLinesResponse(
         root=root,
-        lines=[EntryLine(arabic=a, english=e) for a, e in done.lines],
-        truncated=done.truncated,
-        source=provenance.of(done.source),
-    )
-
-
-@router.get("/root-meaning/english/senses", response_model=RootEntrySensesResponse)
-async def get_root_entry_senses(root: Root) -> RootEntrySensesResponse:
-    """The rest of the entry cut into the words it explains, each beside its lines."""
-    done = await _retold(root_entry.senses, root, "word-by-word English of a Maqayees entry")
-    return RootEntrySensesResponse(
-        root=root,
-        senses=[EntrySense(**s) for s in done.senses],
-        truncated=done.truncated,
-        source=provenance.of(done.source),
+        lines=[EntryLine(arabic=a, english=e) for a, e in zip(lines, kept)],
+        truncated=truncated,
+        source=provenance.of("ai"),
     )

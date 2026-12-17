@@ -19,27 +19,25 @@ import { useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 
 import { getQuranTarkeeb, quranAyahQuery, similarSurahQuery } from '../../api'
-import { posGloss, posLabel } from '../../lib/nahw/grammarTerms'
-import Gloss from '../grammar/Gloss'
-import { posColor } from '../../lib/nahw/roleColors'
-import { fill } from '../../lib/similar/similar'
-import similarCopy from '../../config/similar.json'
+import { posLabel } from '../../lib/grammarTerms'
+import { posColor } from '../../lib/roleColors'
+import { fill } from '../../lib/similar'
+import similarCopy from '../../similar.json'
 
-import WordCard from '../grammar/WordCard'
-import TarkeebFigure from '../grammar/tarkeeb/TarkeebFigure'
-import TarkeebTools from '../grammar/tarkeeb/TarkeebTools'
-import SourceBadge from '../ui/feedback/SourceBadge'
+import WordCard from '../WordCard'
+import TarkeebFigure from '../TarkeebFigure'
+import TarkeebTools from '../TarkeebTools'
+import SourceBadge from '../ui/SourceBadge'
 import AyahTafsir from './AyahTafsir'
-import { isQuranic } from '../../lib/text/arabicText'
-import { useTarkeebView } from '../../lib/nahw/useTarkeebView'
-import { fromAyahStore, wordKey } from '../../lib/nahw/analysis'
-import ArabicText from '../ui/text/ArabicText'
-import CloseButton from '../ui/buttons/CloseButton'
-import { GoButton } from '../ui/buttons/RootActions'
-import ErrorAlert from '../ui/feedback/ErrorAlert'
-import Segmented from '../ui/inputs/Segmented'
-import Stepper from '../ui/inputs/Stepper'
-import { Skeleton } from '../ui/feedback/Skeleton'
+import { isQuranic } from '../../lib/arabicText'
+import { useTarkeebView } from '../../lib/useTarkeebView'
+import ArabicText from '../ui/ArabicText'
+import CloseButton from '../ui/CloseButton'
+import { GoButton } from '../ui/RootActions'
+import ErrorAlert from '../ui/ErrorAlert'
+import Segmented from '../ui/Segmented'
+import Stepper from '../ui/Stepper'
+import { Skeleton } from '../ui/Skeleton'
 
 const TABS = [
   { id: 'words', label: 'Words' },
@@ -49,7 +47,7 @@ const TABS = [
 
 /** The word a key names, or undefined. Keys are the word's own `position`. */
 const wordByKey = (words, key) =>
-  key == null ? undefined : words.find((w, i) => wordKey(w, i) === key)
+  key == null ? undefined : words.find((w, i) => (w.position || i) === key)
 
 /** How many look-alike pairs the catalogue records for this ayah, 0 while unknown. The same query Similar keeps. */
 function useLookAlikes(surah, ayah) {
@@ -59,8 +57,7 @@ function useLookAlikes(surah, ayah) {
 }
 
 export default function AyahStudy({ surah, ayah, onGo, onClose, accent, sheet }) {
-  const { data: ayahData, isPending, isError, error, refetch } = useQuery(quranAyahQuery(surah, ayah))
-  const data = ayahData && fromAyahStore({ ayah: ayahData })
+  const { data, isPending, isError, error, refetch } = useQuery(quranAyahQuery(surah, ayah))
   const lookAlikes = useLookAlikes(surah, ayah)
   // One word open at a time. A closed chip stays a word you can read; the full
   // grammar only appears for the word actually being asked about.
@@ -109,16 +106,16 @@ export default function AyahStudy({ surah, ayah, onGo, onClose, accent, sheet })
             className={`flex gap-2 peer-dim ${sheet && opened ? 'strip-x' : 'flex-wrap'}`}
             dir="rtl"
             lang="ar"
-            data-script={isQuranic(data.sentence) ? 'quran' : undefined}
+            data-script={isQuranic(data.words.map((w) => w.arabic).join(' ')) ? 'quran' : undefined}
           >
             {data.words.map((w, i) => {
-              const key = wordKey(w, i)
+              const key = w.position || i
               return <WordChip key={key} word={w} index={i} open={openWord === key} onToggle={() => toggle(key)} />
             })}
           </div>
           {opened && <WordCard word={opened} onGo={onGo} onClose={() => setOpenWord(null)} exclude="quran" />}
           <div className="flex items-center gap-3 flex-wrap">
-            <p className="type-label text-[var(--text-faint)]">Tap a word for its grammar and root</p>
+            <p className="text-xs text-[var(--text-faint)]">Tap a word for its grammar and root</p>
             {lookAlikes > 0 && onGo && (
               <GoButton data-look-alikes={lookAlikes} onClick={() => onGo('similar', `${surah}:${ayah}`)}>
                 {lookAlikes === 1 ? similarCopy['look-alike'] : fill(similarCopy['look-alikes'], { n: lookAlikes })}
@@ -148,33 +145,31 @@ export default function AyahStudy({ surah, ayah, onGo, onClose, accent, sheet })
  * the ayah is actually accounted for, and every unmade join is drawn open.
  */
 function AyahTarkeeb({ surah, ayah }) {
-  const { data: tarkeeb, isPending, isError, error, refetch } = useQuery({
+  const { data, isPending, isError, error, refetch } = useQuery({
     queryKey: ['tarkeeb', surah, ayah],
     queryFn: () => getQuranTarkeeb(surah, ayah),
   })
-  // The chart is the whole analysis here; the chart record (`tree`) holds its own source.
-  const chart = fromAyahStore({ tarkeeb }).tree
 
-  const view = useTarkeebView(chart)
+  const view = useTarkeebView(data)
 
   // A failed fetch used to return null here, the same as an ayah with no tree,
   // so a dropped connection read as "this ayah has no joins". Now it says so.
-  if (!isPending && !isError && !chart?.tree) return null
+  if (!isPending && !isError && !data?.tree) return null
 
   // Why a join is open depends on who did the work; said in a hover, not a paragraph.
-  const openWhy = chart?.source?.key === 'treebank'
+  const openWhy = data?.source?.key === 'treebank'
     ? 'Left open by the people who worked this ayah out.'
     : 'Worked out by rule from each word’s tags.'
 
   return (
     <section className="space-y-3 pt-2">
       <div className="flex items-center justify-between gap-3 flex-wrap">
-        <h3 className="type-ui text-[var(--text-dim)]">
+        <h3 className="text-sm text-[var(--text-dim)]">
           How the words join <ArabicText size="sm" className="text-[var(--text)]">التَّرْكِيْب</ArabicText>
         </h3>
         <div className="flex items-center gap-2">
-          {chart?.tree && <TarkeebTools view={view} />}
-          {chart && <SourceBadge source={chart.source} />}
+          {data?.tree && <TarkeebTools view={view} />}
+          {data && <SourceBadge source={data.source} />}
         </div>
       </div>
 
@@ -182,8 +177,8 @@ function AyahTarkeeb({ surah, ayah }) {
       {isError && (
         <ErrorAlert inline title="Could not load the word joins" error={error} onRetry={() => refetch()} />
       )}
-      {chart?.tree && (
-        <TarkeebFigure tarkeeb={chart} openWhy={openWhy} view={view} />
+      {data?.tree && (
+        <TarkeebFigure tarkeeb={data} openWhy={openWhy} view={view} />
       )}
     </section>
   )
@@ -204,7 +199,6 @@ function WordChip({ word, index, open, onToggle }) {
       {word.pos && (
         <ArabicText size="tiny" style={{ color: 'var(--c)' }}>{posLabel(word.pos)}</ArabicText>
       )}
-      <Gloss>{posGloss(word.pos)}</Gloss>
       {word.meaning && (
         <span className="type-small text-[var(--text-dim)] max-w-[7rem] text-center" lang="en" dir="ltr">
           {word.meaning}

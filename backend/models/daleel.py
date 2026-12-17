@@ -22,18 +22,14 @@ class DaleelHit(BaseModel):
     """exact | partial | root | loose. The screen labels a loose match as one
     rather than letting a probable typo-fix pass for a clean find."""
     source: Source
-    book: str = ""
-    """Which book of that source. Fourteen classical works share one badge, so
-    the badge alone no longer says where a quotation is from."""
-    id: int = 0
+    id: int
     """The passage's place in the index; /api/daleel/around/{id} shows its neighbours."""
     answers: bool = True
     """Covers enough of the question to be offered as an answer. When no hit
-    does, the panel says the books do not cover it and names the closest two."""
-    arabic_marks: list[tuple[int, int]] = []
-    english_marks: list[tuple[int, int]] = []
-    """The words that made it a match, as [start, end) offsets in code points
-    into `arabic` and `english`, so the screen marks them without matching."""
+    does, the panel says the books do not cover it and shows the closest two."""
+    book: str = ""
+    """Which book of that source. Fourteen classical works share one badge, so
+    the badge alone no longer says where a quotation is from."""
 
 
 class DaleelBook(BaseModel):
@@ -61,11 +57,6 @@ class DaleelResponse(BaseModel):
     """The books this search was narrowed to, echoed back. Names the reader
     asked for that no book has are dropped, so this is what was actually
     searched rather than what was requested."""
-    more: bool = False
-    """Whether a bigger page could hold passages this one left out: the page
-    came back full and is not yet the largest one allowed."""
     # False when the index has not been built yet, so the panel can say that
     # instead of showing an empty list, which would read as "not in any book".
     ready: bool = True
-    root: str = ""
-    """The root of the question when it is one Arabic word, else empty; kept with a saved passage."""

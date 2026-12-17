@@ -1,4 +1,4 @@
-import { gradeRule } from '../../../lib/nahw/tamreen'
+import { gradeRule } from '../../../lib/tamreen'
 
 import { MARK_LABEL, STATUS_CLASS } from './marks'
 import OptionText from './OptionText'
@@ -20,12 +20,12 @@ export default function OptionList({ part, picked, onToggle, checked }) {
             onClick={() => onToggle(option)}
             aria-pressed={isPicked}
             style={{ '--i': n }}
-            className={`rise-in crisp option w-full flex items-center gap-3 px-3 py-2 rounded-[var(--radius-sm)] border text-left
+            className={`rise-in option w-full flex items-center gap-3 px-3 py-2 rounded-[var(--radius-sm)] border text-left
               ${checked ? STATUS_CLASS[status] : isPicked ? 'border-[var(--primary)]' : 'border-[var(--border)]'}`}
           >
             <span
               aria-hidden="true"
-              className="w-4 h-4 rounded-[var(--radius-xs)] shrink-0 border border-[var(--border-hi)]"
+              className="w-4 h-4 rounded shrink-0 border border-[var(--border-hi)]"
               style={isPicked ? { background: 'var(--primary)', borderColor: 'var(--primary)' } : undefined}
             />
             <span className="flex-1 flex items-center gap-3 text-left"><OptionText part={part} option={option} /></span>

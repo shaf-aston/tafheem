@@ -11,16 +11,15 @@
  * --motion-scale to 0, under prefers-reduced-motion, or while the tab is
  * hidden, so it costs nothing when nobody can see it move. It also holds
  * still, tint change included, for the moment a tab switches and while the
- * page scrolls (lib/motion/backdropHold).
+ * page scrolls (lib/backdropHold).
  * data-frames counts
  * drawn frames, which is how a probe proves it stopped.
  */
 import { useEffect, useRef } from 'react'
 
-import { pickColor, seed, seedMarks, step, stepMarks } from '../../lib/shell/bokeh'
-import { heldFor, holdBackdrop } from '../../lib/motion/backdropHold'
-import { motionOff } from '../../lib/motion/motion'
-import { idle } from '../../lib/api/warm'
+import { pickColor, seed, seedMarks, step, stepMarks } from '../../lib/bokeh'
+import { heldFor, holdBackdrop } from '../../lib/backdropHold'
+import { motionOff } from '../../lib/motion'
 
 const MAX_DPR = 1.5
 // Held still while anything scrolls, and this long after: a scroll is where a
@@ -174,29 +173,21 @@ export default function Backdrop() {
     watch.observe(root, { attributes: true, attributeFilter: ['style', 'data-theme'] })
     watch.observe(wrapper, { attributes: true, attributeFilter: ['style'] })
 
-    // First drawn once the page is idle, not while it starts: on a slow phone
-    // the first paint and its loop took ~0.3s of the 4.9s before the tab showed
-    // (profiled 2026-12-17). Until then the page's own ground shows through.
-    let live = true
-    idle(() => {
-      if (!live) return
-      tab = readTab()
-      resize()
-      run()
-      // The face loads on first use and canvas text never triggers that, so ask
-      // for exactly these letters, then repaint; before then the marks would draw
-      // in the fallback face for a frame, or not at all while the loop is stopped.
-      if (marksKnobs.count > 0) {
-        document.fonts.load(`1rem ${marksKnobs.font}`, marksKnobs.letters.join('')).then(paint)
-      }
-    })
+    tab = readTab()
+    resize()
+    run()
+    // The face loads on first use and canvas text never triggers that, so ask
+    // for exactly these letters, then repaint; before then the marks would draw
+    // in the fallback face for a frame, or not at all while the loop is stopped.
+    if (marksKnobs.count > 0) {
+      document.fonts.load(`1rem ${marksKnobs.font}`, marksKnobs.letters.join('')).then(paint)
+    }
     const onScroll = () => holdBackdrop(SCROLL_HOLD_MS)
     window.addEventListener('resize', resize)
     document.addEventListener('visibilitychange', run)
     // Capture, so a panel that scrolls inside the page counts too.
     document.addEventListener('scroll', onScroll, { capture: true, passive: true })
     return () => {
-      live = false
       cancelAnimationFrame(raf)
       clearTimeout(held)
       watch.disconnect()

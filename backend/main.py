@@ -15,23 +15,14 @@ from fastapi.middleware.gzip import GZipMiddleware
 from backend.config import get_settings
 from backend.routers import (
     analyze, colloquial, daleel, dawah, dictionary, grow, hadith, journal, listen, morphology, nahw_notes, practice, progress, quran,
-    read, recordings, speak, tamreen, tarkeeb, timelines,
+    recordings, speak, tamreen, tarkeeb, timelines,
 )
 from backend.services import ai as ai_service
-from backend.services import reading, recitation, speech
-from backend.services.dictionary import service as dictionary_service
-from backend.services.core import audit, provenance
-from backend.services.core.headers import ApiHeaders, SameOrigin, crash_headers
-from backend.services.core.ratelimit import visitor
-from backend.services.quran import service as quran_service
-from backend.services.dictionary import root_meaning
-from backend.services.core import startup
-from backend.services.nahw import syntax
+from backend.services import dictionary_service, provenance, quran_service, recitation, root_meaning, speech, startup, syntax
 from backend.services.hadith.usul import store as usul
-from backend.services.sarf.morphology import get_engine_name
-from backend.identity import GUEST_HEADER, PROFILE_HEADER
-from backend.services.learner.journal import scrub
-from backend.services.learner.username import GUEST
+from backend.services.morphology import get_engine_name
+from backend.identity import PROFILE_HEADER
+from backend.services.username import GUEST
 
 # Answers that are the same for everyone and change only when the app does, so
 # a browser or Vercel's edge may keep them for a day. An allow-list, not a
@@ -54,12 +45,6 @@ CACHEABLE = re.compile(
     r")"
 )
 CACHE_ONE_DAY = "public, max-age=86400"
-
-# Every header the page sends (frontend/src: profile, device, the recitation's reading id, the
-# speaking queue's hint, the recording studio's key). A new one is added here or the dev server refuses it.
-CORS_HEADERS = [
-    "Content-Type", "X-Request-ID", PROFILE_HEADER, GUEST_HEADER, "X-Reading-Id", "X-Speak-Ahead", "X-Recorder-Key",
-]
 
 
 def cacheable(method: str, status: int, path: str, existing: str | None) -> bool:
@@ -88,8 +73,6 @@ logging.basicConfig(
     ],
 )
 logger = logging.getLogger(__name__)
-logging.getLogger("httpx").addFilter(audit.NoQuery())  # a learner's search rides out as ?q=
-logging.getLogger("httpx2").addFilter(audit.NoQuery())  # its successor (huggingface_hub uses it today)
 
 
 @asynccontextmanager
@@ -100,9 +83,7 @@ async def lifespan(_: FastAPI):
     # Log which engines are active so the operator knows the mode at a glance
     logger.info("NLP engine   : %s", get_engine_name())
     logger.info("AI backend   : %s", ai_service.get_backend_name())
-    logger.info("Ear          : %s", recitation.health()["ear"])
-    if not get_settings().cookie_secure:  # right for a dev server on plain http, wrong anywhere else
-        logger.warning("COOKIE_SECURE is off: the log-in cookie may travel over plain http. Dev only.")
+    logger.info("Ear          : %s", recitation.ears.active())
     logger.info("Backend startup complete")
     yield
 
@@ -133,21 +114,10 @@ def create_app() -> FastAPI:
     app.add_middleware(
         CORSMiddleware,
         allow_origins=settings.cors_origins,
-        # No credentials: the device-token cookie (backend/identity.py) is the page's own, sent only to its
-        # own address, never on a request from another site. Live, the page calls its own address
-        # (vercel.json rewrites /api), and the dev server proxies /api, so this list only matters for a
-        # page served from elsewhere in development.
-        allow_credentials=False,
-        allow_methods=["GET", "POST", "PUT", "DELETE"],
-        allow_headers=CORS_HEADERS,
-        expose_headers=["X-Request-ID"],
+        allow_credentials=True,
+        allow_methods=["*"],
+        allow_headers=["*"],
     )
-
-    # Last added, so outermost: it sees every answer, CORS refusals included, and stamps each with
-    # X-Request-ID. The visitor is decided by the rate limiter's rule, one place for which proxy to trust.
-    app.add_middleware(SameOrigin)  # no write to /api from another site's page; inside ApiHeaders, so its 403 is stamped
-    app.add_middleware(ApiHeaders)  # nosniff, a dead-page CSP and no-referrer on every /api answer
-    app.add_middleware(audit.SecurityLog, client=lambda scope: visitor(Request(scope)))
 
     for router in (
         analyze.router,
@@ -169,7 +139,6 @@ def create_app() -> FastAPI:
         dawah.router,
         speak.router,
         recordings.router,
-        read.router,
     ):
         app.include_router(router)
 
@@ -178,15 +147,13 @@ def create_app() -> FastAPI:
     # The traceback follows from the server's own log.
     @app.exception_handler(Exception)
     async def log_crash(request: Request, error: Exception) -> JSONResponse:
-        logger.error("%s %s failed for profile %r: %s", request.method, request.url.path,
-                     request.headers.get(PROFILE_HEADER, GUEST), scrub(repr(error)))  # a key can ride in an SDK error
-        # The id lets a learner's report be matched to the security log's line for it.
-        return JSONResponse(status_code=500, content={"detail": "The server hit an error."},
-                            headers=crash_headers(getattr(request.state, "request_id", "")))
+        logger.error("%s %s failed for profile %r: %r", request.method, request.url.path,
+                     request.headers.get(PROFILE_HEADER, GUEST), error)
+        return JSONResponse(status_code=500, content={"detail": "The server hit an error."})
 
     @app.get("/api/health")
     async def health(response: Response) -> dict:
-        # 503 until the background loads finish: see services/core/startup.py's `loading`.
+        # 503 until the background loads finish: see services/startup.py's `loading`.
         if startup.loading:
             response.status_code = 503
         return {
@@ -194,17 +161,28 @@ def create_app() -> FastAPI:
             "loading": sorted(startup.loading),
             "nlp_engine": get_engine_name(),
             "ai_backend": ai_service.get_backend_name(),
-            **recitation.health(),
+            # Which ear would answer a spoken search right now. Here for the
+            # same reason ai_backend is: an engine that quietly stopped working
+            # should be visible, not guessed at from how slow the app feels.
+            "ear": recitation.ears.active(),
+            # Words and a search are heard by the same chain now, so this is
+            # the same ear as "ear" above, named as the recitation model asks
+            # for it (its Qur'an model rather than its general one, when the
+            # answering ear is the one on this machine).
+            "recite_ear": recitation.ears.active(reciting=True),
             # Which voice would say a new word (GET /api/speak), or why none would.
             "voice": speech.active(),
+            # How sure the ear is of each word is always scored by the model on
+            # this machine (see services/recitation/ears.py's "Word sureness"),
+            # whichever ear wrote the words down, so it is named on its own.
+            "recite_sure": recitation.ears.named("here").name(reciting=True),
+            # How many readings a minute the page may ask for, all keys
+            # together; lib/recitingSession.js paces itself by it.
+            "listen_per_minute": recitation.ears.per_minute(),
             "corpus_loaded": quran_service.is_loaded(),
             "dictionary_loaded": dictionary_service.is_loaded(),
-            # Who reads a picture of a page (POST /api/read/image): "tesseract", "tesseract + vision", or "none".
-            "page_reader": reading.health(),
             "root_meaning_status": root_meaning.status(),
             "parser": syntax.status(),
-            # "onnxruntime" once data/disambig is built (deploy/sync.sh), "torch" if it is not or failed.
-            "parser_bert": syntax.bert_runtime(),
         }
 
     # Everything the app is built on, in one list. Sits beside /api/health

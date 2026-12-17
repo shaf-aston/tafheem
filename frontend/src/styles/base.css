@@ -26,7 +26,7 @@
    below, so the Qur'an has its own face. Scheherazade New draws every mark the
    text uses (checked against all 73 characters of the 114 surahs) and keeps them
    close to their letters; Amiri Quran lifted them up to 1.3em above the letter
-   and tangled the lines (measured over every distinct word: scripts/probes/probe-quran-script.mjs). */
+   and tangled the lines (measured over every distinct word: scripts/probe-quran-script.mjs). */
 @import "@fontsource/scheherazade-new/400.css";
 
 
@@ -55,15 +55,6 @@
    shift sideways when one grows a scrollbar. */
 html {
   scrollbar-gutter: stable;
-  /* A control reached by keyboard (or a link to an anchor) is scrolled to clear the sticky header,
-     and on a phone the fixed tab bar, not left under them (WCAG 2.2 "Focus Not Obscured"). */
-  scroll-padding-top: calc(var(--app-header-h, 0px) + 0.5rem);
-}
-
-@media (max-width: 639.98px) {
-  html {
-    scroll-padding-bottom: calc(var(--layout-nav) + env(safe-area-inset-bottom, 0px) + 0.5rem);
-  }
 }
 
 
@@ -98,7 +89,7 @@ select option {
 
 
 /* Tailwind's own sizes, pointed back at the same config. The app
-   is written in text-xs to text-4xl, and those were a
+   is written in text-xs to text-3xl, and those were a
    second scale nobody could retune from theme.json. The pixel values are
    unchanged; only where they come from is. Line heights stay Tailwind's.
    Set in @theme rather than as .text-xs rules so md:text-sm and every other
@@ -110,12 +101,9 @@ select option {
   --text-lg: var(--type-heading);
   --text-xl: var(--type-title);
   --text-3xl: var(--type-display);
-  --text-4xl: var(--type-masthead);
   /* Tailwind's transition-* classes take the app's own speed, so the
      Animations switch stops them too instead of leaving them on 150ms. */
   --default-transition-duration: calc(var(--motion-instant-ms) * 1ms);
-  /* rounded-full is the pill: the same round ends as theme.json's radius.pill. */
-  --radius-full: var(--radius-pill);
 }
 
 
@@ -123,16 +111,5 @@ select option {
 :where(button, a, input, textarea, summary, [tabindex]):focus-visible {
   outline: 2px solid var(--c, var(--primary));
   outline-offset: 2px;
-}
-
-
-/* A phone's Safari zooms the whole page in when a field under 16px takes the
-   focus, and leaves it zoomed. A field drawn smaller than body text sets its
-   size as max(var(--field-floor), its own size): nothing on a mouse, 16px on a
-   touch screen, so a tap on it keeps the page where it was. Big fields (the
-   Arabic boxes) are untouched. */
-:root { --field-floor: 0px; }
-@media (pointer: coarse) {
-  :root { --field-floor: 16px; }
 }
 

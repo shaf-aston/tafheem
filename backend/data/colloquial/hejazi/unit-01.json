@@ -14,9 +14,7 @@
     "oo": "و طويلة",
     "3a": "عَ",
     "3e": "عِ",
-    "3o": "عُ",
-    "j": "ج",
-    "S": "ص"
+    "3o": "عُ"
   },
   "lessons": [
     {
@@ -89,13 +87,13 @@
         },
         {
           "slot": "where-are-you-from-to-a-man",
-          "arabic": "مِنْ فِين إِنْتَ؟",
-          "transliteration": "min feen inta?"
+          "arabic": "مِنْ وَيْن إِنْتَ؟",
+          "transliteration": "min ween inta?"
         },
         {
           "slot": "where-are-you-from-to-a-woman",
-          "arabic": "مِنْ فِين إِنْتِي؟",
-          "transliteration": "min feen inti?"
+          "arabic": "مِنْ وَيْن إِنْتِي؟",
+          "transliteration": "min ween inti?"
         }
       ],
       "dialogue": [
@@ -151,8 +149,8 @@
         },
         {
           "speaker": "Salim",
-          "arabic": "أَنَا مِنْ جَدَّة. وَإِنْتِي مِنْ فِين؟",
-          "transliteration": "ana min Jadda. wa inti min feen?",
+          "arabic": "أَنَا مِنْ جَدَّة. وَإِنْتِي مِنْ وَيْن؟",
+          "transliteration": "ana min Jadda. wa inti min ween?",
           "english": "I'm from Jeddah. And where are you from?"
         },
         {
@@ -189,8 +187,8 @@
         },
         {
           "pair": {
-            "arabic": "مِنْ فِين إِنْتِي؟",
-            "transliteration": "min feen inti?",
+            "arabic": "مِنْ وَيْن إِنْتِي؟",
+            "transliteration": "min ween inti?",
             "english": "Where are you from?"
           },
           "response": {
@@ -282,16 +280,16 @@
           "type": "choose",
           "prompt": "Which sentence means \"Where are you from?\" when speaking to a woman?",
           "options": [
-            "مِنْ فِين إِنْتَ؟",
-            "مِنْ فِين إِنْتِي؟",
+            "مِنْ وَيْن إِنْتَ؟",
+            "مِنْ وَيْن إِنْتِي؟",
             "إِسْمِك إِيش؟",
             "كَيْفِك؟"
           ],
-          "answer": "مِنْ فِين إِنْتِي؟",
+          "answer": "مِنْ وَيْن إِنْتِي؟",
           "accepted": [
-            "مِنْ فِين إِنْتِي؟",
-            "مِنْ فِين إِنْتِيّ؟",
-            "min feen inti?"
+            "مِنْ وَيْن إِنْتِي؟",
+            "مِنْ وَيْن إِنْتِيّ؟",
+            "min ween inti?"
           ],
           "too_formal": {
             "item": "مِنْ أَيِّ بَلَدٍ أَنْتِ؟",
@@ -402,7 +400,7 @@
         {
           "id": "unit-01.lesson-01.reply.04",
           "type": "reply",
-          "prompt": "You are a man. Someone asks: \"مِنْ فِين إِنْتَ؟\" Say that you are from Medina.",
+          "prompt": "You are a man. Someone asks: \"مِنْ وَيْن إِنْتَ؟\" Say that you are from Medina.",
           "answer": "أَنَا مِنْ الْمَدِينَة",
           "accepted": [
             "أَنَا مِنْ الْمَدِينَة",
@@ -472,8 +470,8 @@
         },
         {
           "slot": "i-want-some-water",
-          "arabic": "أَبْغَى مَوِيَّة",
-          "transliteration": "abgha mooya"
+          "arabic": "أَبْغَى مَايْ",
+          "transliteration": "abgha may"
         },
         {
           "slot": "is-it-possible-can-i",
@@ -500,20 +498,20 @@
         },
         {
           "speaker": "Fatima",
-          "arabic": "إِي، طَبْعًا. إِيش اللِّي تِبْغَاه؟",
-          "transliteration": "ee, taba3an. eesh illi tibghaah?",
+          "arabic": "إِي، طَبْعًا. شُ اللِي أَبْغَاه؟",
+          "transliteration": "ee, taba3an. shu illi abghaah?",
           "english": "Yes, of course. What do you need?"
         },
         {
           "speaker": "Mohammed",
-          "arabic": "أَبْغَى مَوِيَّة، لَوْ سَمَحْتِي.",
-          "transliteration": "abgha mooya, law samahti.",
+          "arabic": "أَبْغَى مَايْ، لَوْ سَمَحْتِي.",
+          "transliteration": "abgha may, law samahti.",
           "english": "I'd like some water, please."
         },
         {
           "speaker": "Fatima",
-          "arabic": "طَيِّب، دَحِين.",
-          "transliteration": "tayyib, da7een",
+          "arabic": "طَيِّب، هَسَّع.",
+          "transliteration": "tayyib, hassa3",
           "english": "Okay, right away."
         },
         {
@@ -526,8 +524,8 @@
         },
         {
           "speaker": "Mohammed",
-          "arabic": "لَوْ سَمَحْتِي، فِين الْحَمَّام؟",
-          "transliteration": "law samahti, feen il-hammam?",
+          "arabic": "لَوْ سَمَحْتِي، وَيْنْ الْحَمَّام؟",
+          "transliteration": "law samahti, ween il-hammam?",
           "english": "Excuse me, where is the bathroom?"
         },
         {
@@ -574,8 +572,8 @@
         },
         {
           "pair": {
-            "arabic": "أَبْغَى مَوِيَّة.",
-            "transliteration": "abgha mooya.",
+            "arabic": "أَبْغَى مَايْ.",
+            "transliteration": "abgha may.",
             "english": "I'd like some water."
           },
           "response": {
@@ -644,7 +642,7 @@
         {
           "id": "unit-01.lesson-02.fill_blank.01",
           "type": "fill_blank",
-          "prompt": "Complete: \"_____ سَمَحْتِي، فِين الْحَمَّام؟\"",
+          "prompt": "Complete: \"_____ سَمَحْتِي، وَيْنْ الْحَمَّام؟\"",
           "answer": "لَوْ",
           "accepted": [
             "لَوْ",
@@ -696,11 +694,11 @@
           "id": "unit-01.lesson-02.translate_to_arabic.02",
           "type": "translate_to_arabic",
           "prompt": "Translate: \"I want some water.\"",
-          "answer": "أَبْغَى مَوِيَّة",
+          "answer": "أَبْغَى مَايْ",
           "accepted": [
-            "أَبْغَى مَوِيَّة",
-            "أبغى موية",
-            "أَبْغَى مَوِيَّة شَوَيْ"
+            "أَبْغَى مَايْ",
+            "أبغى ماي",
+            "أَبْغَى مَايْ شَوَيْ"
           ],
           "too_formal": {
             "item": "أُرِيدُ بَعْضَ الْمَاء",
@@ -869,13 +867,18 @@
         },
         {
           "slot": "now",
-          "arabic": "دَحِين",
-          "transliteration": "da7een"
+          "arabic": "هَسَّع",
+          "transliteration": "hassa3"
         },
         {
           "slot": "we-ll-see-you-tomorrow-to-a-man",
           "arabic": "نِشُوفَك بَكْرَة",
           "transliteration": "nishoofak bukra"
+        },
+        {
+          "slot": "i-ll-see-you-tomorrow-to-a-man",
+          "arabic": "أِشُوفَك بَكْرَة",
+          "transliteration": "ashoofak bukra"
         }
       ],
       "dialogue": [
@@ -998,7 +1001,7 @@
           }
         }
       ],
-      "culture": "In casual Hejazi speech, time is often discussed with simple whole-hour expressions rather than a full formal sentence. \"بَكْرَة\" and \"دَحِين\" are especially common everyday words for planning and talking about the immediate future and present.",
+      "culture": "In casual Hejazi speech, time is often discussed with simple whole-hour expressions rather than a full formal sentence. \"بَكْرَة\" and \"هَسَّع\" are especially common everyday words for planning and talking about the immediate future and present.",
       "exercises": [
         {
           "id": "unit-01.lesson-03.translate_to_arabic.01",
@@ -1039,7 +1042,7 @@
           "options": [
             "الْيَوْمْ",
             "بَكْرَة",
-            "دَحِين",
+            "هَسَّع",
             "أَمْسِ"
           ],
           "answer": "بَكْرَة",
@@ -1051,7 +1054,7 @@
             "item": "غَدًا",
             "feedback": "This is standard formal Arabic; Hejazi speech uses \"بَكْرَة\"."
           },
-          "tip": "Remember the three basic time words: الْيَوْمْ, دَحِين, بَكْرَة."
+          "tip": "Remember the three basic time words: الْيَوْمْ, هَسَّع, بَكْرَة."
         },
         {
           "id": "unit-01.lesson-03.fill_blank.01",
@@ -1121,19 +1124,19 @@
           "options": [
             "بَكْرَة",
             "الْيَوْمْ",
-            "دَحِين",
+            "هَسَّع",
             "أَمْسِ"
           ],
-          "answer": "دَحِين",
+          "answer": "هَسَّع",
           "accepted": [
-            "دَحِين",
-            "دحين"
+            "هَسَّع",
+            "هسع"
           ],
           "too_formal": {
             "item": "حَالِيًّا",
-            "feedback": "This is understandable, but it is more formal than the everyday Hejazi \"دَحِين\"."
+            "feedback": "This is understandable, but it is more formal than the everyday Hejazi \"هَسَّع\"."
           },
-          "tip": "\"دَحِين\" is one of the most frequent everyday Hejazi time words."
+          "tip": "\"هَسَّع\" is one of the most frequent everyday Hejazi time words."
         },
         {
           "id": "unit-01.lesson-03.translate_to_arabic.04",
@@ -1204,13 +1207,13 @@
       "phrases": [
         {
           "slot": "where-is-the-market",
-          "arabic": "فِين السُّوق؟",
-          "transliteration": "feen is-sooq?"
+          "arabic": "وَيْنْ السُّوق؟",
+          "transliteration": "ween is-sooq?"
         },
         {
           "slot": "where-is-the-nearest-shop",
-          "arabic": "فِين أَقْرَبْ مَحَل؟",
-          "transliteration": "feen aqrab ma7al?"
+          "arabic": "وَيْنْ أَقْرَبْ مَحَل؟",
+          "transliteration": "ween aqrab ma7al?"
         },
         {
           "slot": "from-here",
@@ -1226,6 +1229,11 @@
           "slot": "on-the-left",
           "arabic": "عَلَى يِسَارْك",
           "transliteration": "3ala yasarik"
+        },
+        {
+          "slot": "straight-ahead",
+          "arabic": "شُغُلْ مُسْتَقِيم",
+          "transliteration": "shuGhl mustaqeem"
         },
         {
           "slot": "near",
@@ -1271,8 +1279,8 @@
       "dialogue": [
         {
           "speaker": "Khaled",
-          "arabic": "لَوْ سَمَحْتِي، فِين السُّوق؟",
-          "transliteration": "law samahti, feen is-sooq?",
+          "arabic": "لَوْ سَمَحْتِي، وَيْنْ السُّوق؟",
+          "transliteration": "law samahti, ween is-sooq?",
           "english": "Excuse me, where is the market?"
         },
         {
@@ -1309,8 +1317,8 @@
         },
         {
           "speaker": "Dina",
-          "arabic": "إِي، وَبَعْدَيْنْ حَتِشُوفْ السُّوق عَلَى يِسَارْك.",
-          "transliteration": "ee, wa ba3dayn 7atishoof is-sooq 3ala yasarik.",
+          "arabic": "إِي، وَبَعْدَيْنْ بِتِشُوفْ السُّوق عَلَى يِسَارْك.",
+          "transliteration": "ee, wa ba3dayn bitshoofas-sooq 3ala yasarik.",
           "english": "Yes, then you'll see the market on your left."
         },
         {
@@ -1319,8 +1327,8 @@
         },
         {
           "speaker": "Dina",
-          "arabic": "لَا، قَرِيب مَرَّة.",
-          "transliteration": "la, qareeb marra.",
+          "arabic": "لَا، قَرِيب كَتِير.",
+          "transliteration": "la, qareeb katheer.",
           "english": "No, very close."
         },
         {
@@ -1339,8 +1347,8 @@
       "de_book": [
         {
           "pair": {
-            "arabic": "فِين السُّوق؟",
-            "transliteration": "feen is-sooq?",
+            "arabic": "وَيْنْ السُّوق؟",
+            "transliteration": "ween is-sooq?",
             "english": "Where is the market?"
           },
           "response": {
@@ -1356,8 +1364,8 @@
             "english": "Is it far?"
           },
           "response": {
-            "arabic": "لَا، قَرِيب مَرَّة.",
-            "transliteration": "la, qareeb marra.",
+            "arabic": "لَا، قَرِيب كَتِير.",
+            "transliteration": "la, qareeb katheer.",
             "english": "No, very close."
           }
         },
@@ -1392,16 +1400,16 @@
           "id": "unit-01.lesson-04.translate_to_arabic.01",
           "type": "translate_to_arabic",
           "prompt": "Translate: \"Where is the market?\"",
-          "answer": "فِين السُّوق؟",
+          "answer": "وَيْنْ السُّوق؟",
           "accepted": [
-            "فِين السُّوق؟",
-            "فين السوق؟"
+            "وَيْنْ السُّوق؟",
+            "وين السوق؟"
           ],
           "too_formal": {
             "item": "أَيْنَ السُّوق؟",
-            "feedback": "This is standard Arabic. \"فِين السُّوق؟\" is the natural colloquial Hejazi form."
+            "feedback": "This is standard Arabic. \"وَيْنْ السُّوق؟\" is the natural colloquial Hejazi form."
           },
-          "tip": "\"فِين\" is one of the first location words to learn for Hejazi conversation."
+          "tip": "\"وَيْنْ\" is one of the first location words to learn for Hejazi conversation."
         },
         {
           "id": "unit-01.lesson-04.choose.01",
@@ -1458,17 +1466,17 @@
           "id": "unit-01.lesson-04.reply.01",
           "type": "reply",
           "prompt": "Someone asks whether the market is far. Tell them it is very close.",
-          "answer": "لَا، قَرِيب مَرَّة",
+          "answer": "لَا، قَرِيب كَتِير",
           "accepted": [
-            "لَا، قَرِيب مَرَّة",
-            "لا قريب مرة",
+            "لَا، قَرِيب كَتِير",
+            "لا قريب كثير",
             "قَرِيب"
           ],
           "too_formal": {
             "item": "كَلَّا، إِنَّهُ قَرِيبٌ جِدًّا",
             "feedback": "This uses formal vocabulary and structure; the everyday reply is much shorter."
           },
-          "tip": "\"مَرَّة\" often follows an adjective to make it stronger: \"قَرِيب مَرَّة\"."
+          "tip": "\"كَتِير\" often follows an adjective to make it stronger: \"قَرِيب كَتِير\"."
         },
         {
           "id": "unit-01.lesson-04.translate_to_arabic.03",
@@ -1492,7 +1500,7 @@
           "options": [
             "هُنَا",
             "هُنَاكْ",
-            "دَحِين",
+            "هَسَّع",
             "بَكْرَة"
           ],
           "answer": "هُنَاكْ",
@@ -1509,17 +1517,17 @@
         {
           "id": "unit-01.lesson-04.reorder.01",
           "type": "reorder",
-          "prompt": "Put the words in a natural order: \"السُّوق / فِين\".",
-          "answer": "فِين السُّوق؟",
+          "prompt": "Put the words in a natural order: \"السُّوق / وَيْنْ\".",
+          "answer": "وَيْنْ السُّوق؟",
           "accepted": [
-            "فِين السُّوق؟",
-            "فين السوق؟"
+            "وَيْنْ السُّوق؟",
+            "وين السوق؟"
           ],
           "too_formal": {
             "item": "أَيْنَ السُّوق؟",
             "feedback": "This is formal Arabic rather than the target colloquial pattern."
           },
-          "tip": "A location question often starts with \"فِين\"."
+          "tip": "A location question often starts with \"وَيْنْ\"."
         },
         {
           "id": "unit-01.lesson-04.translate_to_arabic.04",
@@ -1589,819 +1597,6 @@
           "tip": "Simple adjective sentences can be very short in Hejazi Arabic."
         }
       ]
-    },
-    {
-      "lesson": "lesson-05",
-      "phrases": [
-        {
-          "slot": "this-is-my-brother",
-          "arabic": "دا أخويا",
-          "transliteration": "da akhooya"
-        },
-        {
-          "slot": "this-is-my-father",
-          "arabic": "دا أبويا",
-          "transliteration": "da abooya"
-        },
-        {
-          "slot": "this-is-my-mother",
-          "arabic": "دي أمّي",
-          "transliteration": "di ummi"
-        },
-        {
-          "slot": "do-you-have-brothers-and-sisters-to-a-man",
-          "arabic": "عندك إخوان وخوات؟",
-          "transliteration": "3indak ikhwaan wa khawaat?",
-          "reply": {
-            "arabic": "لا، أنا الولد الوحيد",
-            "transliteration": "la, ana il-walad il-wa7eed",
-            "english": "No, I'm the only son."
-          }
-        },
-        {
-          "slot": "i-have-two-brothers-and-a-sister",
-          "arabic": "عندي أخوين وأخت",
-          "transliteration": "3indi akhaween wa ukht"
-        },
-        {
-          "slot": "how-many-people-are-in-your-family-to-a-man",
-          "arabic": "كم واحد في عيلتك؟",
-          "transliteration": "kam waa7id fi 3eelatak?",
-          "reply": {
-            "arabic": "إحنا سبعة",
-            "transliteration": "i7na sab3a",
-            "english": "There are seven of us."
-          }
-        },
-        {
-          "slot": "my-family-is-big",
-          "arabic": "عيلتي كبيرة",
-          "transliteration": "3eelati kabeera"
-        },
-        {
-          "slot": "this-is-my-friend-samer",
-          "arabic": "دا صاحبي سامر",
-          "transliteration": "da Saa7bi Saamir"
-        },
-        {
-          "slot": "i-d-like-to-introduce-you-to-my-father-to-a-man",
-          "arabic": "أبغى أعرّفك على أبويا",
-          "transliteration": "abgha a3arrifak 3ala abooya"
-        },
-        {
-          "slot": "a-pleasure",
-          "arabic": "تشرّفنا",
-          "transliteration": "tsharrafna",
-          "reply": {
-            "arabic": "الشرف لنا",
-            "transliteration": "ash-sharaf lana",
-            "english": "The honour is ours."
-          }
-        },
-        {
-          "slot": "how-old-are-you-to-a-man",
-          "arabic": "كم عمرك؟",
-          "transliteration": "kam 3umrak?",
-          "reply": {
-            "arabic": "عمري عشرين سنة",
-            "transliteration": "3umri 3ishreen sana",
-            "english": "I'm twenty years old."
-          }
-        },
-        {
-          "slot": "my-father-works-as-a-teacher",
-          "arabic": "أبويا يشتغل مدرّس",
-          "transliteration": "abooya yishtaghil mudarris"
-        }
-      ],
-      "dialogue": [
-        {
-          "speaker": "Omar",
-          "arabic": "يا يوسف، تعال!",
-          "transliteration": "ya Yoosif, ta3aal!",
-          "english": "Yousef, come here!"
-        },
-        {
-          "speaker": "Omar",
-          "slot": "this-is-my-friend-samer"
-        },
-        {
-          "speaker": "Yousef",
-          "slot": "a-pleasure"
-        },
-        {
-          "speaker": "Samer",
-          "slot": "a-pleasure",
-          "reply": true
-        },
-        {
-          "speaker": "Omar",
-          "slot": "this-is-my-brother"
-        },
-        {
-          "speaker": "Samer",
-          "arabic": "ما شاء الله. وعندك إخوان غيره؟",
-          "transliteration": "maa shaa2 allah. wa 3indak ikhwaan gheeru?",
-          "english": "Masha Allah. And do you have other brothers?"
-        },
-        {
-          "speaker": "Omar",
-          "slot": "i-have-two-brothers-and-a-sister"
-        },
-        {
-          "speaker": "Samer",
-          "slot": "how-many-people-are-in-your-family-to-a-man"
-        },
-        {
-          "speaker": "Omar",
-          "slot": "how-many-people-are-in-your-family-to-a-man",
-          "reply": true
-        },
-        {
-          "speaker": "Samer",
-          "arabic": "ما شاء الله، الله يخلّيهم لك.",
-          "transliteration": "maa shaa2 allah, allah yikhalleehum lak.",
-          "english": "Masha Allah, may God keep them for you."
-        },
-        {
-          "speaker": "Omar",
-          "slot": "i-d-like-to-introduce-you-to-my-father-to-a-man"
-        },
-        {
-          "speaker": "Abu Omar",
-          "arabic": "أهلًا وسهلًا، حيّاك الله يا ولدي.",
-          "transliteration": "ahlan wa sahlan, 7ayyaak allah ya waladi.",
-          "english": "Welcome, God greet you, my son."
-        },
-        {
-          "speaker": "Samer",
-          "arabic": "الله يحيّيك يا عمّ.",
-          "transliteration": "allah yi7ayyeek ya 3amm.",
-          "english": "God greet you, uncle."
-        },
-        {
-          "speaker": "Abu Omar",
-          "slot": "how-old-are-you-to-a-man"
-        },
-        {
-          "speaker": "Samer",
-          "slot": "how-old-are-you-to-a-man",
-          "reply": true
-        },
-        {
-          "speaker": "Abu Omar",
-          "arabic": "ما شاء الله. وإيش تشتغل دحين؟",
-          "transliteration": "maa shaa2 allah. w eesh tishtaghil da7een?",
-          "english": "Masha Allah. And what do you do now?"
-        },
-        {
-          "speaker": "Samer",
-          "arabic": "لسّا أدرس في الجامعة.",
-          "transliteration": "lissa adrus fil-jaam3a.",
-          "english": "I'm still studying at university."
-        }
-      ],
-      "de_book": [
-        {
-          "pair": {
-            "arabic": "كم واحد في عيلتك؟",
-            "transliteration": "kam waa7id fi 3eelatak?",
-            "english": "How many people are in your family?"
-          },
-          "response": {
-            "arabic": "إحنا سبعة، عيلتنا كبيرة.",
-            "transliteration": "i7na sab3a, 3eelatna kabeera.",
-            "english": "There are seven of us, our family is big."
-          }
-        },
-        {
-          "pair": {
-            "arabic": "دا أخويا يوسف.",
-            "transliteration": "da akhooya Yoosif.",
-            "english": "This is my brother Yousef."
-          },
-          "response": {
-            "arabic": "تشرّفنا.",
-            "transliteration": "tsharrafna.",
-            "english": "A pleasure."
-          }
-        },
-        {
-          "pair": {
-            "arabic": "كم عمرك؟",
-            "transliteration": "kam 3umrak?",
-            "english": "How old are you?"
-          },
-          "response": {
-            "arabic": "عمري خمسة وعشرين سنة.",
-            "transliteration": "3umri khamsa w 3ishreen sana.",
-            "english": "I'm twenty-five years old."
-          }
-        },
-        {
-          "pair": {
-            "arabic": "إيش يشتغل أبوك؟",
-            "transliteration": "eesh yishtaghil abook?",
-            "english": "What does your father do?"
-          },
-          "response": {
-            "arabic": "أبويا يشتغل مدرّس.",
-            "transliteration": "abooya yishtaghil mudarris.",
-            "english": "My father works as a teacher."
-          }
-        },
-        {
-          "pair": {
-            "arabic": "عندك إخوان وخوات؟",
-            "transliteration": "3indak ikhwaan wa khawaat?",
-            "english": "Do you have brothers and sisters?"
-          },
-          "response": {
-            "arabic": "إيوه، عندي أخوين وأخت.",
-            "transliteration": "eewa, 3indi akhaween wa ukht.",
-            "english": "Yes, I have two brothers and a sister."
-          }
-        }
-      ],
-      "culture": "In Jeddah a man is presented with دا and a woman with دي. A male guest is normally introduced to the father and brothers, and older men are greeted as يا عمّ, \"uncle\", out of respect; the women of the house are usually spoken of rather than presented to an unrelated man.",
-      "exercises": [
-        {
-          "id": "unit-01.lesson-05.reply.01",
-          "type": "reply",
-          "prompt": "Omar introduces his brother: \"دا أخويا يوسف.\" Say it is a pleasure.",
-          "answer": "تشرّفنا",
-          "accepted": [
-            "تشرّفنا",
-            "tsharrafna",
-            "تشرفنا",
-            "تشرفنا يا يوسف"
-          ],
-          "too_formal": {
-            "item": "يسعدني التعرّف عليك",
-            "feedback": "Correct, but it reads like a letter. Meeting someone in Jeddah you just say تشرّفنا."
-          },
-          "tip": "تشرّفنا literally means \"we have been honoured\"."
-        },
-        {
-          "id": "unit-01.lesson-05.reply.02",
-          "type": "reply",
-          "prompt": "Someone asks: \"كم واحد في عيلتك؟\" Say there are seven of you.",
-          "answer": "إحنا سبعة",
-          "accepted": [
-            "إحنا سبعة",
-            "i7na sab3a",
-            "احنا سبعه",
-            "سبعة"
-          ],
-          "too_formal": {
-            "item": "عدد أفراد أسرتي سبعة",
-            "feedback": "This is form-filling Arabic. Spoken Hejazi just says إحنا سبعة, \"we are seven\"."
-          },
-          "tip": "إحنا is \"we\" in Hejazi."
-        },
-        {
-          "id": "unit-01.lesson-05.fill_blank.01",
-          "type": "fill_blank",
-          "prompt": "Complete: \"دا _____ سامر.\" (This is my friend Samer.)",
-          "answer": "صاحبي",
-          "accepted": [
-            "صاحبي",
-            "Saa7bi"
-          ],
-          "too_formal": {
-            "item": "صديقي",
-            "feedback": "صديق is understood, but in Jeddah a friend is normally صاحب."
-          },
-          "tip": "صاحبي for a male friend, صاحبتي for a female friend."
-        },
-        {
-          "id": "unit-01.lesson-05.fill_blank.02",
-          "type": "fill_blank",
-          "prompt": "Complete: \"أبويا _____ مدرّس.\" (My father works as a teacher.)",
-          "answer": "يشتغل",
-          "accepted": [
-            "يشتغل",
-            "yishtaghil"
-          ],
-          "too_formal": {
-            "item": "يعمل",
-            "feedback": "يعمل is the written word. In speech, work is اشتغل / يشتغل."
-          },
-          "tip": "The job comes straight after يشتغل, with no word for \"as\"."
-        },
-        {
-          "id": "unit-01.lesson-05.translate_to_arabic.01",
-          "type": "translate_to_arabic",
-          "prompt": "Translate: \"This is my brother.\"",
-          "answer": "دا أخويا",
-          "accepted": [
-            "دا أخويا",
-            "da akhooya",
-            "ده أخويا",
-            "هادا أخويا"
-          ],
-          "too_formal": {
-            "item": "هذا أخي",
-            "feedback": "This is Modern Standard Arabic. Hejazi says دا for \"this\" and أخويا for \"my brother\"."
-          },
-          "tip": "أخويا and أبويا end in -ya: that ending is \"my\" on these two words."
-        },
-        {
-          "id": "unit-01.lesson-05.translate_to_arabic.02",
-          "type": "translate_to_arabic",
-          "prompt": "Translate: \"Do you have brothers and sisters?\" (to a man)",
-          "answer": "عندك إخوان وخوات؟",
-          "accepted": [
-            "عندك إخوان وخوات؟",
-            "3indak ikhwaan wa khawaat?",
-            "عندك اخوان وخوات",
-            "عندك إخوان وأخوات؟"
-          ],
-          "too_formal": {
-            "item": "هل لديك إخوة؟",
-            "feedback": "هل and لديك are written forms. Spoken Hejazi asks with عندك and no question word."
-          },
-          "tip": "To a woman: عندِك إخوان وخوات؟ (3indik)."
-        },
-        {
-          "id": "unit-01.lesson-05.translate_to_arabic.03",
-          "type": "translate_to_arabic",
-          "prompt": "Translate: \"How old are you?\" (to a man)",
-          "answer": "كم عمرك؟",
-          "accepted": [
-            "كم عمرك؟",
-            "kam 3umrak?",
-            "كم عمرك"
-          ],
-          "too_formal": {
-            "item": "ما عمرك؟",
-            "feedback": "ما عمرك is bookish. Everyone asks كم عمرك؟"
-          },
-          "tip": "To a woman: كم عمرِك؟ (kam 3umrik?)."
-        },
-        {
-          "id": "unit-01.lesson-05.choose.01",
-          "type": "choose",
-          "prompt": "Which word means \"my father\" in Jeddah?",
-          "options": [
-            "أبويا",
-            "أخويا",
-            "أمّي",
-            "صاحبي"
-          ],
-          "answer": "أبويا",
-          "accepted": [
-            "أبويا",
-            "abooya"
-          ],
-          "tip": "أبويا is \"my father\", أبوك is \"your father\"."
-        },
-        {
-          "id": "unit-01.lesson-05.choose.02",
-          "type": "choose",
-          "prompt": "Which sentence presents your mother?",
-          "options": [
-            "دي أمّي",
-            "دا أمّي",
-            "دي أختي",
-            "دا أبويا"
-          ],
-          "answer": "دي أمّي",
-          "accepted": [
-            "دي أمّي",
-            "di ummi",
-            "دي أمي",
-            "دي امي"
-          ],
-          "tip": "A woman is presented with دي, a man with دا."
-        },
-        {
-          "id": "unit-01.lesson-05.choose.03",
-          "type": "choose",
-          "prompt": "Someone says to you \"تشرّفنا\". What do you answer?",
-          "options": [
-            "الشرف لنا",
-            "تصبح على خير",
-            "مع السلامة",
-            "ما عليش"
-          ],
-          "answer": "الشرف لنا",
-          "accepted": [
-            "الشرف لنا",
-            "ash-sharaf lana"
-          ],
-          "tip": "الشرف لنا, \"the honour is ours\", is the usual return."
-        },
-        {
-          "id": "unit-01.lesson-05.reorder.01",
-          "type": "reorder",
-          "prompt": "Put the words in order: \"أعرّفك / أبغى / أبويا / على\" (I'd like to introduce you to my father.)",
-          "answer": "أبغى أعرّفك على أبويا",
-          "accepted": [
-            "أبغى أعرّفك على أبويا",
-            "abgha a3arrifak 3ala abooya",
-            "أبغى أعرفك على أبويا",
-            "ابغى اعرفك على ابويا",
-            "أبغي أعرّفك على أبويا"
-          ],
-          "too_formal": {
-            "item": "أريد أن أعرّفك بأبي",
-            "feedback": "أريد أن is written Arabic. In Jeddah \"I want\" is أبغى."
-          },
-          "tip": "أبغى + a verb: \"I want to ...\". Hejazi introduces someone with على."
-        },
-        {
-          "id": "unit-01.lesson-05.reorder.02",
-          "type": "reorder",
-          "prompt": "Put the words in order: \"يشتغل / مدرّس / أبويا\" (My father works as a teacher.)",
-          "answer": "أبويا يشتغل مدرّس",
-          "accepted": [
-            "أبويا يشتغل مدرّس",
-            "abooya yishtaghil mudarris",
-            "أبويا يشتغل مدرس",
-            "ابويا يشتغل مدرس"
-          ]
-        }
-      ]
-    },
-    {
-      "lesson": "lesson-06",
-      "phrases": [
-        {
-          "slot": "which-city-are-you-from-to-a-man",
-          "arabic": "من أيّ مدينة إنتَ؟",
-          "transliteration": "min ayy madeena inta?"
-        },
-        {
-          "slot": "i-m-from-damascus",
-          "arabic": "أنا من الشام",
-          "transliteration": "ana min ish-shaam"
-        },
-        {
-          "slot": "i-m-from-egypt",
-          "arabic": "أنا من مصر",
-          "transliteration": "ana min miSr"
-        },
-        {
-          "slot": "what-is-your-nationality-to-a-man",
-          "arabic": "إيش جنسيّتك؟",
-          "transliteration": "eesh jinsiyyatak?"
-        },
-        {
-          "slot": "my-nationality-is-syrian",
-          "arabic": "جنسيّتي سوريّة",
-          "transliteration": "jinsiyyati sooriyya"
-        },
-        {
-          "slot": "i-live-in-amman",
-          "arabic": "أسكن في عمّان",
-          "transliteration": "askun fi 3ammaan"
-        },
-        {
-          "slot": "which-languages-do-you-speak-to-a-man",
-          "arabic": "إيش اللغات اللي تتكلّمها؟",
-          "transliteration": "eesh il-lughaat illi titkallamha?"
-        },
-        {
-          "slot": "i-speak-arabic-and-english",
-          "arabic": "أتكلّم عربي وإنجليزي",
-          "transliteration": "atkallam 3arabi w ingleezi"
-        },
-        {
-          "slot": "i-m-here-on-a-visit",
-          "arabic": "أنا جاي زيارة",
-          "transliteration": "ana jaay ziyaara",
-          "english": "I've come on a visit."
-        },
-        {
-          "slot": "is-this-your-first-visit-to-a-man",
-          "arabic": "دي أول زيارة لك؟",
-          "transliteration": "di awwal ziyaara lak?",
-          "reply": {
-            "arabic": "إيوه، أول مرّة",
-            "transliteration": "eewa, awwal marra",
-            "english": "Yes, the first time."
-          }
-        },
-        {
-          "slot": "welcome-to-our-city-to-a-man",
-          "arabic": "حيّاك الله في بلدنا",
-          "transliteration": "7ayyaak allah fi baladna",
-          "reply": {
-            "arabic": "الله يحيّيك",
-            "transliteration": "allah yi7ayyeek",
-            "english": "God greet you too."
-          }
-        }
-      ],
-      "dialogue": [
-        {
-          "speaker": "Khaled",
-          "arabic": "السلام عليكم، حيّاك الله.",
-          "transliteration": "as-salaamu 3alaykum, 7ayyaak allah.",
-          "english": "Peace be upon you, welcome."
-        },
-        {
-          "speaker": "Hassan",
-          "arabic": "وعليكم السلام، الله يحيّيك.",
-          "transliteration": "wa 3alaykum as-salaam, allah yi7ayyeek.",
-          "english": "And peace be upon you, God greet you."
-        },
-        {
-          "speaker": "Khaled",
-          "slot": "which-city-are-you-from-to-a-man"
-        },
-        {
-          "speaker": "Hassan",
-          "slot": "i-m-from-damascus"
-        },
-        {
-          "speaker": "Khaled",
-          "arabic": "إنتَ ساكن فين؟",
-          "transliteration": "inta saakin feen?",
-          "english": "Where do you live? (to a man)"
-        },
-        {
-          "speaker": "Hassan",
-          "slot": "i-live-in-amman"
-        },
-        {
-          "speaker": "Khaled",
-          "arabic": "يعني جنسيّتك أردنيّة ولّا سوريّة؟",
-          "transliteration": "ya3ni jinsiyyatak urduniyya walla sooriyya?",
-          "english": "So is your nationality Jordanian or Syrian?"
-        },
-        {
-          "speaker": "Hassan",
-          "slot": "my-nationality-is-syrian"
-        },
-        {
-          "speaker": "Khaled",
-          "slot": "is-this-your-first-visit-to-a-man"
-        },
-        {
-          "speaker": "Hassan",
-          "arabic": "إيوه، أول مرّة. جاي زيارة لأخويا.",
-          "transliteration": "eewa, awwal marra. jaay ziyaara li-akhooya.",
-          "english": "Yes, the first time. I've come to visit my brother."
-        },
-        {
-          "speaker": "Khaled",
-          "slot": "welcome-to-our-city-to-a-man"
-        },
-        {
-          "speaker": "Hassan",
-          "slot": "welcome-to-our-city-to-a-man",
-          "reply": true
-        },
-        {
-          "speaker": "Khaled",
-          "slot": "which-languages-do-you-speak-to-a-man"
-        },
-        {
-          "speaker": "Hassan",
-          "slot": "i-speak-arabic-and-english"
-        },
-        {
-          "speaker": "Khaled",
-          "arabic": "تمام، كدا ما حتتعب في جدّة.",
-          "transliteration": "tamaam, kida ma 7atit3ab fi jidda.",
-          "english": "Great, that way you won't have any trouble in Jeddah."
-        }
-      ],
-      "de_book": [
-        {
-          "pair": {
-            "arabic": "من أيّ مدينة إنتَ؟",
-            "transliteration": "min ayy madeena inta?",
-            "english": "Which city are you from?"
-          },
-          "response": {
-            "arabic": "أنا من مصر، من إسكندريّة.",
-            "transliteration": "ana min miSr, min iskandariyya.",
-            "english": "I'm from Egypt, from Alexandria."
-          }
-        },
-        {
-          "pair": {
-            "arabic": "إيش جنسيّتك؟",
-            "transliteration": "eesh jinsiyyatak?",
-            "english": "What is your nationality?"
-          },
-          "response": {
-            "arabic": "جنسيّتي سوريّة.",
-            "transliteration": "jinsiyyati sooriyya.",
-            "english": "My nationality is Syrian."
-          }
-        },
-        {
-          "pair": {
-            "arabic": "إنتَ ساكن فين؟",
-            "transliteration": "inta saakin feen?",
-            "english": "Where do you live?"
-          },
-          "response": {
-            "arabic": "أسكن في عمّان.",
-            "transliteration": "askun fi 3ammaan.",
-            "english": "I live in Amman."
-          }
-        },
-        {
-          "pair": {
-            "arabic": "دي أول زيارة لك؟",
-            "transliteration": "di awwal ziyaara lak?",
-            "english": "Is this your first visit?"
-          },
-          "response": {
-            "arabic": "إيوه، أول مرّة.",
-            "transliteration": "eewa, awwal marra.",
-            "english": "Yes, the first time."
-          }
-        },
-        {
-          "pair": {
-            "arabic": "إيش اللغات اللي تتكلّمها؟",
-            "transliteration": "eesh il-lughaat illi titkallamha?",
-            "english": "Which languages do you speak?"
-          },
-          "response": {
-            "arabic": "أتكلّم عربي وإنجليزي.",
-            "transliteration": "atkallam 3arabi w ingleezi.",
-            "english": "I speak Arabic and English."
-          }
-        }
-      ],
-      "culture": "Jeddah has taken in pilgrims and settlers from every country for centuries, so \"which city are you from?\" is an ordinary, friendly question. A visitor is welcomed with حيّاك الله and answers الله يحيّيك; Damascus is usually just called الشام.",
-      "exercises": [
-        {
-          "id": "unit-01.lesson-06.reply.01",
-          "type": "reply",
-          "prompt": "Someone asks: \"إيش جنسيّتك؟\" Say your nationality is Syrian.",
-          "answer": "جنسيّتي سوريّة",
-          "accepted": [
-            "جنسيّتي سوريّة",
-            "jinsiyyati sooriyya",
-            "جنسيتي سورية",
-            "جنسيتي سوريه",
-            "أنا سوري"
-          ],
-          "too_formal": {
-            "item": "جنسيّتي هي الجنسيّة السوريّة",
-            "feedback": "Grammatical but stiff, like reading out a form."
-          },
-          "tip": "جنسيّة is feminine, so the adjective is سوريّة. Simply saying أنا سوري is also very common."
-        },
-        {
-          "id": "unit-01.lesson-06.reply.02",
-          "type": "reply",
-          "prompt": "Someone says: \"حيّاك الله في بلدنا.\" Answer him.",
-          "answer": "الله يحيّيك",
-          "accepted": [
-            "الله يحيّيك",
-            "allah yi7ayyeek",
-            "الله يحييك",
-            "الله يحيك"
-          ],
-          "too_formal": {
-            "item": "شكرًا جزيلًا على الترحيب",
-            "feedback": "Correct, but حيّاك الله has its own fixed answer: الله يحيّيك."
-          },
-          "tip": "To a woman: الله يحيّيكي (allah yi7ayyeeki)."
-        },
-        {
-          "id": "unit-01.lesson-06.fill_blank.01",
-          "type": "fill_blank",
-          "prompt": "Complete: \"من أيّ _____ إنتَ؟\" (Which city are you from?)",
-          "answer": "مدينة",
-          "accepted": [
-            "مدينة",
-            "madeena",
-            "مدينه"
-          ]
-        },
-        {
-          "id": "unit-01.lesson-06.fill_blank.02",
-          "type": "fill_blank",
-          "prompt": "Complete: \"أتكلّم _____ وإنجليزي.\" (I speak Arabic and English.)",
-          "answer": "عربي",
-          "accepted": [
-            "عربي",
-            "3arabi"
-          ],
-          "too_formal": {
-            "item": "العربيّة",
-            "feedback": "The written name of the language. In speech it is just عربي."
-          },
-          "tip": "Languages are said like adjectives: عربي، إنجليزي، فرنساوي."
-        },
-        {
-          "id": "unit-01.lesson-06.translate_to_arabic.01",
-          "type": "translate_to_arabic",
-          "prompt": "Translate: \"I'm from Egypt.\"",
-          "answer": "أنا من مصر",
-          "accepted": [
-            "أنا من مصر",
-            "ana min miSr",
-            "انا من مصر"
-          ]
-        },
-        {
-          "id": "unit-01.lesson-06.translate_to_arabic.02",
-          "type": "translate_to_arabic",
-          "prompt": "Translate: \"What is your nationality?\" (to a man)",
-          "answer": "إيش جنسيّتك؟",
-          "accepted": [
-            "إيش جنسيّتك؟",
-            "eesh jinsiyyatak?",
-            "إيش جنسيتك؟",
-            "ايش جنسيتك",
-            "جنسيّتك إيش؟"
-          ],
-          "too_formal": {
-            "item": "ما جنسيّتك؟",
-            "feedback": "ما is the written question word. In Jeddah \"what\" is إيش."
-          },
-          "tip": "إيش can go first or last: إيش جنسيّتك؟ or جنسيّتك إيش؟"
-        },
-        {
-          "id": "unit-01.lesson-06.translate_to_arabic.03",
-          "type": "translate_to_arabic",
-          "prompt": "Translate: \"Where do you live?\" (to a man)",
-          "answer": "إنتَ ساكن فين؟",
-          "accepted": [
-            "إنتَ ساكن فين؟",
-            "inta saakin feen?",
-            "إنت ساكن فين؟",
-            "انت ساكن فين",
-            "ساكن فين؟",
-            "فين ساكن؟"
-          ],
-          "too_formal": {
-            "item": "أين تسكن؟",
-            "feedback": "أين is written Arabic. Hejazi asks \"where\" with فين."
-          },
-          "tip": "To a woman: إنتي ساكنة فين؟"
-        },
-        {
-          "id": "unit-01.lesson-06.choose.01",
-          "type": "choose",
-          "prompt": "Which word means \"nationality\"?",
-          "options": [
-            "جنسيّة",
-            "لغة",
-            "زيارة",
-            "بلد"
-          ],
-          "answer": "جنسيّة",
-          "accepted": [
-            "جنسيّة",
-            "jinsiyya",
-            "جنسية"
-          ]
-        },
-        {
-          "id": "unit-01.lesson-06.choose.02",
-          "type": "choose",
-          "prompt": "Which sentence means \"I speak Arabic and English\"?",
-          "options": [
-            "أتكلّم عربي وإنجليزي",
-            "أسكن في عمّان",
-            "أنا جاي زيارة",
-            "أنا من مصر"
-          ],
-          "answer": "أتكلّم عربي وإنجليزي",
-          "accepted": [
-            "أتكلّم عربي وإنجليزي",
-            "atkallam 3arabi w ingleezi",
-            "أتكلم عربي وإنجليزي"
-          ]
-        },
-        {
-          "id": "unit-01.lesson-06.reorder.01",
-          "type": "reorder",
-          "prompt": "Put the words in order: \"في / عمّان / أسكن\" (I live in Amman.)",
-          "answer": "أسكن في عمّان",
-          "accepted": [
-            "أسكن في عمّان",
-            "askun fi 3ammaan",
-            "أسكن في عمان",
-            "ساكن في عمّان",
-            "أنا ساكن في عمّان"
-          ]
-        },
-        {
-          "id": "unit-01.lesson-06.reorder.02",
-          "type": "reorder",
-          "prompt": "Put the words in order: \"زيارة / أول / لك؟ / دي\" (Is this your first visit?)",
-          "answer": "دي أول زيارة لك؟",
-          "accepted": [
-            "دي أول زيارة لك؟",
-            "di awwal ziyaara lak?",
-            "دي أول زيارة لك"
-          ],
-          "tip": "دي, not دا, because زيارة is feminine."
-        }
-      ]
     }
   ],
   "challenge": {
@@ -2410,13 +1605,13 @@
     "required_elements": [
       "A natural greeting using مَرْحَبَا, أَهْلَا, or أَهْلًا وَسَهْلًا.",
       "A name question and a name answer.",
-      "A question using مِنْ فِين and a place answer.",
+      "A question using مِنْ وَيْنْ and a place answer.",
       "A polite request using لَوْ سَمَحْتَ or لَوْ سَمَحْتِي.",
       "A response using إِي، طَبْعًا or a natural equivalent.",
       "A thank-you exchange using شُكْرًا and عَفْوًا.",
       "A time question using السَّاعَةْ كَمْ؟.",
       "A future plan using بَكْرَة.",
-      "A direction question using فِين.",
+      "A direction question using وَيْنْ.",
       "At least two direction phrases such as عَلَى يِمِينْك, عَلَى يِسَارْك, عَلَى طُولْ, هُنَا, or هُنَاكْ."
     ],
     "model": {
@@ -2447,8 +1642,8 @@
         },
         {
           "speaker": "Salim",
-          "arabic": "وَأَنَا كَمَان. مِنْ فِين إِنْتِي؟",
-          "transliteration": "wa ana kaman. min feen inti?",
+          "arabic": "وَأَنَا كَمَان. مِنْ وَيْن إِنْتِي؟",
+          "transliteration": "wa ana kaman. min ween inti?",
           "english": "Me too. Where are you from?"
         },
         {
@@ -2465,14 +1660,14 @@
         },
         {
           "speaker": "Lina",
-          "arabic": "إِي، طَبْعًا. إِيش اللِّي تِبْغَاه؟",
-          "transliteration": "ee, taba3an. eesh illi tibghaah?",
+          "arabic": "إِي، طَبْعًا. شُ اللِي أَبْغَاه؟",
+          "transliteration": "ee, taba3an. shu illi abghaah?",
           "english": "Yes, of course. What do you need?"
         },
         {
           "speaker": "Salim",
-          "arabic": "فِين السُّوق؟",
-          "transliteration": "feen is-sooq?",
+          "arabic": "وَيْنْ السُّوق؟",
+          "transliteration": "ween is-sooq?",
           "english": "Where is the market?"
         },
         {
@@ -2489,8 +1684,8 @@
         },
         {
           "speaker": "Lina",
-          "arabic": "لَا، قَرِيب مَرَّة. السَّاعَةْ كَمْ تِبْغَى تِرُوح؟",
-          "transliteration": "la, qareeb marra. is-sa3a kam tibgha troo7?",
+          "arabic": "لَا، قَرِيب كَتِير. السَّاعَةْ كَمْ بِدِّك تَرُوح؟",
+          "transliteration": "la, qareeb katheer. is-sa3a kam biddak troo7?",
           "english": "No, it's very close. What time do you want to go?"
         },
         {

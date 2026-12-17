@@ -14,19 +14,6 @@ T = TypeVar("T")
 
 _RETRIABLE_STATUS = {429, 500, 502, 503, 504}
 _AUTH_FAILURE_STATUS = {401, 403}
-# The longest a retry waits when the service names a wait; past it the reader
-# is better told to try again than left looking at a loading bar.
-_MOST_WAIT_S = 20.0
-
-
-def _told_to_wait(exc: Exception) -> float | None:
-    """The seconds a 429's Retry-After header asks for, capped; None without one."""
-    headers = getattr(getattr(exc, "response", None), "headers", None) or {}
-    try:
-        seconds = float(headers.get("retry-after", ""))
-    except (TypeError, ValueError):
-        return None
-    return min(max(seconds, 0.0), _MOST_WAIT_S)
 
 
 class GroqBackend(AIBackend):
@@ -53,13 +40,11 @@ class GroqBackend(AIBackend):
                                 timeout=get_settings().groq_timeout_seconds)
         return self._client
 
-    def complete_json(self, messages: list[dict], max_tokens: int, model: str | None = None) -> dict:
-        """`model` asks another of Groq's models than the one configured (the page reader's vision
-        model); it is sent without the reasoning setting, which is groq_model's."""
-        raw = self._retry(lambda: self._raw_complete(messages, max_tokens, model))
+    def complete_json(self, messages: list[dict], max_tokens: int) -> dict:
+        raw = self._retry(lambda: self._raw_complete(messages, max_tokens))
         return self.parse_json(raw)
 
-    def _raw_complete(self, messages: list[dict], max_tokens: int, model: str | None = None) -> str:
+    def _raw_complete(self, messages: list[dict], max_tokens: int) -> str:
         from groq._exceptions import APIConnectionError, APIError, APITimeoutError  # noqa: F401
         settings = get_settings()
         extra = {}
@@ -68,10 +53,10 @@ class GroqBackend(AIBackend):
         # empty, which is how gpt-oss first arrived here; an empty reply, not
         # an error. Not every model takes the setting, so it is only sent when
         # config asks for one.
-        if not model and (effort := settings.groq_reasoning_effort.strip()):
+        if effort := settings.groq_reasoning_effort.strip():
             extra["reasoning_effort"] = effort
         response = self._get_client().chat.completions.create(
-            model=model or settings.groq_model,
+            model=settings.groq_model,
             messages=messages,
             temperature=settings.ai_temperature,
             max_tokens=max_tokens,
@@ -103,7 +88,7 @@ class GroqBackend(AIBackend):
                 if self._is_auth(exc):
                     # The status is carried over by hand, and the SDK's own error
                     # is left behind on purpose. Two reasons, and both matter:
-                    # services/core/fallback strikes a backend off by the status on
+                    # services/fallback strikes a backend off by the status on
                     # the error, so a plain ValueError meant a rejected key was
                     # retried on every request for the life of the run; and the
                     # SDK's error holds the request that made it, headers and
@@ -120,10 +105,7 @@ class GroqBackend(AIBackend):
 
     @staticmethod
     def _backoff(attempt: int, base: float, exc: Exception) -> None:
-        # A rate limit says how long to wait. A token-per-minute limit wants
-        # seconds, not the one and two the doubling gives, and three quick
-        # tries inside one window all failed where one patient one passes.
-        delay = _told_to_wait(exc) or base * (2 ** attempt)
+        delay = base * (2 ** attempt)
         logger.warning("Groq error (attempt %d), retry in %.1fs: %s", attempt + 1, delay, exc)
         time.sleep(delay)
 

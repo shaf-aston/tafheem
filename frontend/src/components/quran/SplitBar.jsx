@@ -1,6 +1,6 @@
 import { useRef } from 'react'
 
-import QURAN from '../../config/quran.json'
+import QURAN from '../../quran.json'
 
 const { split: SPLIT } = QURAN
 const { least: LEAST, full: FULL } = SPLIT

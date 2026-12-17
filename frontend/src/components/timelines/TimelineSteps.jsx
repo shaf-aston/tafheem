@@ -4,7 +4,7 @@
  * Open on arrival, always. Reading is what this is for, and a reader who has to
  * click six times to see six steps has been charged for the thing he came to
  * do. Folding is for skimming a long event, so only a step worth skipping can
- * fold (lib/timelines/steps canFold: it holds moments, runs long, or is marked
+ * fold (lib/timelineLayout canFold: it holds moments, runs long, or is marked
  * aside), an aside arrives folded, and one "Fold all" button at the top folds them all.
  *
  * "Walk through" reads the run one step at a time: the step being read is lit,
@@ -17,13 +17,12 @@
  */
 import { useEffect, useRef, useState } from 'react'
 
-import ArabicText from '../ui/text/ArabicText'
-import SmallButton from '../ui/buttons/SmallButton'
+import ArabicText from '../ui/ArabicText'
+import SmallButton from '../ui/SmallButton'
 import TimelineHadith from './TimelineHadith'
-import TimelineRefs from '../ui/text/TimelineRefs'
-import { TRAD } from '../../lib/timelines/look'
-import { canFold, pathRows, readingOrder, stepIds } from '../../lib/timelines/steps'
-import { scrollToEl } from '../../lib/motion/scrollToEl'
+import TimelineRefs from '../TimelineRefs'
+import { TRAD, canFold, pathRows, readingOrder, stepIds } from '../../lib/timelineLayout'
+import { scrollToEl } from '../../lib/scrollToEl'
 
 /** The fold arrow on both fold controls: down when open, turned right when shut. */
 function FoldMark({ shut }) {
@@ -83,7 +82,7 @@ function Step({ step, n, depth, ctx }) {
           type="button"
           onClick={() => pick(step.id)}
           aria-current={isHere ? 'step' : undefined}
-          className={`${depth ? 'type-ui' : 'type-ui font-medium'} text-start text-[var(--text)]
+          className={`${depth ? 'text-sm' : 'text-sm font-medium'} text-start text-[var(--text)]
             underline-offset-4 decoration-dotted hover:underline`}
           style={isHere ? { color: accent } : undefined}
         >
@@ -103,7 +102,7 @@ function Step({ step, n, depth, ctx }) {
           and its moments all wait behind it. */}
       {!isShut && (
         <>
-          <p className="type-ui text-[var(--text-dim)] leading-snug max-w-prose mt-0.5">{step.summary}</p>
+          <p className="text-sm text-[var(--text-dim)] leading-snug max-w-prose mt-0.5">{step.summary}</p>
 
           <TimelineRefs
             flags={step.flags?.filter((f) => f !== TRAD)}

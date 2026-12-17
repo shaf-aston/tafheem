@@ -15,12 +15,7 @@
     "oo": "و طويلة",
     "3a": "عَ",
     "3e": "عِ",
-    "3o": "عُ",
-    "j": "ج",
-    "g": "ق (g)",
-    "T": "ط",
-    "S": "ص",
-    "D": "ض"
+    "3o": "عُ"
   },
   "lessons": [
     {
@@ -48,8 +43,8 @@
         },
         {
           "slot": "what-happened-to-you-to-a-man",
-          "arabic": "إِيش الَّلِي صَار فِيك؟",
-          "transliteration": "eesh illii Saar fiik?",
+          "arabic": "شُو الَّلِي صَار فِيك؟",
+          "transliteration": "shu illii Saar fiik?",
           "reply": {
             "arabic": "تَعِب شَوَيّ، لِكِن تَمَام",
             "transliteration": "ta3ib shwayy, likn tamaam",
@@ -115,8 +110,8 @@
       "dialogue": [
         {
           "speaker": "Ahmed",
-          "arabic": "السلام عليكم ورحمة الله، إيش أخبارك يا محمود؟",
-          "transliteration": "assalaam 3alaykum wa ra7mat allah, eesh akhbarak ya ma7mood?",
+          "arabic": "السلام عليكم ورحمة الله، شنو أخبارك يا محمود؟",
+          "transliteration": "assalaam 3alaykum wa ra7mat allah, shnu akhbarak ya ma7mood?",
           "english": "Peace and God's mercy, how are you Mahmoud?"
         },
         {
@@ -127,8 +122,8 @@
         },
         {
           "speaker": "Ahmed",
-          "arabic": "ليش، إيش الحاجة فيك؟",
-          "transliteration": "leesh, eesh il-7aaja feek?",
+          "arabic": "ليش، شو الحاجة فيك؟",
+          "transliteration": "leesh, shu il-7aaja feek?",
           "english": "Why, what's the matter with you?"
         },
         {
@@ -145,20 +140,20 @@
         },
         {
           "speaker": "Mahmoud",
-          "arabic": "شكلك ما شفت حالتي زين، بطني يوجعني كمان",
-          "transliteration": "shaklak ma shafit 7aalti zeen, baTni yawja3ni kamaan",
+          "arabic": "شكلك ما شفت حالتي زين، بطني يوجعني بعد",
+          "transliteration": "shaklak ma shafit 7aalti zeen, baTni yawja3ni ba3ad",
           "english": "Looks like you didn't see how bad I am, my stomach hurts too"
         },
         {
           "speaker": "Ahmed",
-          "arabic": "يا الله! أنت تحتاج دكتور. إيش الحاجة، تعبان من أمس ولا من أول اليوم؟",
-          "transliteration": "ya allah! ant ta7taaj doktoor. eesh il-7aaja, ta3ibaan min ams walla min awwal alyoom?",
+          "arabic": "يا الله! أنت تحتاج دكتور. شو الحاجة، تعبان من أمس ولا من أول اليوم؟",
+          "transliteration": "ya allah! ant ta7taaj doktoor. shu il-7aaja, ta3ibaan min ams walla min awwal alyoom?",
           "english": "My God! You need a doctor. Since when are you feeling bad, since yesterday or since this morning?"
         },
         {
           "speaker": "Mahmoud",
-          "arabic": "من البارح بالليل، والحمد لله ما صار أسوأ",
-          "transliteration": "min il-baari7 bil-leel, wal-7amdu lillaah ma Saar aswa2",
+          "arabic": "من بارح الليل، والحمد لله ما صار أسوأ",
+          "transliteration": "min bari7 il-leel, wal-7amdu lillaah ma Saar aswa2",
           "english": "Since last night, and thank God it hasn't gotten worse"
         },
         {
@@ -169,8 +164,8 @@
         },
         {
           "speaker": "Mahmoud",
-          "arabic": "معاك حق، حاروح دحين بعد الظهر",
-          "transliteration": "ma3aak 7agg, 7aaroo7 da7een ba3d iDH-Dhuhr",
+          "arabic": "أنت محق، بروح الآن بعد الظهر",
+          "transliteration": "ant ma7i2, broo7 al-aan ba3ad iDH-Dhuhr",
           "english": "You're right, I'll go this afternoon"
         },
         {
@@ -201,8 +196,8 @@
         },
         {
           "pair": {
-            "arabic": "إِيش الَّلِي صَار فِيك؟",
-            "transliteration": "eesh illii Saar fiik?",
+            "arabic": "شُو الَّلِي صَار فِيك؟",
+            "transliteration": "shu illii Saar fiik?",
             "english": "What happened to you?"
           },
           "response": {
@@ -257,7 +252,7 @@
         {
           "id": "unit-09.lesson-01.reply.02",
           "type": "reply",
-          "prompt": "A friend says: \"إيش اللي صار فيك؟\" Tell them you have a headache.",
+          "prompt": "A friend says: \"شو اللي صار فيك؟\" Tell them you have a headache.",
           "answer": "عِنْدِي صُدَاع",
           "accepted": [
             "عِنْدِي صُدَاع",
@@ -368,7 +363,7 @@
           "options": [
             "إِيوَه، وَعِنْدِي سُعَال كَمَان",
             "اسمي أحمد",
-            "من فين إنت",
+            "من وين إنت",
             "تشرفنا"
           ],
           "too_formal": {
@@ -417,15 +412,15 @@
           "arabic": "عِنْدَك دَوَا لِلصُّدَاع؟",
           "transliteration": "3indak dawa liS-Soda3?",
           "reply": {
-            "arabic": "إِيوَه، دَا دَوَا زَيِّن مَرَّة",
-            "transliteration": "eewa, da dawa zayn marra",
+            "arabic": "إِيوَه، هَاد دَوَا زَيِّن كَتِير",
+            "transliteration": "eewa, haad dawa zayn ktiir",
             "english": "Yes, this is a very good medicine"
           }
         },
         {
           "slot": "i-want-pills-for-the-fever",
-          "arabic": "أَبْغَى حُبُوب لِلْحُمَّى",
-          "transliteration": "abgha 7uboob lil-7ummaa"
+          "arabic": "أَبِي حُبُوب لِلْحُمَّى",
+          "transliteration": "abi 7uboob lil-7ummaa"
         },
         {
           "slot": "do-you-have-cough-syrup",
@@ -447,8 +442,8 @@
           "arabic": "تَحْتَاج وَصْفَة؟",
           "transliteration": "ta7taaj waSfa?",
           "reply": {
-            "arabic": "لَا، دَا يِتْبَاع مِن غَيْر وَصْفَة",
-            "transliteration": "la, da yitbaa3 min gheir waSfa",
+            "arabic": "لَا، هَاد بِيَنْدَاع مِن بِدُون وَصْفَة",
+            "transliteration": "la, haad byandA3 min bidoon waSfa",
             "english": "No, this is sold without a prescription"
           }
         },
@@ -469,8 +464,8 @@
         },
         {
           "slot": "i-want-something-for-allergies",
-          "arabic": "أَبْغَى حَاجَة لِلْحَسَاسِيَّة",
-          "transliteration": "abgha 7aaja lil-7asaasiyya"
+          "arabic": "أَبِي حَاجَة لِلْحَسَاسِيَّة",
+          "transliteration": "abi 7aaja lil-7asaasiyya"
         },
         {
           "slot": "do-you-have-band-aids",
@@ -507,8 +502,8 @@
         },
         {
           "speaker": "Pharmacist",
-          "arabic": "وعليكم السلام، إيوه تفضلي، دا دوا زين مرة",
-          "transliteration": "wa 3alaykum assalaam, eewa tfaDDali, da dawa zayn marra",
+          "arabic": "وعليكم السلام، إيوه تفضلي، هاد دوا زين كتير",
+          "transliteration": "wa 3alaykum assalaam, eewa tfaDDali, haad dawa zayn ktiir",
           "english": "Hi, yes here you go, this is very good medicine"
         },
         {
@@ -519,20 +514,20 @@
         },
         {
           "speaker": "Pharmacist",
-          "arabic": "لا، دا يتباع من غير وصفة",
-          "transliteration": "la, da yitbaa3 min gheir waSfa",
+          "arabic": "لا، هاد بيندّاع من بدون وصفة",
+          "transliteration": "la, haad byindda3 min bidoon waSfa",
           "english": "No, this is sold without a prescription"
         },
         {
           "speaker": "Fatima",
-          "arabic": "تمام، وأبغى كمان شراب سعال إذا عندك",
-          "transliteration": "tamaam, wa abgha kamaan sharaab su3aal idha 3indak",
+          "arabic": "تمام، وأبي شراب سعال بعد إذا عندك",
+          "transliteration": "tamaam, wa abi sharaab su3aal ba3ad idha 3indak",
           "english": "Good, and I also want cough syrup if you have any"
         },
         {
           "speaker": "Pharmacist",
-          "arabic": "في عندنا، بس هالشراب ينوم شوي",
-          "transliteration": "fi 3andana, bas hal-sharaab yunawwim shwayy",
+          "arabic": "في عندنا، بس هاد الشراب ينوم شوي",
+          "transliteration": "fi 3andana, bas haad ash-sharaab yunawwim shwayy",
           "english": "We have it, but this syrup makes you sleepy"
         },
         {
@@ -580,8 +575,8 @@
             "english": "Do you have medicine for a headache?"
           },
           "response": {
-            "arabic": "إِيوَه، تَفَضَّل، دَا دَوَا زَيِّن",
-            "transliteration": "eewa, tfaDDal, da dawa zayn",
+            "arabic": "إِيوَه، تَفَضَّل، هَاد دَوَا زَيِّن",
+            "transliteration": "eewa, tfaDDal, haad dawa zayn",
             "english": "Yes, here, this medicine is good"
           }
         },
@@ -592,8 +587,8 @@
             "english": "Do I need a prescription?"
           },
           "response": {
-            "arabic": "لَا، يِتْبَاع مِن غَيْر وَصْفَة",
-            "transliteration": "la, yitbaa3 min gheir waSfa",
+            "arabic": "لَا، بِيَنْدَاع بِدُون وَصْفَة",
+            "transliteration": "la, byandA3 bidoon waSfa",
             "english": "No, it's sold without a prescription"
           }
         },
@@ -627,7 +622,7 @@
         {
           "id": "unit-09.lesson-02.reply.01",
           "type": "reply",
-          "prompt": "You walk into a pharmacy. The pharmacist says: \"أهلا وسهلا، إيش تبغى؟\" Ask if they have medicine for a headache.",
+          "prompt": "You walk into a pharmacy. The pharmacist says: \"أهلا وسهلا، شنو بتبي؟\" Ask if they have medicine for a headache.",
           "answer": "عِنْدَك دَوَا لِلصُّدَاع؟",
           "accepted": [
             "عِنْدَك دَوَا لِلصُّدَاع؟",
@@ -675,7 +670,7 @@
         {
           "id": "unit-09.lesson-02.fill_blank.02",
           "type": "fill_blank",
-          "prompt": "Complete: \"أبغى حاجة _____.\" English meaning: I want something for allergies.",
+          "prompt": "Complete: \"أبي حاجة _____.\" English meaning: I want something for allergies.",
           "answer": "لِلْحَسَاسِيَّة",
           "accepted": [
             "لِلْحَسَاسِيَّة",
@@ -734,7 +729,7 @@
             "تَحْتَاج وَصْفَة؟",
             "عِنْدَك بَلِّاسْتِر؟",
             "كَمْ سِعْر هَالدَّوَا؟",
-            "أَبْغَى حُبُوب لِلْحُمَّى"
+            "أَبِي حُبُوب لِلْحُمَّى"
           ],
           "too_formal": {
             "item": "هل تستلزم وصفة طبية؟",
@@ -755,8 +750,8 @@
           "options": [
             "الله يِسَلِّمَك",
             "كَمْ سِعْر هَالدَّوَا",
-            "أَبْغَى حُبُوب لِلْحُمَّى",
-            "إِيش الَّلِي صَار فِيك"
+            "أَبِي حُبُوب لِلْحُمَّى",
+            "شُو الَّلِي صَار فِيك"
           ],
           "too_formal": {
             "item": "شكرا جزيلا على اهتمامك",
@@ -806,8 +801,8 @@
         },
         {
           "slot": "what-hurts-you-doctor-asking-a-man",
-          "arabic": "إِيش الَّلِي يُوجِعْك؟",
-          "transliteration": "eesh illii yawja3ak?",
+          "arabic": "شُو الَّلِي يُوجِعْك؟",
+          "transliteration": "shu illii yawja3ak?",
           "reply": {
             "arabic": "رَاسِي يُوجِعْنِي كَتِير",
             "transliteration": "raasi yawja3ni ktiir",
@@ -816,8 +811,8 @@
         },
         {
           "slot": "since-when-have-you-been-feeling-like-this-to-a-",
-          "arabic": "مِنْ إِمْتَى وِإِنْتَ حَاسّ كِدَا؟",
-          "transliteration": "min emta w inta 7ass kida?",
+          "arabic": "مِنْ إِيمْتَى وِإِنْتَ حَاسّ هِيك؟",
+          "transliteration": "min eemta w inta 7ass heek?",
           "reply": {
             "arabic": "مِنْ يُومَيْن تِقْرِيبًا",
             "transliteration": "min yomein taqreeba",
@@ -883,8 +878,8 @@
       "dialogue": [
         {
           "speaker": "Doctor",
-          "arabic": "السلام عليكم، أهلا وسهلا. إيش اللي يوجعك؟",
-          "transliteration": "assalaam 3alaykum, ahlan wa sahlan. eesh illii yawja3ak?",
+          "arabic": "السلام عليكم، أهلا وسهلا. شو اللي يوجعك؟",
+          "transliteration": "assalaam 3alaykum, ahlan wa sahlan. shu illii yawja3ak?",
           "english": "Welcome. What hurts you?"
         },
         {
@@ -895,8 +890,8 @@
         },
         {
           "speaker": "Doctor",
-          "arabic": "من إمتى بالضبط وإنت حاس كدا؟",
-          "transliteration": "min emta biD-DabT wa inta 7ass kida?",
+          "arabic": "من إيمتى بالضبط وإنت حاس هيك؟",
+          "transliteration": "min eemta biD-DabT wa inta 7ass heek?",
           "english": "Since exactly when have you felt this way?"
         },
         {
@@ -957,8 +952,8 @@
       "de_book": [
         {
           "pair": {
-            "arabic": "إِيش الَّلِي يُوجِعْك؟",
-            "transliteration": "eesh illii yawja3ak?",
+            "arabic": "شُو الَّلِي يُوجِعْك؟",
+            "transliteration": "shu illii yawja3ak?",
             "english": "What hurts you? (to a man)"
           },
           "response": {
@@ -969,8 +964,8 @@
         },
         {
           "pair": {
-            "arabic": "مِنْ إِمْتَى وِإِنْتَ حَاسّ كِدَا؟",
-            "transliteration": "min emta w inta 7ass kida?",
+            "arabic": "مِنْ إِيمْتَى وِإِنْتَ حَاسّ هِيك؟",
+            "transliteration": "min eemta w inta 7ass heek?",
             "english": "Since when do you feel like this?"
           },
           "response": {
@@ -1009,7 +1004,7 @@
         {
           "id": "unit-09.lesson-03.reply.01",
           "type": "reply",
-          "prompt": "The doctor asks a man: \"إيش اللي يوجعك؟\" Say that your head hurts.",
+          "prompt": "The doctor asks a man: \"شو اللي يوجعك؟\" Say that your head hurts.",
           "answer": "رَاسِي يُوجِعْنِي",
           "accepted": [
             "رَاسِي يُوجِعْنِي",
@@ -1136,7 +1131,7 @@
           "options": [
             "سَلَامَتَك، وَخَفِّف عَلَيْك",
             "عِنْدِي مَوْعِد مَع الدُّكْتُور",
-            "إِيش الَّلِي يُوجِعْك؟",
+            "شُو الَّلِي يُوجِعْك؟",
             "عِنْدَك حَسَاسِيَّة مِنْ أَيّ دَوَا؟"
           ],
           "too_formal": {
@@ -1148,17 +1143,17 @@
         {
           "id": "unit-09.lesson-03.reorder.01",
           "type": "reorder",
-          "prompt": "Put these words in a natural order: \"يوجعك / اللي / إيش\".",
-          "answer": "إِيش الَّلِي يُوجِعْك؟",
+          "prompt": "Put these words in a natural order: \"يوجعك / اللي / شو\".",
+          "answer": "شُو الَّلِي يُوجِعْك؟",
           "accepted": [
-            "إِيش الَّلِي يُوجِعْك؟",
-            "إيش اللي يوجعك"
+            "شُو الَّلِي يُوجِعْك؟",
+            "شو اللي يوجعك"
           ],
           "too_formal": {
             "item": "أين يكمن الألم لديك؟",
             "feedback": "Formal clinical phrasing, not the direct spoken question."
           },
-          "tip": "Question word \"إيش\" (what) comes first."
+          "tip": "Question word \"شو\" (what) comes first."
         },
         {
           "id": "unit-09.lesson-03.reorder.02",
@@ -1244,8 +1239,8 @@
       "dialogue": [
         {
           "speaker": "Noor",
-          "arabic": "السلام عليكم يا فاطمة، إيش فيك؟ شكلك تعبانة",
-          "transliteration": "assalaam 3alaykum ya faTima, eesh feek? shaklik ta3baana",
+          "arabic": "السلام عليكم يا فاطمة، شو فيج؟ شكلج تعبانة",
+          "transliteration": "assalaam 3alaykum ya faTima, shu fig? shaklich ta3baana",
           "english": "Hi Fatima, what's wrong? You look tired"
         },
         {
@@ -1256,8 +1251,8 @@
         },
         {
           "speaker": "Noor",
-          "arabic": "من شي معين ولا كدا من دون سبب؟",
-          "transliteration": "min shi mu3ayyan walla kida min doon sabab?",
+          "arabic": "من شي معين ولا جذي من دون سبب؟",
+          "transliteration": "min shi mu3ayyan walla jithi min doon sabab?",
           "english": "From something specific or just without a reason?"
         },
         {
@@ -1268,14 +1263,14 @@
         },
         {
           "speaker": "Noor",
-          "arabic": "وإيش؟ رقبتك عادي ولا فيها شي؟",
-          "transliteration": "wa eesh? ri2batik 3aadi walla feeha shay?",
+          "arabic": "وشو؟ رقبتج عادي ولا فيها شي؟",
+          "transliteration": "wa shu? ri2baj 3aadi walla feeha shay?",
           "english": "And your neck, is it okay or does it hurt?"
         },
         {
           "speaker": "Fatima",
-          "arabic": "رقبتي تعبانة شوي لكن الحمد لله، بس عندي وجع في السن من أمس",
-          "transliteration": "ri2bati ta3baana shwayy lakn il-7amdu lillaah, bas 3indi waja3 fi s-sinn min ams",
+          "arabic": "رقبتي مايع لكن الحمد لله، بس عندي وجع في السن من أمس",
+          "transliteration": "ri2bati mayya3 lakn il-7amdu lillaah, bas 3indi waja3 fi s-sinn min ams",
           "english": "My neck is a bit sore but thank God, and I have a toothache since yesterday"
         },
         {
@@ -1292,14 +1287,14 @@
         },
         {
           "speaker": "Noor",
-          "arabic": "وإيش صار برجلك؟ شكلها منتفخة شوي",
-          "transliteration": "wa eesh Saar b-rijlik? shaklha muntafkha shwayy",
+          "arabic": "وشو صار برجلج؟ شكلها منتفخة شوي",
+          "transliteration": "wa shu Saar b-rijlich? shaklha muntafkha shwayy",
           "english": "And what happened to your leg? It looks a bit swollen"
         },
         {
           "speaker": "Fatima",
-          "arabic": "أنسيت أقول لك، اصطدمت بزاوية الباب أمس لكن ما فيه حاجة خطيرة",
-          "transliteration": "anseet a2ool lik, itadamt bizaawya il-baab ams lakn ma feeha 7aaja khaTeera",
+          "arabic": "أنسيت أقول لج، اصطدمت بزاوية الباب أمس لكن ما فيه حاجة خطيرة",
+          "transliteration": "anseet a2ool laj, itadamt bizaawya il-baab ams lakn ma feeha 7aaja khaTeera",
           "english": "I forgot to tell you, I bumped into the corner of the door yesterday but it's nothing serious"
         },
         {
@@ -1318,8 +1313,8 @@
       "de_book": [
         {
           "pair": {
-            "arabic": "فِين يُوجِعْك؟",
-            "transliteration": "feen yawja3ak?",
+            "arabic": "وَيْن يُوجِعْك؟",
+            "transliteration": "wein yawja3ak?",
             "english": "Where does it hurt you? (to a man)"
           },
           "response": {
@@ -1330,8 +1325,8 @@
         },
         {
           "pair": {
-            "arabic": "إِيش صَار بِرِجْلِك؟",
-            "transliteration": "eesh Saar b-rijlik?",
+            "arabic": "شُو صَار بِرِجْلِج؟",
+            "transliteration": "shu Saar b-rijlich?",
             "english": "What happened to your leg? (to a woman)"
           },
           "response": {
@@ -1354,8 +1349,8 @@
         },
         {
           "pair": {
-            "arabic": "إِيش يُوجِعْك أَكْتَر، رَاسَك وَلَّا ضَهْرَك؟",
-            "transliteration": "eesh yawja3ak aktar, raasak walla dahrak?",
+            "arabic": "شُو يُوجِعْك أَكْتَر، رَاسَك وَلَّا ضَهْرَك؟",
+            "transliteration": "shu yawja3ak aktar, raasak walla dahrak?",
             "english": "What hurts more, your head or your back?"
           },
           "response": {
@@ -1370,7 +1365,7 @@
         {
           "id": "unit-09.lesson-04.reply.01",
           "type": "reply",
-          "prompt": "Someone asks: \"فين يوجعك؟\" Say your back hurts.",
+          "prompt": "Someone asks: \"وين يوجعك؟\" Say your back hurts.",
           "answer": "ضَهْرِي يُوجِعْنِي",
           "accepted": [
             "ضَهْرِي يُوجِعْنِي",
@@ -1386,7 +1381,7 @@
         {
           "id": "unit-09.lesson-04.reply.02",
           "type": "reply",
-          "prompt": "A friend asks: \"إيش صار برجلك؟\" Say it's swollen.",
+          "prompt": "A friend asks: \"شو صار برجلج؟\" Say it's swollen.",
           "answer": "رِجْلِي وَرِمَة",
           "accepted": [
             "رِجْلِي وَرِمَة",
@@ -1538,797 +1533,17 @@
           "tip": "The body part with its possessive comes first, then the description."
         }
       ]
-    },
-    {
-      "lesson": "lesson-05",
-      "phrases": [
-        {
-          "slot": "do-you-have-an-appointment-to-a-man",
-          "arabic": "عندك موعد؟",
-          "transliteration": "3indak maw3id?",
-          "reply": {
-            "arabic": "إيوه، الساعة تلاتة",
-            "transliteration": "eewa, is-saa3a talaata",
-            "english": "Yes, at three."
-          }
-        },
-        {
-          "slot": "open-your-mouth-to-a-man",
-          "arabic": "افتح فمّك",
-          "transliteration": "ifta7 fammak"
-        },
-        {
-          "slot": "my-tooth-hurts-when-i-drink-something-cold",
-          "arabic": "سنّي يوجعني لمّا أشرب حاجة باردة",
-          "transliteration": "sinni yooja3ni lamma ashrab 7aaja baarda"
-        },
-        {
-          "slot": "you-have-a-cavity-to-a-man",
-          "arabic": "عندك تسوّس في السنّ",
-          "transliteration": "3indak tasawwus fis-sinn"
-        },
-        {
-          "slot": "we-ll-take-an-x-ray",
-          "arabic": "حنسوّي أشعّة",
-          "transliteration": "7anisawwi ashi33a"
-        },
-        {
-          "slot": "i-ll-give-you-an-injection-so-you-won-t-feel-pai",
-          "arabic": "حعطيك إبرة عشان ما تحسّ بألم",
-          "transliteration": "7a3Teek ibra 3ashaan ma ti7iss bi-alam"
-        },
-        {
-          "slot": "rinse-your-mouth-with-water-to-a-man",
-          "arabic": "مضمض بالموية",
-          "transliteration": "maDmiD bil-moya"
-        },
-        {
-          "slot": "don-t-eat-anything-for-two-hours-to-a-man",
-          "arabic": "لا تاكل أيّ حاجة ساعتين",
-          "transliteration": "la taakul ayy 7aaja saa3teen"
-        },
-        {
-          "slot": "which-tooth-hurts-you-to-a-man",
-          "arabic": "أيّ سنّ يوجعك؟",
-          "transliteration": "ayy sinn yooja3ak?",
-          "reply": {
-            "arabic": "دا الضرس",
-            "transliteration": "da iD-Dirs",
-            "english": "This molar."
-          }
-        },
-        {
-          "slot": "i-brush-my-teeth-twice-a-day",
-          "arabic": "أفرّش أسناني مرّتين في اليوم",
-          "transliteration": "afarrish asnaani marrateen fil-yoom"
-        },
-        {
-          "slot": "does-this-hurt-you-to-a-man",
-          "arabic": "دا يوجعك؟",
-          "transliteration": "da yooja3ak?",
-          "reply": {
-            "arabic": "إيوه، شويّة",
-            "transliteration": "eewa, shwayya",
-            "english": "Yes, a little."
-          }
-        },
-        {
-          "slot": "do-i-need-braces",
-          "arabic": "أحتاج تقويم؟",
-          "transliteration": "a7taaj tagweem?",
-          "reply": {
-            "arabic": "لا، ما تحتاج",
-            "transliteration": "la, ma ti7taaj",
-            "english": "No, you don't need them."
-          }
-        }
-      ],
-      "dialogue": [
-        {
-          "speaker": "Receptionist",
-          "slot": "do-you-have-an-appointment-to-a-man"
-        },
-        {
-          "speaker": "Ahmed",
-          "slot": "do-you-have-an-appointment-to-a-man",
-          "reply": true
-        },
-        {
-          "speaker": "Doctor",
-          "arabic": "اتفضّل يا أحمد، سلامات. إيش فيك؟",
-          "transliteration": "itfaDDal ya A7mad, salaamaat. eesh feek?",
-          "english": "Come in, Ahmed, get well soon. What's wrong?"
-        },
-        {
-          "speaker": "Ahmed",
-          "slot": "my-tooth-hurts-when-i-drink-something-cold"
-        },
-        {
-          "speaker": "Doctor",
-          "slot": "which-tooth-hurts-you-to-a-man"
-        },
-        {
-          "speaker": "Ahmed",
-          "slot": "which-tooth-hurts-you-to-a-man",
-          "reply": true
-        },
-        {
-          "speaker": "Doctor",
-          "slot": "open-your-mouth-to-a-man"
-        },
-        {
-          "speaker": "Doctor",
-          "slot": "does-this-hurt-you-to-a-man"
-        },
-        {
-          "speaker": "Ahmed",
-          "slot": "does-this-hurt-you-to-a-man",
-          "reply": true
-        },
-        {
-          "speaker": "Doctor",
-          "slot": "you-have-a-cavity-to-a-man"
-        },
-        {
-          "speaker": "Ahmed",
-          "arabic": "يعني حتخلعه؟",
-          "transliteration": "ya3ni 7atikhla3u?",
-          "english": "So will you pull it out?"
-        },
-        {
-          "speaker": "Doctor",
-          "arabic": "لا، بس حشوة إن شاء الله. بس أوّل حنصوّره أشعّة.",
-          "transliteration": "la, bas 7ashwa in shaa2 allah. bas awwal 7anSawwiru ashi33a.",
-          "english": "No, just a filling, God willing. But first we'll X-ray it."
-        },
-        {
-          "speaker": "Ahmed",
-          "arabic": "حتوجعني؟",
-          "transliteration": "7atooja3ni?",
-          "english": "Will it hurt?"
-        },
-        {
-          "speaker": "Doctor",
-          "slot": "i-ll-give-you-an-injection-so-you-won-t-feel-pai"
-        },
-        {
-          "speaker": "Ahmed",
-          "slot": "do-i-need-braces"
-        },
-        {
-          "speaker": "Doctor",
-          "slot": "do-i-need-braces",
-          "reply": true
-        },
-        {
-          "speaker": "Doctor",
-          "slot": "don-t-eat-anything-for-two-hours-to-a-man"
-        }
-      ],
-      "de_book": [
-        {
-          "pair": {
-            "arabic": "أيّ سنّ يوجعك؟",
-            "transliteration": "ayy sinn yooja3ak?",
-            "english": "Which tooth hurts you?"
-          },
-          "response": {
-            "arabic": "دا الضرس.",
-            "transliteration": "da iD-Dirs.",
-            "english": "This molar."
-          }
-        },
-        {
-          "pair": {
-            "arabic": "دا يوجعك؟",
-            "transliteration": "da yooja3ak?",
-            "english": "Does this hurt you?"
-          },
-          "response": {
-            "arabic": "إيوه، شويّة.",
-            "transliteration": "eewa, shwayya.",
-            "english": "Yes, a little."
-          }
-        },
-        {
-          "pair": {
-            "arabic": "أحتاج تقويم؟",
-            "transliteration": "a7taaj tagweem?",
-            "english": "Do I need braces?"
-          },
-          "response": {
-            "arabic": "لا، ما تحتاج.",
-            "transliteration": "la, ma ti7taaj.",
-            "english": "No, you don't need them."
-          }
-        },
-        {
-          "pair": {
-            "arabic": "عندك موعد؟",
-            "transliteration": "3indak maw3id?",
-            "english": "Do you have an appointment?"
-          },
-          "response": {
-            "arabic": "إيوه، الساعة تلاتة.",
-            "transliteration": "eewa, is-saa3a talaata.",
-            "english": "Yes, at three."
-          }
-        }
-      ],
-      "culture": "A dentist is addressed as يا دكتور or يا دكتورة, and anyone in pain is greeted with سلامات, \"get well\". Many Saudis also clean their teeth with a مسواك, a twig of the arak tree sold outside every mosque, because the Prophet (peace be upon him) encouraged it.",
-      "exercises": [
-        {
-          "id": "unit-09.lesson-05.reply.01",
-          "type": "reply",
-          "prompt": "The dentist asks: \"دا يوجعك؟\" Say yes, a little.",
-          "answer": "إيوه، شويّة",
-          "accepted": [
-            "إيوه، شويّة",
-            "eewa, shwayya",
-            "إيوه، شوية",
-            "ايوه شوية",
-            "أيوه، شويّة",
-            "شويّة"
-          ],
-          "too_formal": {
-            "item": "نعم، قليلًا",
-            "feedback": "نعم and قليلًا are written forms. In the chair you say إيوه، شويّة."
-          }
-        },
-        {
-          "id": "unit-09.lesson-05.reply.02",
-          "type": "reply",
-          "prompt": "The receptionist asks: \"عندك موعد؟\" Say yes, at three.",
-          "answer": "إيوه، الساعة تلاتة",
-          "accepted": [
-            "إيوه، الساعة تلاتة",
-            "eewa, is-saa3a talaata",
-            "ايوه الساعة تلاتة",
-            "إيوه، الساعة ثلاثة"
-          ],
-          "too_formal": {
-            "item": "نعم، في الساعة الثالثة",
-            "feedback": "This is how an appointment card is written. Spoken: إيوه، الساعة تلاتة."
-          },
-          "tip": "Hejazi says ث as t: تلاتة."
-        },
-        {
-          "id": "unit-09.lesson-05.fill_blank.01",
-          "type": "fill_blank",
-          "prompt": "Complete: \"سنّي _____ لمّا أشرب حاجة باردة.\" (My tooth hurts when I drink something cold.)",
-          "answer": "يوجعني",
-          "accepted": [
-            "يوجعني",
-            "yooja3ni"
-          ],
-          "too_formal": {
-            "item": "يؤلمني",
-            "feedback": "يؤلمني is the written verb. In speech pain is وجع: يوجعني."
-          },
-          "tip": "يوجعك؟ \"does it hurt you?\" is the dentist's favourite question."
-        },
-        {
-          "id": "unit-09.lesson-05.fill_blank.02",
-          "type": "fill_blank",
-          "prompt": "Complete: \"حنسوّي _____.\" (We'll take an X-ray.)",
-          "answer": "أشعّة",
-          "accepted": [
-            "أشعّة",
-            "ashi33a",
-            "أشعة",
-            "اشعة"
-          ]
-        },
-        {
-          "id": "unit-09.lesson-05.translate_to_arabic.01",
-          "type": "translate_to_arabic",
-          "prompt": "Translate: \"Open your mouth.\" (to a man)",
-          "answer": "افتح فمّك",
-          "accepted": [
-            "افتح فمّك",
-            "ifta7 fammak",
-            "افتح فمك"
-          ],
-          "tip": "To a woman: افتحي فمّك (ifta7i fammik)."
-        },
-        {
-          "id": "unit-09.lesson-05.translate_to_arabic.02",
-          "type": "translate_to_arabic",
-          "prompt": "Translate: \"I brush my teeth twice a day.\"",
-          "answer": "أفرّش أسناني مرّتين في اليوم",
-          "accepted": [
-            "أفرّش أسناني مرّتين في اليوم",
-            "afarrish asnaani marrateen fil-yoom",
-            "أفرش أسناني مرتين في اليوم",
-            "افرش اسناني مرتين في اليوم",
-            "أفرّش أسناني مرّتين باليوم"
-          ],
-          "too_formal": {
-            "item": "أنظّف أسناني بالفرشاة مرّتين يوميًّا",
-            "feedback": "Correct but wordy and written. Saudis just say أفرّش أسناني."
-          }
-        },
-        {
-          "id": "unit-09.lesson-05.translate_to_arabic.03",
-          "type": "translate_to_arabic",
-          "prompt": "Translate: \"Do I need braces?\"",
-          "answer": "أحتاج تقويم؟",
-          "accepted": [
-            "أحتاج تقويم؟",
-            "a7taaj tagweem?",
-            "احتاج تقويم",
-            "أحتاج تقويم أسنان؟"
-          ],
-          "too_formal": {
-            "item": "هل أحتاج إلى تقويم الأسنان؟",
-            "feedback": "هل and إلى drop out in speech: أحتاج تقويم؟"
-          }
-        },
-        {
-          "id": "unit-09.lesson-05.choose.01",
-          "type": "choose",
-          "prompt": "Which word means \"molar\"?",
-          "options": [
-            "ضرس",
-            "لثّة",
-            "حشوة",
-            "إبرة"
-          ],
-          "answer": "ضرس",
-          "accepted": [
-            "ضرس",
-            "Dirs"
-          ]
-        },
-        {
-          "id": "unit-09.lesson-05.choose.02",
-          "type": "choose",
-          "prompt": "The dentist tells you not to eat for two hours. Which sentence did he say?",
-          "options": [
-            "لا تاكل أيّ حاجة ساعتين",
-            "مضمض بالموية",
-            "افتح فمّك",
-            "عندك تسوّس في السنّ"
-          ],
-          "answer": "لا تاكل أيّ حاجة ساعتين",
-          "accepted": [
-            "لا تاكل أيّ حاجة ساعتين",
-            "la taakul ayy 7aaja saa3teen",
-            "لا تاكل أي حاجة ساعتين"
-          ],
-          "tip": "لا + the verb is a \"don't\" order: لا تاكل، لا تشرب."
-        },
-        {
-          "id": "unit-09.lesson-05.reorder.01",
-          "type": "reorder",
-          "prompt": "Put the words in order: \"تسوّس / في / عندك / السنّ\" (You have a cavity.)",
-          "answer": "عندك تسوّس في السنّ",
-          "accepted": [
-            "عندك تسوّس في السنّ",
-            "3indak tasawwus fis-sinn",
-            "عندك تسوس في السن"
-          ]
-        },
-        {
-          "id": "unit-09.lesson-05.reorder.02",
-          "type": "reorder",
-          "prompt": "Put the pieces in order: \"عشان ما تحسّ بألم / حعطيك / إبرة\" (I'll give you an injection so you won't feel pain.)",
-          "words": [
-            "عشان ما تحسّ بألم",
-            "حعطيك",
-            "إبرة"
-          ],
-          "answer": "حعطيك إبرة عشان ما تحسّ بألم",
-          "accepted": [
-            "حعطيك إبرة عشان ما تحسّ بألم",
-            "7a3Teek ibra 3ashaan ma ti7iss bi-alam",
-            "حعطيك إبرة عشان ما تحس بألم",
-            "حعطيك ابرة عشان ما تحس بألم"
-          ],
-          "tip": "عشان (3ashaan) means \"so that\" or \"because\"."
-        }
-      ]
-    },
-    {
-      "lesson": "lesson-06",
-      "phrases": [
-        {
-          "slot": "i-need-an-ambulance",
-          "arabic": "أبغى إسعاف",
-          "transliteration": "abgha is3aaf"
-        },
-        {
-          "slot": "where-is-the-emergency-room",
-          "arabic": "فين الطوارئ؟",
-          "transliteration": "feen iT-Tawaari2?",
-          "reply": {
-            "arabic": "في الدور الأرضي",
-            "transliteration": "fid-door il-arDi",
-            "english": "On the ground floor."
-          }
-        },
-        {
-          "slot": "my-father-had-an-accident",
-          "arabic": "أبويا صار له حادث",
-          "transliteration": "abooya Saar lu 7aadis"
-        },
-        {
-          "slot": "register-his-name-at-the-reception-desk-to-a-man",
-          "arabic": "سجّل اسمه في الاستقبال",
-          "transliteration": "sajjil ismu fil-istigbaal"
-        },
-        {
-          "slot": "he-needs-to-stay-in-the-hospital-for-two-days",
-          "arabic": "لازم يقعد في المستشفى يومين",
-          "transliteration": "laazim yug3ud fil-mustashfa yoomeen"
-        },
-        {
-          "slot": "which-room-is-he-in",
-          "arabic": "هو في أيّ أوضة؟",
-          "transliteration": "huwwa fi ayy ooDa?",
-          "reply": {
-            "arabic": "أوضة رقم خمسة",
-            "transliteration": "ooDa ragam khamsa",
-            "english": "Room number five."
-          }
-        },
-        {
-          "slot": "what-are-the-visiting-hours",
-          "arabic": "إيش مواعيد الزيارة؟",
-          "transliteration": "eesh mawaa3eed iz-ziyaara?",
-          "reply": {
-            "arabic": "من أربعة إلى ستّة",
-            "transliteration": "min arba3a ila sitta",
-            "english": "From four to six."
-          }
-        },
-        {
-          "slot": "i-ll-measure-his-temperature",
-          "arabic": "حقيس حرارته",
-          "transliteration": "7agees 7araaratu"
-        },
-        {
-          "slot": "the-operation-will-take-two-hours",
-          "arabic": "العملية حتاخد ساعتين",
-          "transliteration": "il-3amaliyya 7ataakhud saa3teen"
-        },
-        {
-          "slot": "i-m-worried-about-him-a-man-speaking",
-          "arabic": "أنا قلقان عليه",
-          "transliteration": "ana galgaan 3alay"
-        },
-        {
-          "slot": "praise-be-to-allah-he-is-fine-now",
-          "arabic": "الحمد لله، هو كويّس دحين",
-          "transliteration": "il-7amdu lillaah, huwwa kwayyis da7een"
-        },
-        {
-          "slot": "when-can-he-leave-the-hospital",
-          "arabic": "متى يقدر يطلع من المستشفى؟",
-          "transliteration": "mata yigdar yiTla3 min il-mustashfa?",
-          "reply": {
-            "arabic": "بكرة إن شاء الله",
-            "transliteration": "bukra in shaa2 allah",
-            "english": "Tomorrow, God willing."
-          }
-        }
-      ],
-      "dialogue": [
-        {
-          "speaker": "Mahmoud",
-          "slot": "my-father-had-an-accident"
-        },
-        {
-          "speaker": "Nurse",
-          "slot": "register-his-name-at-the-reception-desk-to-a-man"
-        },
-        {
-          "speaker": "Mahmoud",
-          "slot": "where-is-the-emergency-room"
-        },
-        {
-          "speaker": "Nurse",
-          "slot": "where-is-the-emergency-room",
-          "reply": true
-        },
-        {
-          "speaker": "Nurse",
-          "slot": "i-ll-measure-his-temperature"
-        },
-        {
-          "speaker": "Mahmoud",
-          "slot": "i-m-worried-about-him-a-man-speaking"
-        },
-        {
-          "speaker": "Doctor",
-          "arabic": "فيه كسر في رجله، والجرّاح حيسوّي له عملية دحين.",
-          "transliteration": "fee kasr fi rijlu, wil-jarraa7 7aysawwi lu 3amaliyya da7een.",
-          "english": "There is a fracture in his leg, and the surgeon will operate on him now."
-        },
-        {
-          "speaker": "Mahmoud",
-          "arabic": "كم حتاخد؟",
-          "transliteration": "kam 7ataakhud?",
-          "english": "How long will it take?"
-        },
-        {
-          "speaker": "Doctor",
-          "slot": "the-operation-will-take-two-hours"
-        },
-        {
-          "speaker": "Doctor",
-          "slot": "praise-be-to-allah-he-is-fine-now"
-        },
-        {
-          "speaker": "Mahmoud",
-          "slot": "when-can-he-leave-the-hospital"
-        },
-        {
-          "speaker": "Doctor",
-          "slot": "he-needs-to-stay-in-the-hospital-for-two-days"
-        },
-        {
-          "speaker": "Mahmoud",
-          "slot": "which-room-is-he-in"
-        },
-        {
-          "speaker": "Nurse",
-          "slot": "which-room-is-he-in",
-          "reply": true
-        },
-        {
-          "speaker": "Mahmoud",
-          "slot": "what-are-the-visiting-hours"
-        },
-        {
-          "speaker": "Nurse",
-          "slot": "what-are-the-visiting-hours",
-          "reply": true
-        }
-      ],
-      "de_book": [
-        {
-          "pair": {
-            "arabic": "فين الطوارئ؟",
-            "transliteration": "feen iT-Tawaari2?",
-            "english": "Where is the emergency room?"
-          },
-          "response": {
-            "arabic": "في الدور الأرضي.",
-            "transliteration": "fid-door il-arDi.",
-            "english": "On the ground floor."
-          }
-        },
-        {
-          "pair": {
-            "arabic": "هو في أيّ أوضة؟",
-            "transliteration": "huwwa fi ayy ooDa?",
-            "english": "Which room is he in?"
-          },
-          "response": {
-            "arabic": "أوضة رقم خمسة.",
-            "transliteration": "ooDa ragam khamsa.",
-            "english": "Room number five."
-          }
-        },
-        {
-          "pair": {
-            "arabic": "إيش مواعيد الزيارة؟",
-            "transliteration": "eesh mawaa3eed iz-ziyaara?",
-            "english": "What are the visiting hours?"
-          },
-          "response": {
-            "arabic": "من أربعة إلى ستّة.",
-            "transliteration": "min arba3a ila sitta.",
-            "english": "From four to six."
-          }
-        },
-        {
-          "pair": {
-            "arabic": "متى يقدر يطلع من المستشفى؟",
-            "transliteration": "mata yigdar yiTla3 min il-mustashfa?",
-            "english": "When can he leave the hospital?"
-          },
-          "response": {
-            "arabic": "بكرة إن شاء الله.",
-            "transliteration": "bukra in shaa2 allah.",
-            "english": "Tomorrow, God willing."
-          }
-        },
-        {
-          "pair": {
-            "arabic": "الحمد لله على السلامة.",
-            "transliteration": "il-7amdu lillaah 3ala is-salaama.",
-            "english": "Thank God you are safe and well."
-          },
-          "response": {
-            "arabic": "الله يسلّمك.",
-            "transliteration": "allah yisallimak.",
-            "english": "God keep you safe too."
-          }
-        }
-      ],
-      "culture": "Visiting the sick is a duty Hejazi families take seriously, so the ward fills with relatives at visiting time. You greet the patient with سلامات, and once he is better you tell him and his family الحمد لله على السلامة, which is answered with الله يسلّمك. The ambulance number in Saudi Arabia is 997.",
-      "exercises": [
-        {
-          "id": "unit-09.lesson-06.reply.01",
-          "type": "reply",
-          "prompt": "The nurse asks: \"إيش صار؟\" Say your father had an accident.",
-          "answer": "أبويا صار له حادث",
-          "accepted": [
-            "أبويا صار له حادث",
-            "abooya Saar lu 7aadis",
-            "ابويا صار له حادث",
-            "أبويا صار عليه حادث"
-          ],
-          "too_formal": {
-            "item": "تعرّض أبي لحادث",
-            "feedback": "تعرّض and أبي are written forms. Hejazi says أبويا صار له حادث."
-          },
-          "tip": "أبويا (abooya) is \"my father\" in Hejazi."
-        },
-        {
-          "id": "unit-09.lesson-06.reply.02",
-          "type": "reply",
-          "prompt": "Someone says to you: \"الحمد لله على السلامة.\" Reply.",
-          "answer": "الله يسلّمك",
-          "accepted": [
-            "الله يسلّمك",
-            "allah yisallimak",
-            "الله يسلمك"
-          ],
-          "tip": "To a woman: الله يسلّمِك (allah yisallimik)."
-        },
-        {
-          "id": "unit-09.lesson-06.fill_blank.01",
-          "type": "fill_blank",
-          "prompt": "Complete: \"سجّل اسمه في _____.\" (Register his name at the reception desk.)",
-          "answer": "الاستقبال",
-          "accepted": [
-            "الاستقبال",
-            "il-istigbaal",
-            "الإستقبال"
-          ]
-        },
-        {
-          "id": "unit-09.lesson-06.fill_blank.02",
-          "type": "fill_blank",
-          "prompt": "Complete: \"لازم _____ في المستشفى يومين.\" (He needs to stay in the hospital for two days.)",
-          "answer": "يقعد",
-          "accepted": [
-            "يقعد",
-            "yug3ud"
-          ],
-          "too_formal": {
-            "item": "يمكث",
-            "feedback": "يمكث is written Arabic. In Hejazi, staying somewhere is قعد / يقعد."
-          },
-          "tip": "لازم + verb: \"he has to ...\"."
-        },
-        {
-          "id": "unit-09.lesson-06.translate_to_arabic.01",
-          "type": "translate_to_arabic",
-          "prompt": "Translate: \"Where is the emergency room?\"",
-          "answer": "فين الطوارئ؟",
-          "accepted": [
-            "فين الطوارئ؟",
-            "feen iT-Tawaari2?",
-            "فين الطوارئ",
-            "فين قسم الطوارئ؟"
-          ],
-          "too_formal": {
-            "item": "أين قسم الطوارئ؟",
-            "feedback": "أين is written Arabic; Hejazi asks with فين."
-          }
-        },
-        {
-          "id": "unit-09.lesson-06.translate_to_arabic.02",
-          "type": "translate_to_arabic",
-          "prompt": "Translate: \"I'm worried about him.\" (a man speaking)",
-          "answer": "أنا قلقان عليه",
-          "accepted": [
-            "أنا قلقان عليه",
-            "ana galgaan 3alay",
-            "انا قلقان عليه",
-            "قلقان عليه"
-          ],
-          "too_formal": {
-            "item": "أنا قلقٌ عليه",
-            "feedback": "قلِق is the written adjective; spoken Hejazi says قلقان."
-          },
-          "tip": "A woman says أنا قلقانة عليه."
-        },
-        {
-          "id": "unit-09.lesson-06.translate_to_arabic.03",
-          "type": "translate_to_arabic",
-          "prompt": "Translate: \"The operation will take two hours.\"",
-          "answer": "العملية حتاخد ساعتين",
-          "accepted": [
-            "العملية حتاخد ساعتين",
-            "il-3amaliyya 7ataakhud saa3teen",
-            "العملية حتاخذ ساعتين",
-            "العملية تاخد ساعتين"
-          ],
-          "too_formal": {
-            "item": "ستستغرق العملية ساعتين",
-            "feedback": "ستستغرق is written Arabic. Hejazi: حتاخد, \"will take\"."
-          }
-        },
-        {
-          "id": "unit-09.lesson-06.choose.01",
-          "type": "choose",
-          "prompt": "You phone for help. Which sentence asks for an ambulance?",
-          "options": [
-            "أبغى إسعاف",
-            "فين الطوارئ؟",
-            "حقيس حرارته",
-            "إيش مواعيد الزيارة؟"
-          ],
-          "answer": "أبغى إسعاف",
-          "accepted": [
-            "أبغى إسعاف",
-            "abgha is3aaf"
-          ],
-          "tip": "In Saudi Arabia the ambulance number is 997."
-        },
-        {
-          "id": "unit-09.lesson-06.choose.02",
-          "type": "choose",
-          "prompt": "Which words mean \"visiting hours\"?",
-          "options": [
-            "مواعيد الزيارة",
-            "الاستقبال",
-            "الطوارئ",
-            "العملية"
-          ],
-          "answer": "مواعيد الزيارة",
-          "accepted": [
-            "مواعيد الزيارة",
-            "mawaa3eed iz-ziyaara"
-          ]
-        },
-        {
-          "id": "unit-09.lesson-06.reorder.01",
-          "type": "reorder",
-          "prompt": "Put the pieces in order: \"دحين / كويّس / هو / الحمد لله،\" (Praise be to Allah, he is fine now.)",
-          "words": [
-            "دحين",
-            "كويّس",
-            "هو",
-            "الحمد لله،"
-          ],
-          "answer": "الحمد لله، هو كويّس دحين",
-          "accepted": [
-            "الحمد لله، هو كويّس دحين",
-            "il-7amdu lillaah, huwwa kwayyis da7een",
-            "الحمد لله، هو كويس دحين",
-            "الحمد لله هو كويس دحين"
-          ],
-          "tip": "دحين (da7een) is \"now\" in Hejazi."
-        },
-        {
-          "id": "unit-09.lesson-06.reorder.02",
-          "type": "reorder",
-          "prompt": "Put the words in order: \"المستشفى؟ / يطلع / من / يقدر / متى\" (When can he leave the hospital?)",
-          "answer": "متى يقدر يطلع من المستشفى؟",
-          "accepted": [
-            "متى يقدر يطلع من المستشفى؟",
-            "mata yigdar yiTla3 min il-mustashfa?",
-            "متى يقدر يطلع من المستشفى"
-          ]
-        }
-      ]
     }
   ],
   "challenge": {
     "title": "A Visit to the Doctor and the Pharmacy",
     "instructions": "Write and act out a conversation of at least 10 lines where you describe to a friend or doctor how you feel, mention at least two symptoms using body-part words, and then go to the pharmacy to get medicine. Use at least 8 target phrases from Unit 9 and include both a masculine-address and a feminine-address form somewhere in your conversation.",
     "required_elements": [
-      "A greeting and health question, like كيفك or إيش اللي صار فيك.",
+      "A greeting and health question, like كيفك or شو اللي صار فيك.",
       "At least two symptoms using body-part words, like راسي or بطني.",
       "A mention of حمى or صداع or another specific complaint.",
-      "A question asking since when the person has felt this way, using من إمتى.",
-      "A pharmacy or doctor request using عندك or أبغى.",
+      "A question asking since when the person has felt this way, using من إيمتى.",
+      "A pharmacy or doctor request using عندك or أبي.",
       "A question about a prescription using وصفة.",
       "Instructions for taking medicine, such as مرتين في اليوم.",
       "A closing wish using سلامتك and its reply الله يسلمك."
@@ -2349,8 +1564,8 @@
         },
         {
           "speaker": "Salim",
-          "arabic": "من إمتى بالضبط وإنت حاس كدا؟",
-          "transliteration": "min emta biD-DabT wa inta 7ass kida?",
+          "arabic": "من إيمتى بالضبط وإنت حاس هيك؟",
+          "transliteration": "min eemta biD-DabT wa inta 7ass heek?",
           "english": "Since exactly when have you felt like this?"
         },
         {
@@ -2361,20 +1576,20 @@
         },
         {
           "speaker": "Salim",
-          "arabic": "أنت تحتاج دكتور، روح شوفه دحين",
-          "transliteration": "ant ta7taaj doktoor, roo7 shoofo da7een",
+          "arabic": "أنت تحتاج دكتور، روح شفهم الحين",
+          "transliteration": "ant ta7taaj doktoor, roo7 shufhum il-7een",
           "english": "You need a doctor, go see him now"
         },
         {
           "speaker": "Mahmoud",
-          "arabic": "إيوه، حاروح بعد الظهر وبعدين حامرّ على الصيدلية",
-          "transliteration": "eewa, 7aaroo7 ba3d iDH-Dhuhr wa ba3deen 7aamurr 3ala iS-Saydaliyya",
+          "arabic": "إيوه، بروح بعد الظهر وبعدين بمر على الصيدلية",
+          "transliteration": "eewa, broo7 ba3ad iDH-Dhuhr wa ba3deen bamurr 3ala iS-Saydaliyya",
           "english": "Yes, I'll go this afternoon and then stop by the pharmacy"
         },
         {
           "speaker": "Doctor",
-          "arabic": "السلام عليكم، إيش اللي يوجعك؟",
-          "transliteration": "assalaam 3alaykum, eesh illii yawja3ak?",
+          "arabic": "السلام عليكم، شو اللي يوجعك؟",
+          "transliteration": "assalaam 3alaykum, shu illii yawja3ak?",
           "english": "What hurts you?"
         },
         {
@@ -2385,8 +1600,8 @@
         },
         {
           "speaker": "Doctor",
-          "arabic": "الحمد لله ما فيه حاجة خطيرة، حاكتب لك وصفة وخد الدوا",
-          "transliteration": "il-7amdu lillaah ma feeha 7aaja khaTeera, 7aaktob lak waSfa wa khud id-dawa",
+          "arabic": "الحمد لله ما فيه حاجة خطيرة، بكتب لك وصفة وخذ الدوا",
+          "transliteration": "il-7amdu lillaah ma feeha 7aaja khaTeera, baktob lak waSfa wa khudh id-dawa",
           "english": "Thank God it's nothing serious, I'll write you a prescription and take the medicine"
         },
         {
@@ -2397,14 +1612,14 @@
         },
         {
           "speaker": "Mahmoud",
-          "arabic": "إيوه، دي الوصفة. الدوا دا يحتاج وصفة ولّا يتباع من غير؟",
-          "transliteration": "eewa, di il-waSfa. id-dawa da ya7taaj waSfa walla yitbaa3 min gheir?",
+          "arabic": "إيوه، هاد الوصفة. تحتاج وصفة ولا بيندّاع من بدون؟",
+          "transliteration": "eewa, haad il-waSfa. ta7taaj waSfa walla byindda3 min bidoon?",
           "english": "Yes, here's the prescription. Do I need a prescription or can it be sold without?"
         },
         {
           "speaker": "Pharmacist",
-          "arabic": "الحمد لله يتباع من غير، خد مرتين في اليوم بعد الأكل",
-          "transliteration": "il-7amdu lillaah yitbaa3 min gheir, khud marrtein fil-yoom ba3d il-akil",
+          "arabic": "الحمد لله بيندّاع من بدون، خد مرتين في اليوم بعد الأكل",
+          "transliteration": "il-7amdu lillaah byindda3 min bidoon, khudh marrtein fil-yoom ba3d il-akil",
           "english": "Thank God it's sold without, take it twice a day after eating"
         },
         {

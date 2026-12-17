@@ -5,98 +5,99 @@
  * individual setting: a new entry in that file appears here on its own, with
  * its own label and help text. Adding a setting should never mean editing this.
  *
- * It is a BottomSheet (ui/overlays), kept mounted: a native <dialog>, so the browser gives focus
- * trapping, Esc to close, the backdrop and focus back on the gear for free.
+ * A native <dialog> is used on purpose, the browser gives focus trapping, Esc
+ * to close and the backdrop for free, none of which is worth hand-writing.
  */
 
-import { SETTINGS, resetSettings, setSetting, useSetting } from '../../lib/store/settings'
-import { useHealth } from '../../lib/api/useHealth'
-import { levelOf } from '../../lib/text/confidence'
-import { forgetSaved } from '../../lib/store/stored'
-import { useSources } from '../../lib/api/useSources'
-import { ARMED_MS, useMoment } from '../../lib/hooks/useMoment'
+import { SETTINGS, resetSettings, setSetting, useSetting } from '../../lib/settings'
+import { closeOnBackdrop, useModal } from '../../lib/useModal'
+import { levelOf } from '../../lib/confidence'
+import { forgetSaved } from '../../lib/stored'
+import { useSources } from '../../lib/useSources'
+import { ARMED_MS, useMoment } from '../../lib/useMoment'
 
-import { useInstall } from '../../lib/shell/install'
+import { useInstall } from '../../lib/install'
 import { InstallSteps } from './InstallBanner'
 import OfflinePanel from './OfflinePanel'
-import Disclosure from '../ui/overlays/Disclosure'
-import SheetHeader from '../ui/overlays/SheetHeader'
-import BottomSheet from '../ui/overlays/BottomSheet'
-import Segmented from '../ui/inputs/Segmented'
-import LevelSetting from '../level/LevelSetting'
-import RedoAnswers from '../onboarding/RedoAnswers'
+import Disclosure from '../ui/Disclosure'
+import Segmented from '../ui/Segmented'
 
 // Settings grouped by the module they change, in the order settings.json first names each.
 const SECTIONS = Object.entries(Object.groupBy(SETTINGS, (setting) => setting.section))
 
-export default function SettingsPanel({ open, onClose, onGo }) {
-  const health = useHealth()
+export default function SettingsPanel({ open, onClose }) {
+  const dialog = useModal(open)
 
   return (
-    // Scrolls as one box. The source list below can run past the screen, and
-    // giving it its own scroller would leave two bars side by side.
-    <BottomSheet
-      open={open}
+    <dialog
+      ref={dialog}
       onClose={onClose}
-      labelledBy="settings-title"
-      width="narrow"
-      className="p-5 space-y-5 max-h-[var(--sheet-tall)] overflow-y-auto"
+      // A click that lands on the dialog itself is a click on the backdrop:
+      // every real control sits inside the box below.
+      onClick={closeOnBackdrop(onClose)}
+      aria-labelledby="settings-title"
+      className="m-auto p-0 bg-transparent max-w-[min(var(--sheet-narrow),92vw)] w-full"
     >
-      <SheetHeader onClose={onClose} className="">
-        <h2 id="settings-title" className="type-head type-lead font-bold text-[var(--text)]">
-          Settings
-        </h2>
-      </SheetHeader>
+      <div
+        // Scrolls as one box. The source list below can run past the screen,
+        // and giving it its own scroller would leave two bars side by side.
+        className="rounded-[var(--radius-lg)] bg-[var(--surface)] border border-[var(--border)]
+          p-5 space-y-5 max-h-[var(--sheet-tall)] overflow-y-auto"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="flex items-baseline justify-between gap-3">
+          <h2 id="settings-title" className="type-head text-base font-bold text-[var(--text)]">
+            Settings
+          </h2>
+          <button
+            type="button"
+            onClick={onClose}
+            className="type-small text-[var(--text-faint)] hover:text-[var(--text)] transition-colors"
+          >
+            Close
+          </button>
+        </div>
 
-      {/* The learner's level is the account's, not the device's: kept on its shelf, not in settings.json. */}
-      <section aria-label="Learning" className="space-y-4">
-        <h3 className="eyebrow text-[var(--text-faint)]">Learning</h3>
-        <LevelSetting />
-        {onGo && <RedoAnswers onGo={onGo} onClose={onClose} />}
-      </section>
-
-      {SECTIONS.map(([section, all]) => {
-        const settings = all.filter((setting) => !setting['needs-health'] || health[setting['needs-health']])
-        return settings.length > 0 && (
+        {SECTIONS.map(([section, settings]) => (
           <section key={section} aria-label={section} className="space-y-4">
-            <h3 className="eyebrow text-[var(--text-faint)]">{section}</h3>
+            <h3 className="type-micro uppercase tracking-[0.18em] text-[var(--text-faint)]">{section}</h3>
             {settings.map((setting) => (
               <Setting key={setting.key} setting={setting} />
             ))}
           </section>
-        )
-      })}
+        ))}
 
-      <InstallPanel />
+        <InstallPanel />
 
-      <OfflinePanel />
+        <OfflinePanel />
 
-      <SourceList />
+        <SourceList />
 
-      <a
-        href="/"
-        target="_blank"
-        rel="noreferrer noopener"
-        className="block type-small text-[var(--text-faint)] hover:text-[var(--text)] transition-colors"
-      >
-        About this project ↗
-      </a>
+        <a
+          href="/"
+          target="_blank"
+          rel="noreferrer noopener"
+          className="block type-small text-[var(--text-faint)] hover:text-[var(--text)] transition-colors"
+        >
+          About this project ↗
+        </a>
 
-      <StorageFooter />
-    </BottomSheet>
+        <StorageFooter />
+      </div>
+    </dialog>
   )
 }
 
 /**
  * Putting the app on this phone's home screen, offered here whether or not the
  * banner was closed, so "not now" never means never. Absent where it cannot be
- * done or is already done (lib/shell/install.js decides).
+ * done or is already done (lib/install.js decides).
  */
 function InstallPanel() {
   const { kind } = useInstall()
   return kind !== 'none' && (
     <section aria-label="App" className="space-y-2">
-      <h3 className="eyebrow text-[var(--text-faint)]">App</h3>
+      <h3 className="type-micro uppercase tracking-[0.18em] text-[var(--text-faint)]">App</h3>
       <div className="flex items-center gap-3 type-small text-[var(--text-dim)]">
         <InstallSteps kind={kind} />
       </div>
@@ -124,7 +125,7 @@ function FooterButton({ onClick, danger = false, disabled = false, title, childr
 
 /**
  * What is kept on this device: reset the switches above, or forget the lot
- * (lib/store/stored.js).
+ * (lib/stored.js).
  *
  * Clearing takes two clicks and has no undo; one click is the click made by
  * accident on the way to Close. Armed, it disarms after a few seconds rather
@@ -133,7 +134,7 @@ function FooterButton({ onClick, danger = false, disabled = false, title, childr
  * The warning replaces the line already there instead of appearing under the
  * button, so nothing moves as it arrives. It names everything that goes,
  * quiz answers included: they live on the machine, and the wipe reaches them
- * through lib/store/stored.js.
+ * through lib/stored.js.
  */
 function StorageFooter() {
   const [asking, setAsking] = useMoment(ARMED_MS, false)
@@ -176,7 +177,7 @@ function Setting({ setting }) {
       <div className="flex items-center justify-between gap-3">
         <Name
           htmlFor={setting.type === 'switch' ? id : undefined}
-          className="type-ui font-medium text-[var(--text)]"
+          className="text-sm font-medium text-[var(--text)]"
         >
           {setting.label}
         </Name>
@@ -214,7 +215,7 @@ const hostOf = (url) => new URL(url).hostname.replace(/^www\./, '')
 
 /**
  * Every source the app rests on: name, trust level, one line, link.
- * Wording lives in data/sources.json; trust wording in lib/text/confidence.js.
+ * Wording lives in data/sources.json; trust wording in lib/confidence.js.
  */
 function SourceList() {
   const { sources, isPending, isError } = useSources()
@@ -252,7 +253,7 @@ function SourceRow({ source }) {
   return (
     <li className="space-y-0.5">
       <div className="flex items-baseline justify-between gap-2 flex-wrap">
-        <span className="type-ui text-[var(--text)]">{source.label}</span>
+        <span className="text-sm text-[var(--text)]">{source.label}</span>
         <span className="type-small shrink-0" style={{ color: level.color }}>{level.say}</span>
       </div>
       <p className={faint} title={source.detail}>{source.where || source.detail}</p>

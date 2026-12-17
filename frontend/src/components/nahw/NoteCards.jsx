@@ -9,13 +9,13 @@
  */
 import { useEffect, useRef, useState } from 'react'
 
-import { isArabic } from '../../lib/text/arabicText'
-import { NOTES, runOf } from '../../lib/nahw/notes'
+import { isArabic } from '../../lib/arabicText'
+import { NOTES, runOf } from '../../lib/notes'
 
-import ArabicText from '../ui/text/ArabicText'
-import EmptyState from '../ui/feedback/EmptyState'
-import PrimaryButton from '../ui/buttons/PrimaryButton'
-import SmallButton from '../ui/buttons/SmallButton'
+import ArabicText from '../ui/ArabicText'
+import EmptyState from '../ui/EmptyState'
+import PrimaryButton from '../ui/PrimaryButton'
+import SmallButton from '../ui/SmallButton'
 
 // A whole paragraph at the large size fills the screen; only a short card gets it.
 const LONG_CARD = 80
@@ -28,7 +28,7 @@ function Face({ text }) {
     : <p className="type-body">{text}</p>
 }
 
-export default function NoteCards({ cards, canPick, accent, onPage }) {
+export default function NoteCards({ cards, accent, onPage }) {
   // Where the current run starts in the whole topic, so "next" carries on from it
   // even after a round of only the missed ones.
   const [from, setFrom] = useState(0)
@@ -39,16 +39,10 @@ export default function NoteCards({ cards, canPick, accent, onPage }) {
   // The main button moves (Show, then Knew it, then the next Show); focus goes
   // with it so a keyboard reader can drill with Enter alone.
   const main = useRef(null)
-  const done = useRef(null)
-  // Not on mount: a chip press above remounts the deck and must keep its focus.
-  const moved = useRef(false)
-  useEffect(() => {
-    if (moved.current) (main.current?.querySelector('button') ?? done.current)?.focus()
-    moved.current = true
-  }, [at, turned])
+  useEffect(() => { main.current?.querySelector('button')?.focus() }, [at, turned])
 
   if (!cards.length) {
-    return <EmptyState>{canPick ? 'Pick at least one part above.' : 'Nothing on this topic is marked to ask about.'}</EmptyState>
+    return <EmptyState>Nothing on this topic is marked for the switches that are on. Turn another one on above.</EmptyState>
   }
 
   const card = deck[at]
@@ -62,18 +56,15 @@ export default function NoteCards({ cards, canPick, accent, onPage }) {
     const again = () => { setDeck(missed); setMissed([]); setAt(0) }
     const after = from + NOTES.cardsPerRun
     const coming = runOf(cards, after)
-    const restart = () => { setFrom(0); setDeck(runOf(cards)); setMissed([]); setAt(0) }
     const next = () => { setFrom(after); setDeck(coming); setMissed([]); setAt(0) }
     return (
-      // Takes focus: the Knew it button that had it is gone.
-      <div ref={done} data-main tabIndex={-1} className="rounded-[var(--radius-md)] border border-[var(--border)] p-5 space-y-3 text-center outline-none">
+      <div className="rounded-[var(--radius-md)] border border-[var(--border)] p-5 space-y-3 text-center">
         <p className="font-medium">
           {missed.length ? `${deck.length - missed.length} of ${deck.length} known` : `All ${deck.length} known`}
         </p>
         <div className="flex flex-wrap justify-center gap-2">
           {missed.length > 0 && <SmallButton onClick={again}>Again with the {missed.length} I missed</SmallButton>}
           {coming.length > 0 && <SmallButton onClick={next}>Next {coming.length} cards</SmallButton>}
-          {!missed.length && !coming.length && <SmallButton onClick={restart}>Start over</SmallButton>}
         </div>
       </div>
     )
@@ -98,10 +89,10 @@ export default function NoteCards({ cards, canPick, accent, onPage }) {
           {turned ? (
             <>
               <SmallButton onClick={() => answer(false)}>Didn&apos;t know</SmallButton>
-              <div ref={main} data-main className="w-32"><PrimaryButton accent={accent} onClick={() => answer(true)}>Knew it</PrimaryButton></div>
+              <div ref={main} className="w-32"><PrimaryButton accent={accent} onClick={() => answer(true)}>Knew it</PrimaryButton></div>
             </>
           ) : (
-            <div ref={main} data-main className="w-32"><PrimaryButton accent={accent} onClick={() => setTurned(true)}>Show</PrimaryButton></div>
+            <div ref={main} className="w-32"><PrimaryButton accent={accent} onClick={() => setTurned(true)}>Show</PrimaryButton></div>
           )}
         </div>
       </div>

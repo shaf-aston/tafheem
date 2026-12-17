@@ -5,11 +5,11 @@ from __future__ import annotations
 import asyncio
 from typing import Annotated
 
-from fastapi import APIRouter, HTTPException, Path, Query
+from fastapi import APIRouter, HTTPException, Query
 from pydantic import StringConstraints
 
 from backend.config import get_settings
-from backend.models.common import ID_MAX, Correction
+from backend.models.common import Correction
 from backend.models.hadith import (
     HadithBook,
     HadithBookResponse,
@@ -29,14 +29,13 @@ from backend.models.hadith import (
     UsulTerm,
     UsulTermHadith,
 )
-from backend.services.core import provenance
+from backend.services import provenance
 from backend.services.hadith import loader
 from backend.services.hadith.chain import cut_of
 from backend.services.hadith import search as hadith_search
 from backend.services.hadith.rijal import family
 from backend.services.hadith.rijal import store as rijal
 from backend.services.hadith.usul import store as usul
-from backend.services.learner import journal
 from backend.utils import search_query
 
 texts = APIRouter(prefix="/api/hadith", tags=["hadith"])
@@ -44,27 +43,21 @@ narrators = APIRouter(prefix="/api/rijal", tags=["rijal"])
 rulings = APIRouter(prefix="/api/usul", tags=["usul"])
 
 _MAX_COLLECTIONS = 10
-# How many of a search's hits the search log keeps: the yardstick scores the top 10.
-_LOGGED_HITS = 10
 CollectionName = Annotated[str, StringConstraints(max_length=60)]
-
-RowId = Annotated[int, Path(ge=0, le=ID_MAX)]  # a book, hadith or narrator number, as the data has them
 
 
 async def _collection_name(collection: str) -> str:
     """The collection's name, or 404 when there is no such collection."""
     name = await asyncio.to_thread(loader.collection_name, collection)
     if name is None:
-        raise HTTPException(status_code=404, detail="No such hadith collection.")
+        raise HTTPException(status_code=404, detail=f"No hadith collection called {collection!r}")
     return name
 
 
 @texts.get("/collections", response_model=list[HadithCollection])
 async def get_collections() -> list[HadithCollection]:
     found = await asyncio.to_thread(loader.collections)
-    shelved = await asyncio.to_thread(loader.shelved)
-    return [HadithCollection(id=cid, name=name, short=short, arabic=arabic, sahih=sahih, **shelved.get(cid, {}))
-            for cid, name, short, arabic, _, sahih in found]
+    return [HadithCollection(id=cid, name=name, short=short, sahih=sahih) for cid, name, short, *_, sahih in found]
 
 
 @texts.get("/{collection}/books", response_model=list[HadithBook])
@@ -75,12 +68,12 @@ async def get_books(collection: str) -> list[HadithBook]:
 
 
 @texts.get("/{collection}/books/{number}", response_model=HadithBookResponse)
-async def get_book(collection: str, number: RowId) -> HadithBookResponse:
+async def get_book(collection: str, number: int) -> HadithBookResponse:
     name = await _collection_name(collection)
     books = await asyncio.to_thread(loader.books, collection)
     book = next((b for b in books if b["number"] == number), None)
     if book is None:
-        raise HTTPException(status_code=404, detail="No such book.")
+        raise HTTPException(status_code=404, detail=f"{collection} has no book {number}")
 
     hadiths = await asyncio.to_thread(loader.hadiths, collection, number)
     return HadithBookResponse(
@@ -108,8 +101,6 @@ async def search(
     chosen = tuple(dict.fromkeys(c for c in collections[:_MAX_COLLECTIONS] if c in known))
 
     found = await asyncio.to_thread(hadith_search.search, query, None, chosen)
-    journal.note_search("hadith", query, [f"{h.collection}:{h.number}" for h in found.hits[:_LOGGED_HITS]],
-                        collections=chosen, corrected=found.corrected)
     return HadithSearchResponse(
         query=query,
         collections=list(found.collections),
@@ -133,7 +124,7 @@ async def search(
 
 
 @narrators.get("/chains/{collection}/{book}", response_model=RijalChains)
-async def get_chains(collection: str, book: RowId) -> RijalChains:
+async def get_chains(collection: str, book: int) -> RijalChains:
     await _collection_name(collection)
     chains = await asyncio.to_thread(rijal.chains, collection, book)
     return RijalChains(
@@ -145,11 +136,11 @@ async def get_chains(collection: str, book: RowId) -> RijalChains:
 
 
 @narrators.get("/family/{collection}/{number}", response_model=RijalFamily)
-async def get_family(collection: str, number: RowId, part: str = Query("", max_length=3)) -> RijalFamily:
+async def get_family(collection: str, number: int, part: str = Query("", max_length=3)) -> RijalFamily:
     """The narrations sharing this number, each laid against `part` (the first when not given or unknown)."""
     found = await asyncio.to_thread(family.versions, collection, number, part)
     if found is None:
-        raise HTTPException(status_code=404, detail="That hadith has fewer than two narrations.")
+        raise HTTPException(status_code=404, detail=f"{collection} {number} has fewer than two narrations")
     return RijalFamily(**found)
 
 
@@ -163,15 +154,15 @@ async def list_narrators(generation: str = Query("", max_length=20), offset: int
 
 
 @narrators.get("/narrators/{narrator_id}", response_model=Narrator)
-async def get_narrator(narrator_id: RowId) -> Narrator:
+async def get_narrator(narrator_id: int) -> Narrator:
     found = await asyncio.to_thread(rijal.narrator, narrator_id)
     if found is None:
-        raise HTTPException(status_code=404, detail="No such narrator.")
+        raise HTTPException(status_code=404, detail=f"No narrator {narrator_id}")
     return Narrator(**found, usul=UsulFacts(**await asyncio.to_thread(usul.facts, narrator_id), source=provenance.of("usul")), source=provenance.of("rijal"))
 
 
 @narrators.get("/narrators/{narrator_id}/hadith", response_model=list[NarratorHadith])
-async def get_narrator_hadith(narrator_id: RowId) -> list[NarratorHadith]:
+async def get_narrator_hadith(narrator_id: int) -> list[NarratorHadith]:
     found = await asyncio.to_thread(rijal.hadith_of, narrator_id, get_settings().rijal_hadith_limit, get_settings().rijal_opening_words)
     return [NarratorHadith(**h) for h in found]
 
@@ -203,7 +194,7 @@ async def get_term(kind: str, offset: int = Query(0, ge=0), limit: int = Query(0
     """A page of the hadith carrying this sort of ruling; limit 0 is the configured page, capped at its maximum."""
     found = await asyncio.to_thread(usul.term, kind, offset, limit)
     if found is None:
-        raise HTTPException(status_code=404, detail="No such sort of ruling.")
+        raise HTTPException(status_code=404, detail=f"No sort of ruling {kind}")
     return UsulTermHadith(kind=kind, total=found[0], items=found[1])
 
 

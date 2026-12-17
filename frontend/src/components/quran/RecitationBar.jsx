@@ -1,8 +1,8 @@
-import { ahead } from '../../lib/api/warm'
+import { ahead } from '../../lib/warm'
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react'
 
-import { RECITERS, nowPlaying, play, prefetch, stop, watch, watchEnd } from '../../lib/quran/ayahAudio'
-import WheelPicker from '../ui/inputs/WheelPicker'
+import { RECITERS, nowPlaying, play, prefetch, stop, watch, watchEnd } from '../../lib/ayahAudio'
+import WheelPicker from '../ui/WheelPicker'
 
 // The reciters as the dropdown's choices, each with its Arabic name beside it.
 const VOICES = RECITERS.map((one) => ({ id: one.id, label: one.name, hint: one.arabic }))
@@ -91,7 +91,7 @@ export default function RecitationBar({ surah, count, from, here, recitation, re
         onClick={() => skipTo(at - 1)} disabled={at <= 1} aria-label="Previous ayah">
         <Glyph d="M6 5h2v14H6zM20 5v14L9 12z" />
       </button>
-      <button type="button" className={`${round} w-10 h-10 text-[var(--on-accent)] bg-[var(--c)]`}
+      <button type="button" className={`${round} w-10 h-10 text-[var(--bg)] bg-[var(--c)]`}
         onClick={() => (sounding ? stop() : start(at))} {...ahead(() => prefetch(urlFor(at)))}
         aria-label={sounding ? `Stop ${surah}:${sounding}` : `Play from ${surah}:${at}`}>
         <Glyph d={sounding ? 'M6 6h12v12H6z' : PLAY} />

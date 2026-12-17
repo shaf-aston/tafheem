@@ -2,21 +2,21 @@
  * The dock along the bottom while you recite: the microphone, what it is
  * hearing, how far through the page you are, and help when you are stuck.
  *
- * It holds no rules. Every state on it was decided by lib/recite/follow.js; this only
+ * It holds no rules. Every state on it was decided by lib/follow.js; this only
  * says what each one looks like, and the colours are the app's own tokens so
  * orange here is the orange everywhere else in the app.
  *
  * The microphone is the one big thing on it, because starting is the one thing
  * this screen is for. Everything else is quieter and sits around it.
  */
-import { CHECK, MISSED, SAID, WRONG } from '../../lib/recite/follow'
-import { LOOK, verdictOf } from '../../lib/recite/reciteColors'
+import { CHECK, MISSED, SAID, WRONG } from '../../lib/follow'
+import { LOOK, verdictOf } from '../../lib/reciteColors'
 
-import ArabicText from '../ui/text/ArabicText'
-import Chip from '../ui/inputs/Chip'
-import MicMark from '../ui/display/MicMark'
+import ArabicText from '../ui/ArabicText'
+import Chip from '../ui/Chip'
+import MicMark from '../ui/MicMark'
 
-export default function ReciteStrip({ listening, problem, transcript, marks, lines, accent, status, help, onStart, onStop, onStartAt }) {
+export default function ReciteStrip({ listening, problem, heard, marks, lines, accent, status, help, onStart, onStop, onStartAt }) {
   const tally = { [SAID]: 0, [CHECK]: 0, [WRONG]: 0, [MISSED]: 0 }
   for (const word of marks.words) if (word.state in tally) tally[word.state] += 1
   const live = accent || 'var(--primary)'
@@ -41,19 +41,21 @@ export default function ReciteStrip({ listening, problem, transcript, marks, lin
           <MicMark state={listening ? 'recording' : 'idle'} size={26} />
         </button>
 
-        {/* What it is hearing, or, before that, what to do. The transcript is
-            everything the ear returned, raw, whether or not it is on this
-            page, so a reciter can see what was and was not caught. Sound in a
-            room is not somebody reciting, so until enough of the page has
-            been heard the line above says so in words. */}
+        {/* What it is hearing this moment, or, before that, what to do. The
+            last words only: the page above already shows everything. Sound in
+            a room is not somebody reciting, so until enough of the page has
+            been heard it says so in words. */}
         <div className="min-w-0 flex-1 space-y-0.5" aria-live="polite">
           <p className="type-body font-medium text-[var(--text)] truncate">
             {listening ? (marks.started ? 'Listening…' : 'Listening. Start from the top of the page.') : 'Press to start reciting'}
           </p>
-          <p className="type-small text-[var(--text-faint)] truncate">{status}</p>
-          <p className="recite-transcript type-small text-[var(--text-faint)]">
-            {listening && transcript.length > 0 && <ArabicText size="sm">{transcript.join(' ')}</ArabicText>}
-          </p>
+          {listening && marks.started && heard.length > 0 ? (
+            <ArabicText size="sm" className="text-[var(--text-faint)] truncate block" dir="rtl">
+              {heard.slice(-6).join(' ')}
+            </ArabicText>
+          ) : (
+            <p className="type-small text-[var(--text-faint)] truncate">{status}</p>
+          )}
         </div>
 
         <div className="hidden sm:flex items-center gap-3 shrink-0 tabular-nums type-small">

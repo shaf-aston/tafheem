@@ -1,4 +1,4 @@
-import TimelineRefs from '../ui/text/TimelineRefs'
+import TimelineRefs from '../TimelineRefs'
 
 // The evidence under a claim: a label, its references, and a note where a reference does not fit.
 export default function Evidence({ refs, note, library, accent, onGo, label }) {

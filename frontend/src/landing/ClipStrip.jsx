@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
-import Reveal from './Reveal'
-import { useInView } from '../lib/motion/useInView'
+import Reveal from '../components/ui/Reveal'
+import { useInView } from '../lib/useInView'
 import { CLIPS } from './assets/clips.js'
-import { reducedMotion } from '../lib/motion/motion.js'
+import { reducedMotion } from '../lib/motion.js'
 
 const LABELS = {
   nahw: 'Nahw', sarf: 'Sarf', quran: "Qur’an", daleel: 'Daleel',

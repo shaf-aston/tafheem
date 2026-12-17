@@ -2,8 +2,8 @@
 
 Same shape as the ears (services/recitation/ears.py): each voice answers the
 same question, config names the order, and a voice that breaks is retired
-(services/core/fallback.py) so later words skip it. Real reciters are not here; the
-page plays their recordings straight from quran.com (frontend lib/speech/speak.js).
+(services/fallback.py) so later words skip it. Real reciters are not here; the
+page plays their recordings straight from quran.com (frontend lib/speak.js).
 
 Adding a voice, a cloned reciter say, is one class below plus its name in
 `speech_voices`.
@@ -19,7 +19,7 @@ words again and again and the second time should cost a file read.
 
 The engine makes one word at a time (it uses every core), so who goes next
 matters more than how fast it is. A word pressed goes before any word the page
-is only readying (lib/speech/speak.js's `prepare`): a lesson sheet readies ten lines
+is only readying (lib/speak.js's `prepare`): a lesson sheet readies ten lines
 at once, and a press used to wait behind all ten. A word already being made
 when it is pressed is not made twice: the press takes the next turn and finds
 it stored.
@@ -46,13 +46,13 @@ from contextlib import contextmanager, nullcontext
 from pathlib import Path
 
 from backend.config import get_settings
-from backend.services.core.fallback import Retirable
+from backend.services.fallback import Retirable
 
 log = logging.getLogger(__name__)
 
 CACHE = Path(__file__).resolve().parents[1] / "data" / "speech_cache"
 # Pace and speeds shared with the page's voice (speak.json), so they never drift apart.
-_SPEAK = json.loads((Path(__file__).resolve().parents[2] / "frontend" / "src" / "config" / "speak.json").read_text("utf-8"))
+_SPEAK = json.loads((Path(__file__).resolve().parents[2] / "frontend" / "src" / "speak.json").read_text("utf-8"))
 PACE: float = _SPEAK["pace"]
 SPEEDS: dict[str, float] = _SPEAK["speeds"]
 # The marks a phrase ends or breathes on.
@@ -157,9 +157,7 @@ class FastPitchVoice(Voice):
 
                 self._model = get_model("fastpitch", "hifigan", cuda=None)
             settings = get_settings()
-            # ى doubled (بُنَىّ) is a ي the engine has no sound for: it raised KeyError 'aaaa' and rested the voice.
-            spelt = long_aa_spelt_out(name_spelt_out(text)).replace("ىّ", "يّ")
-            audio = self._model.infer(spelt.translate(self.PAUSES),
+            audio = self._model.infer(long_aa_spelt_out(name_spelt_out(text)).translate(self.PAUSES),
                                       speaker=settings.speech_fastpitch_speaker,
                                       pace=PACE * speed)
         return wav(shaped(audio))
@@ -222,7 +220,7 @@ class EdgeVoice(Voice):
         async def spoken() -> bytes:
             # Its aiohttp ignores the usual proxy variables unless handed one.
             talk = edge_tts.Communicate(text, self.speaker, rate=edge_rate(PACE * speed),
-                                        proxy=get_settings().https_proxy or None)
+                                        proxy=os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy"))
             return b"".join([part["data"] async for part in talk.stream() if part["type"] == "audio"])
 
         audio = asyncio.run(spoken())
@@ -375,7 +373,6 @@ def say(text: str, pressed: bool = True, first: str | None = None, speed: float 
             try:
                 audio = voice.say(text, speed)
             except ImportError as exc:  # not installed: will not fix itself
-                log.warning("voice %s retired: %s", voice.name, exc)
                 voice.retire(str(exc))
                 continue
             except Exception as exc:  # offline on first download, one odd word: rest, then retry
@@ -395,8 +392,8 @@ def say(text: str, pressed: bool = True, first: str | None = None, speed: float 
 
 
 def active() -> str:
-    """Which voice would say the next new word, for the health line, or "none"."""
+    """Which voice would say the next new word, for the health line, or why none would."""
     for voice in order():
         if not voice.retired_reason and not voice.resting():
             return voice.name
-    return "none"  # why each gave up is in the log, never in the public health line
+    return "; ".join(f"{v.name}: {v.retired_reason or v.resting()}" for v in order()) or "none"

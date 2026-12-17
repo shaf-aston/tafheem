@@ -49,7 +49,7 @@
 }
 
 
-/* Qur'an text, flagged by ArabicText and the tarkeeb diagram (lib/text/arabicText
+/* Qur'an text, flagged by ArabicText and the tarkeeb diagram (lib/arabicText
    isQuranic). The face itself, not the token: a diagram word inherits its
    container's already-resolved font, so a token swap there changes nothing.
    A flag on a line or passage reaches every Arabic word inside it: judged word
@@ -82,12 +82,9 @@
 
 
 /* A tab title's Arabic (ui/SectionHeader): from a tablet up the English steps
-   up to the masthead rung (md:text-4xl), so its Arabic takes the display rung too. */
+   up to the display rung (md:text-3xl), so its Arabic takes the display rung too. */
 @media (min-width: 48rem) {
   .section-title-ar { font-size: calc(var(--arabic-display-rem) * 1rem); }
-  /* The line under the title, a rung up with it: at the ui size it was smaller
-     than the text it introduces. */
-  .section-head > .section-sub { font-size: var(--type-lead); }
 }
 /* On a tab tile (.tile-wash, a size container), a long name (الحديث, التاريخ)
    shrinks to fit a phone's tile instead of running out of it. */
@@ -161,7 +158,7 @@ textarea.arabic-lg {
 .type-ui     { font-size: var(--type-ui); }
 
 
-/* Big letters drawn as an outline only: the landing's sources band.
+/* Big letters drawn as an outline only: a quiet word behind a heading (Home), the sources band (landing).
    --outline-c, --outline-w and --outline-size tune it where it sits. */
 .outline-text {
   font-size: var(--outline-size, inherit);
@@ -179,11 +176,6 @@ textarea.arabic-lg {
     font-family: var(--font-head);
     letter-spacing: -0.01em;
   }
-  /* The heading rungs (theme.json type): lead, heading, title, display. A utility beside one wins,
-     so a size that grows with the screen is type-title md:text-4xl. */
-  .type-lead { font-size: var(--type-lead); }
-  .type-heading { font-size: var(--type-heading); }
-  .type-title { font-size: var(--type-title); }
   /* .eyebrow-lg: the same label a rung up, heading a block of its own (Home). */
   .eyebrow-lg { --eyebrow-size: var(--type-label); }
   .eyebrow {
@@ -196,18 +188,22 @@ textarea.arabic-lg {
 }
 
 
-/* Every label rung is 12px or more in theme.json; the eyebrow, which can be
-   handed a size of its own, keeps the same floor. On a touch screen .tap
-   (pills, links, small buttons) is at least layout.tap square. */
-.eyebrow { font-size: max(var(--eyebrow-size, var(--type-tiny)), 0.75rem); }
+/* The two smallest rungs are lifted to a readable floor of 11px on every
+   screen: at 9px a settings heading was below what a desktop reads at arm's
+   length too (the detector's floor for functional text), not only a phone's.
+   On a touch screen .tap (pills, links, small buttons) is at least layout.tap
+   square. Both wrap the token rather than redefine it: theme.js writes the
+   tokens inline on the root, which no stylesheet rule could override. */
+.type-micro, .type-tiny { font-size: max(var(--type-micro), 0.6875rem); }
+.eyebrow { font-size: max(var(--eyebrow-size, var(--type-tiny)), 0.6875rem); }
+@media (max-width: 40rem) {
+  .type-small { font-size: max(var(--type-small), 0.75rem); }
+}
 
 
-.tap { min-height: var(--layout-pointer-tap); }
 @media (pointer: coarse) {
   .tap { min-height: var(--layout-tap); min-width: var(--layout-tap); }
 }
-/* Controls pressed again and again, one after another (turning pages): the full thumb size for every .tap inside. */
-.tap-thumb { --layout-tap: calc(var(--layout-tap-min) * 1px); }
 
 
 /* A bayt (ui/Bayt): its two halves one above the other on a phone, side by side with room between from 640px. */
@@ -216,28 +212,3 @@ textarea.arabic-lg {
 @media (min-width: 40rem) {
   .bayt { display: flex; justify-content: center; gap: 3em; }
 }
-
-
-/* ── The gold sheen ─────────────────────────────────────────────────────────
-   One gleam of gold crossing the header's ayah, right to left as it is read,
-   when the app opens and again as the pointer arrives (App.jsx, lib/motion/replay.js). The words are
-   painted by their own background, clipped to the letters, so the gleam is in
-   the ink rather than over it. Its length is theme.json's sheen-ms, times
-   --motion-scale, so the Animations setting leaves the ayah still and plain. */
-.gold-sheen {
-  /* Gold leaned toward the page: lighter than the ink on Parchment, darker than
-     it on Ink. Plain gold sat too close to Ink's cream letters to be seen. */
-  --sheen-gold: color-mix(in srgb, var(--palette-gold) 70%, var(--bg));
-  color: transparent;
-  background: linear-gradient(100deg, var(--text) 42%, var(--sheen-gold) 50%, var(--text) 58%) 100% 0 / 260% 100% no-repeat;
-  -webkit-background-clip: text;
-  background-clip: text;
-  animation: gold-sheen calc(var(--motion-sheen-ms) * var(--motion-scale) * 1ms) ease-in-out
-    calc(var(--motion-sheen-delay-ms) * var(--motion-scale) * 1ms) both;
-  /* both, not backwards: the last frame is the ayah at rest anyway, and a finished
-     animation that holds it is still there for replay() to rewind; one that lets
-     go is dropped by the browser, and the hover found nothing to play. */
-}
-/* A hover replays it through lib/motion/replay.js (App.jsx), not a second copy of
-   the keyframes: the copy played the pass again as the pointer left. */
-@keyframes gold-sheen { from { background-position: 0% 0; } to { background-position: 100% 0; } }

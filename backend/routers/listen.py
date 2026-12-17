@@ -4,12 +4,17 @@ Thin on purpose: it checks the recording is a recording, hands it to the
 recitation service, and shapes the answer. Nothing about Whisper, models,
 languages or matching is decided here.
 
-One endpoint for the words (search wants words, the Qur'an tab ayahs: `match`
-says which), so a recording uploads once. Word sureness is `/check`, separate so
-a reciter never waits for local scoring.
+One endpoint for the words rather than two, because the tabs that use it want
+different halves of the same work and the recording must only be uploaded once.
+Daleel wants the words, to search with. The Qur'an tab wants the ayahs. `match`
+says which. How sure the ear is of each word is a second, separate question,
+`POST /api/listen/check` below: it costs the CPU on this machine whichever ear
+wrote the words down, and a reciter reading on must never wait for it.
 
-Every request carries a reading id (`X-Reading-Id`, the page's or made here),
-echoed back, so the recite journal lines up server and page events.
+Every request is filed under a reading id, the page's own (`X-Reading-Id`) when
+it sent one, otherwise one made here, echoed back on every answer so the page
+can ask again with the id it was given. The recite journal (services/journal)
+uses it to line server-side and page-side events up as one story.
 """
 from __future__ import annotations
 
@@ -22,34 +27,59 @@ import uuid
 from collections.abc import AsyncIterator, Iterator
 from contextlib import asynccontextmanager, contextmanager
 
-from fastapi import APIRouter, Depends, File, HTTPException, Query, Request, Response, UploadFile
+from fastapi import APIRouter, File, HTTPException, Query, Request, Response, UploadFile
 from starlette.concurrency import run_in_threadpool
 
 from backend.config import get_settings
-from backend.models.listen import Heard, HeardAyah, HeardPlace, Sureness
-from backend.services import recitation
-from backend.services.core.ratelimit import RECORDING
-from backend.services.learner import journal
-from backend.services.recitation import NotInstalled, Refused, TooLong, Unreadable, kind_of, rules
-from backend.services.recitation.whisper import dictation_languages
+from backend.models.listen import Heard, HeardAyah, HeardPlace, Sureness, TextSureness
+from backend.services import journal, recitation
+from backend.services.recitation import NotInstalled, Unreadable
+from backend.services.recitation.recording import kind_of
 
 log = logging.getLogger(__name__)
 
 router = APIRouter(prefix="/api/listen", tags=["listen"])
 
+AYAH_KEY = re.compile("[0-9]{1,3}:[0-9]{1,3}")
 # A reading id, the page's own or one made here: letters, digits, and the few
 # separators an id reasonably has. Anything else is ignored rather than
 # trusted, since it flows straight into a log line.
 READING_HEADER = "X-Reading-Id"
 READING_ID = re.compile("[A-Za-z0-9._:-]{1,64}")
 
-# One local reading at a time, and none the page gave up on. The model uses most
-# cores, so two at once each run 4-8x slower; dropping stale ones here frees the
-# CPU, which giving up at the page does not. Words wait here only when this
-# machine's ear answers (recitation.would_answer_locally); /check always waits, since
-# scoring is always local. Search words skip it; errors.local_lock guards them.
+# One recitation read at a time on this machine, and none that nobody is
+# waiting for.
+#
+# Two things, and they only work together. The model is given most of this
+# machine's cores, so two readings at once ask for twice the cores there are
+# and both take longer than either would have waited: measured through the real
+# page, readings that take five seconds alone took twenty to forty when they
+# piled up. And a recitation asks about the same recording again as it grows,
+# so a reading is often already out of date before its turn comes; the page
+# gives up on those, but giving up at the page only stops the page waiting, it
+# does not stop this machine working. Dropping them here is what actually gives
+# the time back.
+#
+# Here rather than inside the engine because it has to be waited for without
+# holding a worker thread, and because whether a reading is still wanted is
+# something only the request knows.
+#
+# Words only wait here when the ear on this machine is the one that would
+# answer: `ears.would_answer_locally()` says so. Groq answering costs this
+# machine's CPU nothing to queue behind, so a reading heard on Groq skips this
+# entirely. `/check` always waits here: scoring is always this machine's model,
+# whichever ear wrote the words down. A search-box word never waits here at
+# all, quick already, and making it wait behind seconds of someone else's
+# reading would cost it exactly the fairness this queue exists to give
+# recitations; the processor it shares is guarded instead by
+# services/recitation/listen.py's own lock around the model itself.
 _turn = asyncio.Lock()
-_waiting = 0  # readings queued for `_turn`; listen_queue_max of them is as many as the CPU can ever catch up on
+
+
+def is_audio(body: bytes) -> bool:
+    """What browsers record (webm, ogg, mp4) and what people upload (wav, mp3, flac),
+    told by the file's first bytes, not the name or type it claims."""
+    return kind_of(body) is not None
 
 
 def _reading_id(request: Request) -> str:
@@ -79,7 +109,13 @@ class _Filed:
         journal.note(f"{self.name}.done", ms=ms, status=status, reading=self.id)
 
     def fail(self, status: int, detail: str, stage: str, exc: Exception | None = None) -> HTTPException:
-        """Journal the failure and return the error, so each site reads `raise filed.fail(...)`."""
+        """Journal the failure and build the error to raise.
+
+        Returns rather than raises, so every call site reads `raise filed.fail(...)`:
+        that is what makes it obvious at each site that control does not
+        continue past it, the same reason the standard library's own
+        exceptions are built and then raised rather than raising themselves.
+        """
         journal.note(
             f"{self.name}.failed", stage=stage,
             error=type(exc).__name__ if exc else "",
@@ -117,56 +153,32 @@ async def _read_recording(audio: UploadFile, filed: _Filed) -> bytes:
 
 
 def _refuse_unless_audio(body: bytes, filed: _Filed) -> None:
-    """What browsers record (webm, ogg, mp4) and what people upload (wav, mp3, flac),
-    told by the file's first bytes, not the name or type it claims."""
-    if kind_of(body) is None:
+    if not is_audio(body):
         raise filed.fail(415, "That file is not a sound recording.", "validate")
 
 
 @asynccontextmanager
-async def _my_turn(request: Request, name: str, filed: _Filed) -> AsyncIterator[bool]:
+async def _my_turn(request: Request, name: str) -> AsyncIterator[bool]:
     """Hold `_turn` for one request. Yields False when the page gave up while it
-    waited, so the caller answers with nothing instead of spending the model.
-    Refused 503 at once when listen_queue_max others already wait: the queue
-    cannot be filled with work nobody will wait for."""
-    global _waiting
-    if _waiting >= get_settings().listen_queue_max:
-        raise filed.fail(503, "Busy, try again in a moment.", "queue")
+    waited, so the caller answers with nothing instead of spending the model."""
     queued = time.perf_counter()
-    _waiting += 1
-    counted = True
-    try:
-        async with _turn:
-            _waiting -= 1
-            counted = False
-            waited = (time.perf_counter() - queued) * 1000
-            # The wait a reciter feels is this plus the work, and only this one
-            # grows when readings pile up, so when a mark arrives late this line
-            # says whether the machine was slow or merely busy.
-            if waited >= 100:
-                log.info("queued  %.0fms", waited)
-            journal.note(f"{name}.queued", ms=round(waited))
-            if await request.is_disconnected():
-                log.info("the page gave up on that %s before its turn came", name)
-                journal.note(f"{name}.dropped")
-                yield False
-                return
-            yield True
-    finally:
-        if counted:  # left while still waiting: the page gave up or the task was cancelled
-            _waiting -= 1
+    async with _turn:
+        waited = (time.perf_counter() - queued) * 1000
+        # The wait a reciter feels is this plus the work, and only this one
+        # grows when readings pile up, so when a mark arrives late this line
+        # says whether the machine was slow or merely busy.
+        if waited >= 100:
+            log.info("queued  %.0fms", waited)
+        journal.note(f"{name}.queued", ms=round(waited))
+        if await request.is_disconnected():
+            log.info("the page gave up on that %s before its turn came", name)
+            journal.note(f"{name}.dropped")
+            yield False
+            return
+        yield True
 
 
-def _tuned_model(tuned: bool, filed: _Filed) -> str | None:
-    """The tuned model when asked for; a tuned model that cannot run is said, never swapped for another ear."""
-    if not tuned:
-        return None
-    if not (model := recitation.tuned_model()):
-        raise filed.fail(503, "No tuned listening model is set on this machine.", "validate")
-    return model
-
-
-@router.post("", response_model=Heard, dependencies=[Depends(RECORDING)])
+@router.post("", response_model=Heard)
 async def listen(
     request: Request,
     response: Response,
@@ -174,9 +186,8 @@ async def listen(
     match: bool = Query(False, description="Also return the ayahs these words came from; heard as a recitation, like recite"),
     recite: bool = Query(False, description="Qur'an being recited: heard in Arabic by the Qur'an ear, no ayahs looked up"),
     fusha: bool = Query(True, description="Lean towards classical Arabic; off hears any Arabic"),
-    language: str | None = Query(None, description="A search box that takes one language only, e.g. ar; one of the dictation languages"),
     near: str | None = Query(
-        None, pattern=f"^{rules.AYAH_KEY.pattern}-{rules.AYAH_KEY.pattern}$",
+        None, pattern=f"^{AYAH_KEY.pattern}-{AYAH_KEY.pattern}$",
         description="The open page's first and last ayah, 2:1-2:5: also say where in the Qur'an this was",
     ),
     before: str = Query(
@@ -190,14 +201,13 @@ async def listen(
     read as the feature being broken when it is working exactly as it should.
     """
     with _filing(request, response, "reading") as filed:
-        try:
-            rules.words_within_cap("before", before)
-        except Refused as exc:
-            raise filed.fail(422, str(exc), "validate") from None
-        if language and language not in dictation_languages():
-            raise filed.fail(422, f"{language} is not a language this app listens for", "validate")
+        # The same cap as /check's heard text: both are one reading's words.
+        if len(before) > get_settings().recitation_check_heard_max_chars:
+            raise filed.fail(
+                422, f"before must be at most {get_settings().recitation_check_heard_max_chars} characters.", "validate",
+            )
         body = await _read_recording(audio, filed)
-        is_recitation = recitation.is_recitation(match, recite)
+        is_recitation = recite or match
         journal.note("reading.received", bytes=len(body), recite=is_recitation)
 
         if not body:
@@ -207,8 +217,9 @@ async def listen(
         # Checked before the ear is paid for, so a bad page never costs a reading.
         span = None
         if near:
+            first, last = (tuple(map(int, key.split(":"))) for key in near.split("-"))
             try:
-                span = await run_in_threadpool(recitation.page_span, *rules.page_ends(near))
+                span = await run_in_threadpool(recitation.page_span, first, last)
             except ValueError as exc:
                 raise filed.fail(422, f"{near} is not a page of the Qur'an", "place", exc) from None
 
@@ -217,17 +228,14 @@ async def listen(
                 heard_started = time.perf_counter()
                 text, hits = await run_in_threadpool(
                     recitation.hear, body, match_ayahs=match, recite=recite, fusha=fusha,
-                    languages=[language] if language else None,
                 )
                 journal.note(
                     "reading.heard", ms=round((time.perf_counter() - heard_started) * 1000), chars=len(text),
                 )
                 return text, hits
-            except TooLong as exc:
-                raise filed.fail(413, "That recording is too long. Record a shorter passage.", "hear", exc) from exc
             except Unreadable as exc:
                 # The recording, not the listening. It carried a real webm
-                # header and nothing playable behind it, so _refuse_unless_audio let
+                # header and nothing playable behind it, so is_audio above let
                 # it through; only opening it finds out. Told apart because
                 # "record it again" is something the reader can actually do,
                 # where "could not make that out" reads as the feature broken.
@@ -235,8 +243,7 @@ async def listen(
             except NotInstalled as exc:
                 # A missing engine is a machine that was never set up, not a
                 # bad request.
-                # The exc text names a path on this machine: it stays in the log.
-                raise filed.fail(503, "Listening is not set up on this server.", "hear", exc) from exc
+                raise filed.fail(503, str(exc), "hear", exc) from exc
             except Exception as exc:
                 log.exception("listening failed")
                 raise filed.fail(
@@ -249,8 +256,8 @@ async def listen(
         # `_turn` protects this machine's own CPU, so it is only worth queuing
         # behind when this machine is the one about to spend it. A reading
         # Groq will answer costs this machine nothing to wait for.
-        if is_recitation and recitation.would_answer_locally():
-            async with _my_turn(request, "reading", filed) as wanted:
+        if is_recitation and recitation.ears.would_answer_locally():
+            async with _my_turn(request, "reading") as wanted:
                 if not wanted:
                     filed.done(200)
                     return Heard(text="", ayahs=[])
@@ -280,14 +287,13 @@ async def listen(
         )
 
 
-@router.post("/check", response_model=Sureness, dependencies=[Depends(RECORDING)])
+@router.post("/check", response_model=Sureness)
 async def listen_check(
     request: Request,
     response: Response,
     audio: UploadFile = File(..., description="The same recording the words reading already heard"),
     heard: str = Query(..., description="What that reading wrote down, to be scored by sound"),
     check: str = Query("", description="Ayahs being recited, as 1:1,1:2; each word's sureness comes back in `sure`, its weakest piece and second in `detail`"),
-    tuned: bool = Query(False, description="Score with the tuned model; 503 when none is installed"),
 ) -> Sureness:
     """How sure the ear is of each word, asked separately from writing them down.
 
@@ -295,17 +301,29 @@ async def listen_check(
     sureness"), whichever ear wrote the words down, so this always waits at
     `_turn`: it is exactly the CPU cost that queue exists to share out.
 
-    A check past `_turn` runs to the end even if the page gives up; the page
-    sends one check at a time, which bounds the cost.
+    A check already running on this machine's model cannot be cancelled
+    mid-way: once past `_turn` it holds the turn to the end even if the page
+    gives up on it (see the is_disconnected check above `_turn`, which only
+    catches one still waiting). The page never sends more than one check at a
+    time (lib/recitingSession.js), which is what bounds the cost.
     """
+    settings = get_settings()
     with _filing(request, response, "check") as filed:
-        try:
-            checked = rules.checked_ayahs(check)
-            rules.words_within_cap("heard", heard)
-        except Refused as exc:
-            raise filed.fail(422, str(exc), "validate") from None
+        checked = [key for key in check.split(",") if key]
+        if (len(checked) > settings.recitation_check_ayahs_max or len(set(checked)) != len(checked)
+                or not all(AYAH_KEY.fullmatch(key) for key in checked)):
+            raise filed.fail(
+                422,
+                f"check must be up to {settings.recitation_check_ayahs_max} different ayahs, as 1:1,1:2.",
+                "validate",
+            )
+        if len(heard) > settings.recitation_check_heard_max_chars:
+            raise filed.fail(
+                422,
+                f"heard must be at most {settings.recitation_check_heard_max_chars} characters.",
+                "validate",
+            )
 
-        model = _tuned_model(tuned, filed)
         body = await _read_recording(audio, filed)
         journal.note("check.received", bytes=len(body), ayahs=len(checked))
 
@@ -314,15 +332,13 @@ async def listen_check(
             return Sureness(sure={})
         _refuse_unless_audio(body, filed)
 
-        async with _my_turn(request, "check", filed) as wanted:
+        async with _my_turn(request, "check") as wanted:
             if not wanted:
                 filed.done(200)
                 return Sureness(sure={})
 
             try:
-                sure, detail = await run_in_threadpool(recitation.check, body, heard, checked, model)
-            except TooLong as exc:
-                raise filed.fail(413, "That recording is too long. Record a shorter passage.", "check", exc) from exc
+                sure, detail = await run_in_threadpool(recitation.check, body, heard, checked)
             except Exception as exc:
                 log.exception("checking failed")
                 raise filed.fail(
@@ -334,3 +350,54 @@ async def listen_check(
 
         filed.done(200)
         return Sureness(sure=sure, detail=detail)
+
+
+@router.post("/check-text", response_model=TextSureness)
+async def listen_check_text(
+    request: Request,
+    response: Response,
+    audio: UploadFile = File(..., description="The same recording the words reading already heard"),
+    heard: str = Query(..., description="What that reading wrote down"),
+    expected: str = Query(..., description="The phrase the reader was asked to say, vowelled"),
+) -> TextSureness:
+    """How sure the ear is of each word of a phrase that is not an ayah.
+
+    The same as /check in every way that matters, the same limits, the same
+    turn on this machine's model, but for words the page shows by themselves
+    (Grow's takbir, tashahhud and the rest), which have no ayah key to name.
+    """
+    settings = get_settings()
+    with _filing(request, response, "check-text") as filed:
+        if len(heard) > settings.recitation_check_heard_max_chars or len(expected) > settings.recitation_check_heard_max_chars:
+            raise filed.fail(
+                422,
+                f"heard and expected must each be at most {settings.recitation_check_heard_max_chars} characters.",
+                "validate",
+            )
+
+        body = await _read_recording(audio, filed)
+        journal.note("check-text.received", bytes=len(body), chars=len(expected))
+
+        if not body or not heard.strip() or not expected.strip():
+            filed.done(200)
+            return TextSureness(sure=[])
+        _refuse_unless_audio(body, filed)
+
+        async with _my_turn(request, "check-text") as wanted:
+            if not wanted:
+                filed.done(200)
+                return TextSureness(sure=[])
+
+            try:
+                sure, detail = await run_in_threadpool(recitation.check_text, body, heard, expected)
+            except Exception as exc:
+                log.exception("checking a phrase failed")
+                raise filed.fail(
+                    500,
+                    f"The app failed while checking this recording (reading {filed.id}). "
+                    "Your recitation was not the problem.",
+                    "check", exc,
+                ) from None
+
+        filed.done(200)
+        return TextSureness(sure=sure, detail=detail)

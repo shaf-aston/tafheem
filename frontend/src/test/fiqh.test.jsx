@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest'
 import { fireEvent, screen, waitFor, within } from '@testing-library/react'
 
 import { renderScreen } from './render'
-import GrowPanel from '../components/grow/GrowPanel'
+import GrowPanel from '../components/GrowPanel'
 
 const click = (name) => fireEvent.click(screen.getByRole('button', { name }))
 const option = (name) => screen.getByRole('radio', { name })
@@ -46,7 +46,7 @@ describe('fiqh', () => {
     click('Continue')
     for (const name of ['Wash the face', 'Wash the arms, elbows included', 'Wipe the head', 'Wash the feet, ankles included']) click(name)
     click('Check')
-    expect(screen.getByRole('status').textContent).toMatch(/^Correct. The fard are the four in the ayah/)
+    expect(screen.getByRole('status').textContent).toMatch(/^Right! The fard are the four in the ayah/)
     await waitFor(() => expect(filed.at(-1)).toMatchObject({ module: 'quduri', item: 'wudu/which-fard', correct: true }))
 
     // Teach, then the gap: a wrong word is marked and comes back at the end.
@@ -82,7 +82,6 @@ describe('fiqh', () => {
   })
 
   it('still shows and plays the lessons when the record cannot be read', async () => {
-    localStorage.clear() // no copy kept from an earlier visit (lib/learner/lastRecord.js) to stand in
     renderScreen(<GrowPanel incoming="fiqh/tahara" />, { routes: { 'GET /progress/summary': () => { throw new Error('down') } } })
     expect(await screen.findByText(/Your progress could not be loaded/, {}, { timeout: 4000 })).toBeTruthy()
     expect(screen.getByText('Wudu: fard, sunnah, mustahabb')).toBeTruthy()

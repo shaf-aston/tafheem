@@ -7,24 +7,23 @@ import { useMemo, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 
 import { getTarkeebExamples } from '../../api'
-import { exampleMatches } from '../../lib/nahw/exampleSearch'
-import { buildIraabExportText } from '../../lib/nahw/iraabExport'
-import { toAnalysis } from '../../lib/nahw/analysis'
-import { useInView } from '../../lib/motion/useInView'
-import { useRemembered } from '../../lib/store/useRemembered'
-import { useTarkeebView } from '../../lib/nahw/useTarkeebView'
+import { exampleMatches } from '../../lib/exampleSearch'
+import { buildIraabExportText } from '../../lib/iraabExport'
+import { useInView } from '../../lib/useInView'
+import { useRemembered } from '../../lib/useRemembered'
+import { useTarkeebView } from '../../lib/useTarkeebView'
 
-import ArabicText from '../ui/text/ArabicText'
-import Chip from '../ui/inputs/Chip'
-import CopyButton from '../ui/buttons/CopyButton'
-import SearchBox from '../ui/inputs/SearchBox'
-import EmptyState from '../ui/feedback/EmptyState'
-import ErrorAlert from '../ui/feedback/ErrorAlert'
-import { GoButton } from '../ui/buttons/RootActions'
-import SourceBadge from '../ui/feedback/SourceBadge'
-import { Skeleton } from '../ui/feedback/Skeleton'
-import TarkeebFigure from '../grammar/tarkeeb/TarkeebFigure'
-import TarkeebTools from '../grammar/tarkeeb/TarkeebTools'
+import ArabicText from '../ui/ArabicText'
+import Chip from '../ui/Chip'
+import CopyButton from '../ui/CopyButton'
+import SearchBox from '../ui/SearchBox'
+import EmptyState from '../ui/EmptyState'
+import ErrorAlert from '../ui/ErrorAlert'
+import { GoButton } from '../ui/RootActions'
+import SourceBadge from '../ui/SourceBadge'
+import { Skeleton } from '../ui/Skeleton'
+import TarkeebFigure from '../TarkeebFigure'
+import TarkeebTools from '../TarkeebTools'
 
 // Browsed by grammar topic, shared by every book, so a second book teaching kana
 // lands under the same chip. The book chips appear only with more than one book.
@@ -39,7 +38,7 @@ export default function TarkeebPanel({ accent, onWordByWord }) {
   const books = useMemo(() => data?.books ?? [], [data])
   // Which book they filtered to, kept between visits. The empty key is every
   // book, and it heads the allowed list so it is both the choice they can come
-  // back to and what an unknown book falls back to. See lib/store/useRemembered.
+  // back to and what an unknown book falls back to. See lib/useRemembered.
   const bookKeys = useMemo(() => ['', ...books.map((one) => one.key)], [books])
   const [bookKey, setBookKey] = useRemembered('tarkeeb-book', bookKeys)
   // Every example, each carrying the book it came from, so one list feeds
@@ -68,13 +67,12 @@ export default function TarkeebPanel({ accent, onWordByWord }) {
       )}
       {isPending && <Skeleton className="h-40" />}
 
-      {!isPending && !isError && books.length === 0 && <EmptyState>No book examples are filed yet.</EmptyState>}
       {books.length > 0 && (
         <>
           <div className="flex items-center justify-between gap-3 flex-wrap">
             {/* One book is named by its badge beside the count; the line saying
                 it too printed the same name twice on one row. */}
-            <p className="type-ui text-[var(--text-dim)]">
+            <p className="text-sm text-[var(--text-dim)]">
               {all.length} worked examples
               {books.length > 1 && (
                 <>
@@ -164,7 +162,7 @@ function Example({ example, topic, showBook, accent, onWordByWord }) {
     <article ref={ref} className="space-y-3">
       <div className="flex items-start justify-between gap-3 flex-wrap">
         <div
-          className="flex items-center gap-2 type-ui px-3 py-2 rounded-[var(--radius-md)]
+          className="flex items-center gap-2 text-sm px-3 py-2 rounded-[var(--radius-md)]
             bg-[var(--surface)] border border-[var(--border)]"
         >
           <span className="text-[var(--text)]">{example.translation}</span>
@@ -174,7 +172,7 @@ function Example({ example, topic, showBook, accent, onWordByWord }) {
         </div>
         <div className="flex items-center gap-2">
           {near && <TarkeebTools view={view} />}
-          <CopyButton text={buildIraabExportText(toAnalysis({ sentence: example.sentence, tree: example }))} />
+          <CopyButton text={buildIraabExportText({ sentence: example.sentence, words: [], tree: example })} />
         </div>
       </div>
       {near ? (

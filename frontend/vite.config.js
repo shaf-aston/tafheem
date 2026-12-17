@@ -2,22 +2,18 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 
-import { bootShellPlugin } from './vite/bootShell.js'
-import { growBooks } from './vite/growBooks.js'
-import { offline } from './vite/offline.js'
-import { preloadFont } from './vite/preloadFont.js'
-import { seo } from './vite/seo.js'
-import vercel from '../vercel.json' with { type: 'json' }
+import { bootShellPlugin } from './vite/bootShell'
+import { growBooks } from './vite/growBooks'
+import { offline } from './vite/offline'
+import { preloadFont } from './vite/preloadFont'
 
 // The landing page is the front door, so it is index.html and needs no rewrite.
-// The tool's door is /app; app.html is only the file behind it. A host
+// The tool's public address is /app; app.html is only the file behind it. A host
 // serves a real file before it consults a rewrite, which is why the front door is
 // a filename and not a rule. One rewrite for the dev server and preview both.
-// /<tab> and /<tab>/<place> are the same page; lib/tabUrl.js reads the path.
+// /app/<tab> and /app/<tab>/<place> are the same page; lib/tabUrl.js reads the path.
 const PRETTY = { '/app': '/app.html' }
-const TABS = vercel.rewrites.map((rule) => rule.source.match(/^\/:tab\(([^)]+)\)/)?.[1]).find(Boolean)
-const TAB_PAGE = new RegExp(`^(/app)?/(${TABS})(/.*)?$`)
-const FILE = /\/[^/]+\.\w+$/
+const TAB_PAGE = /^\/app\/[^/.]+(\/.*)?$/
 const prettyUrls = {
   name: 'pretty-urls',
   configureServer(server) { server.middlewares.use(rewrite) },
@@ -26,19 +22,18 @@ const prettyUrls = {
 function rewrite(req, _res, next) {
   const [path, query] = req.url.split('?')
   const bare = path.replace(/(.)\/$/, '$1')
-  // A file is never a page: /grow is a tab, but /grow/basics.json is Grow's data (a host serves the file first, too).
-  const to = PRETTY[bare] ?? (TAB_PAGE.test(bare) && !FILE.test(bare) ? PRETTY['/app'] : null)
+  const to = PRETTY[bare] ?? (TAB_PAGE.test(bare) ? PRETTY['/app'] : null)
   if (to) req.url = query ? `${to}?${query}` : to
   next()
 }
 
 export default defineConfig({
-  plugins: [react(), tailwindcss(), prettyUrls, preloadFont, bootShellPlugin, growBooks, offline, seo],
+  plugins: [react(), tailwindcss(), prettyUrls, preloadFont, bootShellPlugin, growBooks, offline],
   build: {
     rollupOptions: {
       // A second real page, not a route: the app has no router, and the
       // landing page must never load the header/tabs/command bar shell.
-      input: { landing: 'index.html', app: 'app.html', record: 'record.html', notFound: '404.html' },
+      input: { landing: 'index.html', app: 'app.html', record: 'record.html' },
     },
   },
   server: {

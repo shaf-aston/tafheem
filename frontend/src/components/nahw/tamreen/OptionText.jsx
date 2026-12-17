@@ -1,6 +1,6 @@
-import { labelOf } from '../../../lib/nahw/tamreen'
+import { labelOf } from '../../../lib/tamreen'
 
-import ArabicText from '../../ui/text/ArabicText'
+import ArabicText from '../../ui/ArabicText'
 
 // An option as shown: the option, and beside it what it points at in the
 // picture when it is only a letter ("A", then the sentence A stands for).

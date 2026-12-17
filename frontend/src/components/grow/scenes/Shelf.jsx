@@ -1,8 +1,8 @@
 /** The Hadith world's picture, The Library: a spine per hadith, filled when known; tap one for its key line. */
 import { useState } from 'react'
 
-import { sayIn } from '../../../lib/text/say'
-import ArabicText from '../../ui/text/ArabicText'
+import { sayIn } from '../../../lib/say'
+import ArabicText from '../../ui/ArabicText'
 
 const say = sayIn('en')
 const LABELS = { known: 'learnt', learning: 'learning', new: 'not met yet' }

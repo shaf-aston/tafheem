@@ -2,7 +2,7 @@
 
 One adapter, instantiated once per source, the same shape as OpenItiSource and
 LibrarySource. Which books exist is data/lexicons.db, built by
-scripts/dictionary/build_lexicons.py; this file names none of them, so a dictionary added
+scripts/build_lexicons.py; this file names none of them, so a dictionary added
 to that build is searchable here without a line of code being written. That is
 the whole point of doing it this way: the registry asks the books which sources
 they carry, and grows a source for each.
@@ -26,9 +26,9 @@ from __future__ import annotations
 
 from typing import Iterable
 
-from backend.services.dictionary import lexicons
-from backend.services.text.arabic_text import normalize_root
-from backend.services.daleel.sources.model import Passage
+from backend.services import lexicons
+from backend.services.arabic_text import normalize_root
+from backend.services.daleel.model import Passage
 
 
 class LexiconsSource:

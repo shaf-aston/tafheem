@@ -1,54 +1,37 @@
 /**
  * Pick one of the offered answers.
  *
- * Text options are the Quiz tab's own numbered options (quiz/QuizOption), with
- * its 1-4 keys, so a pick looks, moves and answers the same in both places.
- * Picture options are a grid of tiles. Same exercise type either way, because
- * the learner is doing the same thing, and an option is told apart by carrying
- * an image or not. A picture that fails to load leaves its word, so a lesson
- * never breaks on one missing file (parts/PhrasePicture).
+ * Text options are a column of wide buttons; picture options are a grid of
+ * tiles. Same exercise type either way, because the learner is doing the same
+ * thing, and an option is told apart by carrying an image or not. A picture that
+ * fails to load leaves its word, so a lesson never breaks on one missing file.
  */
-import { useAnswerKeys } from '../../../lib/quiz/useAnswerKeys'
-import { sayIn } from '../../../lib/text/say'
-import QuizOption from '../../practice/QuizOption'
-import ArabicText from '../../ui/text/ArabicText'
-import PhrasePicture from '../parts/PhrasePicture'
+import { useState } from 'react'
 
-const say = sayIn('en')
+import { colloquialImageUrl } from '../../../api'
+import ArabicText from '../../ui/ArabicText'
 
 const labelOf = (option) => (typeof option === 'string' ? option : option.label)
 
-export default function ChooseExercise({ exercise, value, onChange, status, accent }) {
-  const answered = Boolean(status)
-  const labels = exercise.options.map(labelOf)
-  const pictures = exercise.options.some((option) => typeof option !== 'string')
-  useAnswerKeys({ checked: answered, optionCount: labels.length }, {
-    toggle: (e, index) => !answered && onChange(labels[index]),
-  })
-
-  if (!pictures) {
-    return (
-      <div className="grid sm:grid-cols-2 gap-2.5" role="group" aria-label="Answers">
-        {labels.map((label, i) => (
-          <QuizOption
-            key={label}
-            option={{ id: label, text: label }}
-            index={i}
-            lang="ar"
-            say={say}
-            answered={answered}
-            picked={value}
-            answerId={exercise.answer}
-            accent={accent}
-            onChoose={onChange}
-          />
-        ))}
-      </div>
-    )
-  }
-
+function Picture({ file, alt }) {
+  const [gone, setGone] = useState(false)
+  if (!file || gone) return null
   return (
-    <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+    <img
+      src={colloquialImageUrl(file)}
+      alt={alt}
+      loading="lazy"
+      onError={() => setGone(true)}
+      className="w-full aspect-[4/3] object-cover rounded-[var(--radius-sm)] bg-[var(--surface-hi)]"
+    />
+  )
+}
+
+export default function ChooseExercise({ exercise, value, onChange, status }) {
+  const answered = Boolean(status)
+  const pictures = exercise.options.some((option) => typeof option !== 'string')
+  return (
+    <ul className={pictures ? 'grid grid-cols-2 gap-3 sm:grid-cols-4' : 'space-y-2'}>
       {exercise.options.map((option) => {
         const label = labelOf(option)
         const mine = value === label
@@ -66,14 +49,12 @@ export default function ChooseExercise({ exercise, value, onChange, status, acce
               aria-pressed={mine}
               onClick={() => onChange(label)}
               style={{ borderColor: tone ?? (mine ? 'var(--border-hi)' : 'var(--border)') }}
-              className={`relative w-full rounded-[var(--radius)] border bg-[var(--surface)] p-3 text-start
+              className={`w-full rounded-[var(--radius)] border bg-[var(--surface)] p-3 text-start
                 transition-colors hover:border-[var(--border-hi)] disabled:hover:border-inherit
                 ${answered && !tone ? 'opacity-55' : ''}`}
             >
-              {/* Colour is not the only sign of a verdict; the words announce it (ExerciseHost). */}
-              <PhrasePicture phrase={{ image: option.image }} alt="" className="w-full aspect-[4/3] rounded-[var(--radius-sm)]" />
-              {tone && <span aria-hidden="true" className="absolute top-1.5 end-1.5 grid size-6 place-items-center rounded-full type-label font-bold text-[var(--on-accent)]" style={{ background: tone }}>{label === exercise.answer ? '✓' : '✗'}</span>}
-              <ArabicText as="span" size="base" className="mt-2 block text-center">
+              {pictures && <Picture file={option.image} alt={label} />}
+              <ArabicText as="span" size="base" className={pictures ? 'mt-2 block text-center' : 'block'}>
                 {label}
               </ArabicText>
             </button>

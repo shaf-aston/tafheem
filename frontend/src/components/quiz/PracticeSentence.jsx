@@ -6,17 +6,17 @@
  * never on page load, so nobody pays for a sentence they did not want.
  */
 import { useState } from 'react'
-import { useMutation } from '../../lib/api/useMutation'
+import { useMutation } from '@tanstack/react-query'
 
-import { makeCheckedSentence } from '../../api'
-import { smartError } from '../../lib/api/apiError'
+import { getCheckedSentence } from '../../api'
+import { smartError } from '../../lib/apiError'
 
-import ArabicText from '../ui/text/ArabicText'
-import SmallButton from '../ui/buttons/SmallButton'
+import ArabicText from '../ui/ArabicText'
+import SmallButton from '../ui/SmallButton'
 
 export default function PracticeSentence({ say }) {
   const [meaning, setMeaning] = useState(false)
-  const make = useMutation({ mutationFn: makeCheckedSentence, onMutate: () => setMeaning(false) })
+  const make = useMutation({ mutationFn: getCheckedSentence, onMutate: () => setMeaning(false) })
   const sentence = make.data
 
   return (

@@ -1,6 +1,6 @@
 """Read rijal.db: narrators, who they taught and learnt from, and where each is named in the hadith.
 
-The only reader of rijal.db. Built by scripts/hadith/build_rijal.py, never written
+The only reader of rijal.db. Built by scripts/build_rijal.py, never written
 while serving. Missing is a valid state: the router says "not built" rather
 than pretending nobody narrated anything.
 """
@@ -12,7 +12,7 @@ from functools import lru_cache
 
 from backend.config import data_path
 from backend.services.hadith import chain, loader, words
-from backend.services.core.readonly_db import ReadOnlyDb
+from backend.services.readonly_db import ReadOnlyDb
 
 _db = ReadOnlyDb(lambda: data_path("rijal_index_path"))
 _SUMMARY = "n.id, n.name_ar, n.name_en, n.grade_ar, n.grade_rank"

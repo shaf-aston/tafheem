@@ -14,9 +14,7 @@
     "oo": "و طويلة",
     "3a": "عَ",
     "3e": "عِ",
-    "3o": "عُ",
-    "th": "ث",
-    "dh": "ذ"
+    "3o": "عُ"
   },
   "lessons": [
     {
@@ -38,6 +36,11 @@
           "transliteration": "qumt bidri"
         },
         {
+          "slot": "what-time-is-it-now",
+          "arabic": "إِيش السَّاعَة دَحِين؟",
+          "transliteration": "eesh is-saa3a daheen?"
+        },
+        {
           "slot": "it-s-seven-o-clock",
           "arabic": "السَّاعَة سَبْعَة",
           "transliteration": "is-saa3a sab3a"
@@ -49,8 +52,8 @@
         },
         {
           "slot": "i-want-coffee-first-thing",
-          "arabic": "أَشْتِي قَهْوَة بِدْرِي",
-          "transliteration": "ashti 2ahwa bidri"
+          "arabic": "أَبِي قَهْوَة بِدْرِي",
+          "transliteration": "abi 2ahwa bidri"
         },
         {
           "slot": "i-washed-my-face",
@@ -104,8 +107,8 @@
         },
         {
           "speaker": "محمد",
-          "arabic": "إيش الساعة ذلحين؟",
-          "transliteration": "eesh is-saa3a dhal7een?",
+          "arabic": "إيش الساعة دحين؟",
+          "transliteration": "eesh is-saa3a daheen?",
           "english": "What time is it now?"
         },
         {
@@ -116,8 +119,8 @@
         },
         {
           "speaker": "محمد",
-          "arabic": "يالله، لازم أروح الشغل، أشتي قهوة بدري.",
-          "transliteration": "yalla, laazim aru7 ash-shughl, ashti 2ahwa bidri.",
+          "arabic": "يالله، لازم أروح الشغل، أبي قهوة بدري.",
+          "transliteration": "yalla, laazim aru7 ash-shughl, abi 2ahwa bidri.",
           "english": "Come on, I have to go to work, I want coffee first."
         },
         {
@@ -128,8 +131,8 @@
         },
         {
           "speaker": "محمد",
-          "arabic": "يعطيك العافية، شاشوفك بالمسية.",
-          "transliteration": "ya3Tiik il-3aafya, shaashuufak bil-masya.",
+          "arabic": "يعطيك العافية، بشوفك بالمسية.",
+          "transliteration": "ya3Tiik il-3aafya, bshuufak bil-masya.",
           "english": "Thank you, see you in the evening."
         },
         {
@@ -166,8 +169,8 @@
         },
         {
           "pair": {
-            "arabic": "إِيش السَّاعَة ذَلْحِين؟",
-            "transliteration": "eesh is-saa3a dhal7een?",
+            "arabic": "إِيش السَّاعَة دَحِين؟",
+            "transliteration": "eesh is-saa3a daheen?",
             "english": "What time is it now?"
           },
           "response": {
@@ -190,8 +193,8 @@
         },
         {
           "pair": {
-            "arabic": "أَشْتِي قَهْوَة بِدْرِي؟",
-            "transliteration": "ashti 2ahwa bidri?",
+            "arabic": "أَبِي قَهْوَة بِدْرِي؟",
+            "transliteration": "abi 2ahwa bidri?",
             "english": "Do you want coffee first thing?"
           },
           "response": {
@@ -234,7 +237,7 @@
         {
           "id": "unit-07.lesson-01.reply.02",
           "type": "reply",
-          "prompt": "Someone asks you: \"إيش الساعة ذلحين؟\" Answer that it's seven o'clock.",
+          "prompt": "Someone asks you: \"إيش الساعة دحين؟\" Answer that it's seven o'clock.",
           "answer": "الساعَة سَبْعَة",
           "accepted": [
             "الساعَة سَبْعَة",
@@ -250,7 +253,7 @@
         {
           "id": "unit-07.lesson-01.fill_blank.01",
           "type": "fill_blank",
-          "prompt": "Complete the sentence: \"أَشْتِي _____ بِدْرِي.\" English meaning: I want coffee first thing.",
+          "prompt": "Complete the sentence: \"أَبِي _____ بِدْرِي.\" English meaning: I want coffee first thing.",
           "answer": "قهوة",
           "accepted": [
             "قهوة",
@@ -314,22 +317,22 @@
           "type": "choose",
           "prompt": "How do you ask \"What time is it now?\" in Yemeni?",
           "options": [
-            "إيش الساعة ذلحين؟",
+            "إيش الساعة دحين؟",
             "كم الساعة الحين؟",
-            "إيش الساعة هسع؟",
-            "ويش الوقت ذلحين؟"
+            "شنو الساعة هسع؟",
+            "ويش الوقت دحين؟"
           ],
-          "answer": "إيش الساعة ذلحين؟",
+          "answer": "إيش الساعة دحين؟",
           "accepted": [
-            "إيش الساعة ذلحين؟",
-            "إيش الساعة ذلحين",
-            "ويش الساعة ذلحين"
+            "إيش الساعة دحين؟",
+            "إيش الساعة دحين",
+            "ويش الساعة دحين"
           ],
           "too_formal": {
             "item": "ما هو الوقت الآن؟",
-            "feedback": "This is Modern Standard Arabic. In Yemeni we say \"إيش\" or \"ويش\" for \"what\" and \"ذلحين\" for \"now\"."
+            "feedback": "This is Modern Standard Arabic. In Yemeni we say \"إيش\" or \"ويش\" for \"what\" and \"دحين\" for \"now\"."
           },
-          "tip": "\"إيش\" and \"ويش\" are both Yemeni ways to say \"what\". \"ذلحين\" is Yemeni for \"now\", not \"هسع\" or \"الحين\"."
+          "tip": "\"إيش\" and \"ويش\" are both Yemeni ways to say \"what\". \"دحين\" is Yemeni for \"now\", not \"هسع\" or \"الحين\"."
         },
         {
           "id": "unit-07.lesson-01.choose.02",
@@ -354,31 +357,31 @@
         {
           "id": "unit-07.lesson-01.reorder.01",
           "type": "reorder",
-          "prompt": "Arrange the words to make a sentence: \"أشتي / قهوة / بدري\"",
-          "answer": "أَشْتِي قَهْوَة بِدْرِي",
+          "prompt": "Arrange the words to make a sentence: \"أبي / قهوة / بدري\"",
+          "answer": "أَبِي قَهْوَة بِدْرِي",
           "accepted": [
-            "أشتي قهوة بدري",
-            "أَشْتِي قَهْوَة بِدْرِي"
+            "أبي قهوة بدري",
+            "أَبِي قَهْوَة بِدْرِي"
           ],
           "too_formal": {
             "item": "أريد القهوة في الصباح الباكر",
-            "feedback": "This is more formal. The spoken version is simpler: \"أشتي قهوة بدري\"."
+            "feedback": "This is more formal. The spoken version is simpler: \"أبي قهوة بدري\"."
           },
           "tip": "The word order is: \"I want\" + \"coffee\" + \"early\"."
         },
         {
           "id": "unit-07.lesson-01.reorder.02",
           "type": "reorder",
-          "prompt": "Arrange the words to make a question: \"ذلحين / الساعة / إيش\"",
-          "answer": "إِيش الساعة ذلحين؟",
+          "prompt": "Arrange the words to make a question: \"دحين / الساعة / إيش\"",
+          "answer": "إِيش الساعة دحين؟",
           "accepted": [
-            "إِيش الساعة ذلحين؟",
-            "إيش الساعة ذلحين",
-            "ويش الساعة ذلحين"
+            "إِيش الساعة دحين؟",
+            "إيش الساعة دحين",
+            "ويش الساعة دحين"
           ],
           "too_formal": {
             "item": "كم عدد الساعات الآن؟",
-            "feedback": "This wording is too formal. The natural spoken form is \"إيش الساعة ذلحين\"."
+            "feedback": "This wording is too formal. The natural spoken form is \"إيش الساعة دحين\"."
           },
           "tip": "The word order is: \"what\" + \"the time\" + \"now?\""
         }
@@ -399,8 +402,8 @@
         },
         {
           "slot": "i-m-hungry-i-want-to-eat-something",
-          "arabic": "أَنَا جُوْعَان، أَشْتِي أَكُول شَي",
-          "transliteration": "ana joo3aan, ashti akool shay"
+          "arabic": "أَنَا جُوْعَان، أَبِي أَكُول شَي",
+          "transliteration": "ana joo3aan, abi akool shay"
         },
         {
           "slot": "where-do-you-have-lunch",
@@ -409,8 +412,8 @@
         },
         {
           "slot": "i-m-a-bit-tired-now",
-          "arabic": "أَنَا تَعْبَان شْوَيَّة ذَلْحِين",
-          "transliteration": "ana ta3baan shwayya dhal7een"
+          "arabic": "أَنَا تَعْبَان شْوَيَّة دَحِين",
+          "transliteration": "ana ta3baan shwayya daheen"
         },
         {
           "slot": "i-have-to-finish-this-task-before-noon",
@@ -434,13 +437,13 @@
         },
         {
           "slot": "i-have-a-lot-of-work-now",
-          "arabic": "عِنْدِي شُغْل كَثِير ذَلْحِين",
-          "transliteration": "3indi shughl katheer dhal7een"
+          "arabic": "عِنْدِي شُغْل كَثِير دَحِين",
+          "transliteration": "3indi shughl katheer daheen"
         },
         {
           "slot": "i-ll-call-you-in-the-afternoon",
-          "arabic": "شَاسْتُود عَلَيْك الْعَصْر",
-          "transliteration": "shaastaWid 3aleek il-3aSr"
+          "arabic": "بَسْتُود عَلَيْك الْعَصْر",
+          "transliteration": "bastaWid 3aleek il-3aSr"
         },
         {
           "slot": "i-finished-my-work-early-today",
@@ -481,8 +484,8 @@
         },
         {
           "speaker": "علي",
-          "arabic": "تمام، أنا جوعان، أشتي أروح للغدا.",
-          "transliteration": "tamaam, ana joo3aan, ashti aru7 lil-ghida.",
+          "arabic": "تمام، أنا جوعان، بدي أروح للغدا.",
+          "transliteration": "tamaam, ana joo3aan, badi aru7 lil-ghida.",
           "english": "Okay, I'm hungry, I want to get lunch."
         },
         {
@@ -505,8 +508,8 @@
         },
         {
           "speaker": "علي",
-          "arabic": "شاستود عليك العصر.",
-          "transliteration": "shaastaWid 3aleek il-3aSr.",
+          "arabic": "باستود عليك العصر.",
+          "transliteration": "bastaWid 3aleek il-3aSr.",
           "english": "I'll call you in the afternoon."
         },
         {
@@ -555,8 +558,8 @@
         },
         {
           "pair": {
-            "arabic": "عِنْدِي شُغْل كَثِير ذَلْحِين.",
-            "transliteration": "3indi shughl katheer dhal7een.",
+            "arabic": "عِنْدِي شُغْل كَثِير دَحِين.",
+            "transliteration": "3indi shughl katheer daheen.",
             "english": "I have a lot of work now."
           },
           "response": {
@@ -567,8 +570,8 @@
         },
         {
           "pair": {
-            "arabic": "شَاسْتُود عَلَيْك الْعَصْر",
-            "transliteration": "shaastaWid 3aleek il-3aSr",
+            "arabic": "بَاسْتُود عَلَيْك الْعَصْر",
+            "transliteration": "bastaWid 3aleek il-3aSr",
             "english": "I'll call you in the afternoon."
           },
           "response": {
@@ -578,7 +581,7 @@
           }
         }
       ],
-      "culture": "In Yemeni workplaces, greetings and small talk about arrival are important. A midday break for lunch with colleagues is common. Yemenis often use the phrase \"ذلحين\" (now) when talking about current situations or pressing tasks.",
+      "culture": "In Yemeni workplaces, greetings and small talk about arrival are important. A midday break for lunch with colleagues is common. Yemenis often use the phrase \"دحين\" (now) when talking about current situations or pressing tasks.",
       "exercises": [
         {
           "id": "unit-07.lesson-02.reply.01",
@@ -600,7 +603,7 @@
         {
           "id": "unit-07.lesson-02.reply.02",
           "type": "reply",
-          "prompt": "Someone says: \"عندي شغل كثير ذلحين\". Show understanding.",
+          "prompt": "Someone says: \"عندي شغل كثير دحين\". Show understanding.",
           "answer": "يا الله، شغل كثير",
           "accepted": [
             "يا الله، شغل كثير",
@@ -617,7 +620,7 @@
         {
           "id": "unit-07.lesson-02.fill_blank.01",
           "type": "fill_blank",
-          "prompt": "Complete: \"أَنَا جُوْعَان، أَشْتِي _____ شَي.\" English: I'm hungry, I want to eat something.",
+          "prompt": "Complete: \"أَنَا جُوْعَان، أَبِي _____ شَي.\" English: I'm hungry, I want to eat something.",
           "answer": "اكول",
           "accepted": [
             "اكول",
@@ -633,16 +636,16 @@
           "id": "unit-07.lesson-02.fill_blank.02",
           "type": "fill_blank",
           "prompt": "Complete: \"عِنْدِي شُغْل كَثِير _____.\" English: I have a lot of work now.",
-          "answer": "ذلحين",
+          "answer": "دحين",
           "accepted": [
-            "ذلحين",
+            "دحين",
             "داحين"
           ],
           "too_formal": {
             "item": "الآن",
-            "feedback": "This is Modern Standard Arabic. Yemenis say \"ذلحين\" for \"now\"."
+            "feedback": "This is Modern Standard Arabic. Yemenis say \"دحين\" for \"now\"."
           },
-          "tip": "\"ذلحين\" is Yemeni for \"now\". Remember: not \"هسع\" (Iraqi) and not \"الحين\" (Gulf)."
+          "tip": "\"دحين\" is Yemeni for \"now\". Remember: not \"هسع\" (Iraqi) and not \"الحين\" (Gulf)."
         },
         {
           "id": "unit-07.lesson-02.translate_to_arabic.01",
@@ -664,23 +667,23 @@
           "id": "unit-07.lesson-02.translate_to_arabic.02",
           "type": "translate_to_arabic",
           "prompt": "Translate: \"I'm a bit tired now.\"",
-          "answer": "أَنَا تَعْبَان شْوَيَّة ذَلْحِين",
+          "answer": "أَنَا تَعْبَان شْوَيَّة دَحِين",
           "accepted": [
-            "أَنَا تَعْبَان شْوَيَّة ذَلْحِين",
-            "أنا تعبان شوية ذلحين",
-            "تعبان شوية ذلحين",
+            "أَنَا تَعْبَان شْوَيَّة دَحِين",
+            "أنا تعبان شوية دحين",
+            "تعبان شوية دحين",
             "أنا تعبان شوية"
           ],
           "too_formal": {
             "item": "أشعر بالتعب قليلاً الآن",
-            "feedback": "This is formal written Arabic. Yemenis say \"أنا تعبان شوية ذلحين\"."
+            "feedback": "This is formal written Arabic. Yemenis say \"أنا تعبان شوية دحين\"."
           },
-          "tip": "\"تعبان\" means \"tired\" and \"شوية\" means \"a bit\". Use \"ذلحين\" for \"now\"."
+          "tip": "\"تعبان\" means \"tired\" and \"شوية\" means \"a bit\". Use \"دحين\" for \"now\"."
         },
         {
           "id": "unit-07.lesson-02.choose.01",
           "type": "choose",
-          "prompt": "What does \"ذلحين\" mean in Yemeni?",
+          "prompt": "What does \"دحين\" mean in Yemeni?",
           "options": [
             "Now",
             "Later",
@@ -693,9 +696,9 @@
           ],
           "too_formal": {
             "item": "Later",
-            "feedback": "No, \"ذلحين\" is Yemeni for \"now\", not \"later\". It's an important word to distinguish from \"هسع\" (Iraqi) and \"الحين\" (Gulf)."
+            "feedback": "No, \"دحين\" is Yemeni for \"now\", not \"later\". It's an important word to distinguish from \"هسع\" (Iraqi) and \"الحين\" (Gulf)."
           },
-          "tip": "\"ذلحين\" is the Yemeni word for \"now\". Learn to recognize it clearly."
+          "tip": "\"دحين\" is the Yemeni word for \"now\". Learn to recognize it clearly."
         },
         {
           "id": "unit-07.lesson-02.choose.02",
@@ -765,13 +768,13 @@
         },
         {
           "slot": "what-will-we-eat-for-dinner",
-          "arabic": "إِيش شَانَاكُول الْعِشَا؟",
-          "transliteration": "eesh shaanaakool il-3isha?"
+          "arabic": "إِيش رَايِح نَاكُول الْعِشَا؟",
+          "transliteration": "eesh raay7 naakool il-3isha?"
         },
         {
           "slot": "i-want-to-shower",
-          "arabic": "أَشْتِي اسْتَحَمِّ",
-          "transliteration": "ashti istahamma"
+          "arabic": "أَبِي اسْتَحَمِّ",
+          "transliteration": "abi istahamma"
         },
         {
           "slot": "i-got-very-tired-today",
@@ -780,8 +783,8 @@
         },
         {
           "slot": "do-we-want-to-watch-a-series",
-          "arabic": "نَشْتِي نِتْفَرَّج عَلَى مَسَلسِل؟",
-          "transliteration": "nishti nitfarraj 3ala masalsal?"
+          "arabic": "نَبِي نِتْفَرَّج عَلَى مَسَلسِل؟",
+          "transliteration": "nabi nitfarraj 3ala masalsal?"
         },
         {
           "slot": "let-s-go-out-for-a-little-walk",
@@ -795,13 +798,13 @@
         },
         {
           "slot": "i-want-to-call-my-family",
-          "arabic": "أَشْتِي اسْتُود عَلَى أَهْلِي",
-          "transliteration": "ashti astaaWid 3ala ahli"
+          "arabic": "أَبِي اسْتُود عَلَى أَهْلِي",
+          "transliteration": "abi astaaWid 3ala ahli"
         },
         {
           "slot": "i-ll-sleep-early-tonight",
-          "arabic": "شَانَام بِدْرِي اللَّيْلَة",
-          "transliteration": "shaanaam bidri il-leela"
+          "arabic": "بِنَام بِدْرِي اللَّيْلَة",
+          "transliteration": "binam bidri il-leela"
         },
         {
           "slot": "good-night",
@@ -835,14 +838,14 @@
         },
         {
           "speaker": "أحمد",
-          "arabic": "تمام، ترتاح شوية. إيش شاناكول العشا؟",
-          "transliteration": "tamaam, tartaa7 shwayya. eesh shaanaakool il-3isha?",
+          "arabic": "تمام، ترتاح شوية. إيش رايح ناكول العشا؟",
+          "transliteration": "tamaam, tartaa7 shwayya. eesh raay7 naakool il-3isha?",
           "english": "That's okay, rest a bit. What are we going to eat for dinner?"
         },
         {
           "speaker": "هند",
-          "arabic": "أنا ما عندي فكرة، أنت إيش تقول؟",
-          "transliteration": "ana ma 3indi fikra, ant eesh tqool?",
+          "arabic": "أنا ما عندي فكرة، أنت شنو بتقول؟",
+          "transliteration": "ana ma 3indi fikra, ant shnu bitqool?",
           "english": "I have no idea, what do you think?"
         },
         {
@@ -859,14 +862,14 @@
         },
         {
           "speaker": "أحمد",
-          "arabic": "ماشي، أنا شاصلي وشافتح التلفاز.",
-          "transliteration": "mashi, ana shaaSalli w shaaftah it-tilfiZaaz.",
+          "arabic": "ماشي، أنا بصلي وبفتح التلفاز.",
+          "transliteration": "mashi, ana baSalli w baftah it-tilfiZaaz.",
           "english": "Okay, I'll pray and turn on the TV."
         },
         {
           "speaker": "هند",
-          "arabic": "نشتي نتفرج على مسلسل بعدين.",
-          "transliteration": "nishti nitfarraj 3ala masalsal ba3dayn.",
+          "arabic": "نبي نتفرج على مسلسل بعدين.",
+          "transliteration": "nabi nitfarraj 3ala masalsal ba3dayn.",
           "english": "We want to watch a series after."
         },
         {
@@ -877,14 +880,14 @@
         },
         {
           "speaker": "هند",
-          "arabic": "أشتي استود على أهلي قبل ما نطلع.",
-          "transliteration": "ashti astaaWid 3ala ahli 2abal ma nItla3.",
+          "arabic": "بدي استود على أهلي قبل ما نطلع.",
+          "transliteration": "badi astaaWid 3ala ahli 2abal ma nItla3.",
           "english": "I want to call my family before we go out."
         },
         {
           "speaker": "أحمد",
-          "arabic": "تمام، خذي وقتك. أنا شانام بدري اليل.",
-          "transliteration": "tamaam, khadi wa2tik. ana shaanaam bidri il-layl.",
+          "arabic": "تمام، خذي وقتك. أنا بنام بدري اليل.",
+          "transliteration": "tamaam, khadi wa2tik. ana binam bidri il-layl.",
           "english": "Okay, take your time. I'll sleep early tonight."
         }
       ],
@@ -903,8 +906,8 @@
         },
         {
           "pair": {
-            "arabic": "إِيش شَانَاكُول الْعِشَا؟",
-            "transliteration": "eesh shaanaakool il-3isha?",
+            "arabic": "إِيش رَايِح نَاكُول الْعِشَا؟",
+            "transliteration": "eesh raay7 naakool il-3isha?",
             "english": "What are we going to eat for dinner?"
           },
           "response": {
@@ -915,8 +918,8 @@
         },
         {
           "pair": {
-            "arabic": "أَشْتِي اسْتَحَمِّ",
-            "transliteration": "ashti istahamma",
+            "arabic": "أَبِي اسْتَحَمِّ",
+            "transliteration": "abi istahamma",
             "english": "I want to shower."
           },
           "response": {
@@ -939,8 +942,8 @@
         },
         {
           "pair": {
-            "arabic": "نَشْتِي نِتْفَرَّج عَلَى مَسَلسِل.",
-            "transliteration": "nishti nitfarraj 3ala masalsal.",
+            "arabic": "نَبِي نِتْفَرَّج عَلَى مَسَلسِل.",
+            "transliteration": "nabi nitfarraj 3ala masalsal.",
             "english": "We want to watch a series."
           },
           "response": {
@@ -988,7 +991,7 @@
         {
           "id": "unit-07.lesson-03.fill_blank.01",
           "type": "fill_blank",
-          "prompt": "Complete: \"إِيش شَانَاكُول _____.\" English: What are we going to eat for dinner?",
+          "prompt": "Complete: \"إِيش رَايِح نَاكُول _____.\" English: What are we going to eat for dinner?",
           "answer": "العشا",
           "accepted": [
             "العشا",
@@ -1035,17 +1038,17 @@
           "id": "unit-07.lesson-03.translate_to_arabic.02",
           "type": "translate_to_arabic",
           "prompt": "Translate: \"I want to shower.\"",
-          "answer": "أَشْتِي اسْتَحَمِّ",
+          "answer": "أَبِي اسْتَحَمِّ",
           "accepted": [
-            "أَشْتِي اسْتَحَمِّ",
-            "اشتي استحم",
-            "أشتي استحم"
+            "أَبِي اسْتَحَمِّ",
+            "ابي استحم",
+            "بدي استحم"
           ],
           "too_formal": {
             "item": "أريد الاستحمام",
-            "feedback": "This is more formal. Yemenis say \"أشتي استحم\"."
+            "feedback": "This is more formal. Yemenis say \"أبي استحم\"."
           },
-          "tip": "\"أشتي\" means \"I want\" and \"استحم\" means \"shower\"."
+          "tip": "\"أبي\" means \"I want\" and \"استحم\" means \"shower\"."
         },
         {
           "id": "unit-07.lesson-03.choose.01",
@@ -1144,13 +1147,13 @@
         },
         {
           "slot": "on-wednesday-i-work-until-the-evening",
-          "arabic": "يَوْم الأَرْبِعَة أَشْتَغِل لِحْدِّ الْمَسِيَة",
-          "transliteration": "yom il-arba3a ashtighel li7ad il-masya"
+          "arabic": "يَوْم الأَرْبِعَة بِشْتَغِل لِحْدِّ الْمَسِيَة",
+          "transliteration": "yom il-arba3a bishtighel li7ad il-masya"
         },
         {
           "slot": "on-thursday-i-see-my-friends",
-          "arabic": "يَوْم الخَمِيس أَشُوف أَصْحَابِي",
-          "transliteration": "yom il-khamis ashoof aS7aabi"
+          "arabic": "يَوْم الخَمِيس بِشُوف أَصْحَابِي",
+          "transliteration": "yom il-khamis bishouf aS7aabi"
         },
         {
           "slot": "friday-is-the-day-of-prayer-and-rest",
@@ -1164,8 +1167,8 @@
         },
         {
           "slot": "what-do-you-plan-to-do-on-the-weekend",
-          "arabic": "إِيش عَتْعَمِّل يَوْم الجُمْعَة وَالسَّبْت؟",
-          "transliteration": "eesh 3at3ammel yom il-jum3a wis-sabt?"
+          "arabic": "إِيش رَايِح تْعَمِّل يَوْم الجُمْعَة وَالسَّبْت؟",
+          "transliteration": "eesh raay7 t3ammel yom il-jum3a wis-sabt?"
         },
         {
           "slot": "i-have-work-every-day-except-friday-and-saturday",
@@ -1198,14 +1201,14 @@
         },
         {
           "speaker": "خديجة",
-          "arabic": "تمام، أنا يوم الأربعة أشتغل لحد المسية.",
-          "transliteration": "tamaam, ana yom il-arba3a ashtighel li7ad il-masya.",
+          "arabic": "تمام، أنا يوم الأربعة بشتغل لحد المسية.",
+          "transliteration": "tamaam, ana yom il-arba3a bishtighel li7ad il-masya.",
           "english": "Okay, I work on Wednesday until the evening."
         },
         {
           "speaker": "يوسف",
-          "arabic": "وأنا يوم الخميس أشوف أصحابي.",
-          "transliteration": "w ana yom il-khamis ashoof aS7aabi.",
+          "arabic": "وأنا يوم الخميس بشوف أصحابي.",
+          "transliteration": "w ana yom il-khamis bishouf aS7aabi.",
           "english": "And I see my friends on Thursday."
         },
         {
@@ -1246,8 +1249,8 @@
         },
         {
           "speaker": "خديجة",
-          "arabic": "إيش عتعمل يوم الجمعة والسبت؟",
-          "transliteration": "eesh 3at3ammel yom il-jum3a wis-sabt?",
+          "arabic": "إيش رايح تعمل يوم الجمعة والسبت؟",
+          "transliteration": "eesh raay7 t3ammel yom il-jum3a wis-sabt?",
           "english": "What do you plan to do on Friday and Saturday?"
         },
         {
@@ -1284,8 +1287,8 @@
         },
         {
           "pair": {
-            "arabic": "إِيش عَتْعَمِّل يَوْم السَّبْت؟",
-            "transliteration": "eesh 3at3ammel yom is-sabt?",
+            "arabic": "إِيش رَايِح تْعَمِّل يَوْم السَّبْت؟",
+            "transliteration": "eesh raay7 t3ammel yom is-sabt?",
             "english": "What will you do on Saturday?"
           },
           "response": {
@@ -1340,7 +1343,7 @@
         {
           "id": "unit-07.lesson-04.reply.02",
           "type": "reply",
-          "prompt": "Someone asks: \"إيش عتعمل يوم الجمعة؟\" Suggest something relaxing.",
+          "prompt": "Someone asks: \"إيش رايح تعمل يوم الجمعة؟\" Suggest something relaxing.",
           "answer": "نام وراحة",
           "accepted": [
             "نام وراحة",
@@ -1487,715 +1490,6 @@
           "tip": "The structure is: \"day X = day of Y and Z\". A simple definition."
         }
       ]
-    },
-    {
-      "lesson": "lesson-05",
-      "phrases": [
-        {
-          "slot": "what-do-you-do-in-your-free-time",
-          "arabic": "إيش تعمل في وقت الفراغ؟",
-          "transliteration": "eesh ti3mal fi wagt al-faraagh?",
-          "reply": {
-            "arabic": "أقرأ وأمشي",
-            "transliteration": "agra w amshi",
-            "english": "I read and go walking."
-          }
-        },
-        {
-          "slot": "my-hobby-is-reading",
-          "arabic": "هوايتي القراءة",
-          "transliteration": "hiwaayati al-giraa2a"
-        },
-        {
-          "slot": "i-read-a-book-every-week",
-          "arabic": "أقرأ كتاب كل أسبوع",
-          "transliteration": "agra kitaab kull usboo3"
-        },
-        {
-          "slot": "i-like-cooking",
-          "arabic": "أحب الطبخ",
-          "transliteration": "a7ibb aT-Tabkh"
-        },
-        {
-          "slot": "i-cooked-dinner-for-my-family-yesterday",
-          "arabic": "أمس طبخت العشاء لأهلي",
-          "transliteration": "ams Tabakht al-3asha li-ahli"
-        },
-        {
-          "slot": "do-you-like-arabic-calligraphy",
-          "arabic": "تحب الخط العربي؟",
-          "transliteration": "ti7ibb al-khaTT al-3arabi?",
-          "reply": {
-            "arabic": "إيه، أحبه قوي",
-            "transliteration": "eeh, a7ibbuh gawi",
-            "english": "Yes, I like it very much."
-          }
-        },
-        {
-          "slot": "i-m-learning-to-write-calligraphy",
-          "arabic": "أتعلّم أكتب خط",
-          "transliteration": "ata3allam aktub khaTT"
-        },
-        {
-          "slot": "i-climb-mountains-with-my-friends",
-          "arabic": "أطلع الجبال مع أصحابي",
-          "transliteration": "aTla3 al-jibaal ma3 aS7aabi"
-        },
-        {
-          "slot": "i-grow-flowers-in-the-garden",
-          "arabic": "أزرع ورد في البستان",
-          "transliteration": "azra3 ward fi l-bustaan"
-        },
-        {
-          "slot": "do-you-have-time-this-evening",
-          "arabic": "معك وقت الليلة؟",
-          "transliteration": "ma3ak wagt al-layla?",
-          "reply": {
-            "arabic": "إيه، بعد المغرب",
-            "transliteration": "eeh, ba3d al-maghrib",
-            "english": "Yes, after the sunset prayer."
-          }
-        },
-        {
-          "slot": "i-spend-my-time-with-my-family",
-          "arabic": "أقضّي وقتي مع أهلي",
-          "transliteration": "agaDDi wagti ma3 ahli"
-        },
-        {
-          "slot": "time-passes-quickly-when-i-read",
-          "arabic": "الوقت يمشي بسرعة لما أقرأ",
-          "transliteration": "al-wagt yimshi bi-sur3a lamma agra"
-        }
-      ],
-      "dialogue": [
-        {
-          "speaker": "محمد",
-          "slot": "what-do-you-do-in-your-free-time"
-        },
-        {
-          "speaker": "يوسف",
-          "slot": "what-do-you-do-in-your-free-time",
-          "reply": true
-        },
-        {
-          "speaker": "يوسف",
-          "slot": "my-hobby-is-reading"
-        },
-        {
-          "speaker": "يوسف",
-          "slot": "i-read-a-book-every-week"
-        },
-        {
-          "speaker": "محمد",
-          "arabic": "ما شاء الله! أنا ما أصبرش على القراءة.",
-          "transliteration": "maa shaa2 allaah! ana ma aSbirsh 3ala l-giraa2a.",
-          "english": "Masha Allah! I don't have the patience for reading."
-        },
-        {
-          "speaker": "محمد",
-          "slot": "i-like-cooking"
-        },
-        {
-          "speaker": "محمد",
-          "slot": "i-cooked-dinner-for-my-family-yesterday"
-        },
-        {
-          "speaker": "يوسف",
-          "arabic": "وإيش طبخت؟",
-          "transliteration": "w eesh Tabakht?",
-          "english": "And what did you cook?"
-        },
-        {
-          "speaker": "محمد",
-          "arabic": "سلتة وبنت الصحن.",
-          "transliteration": "salta w bint aS-Sa7n.",
-          "english": "Saltah and bint al-sahn."
-        },
-        {
-          "speaker": "يوسف",
-          "slot": "do-you-have-time-this-evening"
-        },
-        {
-          "speaker": "محمد",
-          "slot": "do-you-have-time-this-evening",
-          "reply": true
-        },
-        {
-          "speaker": "يوسف",
-          "arabic": "ناهي، أشوفك بعد المغرب.",
-          "transliteration": "naahi, ashoofak ba3d al-maghrib.",
-          "english": "OK, see you after the sunset prayer."
-        }
-      ],
-      "de_book": [
-        {
-          "pair": {
-            "arabic": "إيش تعمل في وقت الفراغ؟",
-            "transliteration": "eesh ti3mal fi wagt al-faraagh?",
-            "english": "What do you do in your free time?"
-          },
-          "response": {
-            "arabic": "أقرأ وأمشي.",
-            "transliteration": "agra w amshi.",
-            "english": "I read and go walking."
-          }
-        },
-        {
-          "pair": {
-            "arabic": "تحب الخط العربي؟",
-            "transliteration": "ti7ibb al-khaTT al-3arabi?",
-            "english": "Do you like Arabic calligraphy?"
-          },
-          "response": {
-            "arabic": "إيه، أحبه قوي.",
-            "transliteration": "eeh, a7ibbuh gawi.",
-            "english": "Yes, I like it very much."
-          }
-        },
-        {
-          "pair": {
-            "arabic": "معك وقت الليلة؟",
-            "transliteration": "ma3ak wagt al-layla?",
-            "english": "Do you have time this evening?"
-          },
-          "response": {
-            "arabic": "إيه، بعد المغرب.",
-            "transliteration": "eeh, ba3d al-maghrib.",
-            "english": "Yes, after the sunset prayer."
-          }
-        },
-        {
-          "pair": {
-            "arabic": "إيش طبخت؟",
-            "transliteration": "eesh Tabakht?",
-            "english": "What did you cook?"
-          },
-          "response": {
-            "arabic": "طبخت سلتة.",
-            "transliteration": "Tabakht salta.",
-            "english": "I cooked saltah."
-          }
-        }
-      ],
-      "culture": "On Fridays many Sana'ani families visit relatives or drive out to the green valleys around the city, such as وادي ظهر. Free time is often measured by the prayers, so plans are made for \"بعد المغرب\" or \"بعد العصر\" rather than by the clock.",
-      "exercises": [
-        {
-          "id": "unit-07.lesson-05.reply.01",
-          "type": "reply",
-          "prompt": "A friend asks: \"إيش تعمل في وقت الفراغ؟\" Say your hobby is reading.",
-          "answer": "هوايتي القراءة",
-          "accepted": [
-            "هوايتي القراءة",
-            "هوايتي القرايه",
-            "أحب القراءة",
-            "أقرأ",
-            "hiwaayati al-giraa2a"
-          ],
-          "too_formal": {
-            "item": "إن هوايتي المفضلة هي المطالعة",
-            "feedback": "This is formal written Arabic."
-          },
-          "tip": "\"ق\" is said \"g\" in Sana'a: \"giraa2a\"."
-        },
-        {
-          "id": "unit-07.lesson-05.reply.02",
-          "type": "reply",
-          "prompt": "A friend asks: \"معك وقت الليلة؟\" Say yes, after the sunset prayer.",
-          "answer": "إيه، بعد المغرب",
-          "accepted": [
-            "إيه، بعد المغرب",
-            "إيه بعد المغرب",
-            "ايه بعد المغرب",
-            "بعد المغرب",
-            "eeh, ba3d al-maghrib"
-          ],
-          "tip": "\"إيه\" is \"yes\" in Sana'a."
-        },
-        {
-          "id": "unit-07.lesson-05.reply.03",
-          "type": "reply",
-          "prompt": "Someone asks: \"تحب الخط العربي؟\" Say yes, very much.",
-          "answer": "إيه، أحبه قوي",
-          "accepted": [
-            "إيه، أحبه قوي",
-            "إيه أحبه قوي",
-            "أحبه قوي",
-            "إيه، أحبه كثير",
-            "eeh, a7ibbuh gawi"
-          ],
-          "too_formal": {
-            "item": "نعم، أحبه كثيراً",
-            "feedback": "This is formal; say \"إيه، أحبه قوي\"."
-          },
-          "tip": "\"قوي\" after a word means \"very\" or \"a lot\" in Yemeni speech."
-        },
-        {
-          "id": "unit-07.lesson-05.fill_blank.01",
-          "type": "fill_blank",
-          "prompt": "Complete: \"أقرأ كتاب كل _____.\" (I read a book every week.)",
-          "answer": "أسبوع",
-          "accepted": [
-            "أسبوع",
-            "اسبوع",
-            "usboo3"
-          ],
-          "tip": "\"كل\" + a time word: \"كل يوم\", \"كل أسبوع\"."
-        },
-        {
-          "id": "unit-07.lesson-05.fill_blank.02",
-          "type": "fill_blank",
-          "prompt": "Complete: \"أطلع _____ مع أصحابي.\" (I climb mountains with my friends.)",
-          "answer": "الجبال",
-          "accepted": [
-            "الجبال",
-            "الجبل",
-            "al-jibaal"
-          ],
-          "tip": "\"طلع\" is to go up or climb."
-        },
-        {
-          "id": "unit-07.lesson-05.translate_to_arabic.01",
-          "type": "translate_to_arabic",
-          "prompt": "Translate: \"I like cooking.\"",
-          "answer": "أحب الطبخ",
-          "accepted": [
-            "أحب الطبخ",
-            "احب الطبخ",
-            "a7ibb aT-Tabkh"
-          ],
-          "tip": "\"أحب\" + a noun with \"ال\"."
-        },
-        {
-          "id": "unit-07.lesson-05.translate_to_arabic.02",
-          "type": "translate_to_arabic",
-          "prompt": "Translate: \"What do you do in your free time?\" (to a man)",
-          "answer": "إيش تعمل في وقت الفراغ؟",
-          "accepted": [
-            "إيش تعمل في وقت الفراغ؟",
-            "ايش تعمل في وقت الفراغ؟",
-            "إيش تعمل في وقت فراغك؟",
-            "إيش تعمل في وقت الفراغ",
-            "eesh ti3mal fi wagt al-faraagh?"
-          ],
-          "too_formal": {
-            "item": "ماذا تفعل في أوقات فراغك؟",
-            "feedback": "\"ماذا تفعل\" is formal; Sana'a says \"إيش تعمل\"."
-          },
-          "tip": "\"إيش\" opens the question; to a woman, \"تعملي\"."
-        },
-        {
-          "id": "unit-07.lesson-05.translate_to_arabic.03",
-          "type": "translate_to_arabic",
-          "prompt": "Translate: \"I cooked dinner for my family yesterday.\"",
-          "answer": "أمس طبخت العشاء لأهلي",
-          "accepted": [
-            "أمس طبخت العشاء لأهلي",
-            "امس طبخت العشاء لأهلي",
-            "طبخت العشاء لأهلي أمس",
-            "ams Tabakht al-3asha li-ahli"
-          ],
-          "tip": "\"أهلي\" is my family, the people at home."
-        },
-        {
-          "id": "unit-07.lesson-05.choose.01",
-          "type": "choose",
-          "prompt": "Which word means \"hobby\"?",
-          "answer": "هواية",
-          "options": [
-            "هواية",
-            "وقت",
-            "كتاب",
-            "خط"
-          ],
-          "accepted": [
-            "هواية",
-            "هوايه",
-            "hiwaaya"
-          ],
-          "tip": "\"هوايتي\" is \"my hobby\"."
-        },
-        {
-          "id": "unit-07.lesson-05.choose.02",
-          "type": "choose",
-          "prompt": "Which sentence means \"I grow flowers in the garden\"?",
-          "answer": "أزرع ورد في البستان",
-          "options": [
-            "أزرع ورد في البستان",
-            "أطلع الجبال مع أصحابي",
-            "أقضّي وقتي مع أهلي",
-            "أتعلّم أكتب خط"
-          ],
-          "accepted": [
-            "أزرع ورد في البستان",
-            "ازرع ورد في البستان",
-            "azra3 ward fi l-bustaan"
-          ],
-          "tip": "\"زرع\" is to plant or grow."
-        },
-        {
-          "id": "unit-07.lesson-05.reorder.01",
-          "type": "reorder",
-          "prompt": "Put the words in order: \"وقتي / مع / أقضّي / أهلي\".",
-          "answer": "أقضّي وقتي مع أهلي",
-          "accepted": [
-            "أقضّي وقتي مع أهلي",
-            "اقضي وقتي مع اهلي",
-            "agaDDi wagti ma3 ahli"
-          ],
-          "tip": "The verb comes first, then what you spend: \"وقتي\"."
-        }
-      ]
-    },
-    {
-      "lesson": "lesson-06",
-      "phrases": [
-        {
-          "slot": "do-you-play-sports",
-          "arabic": "تلعب رياضة؟",
-          "transliteration": "til3ab riyaaDa?",
-          "reply": {
-            "arabic": "إيه، ألعب كورة",
-            "transliteration": "eeh, al3ab koora",
-            "english": "Yes, I play football."
-          }
-        },
-        {
-          "slot": "i-play-football-with-my-friends",
-          "arabic": "ألعب كرة قدم مع أصحابي",
-          "transliteration": "al3ab kurat gadam ma3 aS7aabi"
-        },
-        {
-          "slot": "which-team-do-you-support",
-          "arabic": "أيّ فريق تشجّع؟",
-          "transliteration": "ayy fareeg tishajji3?",
-          "reply": {
-            "arabic": "أشجّع أهلي صنعاء",
-            "transliteration": "ashajji3 ahli San3aa",
-            "english": "I support Al-Ahli Sana'a."
-          }
-        },
-        {
-          "slot": "the-match-starts-at-eight",
-          "arabic": "المباراة تبدأ الساعة ثمان",
-          "transliteration": "al-mubaaraa tibda as-saa3a thamaan"
-        },
-        {
-          "slot": "i-run-every-morning",
-          "arabic": "أركض كل صباح",
-          "transliteration": "arkuD kull Sabaa7"
-        },
-        {
-          "slot": "i-lift-weights-at-the-gym",
-          "arabic": "أرفع أثقال في الجيم",
-          "transliteration": "arfa3 athgaal fi l-jeem"
-        },
-        {
-          "slot": "archery-is-my-favourite-sport",
-          "arabic": "الرماية رياضتي المفضّلة",
-          "transliteration": "ar-rimaaya riyaaDati al-mufaDDala"
-        },
-        {
-          "slot": "i-ride-a-horse-on-friday",
-          "arabic": "أركب حصان يوم الجمعة",
-          "transliteration": "arkab 7uSaan yawm al-jum3a"
-        },
-        {
-          "slot": "i-ride-my-bicycle-in-the-park",
-          "arabic": "أركب السيكل حقي في الحديقة",
-          "transliteration": "arkab as-seekal 7aggi fi l-7adeega"
-        },
-        {
-          "slot": "i-m-tired-i-need-water",
-          "arabic": "أنا تعبان، أشتي ماء",
-          "transliteration": "ana ta3baan, ashti maa2"
-        },
-        {
-          "slot": "exercise-is-good-for-health",
-          "arabic": "التمارين مفيدة للصحة",
-          "transliteration": "at-tamaareen mufeeda liS-Si77a"
-        },
-        {
-          "slot": "shall-we-walk-together-after-the-prayer",
-          "arabic": "نمشي مع بعض بعد الصلاة؟",
-          "transliteration": "nimshi ma3 ba3D ba3d aS-Salaa?",
-          "reply": {
-            "arabic": "ناهي",
-            "transliteration": "naahi",
-            "english": "OK."
-          }
-        }
-      ],
-      "dialogue": [
-        {
-          "speaker": "علي",
-          "slot": "do-you-play-sports"
-        },
-        {
-          "speaker": "سالم",
-          "slot": "do-you-play-sports",
-          "reply": true
-        },
-        {
-          "speaker": "علي",
-          "slot": "which-team-do-you-support"
-        },
-        {
-          "speaker": "سالم",
-          "slot": "which-team-do-you-support",
-          "reply": true
-        },
-        {
-          "speaker": "سالم",
-          "arabic": "الليلة به مباراة.",
-          "transliteration": "al-layla bih mubaaraa.",
-          "english": "There's a match tonight."
-        },
-        {
-          "speaker": "سالم",
-          "slot": "the-match-starts-at-eight"
-        },
-        {
-          "speaker": "علي",
-          "arabic": "أنا ما أحبّش أتفرّج، أحب ألعب.",
-          "transliteration": "ana ma a7ibbish atfarraj, a7ibb al3ab.",
-          "english": "I don't like watching, I like playing."
-        },
-        {
-          "speaker": "علي",
-          "slot": "i-run-every-morning"
-        },
-        {
-          "speaker": "علي",
-          "slot": "i-lift-weights-at-the-gym"
-        },
-        {
-          "speaker": "سالم",
-          "slot": "i-ride-my-bicycle-in-the-park"
-        },
-        {
-          "speaker": "علي",
-          "slot": "shall-we-walk-together-after-the-prayer"
-        },
-        {
-          "speaker": "سالم",
-          "slot": "shall-we-walk-together-after-the-prayer",
-          "reply": true
-        }
-      ],
-      "de_book": [
-        {
-          "pair": {
-            "arabic": "تلعب رياضة؟",
-            "transliteration": "til3ab riyaaDa?",
-            "english": "Do you play sports?"
-          },
-          "response": {
-            "arabic": "إيه، ألعب كورة.",
-            "transliteration": "eeh, al3ab koora.",
-            "english": "Yes, I play football."
-          }
-        },
-        {
-          "pair": {
-            "arabic": "أيّ فريق تشجّع؟",
-            "transliteration": "ayy fareeg tishajji3?",
-            "english": "Which team do you support?"
-          },
-          "response": {
-            "arabic": "أشجّع أهلي صنعاء.",
-            "transliteration": "ashajji3 ahli San3aa.",
-            "english": "I support Al-Ahli Sana'a."
-          }
-        },
-        {
-          "pair": {
-            "arabic": "متى تبدأ المباراة؟",
-            "transliteration": "mata tibda al-mubaaraa?",
-            "english": "When does the match start?"
-          },
-          "response": {
-            "arabic": "الساعة ثمان.",
-            "transliteration": "as-saa3a thamaan.",
-            "english": "At eight."
-          }
-        },
-        {
-          "pair": {
-            "arabic": "نمشي مع بعض بعد الصلاة؟",
-            "transliteration": "nimshi ma3 ba3D ba3d aS-Salaa?",
-            "english": "Shall we walk together after the prayer?"
-          },
-          "response": {
-            "arabic": "ناهي.",
-            "transliteration": "naahi.",
-            "english": "OK."
-          }
-        }
-      ],
-      "culture": "Football is Yemen's favourite sport: boys play it in every street and open lot, and Sana'a's big clubs are أهلي صنعاء and وحدة صنعاء. Archery and horse riding are admired because the Prophet encouraged them, and an evening walk after the sunset prayer is a common way to keep fit.",
-      "exercises": [
-        {
-          "id": "unit-07.lesson-06.reply.01",
-          "type": "reply",
-          "prompt": "A friend asks: \"تلعب رياضة؟\" Say yes, you play football.",
-          "answer": "إيه، ألعب كورة",
-          "accepted": [
-            "إيه، ألعب كورة",
-            "إيه ألعب كورة",
-            "ايه العب كوره",
-            "ألعب كرة قدم",
-            "eeh, al3ab koora"
-          ],
-          "tip": "\"كورة\" is the everyday word for football; \"كرة قدم\" is the full name."
-        },
-        {
-          "id": "unit-07.lesson-06.reply.02",
-          "type": "reply",
-          "prompt": "Someone asks: \"أيّ فريق تشجّع؟\" Say you support Al-Ahli Sana'a.",
-          "answer": "أشجّع أهلي صنعاء",
-          "accepted": [
-            "أشجّع أهلي صنعاء",
-            "أشجع أهلي صنعاء",
-            "اشجع اهلي صنعاء",
-            "أهلي صنعاء",
-            "ashajji3 ahli San3aa"
-          ],
-          "tip": "\"شجّع\" is to cheer for a team."
-        },
-        {
-          "id": "unit-07.lesson-06.reply.03",
-          "type": "reply",
-          "prompt": "A friend asks: \"نمشي مع بعض بعد الصلاة؟\" Say OK the Sana'ani way.",
-          "answer": "ناهي",
-          "accepted": [
-            "ناهي",
-            "إيه",
-            "ايه",
-            "naahi"
-          ],
-          "too_formal": {
-            "item": "حسناً، لا بأس",
-            "feedback": "This is formal written Arabic."
-          },
-          "tip": "\"ناهي\" is Sana'a's \"OK\"."
-        },
-        {
-          "id": "unit-07.lesson-06.fill_blank.01",
-          "type": "fill_blank",
-          "prompt": "Complete: \"أركب السيكل _____ في الحديقة.\" (I ride my bicycle in the park.)",
-          "answer": "حقي",
-          "accepted": [
-            "حقي",
-            "7aggi"
-          ],
-          "tip": "Yemenis often say \"my\" with \"حقي\" after the noun: \"السيكل حقي\"."
-        },
-        {
-          "id": "unit-07.lesson-06.fill_blank.02",
-          "type": "fill_blank",
-          "prompt": "Complete: \"أنا تعبان، _____ ماء.\" (I'm tired, I need water.)",
-          "answer": "أشتي",
-          "accepted": [
-            "أشتي",
-            "اشتي",
-            "ashti"
-          ],
-          "too_formal": {
-            "item": "أحتاج إلى",
-            "feedback": "\"أحتاج إلى\" is formal; say \"أشتي\"."
-          },
-          "tip": "\"أشتي\" is \"I want\" or \"I need\" in Sana'a."
-        },
-        {
-          "id": "unit-07.lesson-06.translate_to_arabic.01",
-          "type": "translate_to_arabic",
-          "prompt": "Translate: \"I run every morning.\"",
-          "answer": "أركض كل صباح",
-          "accepted": [
-            "أركض كل صباح",
-            "اركض كل صباح",
-            "أجري كل صباح",
-            "arkuD kull Sabaa7"
-          ],
-          "tip": "\"كل صباح\" is every morning."
-        },
-        {
-          "id": "unit-07.lesson-06.translate_to_arabic.02",
-          "type": "translate_to_arabic",
-          "prompt": "Translate: \"The match starts at eight.\"",
-          "answer": "المباراة تبدأ الساعة ثمان",
-          "accepted": [
-            "المباراة تبدأ الساعة ثمان",
-            "المباراة تبدا الساعة ثمان",
-            "المباراة الساعة ثمان",
-            "al-mubaaraa tibda as-saa3a thamaan"
-          ],
-          "too_formal": {
-            "item": "تبدأ المباراة في تمام الساعة الثامنة",
-            "feedback": "This is formal, newsreader Arabic."
-          },
-          "tip": "Sana'a keeps the \"th\" sound: \"thamaan\"."
-        },
-        {
-          "id": "unit-07.lesson-06.translate_to_arabic.03",
-          "type": "translate_to_arabic",
-          "prompt": "Translate: \"I lift weights at the gym.\"",
-          "answer": "أرفع أثقال في الجيم",
-          "accepted": [
-            "أرفع أثقال في الجيم",
-            "ارفع اثقال في الجيم",
-            "أرفع حديد في الجيم",
-            "arfa3 athgaal fi l-jeem"
-          ],
-          "tip": "\"جيم\" is the gym."
-        },
-        {
-          "id": "unit-07.lesson-06.choose.01",
-          "type": "choose",
-          "prompt": "Which word means \"bicycle\" in Sana'a?",
-          "answer": "سيكل",
-          "options": [
-            "سيكل",
-            "حصان",
-            "كورة",
-            "فريق"
-          ],
-          "accepted": [
-            "سيكل",
-            "seekal"
-          ],
-          "tip": "\"سيكل\" comes from the English \"cycle\"."
-        },
-        {
-          "id": "unit-07.lesson-06.choose.02",
-          "type": "choose",
-          "prompt": "Which sentence says exercise is good for health?",
-          "answer": "التمارين مفيدة للصحة",
-          "options": [
-            "التمارين مفيدة للصحة",
-            "أنا تعبان، أشتي ماء",
-            "الرماية رياضتي المفضّلة",
-            "أركض كل صباح"
-          ],
-          "accepted": [
-            "التمارين مفيدة للصحة",
-            "at-tamaareen mufeeda liS-Si77a"
-          ],
-          "tip": "\"صحة\" is health."
-        },
-        {
-          "id": "unit-07.lesson-06.reorder.01",
-          "type": "reorder",
-          "prompt": "Put the words in order: \"الجمعة / حصان / يوم / أركب\".",
-          "answer": "أركب حصان يوم الجمعة",
-          "accepted": [
-            "أركب حصان يوم الجمعة",
-            "اركب حصان يوم الجمعة",
-            "arkab 7uSaan yawm al-jum3a"
-          ],
-          "tip": "The day goes at the end."
-        }
-      ]
     }
   ],
   "challenge": {
@@ -2203,9 +1497,9 @@
     "instructions": "Create a conversation between two people about their daily routine. Use at least these elements: greet someone in the morning or evening, ask about the time, mention work or activities, and say goodbye. The conversation should be at least 8 exchanges long.",
     "required_elements": [
       "A greeting (morning or evening)",
-      "A question about the time using \"إيش الساعة ذلحين؟\"",
+      "A question about the time using \"إيش الساعة دحين؟\"",
       "At least one mention of work or a daily activity",
-      "The phrase \"أشتي\" (I want)",
+      "The phrase \"أبي\" or \"بدي\" (I want)",
       "A day of the week",
       "A goodbye"
     ],
@@ -2225,8 +1519,8 @@
         },
         {
           "speaker": "محمد",
-          "arabic": "الحمد لله تمام، إيش الساعة ذلحين؟",
-          "transliteration": "il-7amdulillah tamaam, eesh is-saa3a dhal7een?",
+          "arabic": "الحمد لله تمام، إيش الساعة دحين؟",
+          "transliteration": "il-7amdulillah tamaam, eesh is-saa3a daheen?",
           "english": "Thank God, I'm fine. What time is it now?"
         },
         {
@@ -2237,8 +1531,8 @@
         },
         {
           "speaker": "محمد",
-          "arabic": "يالله، لازم أروح الشغل، أشتي قهوة بدري.",
-          "transliteration": "yalla, laazim aru7 ash-shughl, ashti 2ahwa bidri.",
+          "arabic": "يالله، لازم أروح الشغل، أبي قهوة بدري.",
+          "transliteration": "yalla, laazim aru7 ash-shughl, abi 2ahwa bidri.",
           "english": "Come on, I have to go to work. I want coffee first."
         },
         {
@@ -2249,8 +1543,8 @@
         },
         {
           "speaker": "محمد",
-          "arabic": "تمام، شاشوفك بالمسية. مع السلامة.",
-          "transliteration": "tamaam, shaashuufak bil-masya. ma3 is-salama.",
+          "arabic": "تمام، بشوفك بالمسية. مع السلامة.",
+          "transliteration": "tamaam, bshuufak bil-masya. ma3 is-salama.",
           "english": "Okay, see you in the evening. Goodbye."
         },
         {

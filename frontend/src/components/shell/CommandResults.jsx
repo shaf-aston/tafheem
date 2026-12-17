@@ -1,12 +1,12 @@
 /**
  * What the command line found, with the rail beside it.
  *
- * The rail is the tabs as their own mark and short name, each in its own colour, and
- * it is the reason this is a component rather than a list inside the bar: every
- * command line shows the same rows the same way, and two copies of this would
+ * The rail is the seven tabs as their own letter, each in its own colour, and
+ * it is the reason this is a component rather than a list inside the bar: the
+ * orbit launcher shows the same rows the same way, and two copies of this would
  * have drifted apart the first time a group was renamed.
  *
- * It decides nothing. Rows come from lib/nav/commandRoutes, colours from the theme,
+ * It decides nothing. Rows come from lib/commandRoutes, colours from the theme,
  * and picking one is the caller's business.
  *
  * `name` prefixes the row ids. Focus stays in the caller's box while the arrows
@@ -14,9 +14,9 @@
  * the cursor is for that box to point at the row by id. Two of these can be on
  * a page, so the prefix has to differ.
  */
-import ArabicText from '../ui/text/ArabicText'
-import TabMark from './TabMark'
-import { grouped, rowId } from '../../lib/nav/commandRoutes'
+import ArabicText from '../ui/ArabicText'
+import TabMark from '../ui/TabMark'
+import { grouped, rowId } from '../../lib/commandRoutes'
 
 export default function CommandResults({
   rows, tabs, colorOf, active = 0, onPick, onHover, onRail, railTab, id, name = 'cb',
@@ -44,7 +44,6 @@ export default function CommandResults({
             style={{ '--c': colorOf(tab.id) }}
           >
             <TabMark tab={tab} />
-            <span className="cb-rail-name" aria-hidden="true">{tab.short}</span>
           </button>
         ))}
       </div>

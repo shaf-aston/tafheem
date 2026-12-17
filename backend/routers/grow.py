@@ -2,12 +2,9 @@
 
 Read from hand-written files and served as they are: data/grow/sources.json
 names every book quoted, and data/grow/worlds/<world>/ holds a world's paths
-and units, one file each. Nothing here judges a recitation (that is /api/listen/check) and nothing here makes a ruling: every ruling in the files
+and units, one file each. Nothing here judges a recitation (that is /api/listen/check
+and /check-text) and nothing here makes a ruling: every ruling in the files
 is a scholar's own sentence, quoted.
-
-The Grow tab's Prayer world reads /worlds/prayer (frontend lib/grow/usePrayerWorld.js):
-its phrases to say, from wudu to the adhkar, become lessons there. /paths is
-the same paths alone, kept for any caller that wants only them.
 """
 from __future__ import annotations
 
@@ -22,7 +19,7 @@ from backend.config import data_path
 from backend.models.grow import GrowPath, GrowUnit, GrowWorld
 
 router = APIRouter(prefix="/api/grow", tags=["grow"])
-WORLD_ID = re.compile(r"[a-z-]{1,64}")  # a folder's name, never a path, never longer than a file name may be
+WORLD_ID = re.compile(r"[a-z-]+")  # a folder's name, never a path
 
 
 def _read(path: Path) -> dict:

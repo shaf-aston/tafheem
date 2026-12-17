@@ -24,16 +24,16 @@
 import { useMemo } from 'react'
 import { useQuery } from '@tanstack/react-query'
 
-import { shareOf } from '../../lib/quiz/coverage'
-import { byCategory, hardestWords, joinStats, overall, slowestWords } from '../../lib/quiz/insights'
-import { sayIn } from '../../lib/text/say'
-import { allWordsQuery, groupsFor, QUIZ } from '../../lib/quiz/quizBanks'
-import { useQuizCoverage } from '../../lib/quiz/useQuizCoverage'
+import { shareOf } from '../../lib/coverage'
+import { byCategory, hardestWords, joinStats, overall, slowestWords } from '../../lib/insights'
+import { sayIn } from '../../lib/say'
+import { allWordsQuery, groupsFor, QUIZ } from '../../lib/quizBanks'
+import { useQuizCoverage } from '../../lib/useQuizCoverage'
 
-import ArabicText from '../ui/text/ArabicText'
-import Disclosure from '../ui/overlays/Disclosure'
-import EmptyState from '../ui/feedback/EmptyState'
-import { Skeleton } from '../ui/feedback/Skeleton'
+import ArabicText from '../ui/ArabicText'
+import Disclosure from '../ui/Disclosure'
+import EmptyState from '../ui/EmptyState'
+import { Skeleton } from '../ui/Skeleton'
 import SurahCoverage from './SurahCoverage'
 
 // What to call a category on screen. The cuts name themselves in the word
@@ -53,8 +53,8 @@ const seconds = (ms) => `${(ms / 1000).toFixed(1)}s`
 
 export default function QuizInsights({ accent, language }) {
   const say = sayIn(language)
-  // Re-read whenever an answer has been filed: the Quiz refreshes its module's
-  // record once an answer is saved (lib/learner/record), so the figures on the bar follow
+  // Re-read whenever an answer has been filed: QuizPanel invalidates
+  // 'quiz-progress' once an answer is saved, so the figures on the bar follow
   // the store. Keyed by language, since each language is its own module.
   const { stats, learnt, covering, share } = useQuizCoverage(language)
   // The word table always, not only once something is learnt: the open panel lists every word answered.

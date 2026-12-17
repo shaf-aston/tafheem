@@ -4,7 +4,7 @@
    words above it without measuring anything. Each unit's name hangs under its
    own brace. Classes are prefixed tk- because .word and
    .role above mean different things. */
-/* Sideways only, paged like the timeline's rail: round arrows (lib/motion/useRail),
+/* Sideways only, paged like the timeline's rail: round arrows (lib/useRail),
    no scrollbar, no faded edges. Setting overflow-x alone makes overflow-y auto
    as well, and the last brace's stem, hanging below the grid, drew a vertical
    scrollbar; the bottom padding holds that stem. The top padding holds the
@@ -68,13 +68,11 @@
   /* Shrunk as a whole to fit the box (TarkeebDiagram's fitChart), never past
      the floor; --tk-fit is unset while the chart is measured at full size. */
   zoom: max(var(--arabic-chart-fit-min), var(--tk-fit, 1));
-  row-gap: var(--tk-rowgap);
+  row-gap: var(--tk-gap);
   font-family: var(--font-arabic);
   /* One faint line for everything that only leads the eye: a word's thread down to its name,
      and the fork from a word to the names inside it. Opaque, so two lines meeting do not darken. */
   --tk-gap: 0.85rem;
-  /* the gap between rows of names; apart from --tk-gap, which also spaces the words sideways */
-  --tk-rowgap: var(--tk-gap);
   --tk-line: color-mix(in srgb, var(--border-hi) 70%, var(--surface));
 }
 
@@ -120,7 +118,7 @@
 .tk-thread {
   justify-self: center;
   width: 1.5px;
-  margin-block: calc(var(--tk-rowgap) * -1);
+  margin-block: calc(var(--tk-gap) * -1);
   background: var(--tk-line);
 }
 
@@ -160,8 +158,8 @@
   justify-self: center;
   align-self: stretch;
   width: 1.5px;
-  margin-top: calc((var(--tk-rowgap) + 0.55rem) * -1);
-  min-height: calc(var(--tk-rowgap) + 0.55rem);
+  margin-top: calc((var(--tk-gap) + 0.55rem) * -1);
+  min-height: calc(var(--tk-gap) + 0.55rem);
   background: var(--tk-line);
 }
 .tk-forked > .tk-branch::before,
@@ -204,7 +202,7 @@
   height: 0.85rem;
   border: 1.75px solid var(--tone, var(--border-hi));
   border-top: 0;
-  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  border-radius: 0 0 1.1rem 1.1rem;
   position: relative;
   opacity: 0.85;
 }
@@ -238,8 +236,8 @@
   margin: 0 auto;
   padding: 0.35rem 0.85rem;
   border: 1px dashed var(--border-hi);
-  border-radius: var(--radius-pill);
-  font-size: var(--type-small);
+  border-radius: 999px;
+  font-size: 0.8rem;
   color: var(--text-dim);
 }
 .tk-more:hover { color: var(--text); border-color: var(--text-faint); }
@@ -264,11 +262,11 @@
 
 /* a word that opens its answer: a soft wash of its own colour on hover, not a
    second underline over the one it already has */
-.tk-word[role='button'] { cursor: pointer; border-radius: var(--radius-sm); position: relative; }
+.tk-word[role='button'] { cursor: pointer; border-radius: var(--radius-sm, 4px); position: relative; }
 .tk-word[role='button']:hover .tk-text,
 .tk-word[role='button']:focus-visible .tk-text {
   background: color-mix(in srgb, var(--tone, var(--border-hi)) 14%, transparent);
-  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  border-radius: var(--radius-sm, 4px) var(--radius-sm, 4px) 0 0;
 }
 /* its English, word for word, the moment the pointer is on it; drawn over the word,
    in the room the scroller keeps above its words, so the names under it stay in view */
@@ -282,11 +280,11 @@
   margin-bottom: 0.15rem;
   z-index: 2;
   padding: 0.15rem 0.5rem;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-sm, 4px);
   background: var(--surface-hi);
   border: 1px solid var(--border-hi);
   color: var(--text);
-  font-size: var(--type-tiny);
+  font-size: 0.75rem;
   line-height: 1.3;
   white-space: nowrap;
   pointer-events: none;
@@ -295,27 +293,3 @@
 /* the chart runs right to left: the first word's English hangs left from its right edge, the last's right from its left */
 .tk-word[data-edge='start'][data-gloss]::after { left: auto; right: 0; transform: none; }
 .tk-word[data-edge='end'][data-gloss]::after { left: 0; transform: none; }
-
-/* A phone: the chart is already at its smallest, so its height is what is left to give. Each
-   row of names stacks a name, a brace, its stem and the unit's name with air between; here
-   the air is tightened (rows, brace, line-height), the words and names keep their size and
-   the chart keeps its width. The room above the words is only for a hover's English, which
-   a touch screen never shows. */
-@media (max-width: 640px) {
-  .tk-grid { --tk-rowgap: 0.2rem; }
-  .tk-group { row-gap: 0.1rem; }
-  .tk-role, .tk-name { line-height: 1.2; }
-  .tk-name { padding-top: 0.15rem; }
-  .tk-brace { height: 0.55rem; }
-  .tk-brace::after { height: 0.4rem; }
-  .tk-text { line-height: 1.35; }
-  .tk-scroller { padding-bottom: 0.6rem; }
-  .tk-roles:has(.tk-says) { padding-bottom: calc(var(--arabic-small-rem) * 1.2rem); }
-  .tk-says { line-height: 1.2; }
-  /* the pronoun under a name stays 12px on screen however far the chart shrinks */
-  .tk-says { font-size: max(calc(var(--arabic-small-rem) * 1rem), calc(12px / max(var(--arabic-chart-fit-min), var(--tk-fit, 1)))); }
-}
-@media (max-width: 640px) and (hover: none) {
-  .tk-scroller { padding-top: 0.5rem; }
-  .tk-frame:has(.tk-dots) .tk-scroller { margin-top: -0.75rem; }
-}

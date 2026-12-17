@@ -14,12 +14,7 @@
     "oo": "و طويلة",
     "3a": "عَ",
     "3e": "عِ",
-    "3o": "عُ",
-    "j": "ج",
-    "g": "ق (g)",
-    "T": "ط",
-    "S": "ص",
-    "D": "ض"
+    "3o": "عُ"
   },
   "lessons": [
     {
@@ -27,18 +22,18 @@
       "phrases": [
         {
           "slot": "i-want-a-dress",
-          "arabic": "أَبْغَى فِسْتَان",
-          "transliteration": "abgha fistan",
+          "arabic": "أَبِي فِسْتَان",
+          "transliteration": "abi fistan",
           "reply": {
-            "arabic": "أَيّ لَوْن تِبْغِي؟",
-            "transliteration": "ayy lawn tibghi?",
+            "arabic": "أَيّ لَوْن تَبْغَين؟",
+            "transliteration": "ayy lawn tabghayn?",
             "english": "Which color do you like?"
           }
         },
         {
           "slot": "i-want-a-shirt",
-          "arabic": "أَبْغَى قَمِيص",
-          "transliteration": "abgha gamiis"
+          "arabic": "أَبِي قَمِيص",
+          "transliteration": "abi gamiis"
         },
         {
           "slot": "what-s-your-size-to-a-man",
@@ -72,18 +67,18 @@
         },
         {
           "slot": "where-s-the-fitting-room",
-          "arabic": "فِين غِرْفَة الْقِيَاس؟",
-          "transliteration": "feen ghirfat il-giyaas?"
+          "arabic": "وَيْنَ غِرْفَة الْقِيَاس؟",
+          "transliteration": "wayna ghirfat il-giyaas?"
         },
         {
           "slot": "this-is-too-big-for-me",
-          "arabic": "هَذَا مَرَّة كَبِير عَلَيّ",
-          "transliteration": "hadha marra kabiir 3alayya"
+          "arabic": "هَذَا كَثِير كَبِير عَلَيّ",
+          "transliteration": "hadha katheer kabiir 3alayya"
         },
         {
           "slot": "this-is-too-tight-for-me",
-          "arabic": "هَذَا ضَيِّق عَلَيّ مَرَّة",
-          "transliteration": "hadha dayyiq 3alayya marra"
+          "arabic": "هَذَا ضَيِّق عَلَيّ كَثِير",
+          "transliteration": "hadha dayyiq 3alayya katheer"
         },
         {
           "slot": "do-you-have-a-smaller-size",
@@ -105,22 +100,22 @@
           "arabic": "هَذَا الْقُمَاش قُطْن؟",
           "transliteration": "hadha l-gumaash gutn?",
           "reply": {
-            "arabic": "إِيوه، قُطْن مِائَة فِي الْمِائَة",
-            "transliteration": "eywa, gutn miyya fi l-miyya",
+            "arabic": "إِيِه، قُطْن مِائَة فِي الْمِائَة",
+            "transliteration": "eeeh, gutn miyya fi l-miyya",
             "english": "Yes, 100% cotton."
           }
         },
         {
           "slot": "i-want-sports-shoes",
-          "arabic": "أَبْغَى جُزْمَة رِيَاضِيَّة",
-          "transliteration": "abgha jazma riyaadiyya"
+          "arabic": "أَبِي جُزْمَة رِيَاضِيَّة",
+          "transliteration": "abi jazma riyaadiyya"
         }
       ],
       "dialogue": [
         {
           "speaker": "محمود",
-          "arabic": "السَّلَامُ عَلَيْكُمْ، أَبْغَى قَمِيص لَوْ سَمَحْت.",
-          "transliteration": "assalaam 3alaykum, abgha gamiis law sama7t.",
+          "arabic": "السَّلَامُ عَلَيْكُمْ، أَبِي قَمِيص لَوْ سَمَحْت.",
+          "transliteration": "assalaam 3alaykum, abi gamiis law sama7t.",
           "english": "Peace be upon you, I want a shirt please."
         },
         {
@@ -174,8 +169,8 @@
         },
         {
           "speaker": "محمود",
-          "arabic": "دَحِين تَاسَعْنِي، حِلْوَ مَرَّة.",
-          "transliteration": "da7een taasa3ni, hilwa marra.",
+          "arabic": "الْحِين تَاسَعْنِي، حِلْوَ كَثِير.",
+          "transliteration": "il-hiin taasa3ni, hilwa katheer.",
           "english": "Now it fits me, very nice."
         },
         {
@@ -217,8 +212,8 @@
             "english": "Is this fabric cotton?"
           },
           "response": {
-            "arabic": "إِيوه، قُطْن مِائَة فِي الْمِائَة",
-            "transliteration": "eywa, gutn miyya fi l-miyya",
+            "arabic": "إِيِه، قُطْن مِائَة فِي الْمِائَة",
+            "transliteration": "eeeh, gutn miyya fi l-miyya",
             "english": "Yes, 100% cotton."
           }
         },
@@ -272,7 +267,7 @@
         {
           "id": "unit-06.lesson-01.fill_blank.01",
           "type": "fill_blank",
-          "prompt": "Complete the sentence: \"أَبْغَى _____ لَوْ سَمَحْت.\" English meaning: I want a shirt, please.",
+          "prompt": "Complete the sentence: \"أَبِي _____ لَوْ سَمَحْت.\" English meaning: I want a shirt, please.",
           "answer": "قَمِيص",
           "accepted": [
             "قَمِيص"
@@ -281,12 +276,12 @@
             "item": "سِتْرَة قُمَاشِيَّة",
             "feedback": "This is a roundabout, formal way to describe a shirt; the everyday word is simply قَمِيص."
           },
-          "tip": "أَبْغَى plus the item name is the everyday way to ask for something in a Hejazi shop."
+          "tip": "أَبِي plus the item name is the everyday way to ask for something in a Hejazi shop."
         },
         {
           "id": "unit-06.lesson-01.fill_blank.02",
           "type": "fill_blank",
-          "prompt": "Complete the sentence: \"هَذَا مَرَّة _____ عَلَيّ.\" English meaning: This is too big for me.",
+          "prompt": "Complete the sentence: \"هَذَا كَثِير _____ عَلَيّ.\" English meaning: This is too big for me.",
           "answer": "كَبِير",
           "accepted": [
             "كَبِير"
@@ -295,7 +290,7 @@
             "item": "فَسِيح جِدًّا عَلَيّ",
             "feedback": "This sounds like a description of a room, not clothing that does not fit."
           },
-          "tip": "مَرَّة plus adjective plus عَلَيّ is the everyday pattern for \"too X for me\"."
+          "tip": "كَثِير plus adjective plus عَلَيّ is the everyday pattern for \"too X for me\"."
         },
         {
           "id": "unit-06.lesson-01.translate_to_arabic.01",
@@ -316,15 +311,15 @@
           "id": "unit-06.lesson-01.translate_to_arabic.02",
           "type": "translate_to_arabic",
           "prompt": "Say in Hejazi: \"Where's the fitting room?\"",
-          "answer": "فِين غِرْفَة الْقِيَاس؟",
+          "answer": "وَيْنَ غِرْفَة الْقِيَاس؟",
           "accepted": [
-            "فِين غِرْفَة الْقِيَاس؟"
+            "وَيْنَ غِرْفَة الْقِيَاس؟"
           ],
           "too_formal": {
             "item": "أَيْنَ غِرْفَة قِيَاس الْمَلَابِس؟",
-            "feedback": "The meaning is right but أَيْنَ and the fuller phrasing are formal; Hejazi speakers say فِين."
+            "feedback": "The meaning is right but أَيْنَ and the fuller phrasing are formal; Hejazi speakers say وَيْنَ."
           },
-          "tip": "فِين replaces أَيْنَ everywhere in Hejazi speech."
+          "tip": "وَيْنَ replaces أَيْنَ everywhere in Hejazi speech."
         },
         {
           "id": "unit-06.lesson-01.choose.01",
@@ -354,7 +349,7 @@
           "options": [
             "إِيش مِقْيَاسَك؟",
             "كَمْ سِعْرُهُ؟",
-            "فِين غِرْفَة الْقِيَاس؟",
+            "وَيْنَ غِرْفَة الْقِيَاس؟",
             "أَيّ لَوْن تَبْغَى؟"
           ]
         },
@@ -362,14 +357,14 @@
           "id": "unit-06.lesson-01.reorder.01",
           "type": "reorder",
           "prompt": "Arrange the words to say: \"This is too big for me.\"",
-          "answer": "هَذَا مَرَّة كَبِير عَلَيّ",
+          "answer": "هَذَا كَثِير كَبِير عَلَيّ",
           "accepted": [
-            "هَذَا مَرَّة كَبِير عَلَيّ"
+            "هَذَا كَثِير كَبِير عَلَيّ"
           ],
           "tip": "هَذَا (this) always opens the sentence.",
           "words": [
             "هَذَا",
-            "مَرَّة",
+            "كَثِير",
             "كَبِير",
             "عَلَيّ"
           ]
@@ -399,8 +394,8 @@
           "arabic": "إِيش رَأْيَك فِي هَذَا الْفِسْتَان؟",
           "transliteration": "eesh ra2yak fi hadha l-fistan?",
           "reply": {
-            "arabic": "حِلْوَ مَرَّة، بِس جَرِّب اللَّوْن الْأَزْرَق",
-            "transliteration": "hilwa marra, bas jarrib l-lawn l-azrag",
+            "arabic": "حِلْوَ كَثِير، بِس جَرِّب اللَّوْن الْأَزْرَق",
+            "transliteration": "hilwa katheer, bas jarrib l-lawn l-azrag",
             "english": "Very nice, but try the blue color."
           }
         },
@@ -414,8 +409,8 @@
           "arabic": "عِنْدِك لَوْن ثَانِي؟",
           "transliteration": "3indik lawn thani?",
           "reply": {
-            "arabic": "إِيوه، عِنْدِي أَحْمَر وَأَسْوَد",
-            "transliteration": "eywa, 3indi a7mar w aswad",
+            "arabic": "إِيِه، عِنْدِي أَحْمَر وَأَسْوَد",
+            "transliteration": "eeeh, 3indi a7mar w aswad",
             "english": "Yes, I have red and black."
           }
         },
@@ -429,15 +424,15 @@
           "arabic": "أَيّ وَاحِد تِنْصِحُنِي فِيهِ؟",
           "transliteration": "ayy wa7id tinsahuni fiih?",
           "reply": {
-            "arabic": "أَنْصِحِك بِالْأَسْوَد، يَلِق عَلَيْك",
-            "transliteration": "ansahik bil-aswad, yali2 3aleek",
+            "arabic": "أَنْصِحِك بِالْأَسْوَد، يَلِق فِيك",
+            "transliteration": "ansahik bil-aswad, yali2 fiik",
             "english": "I recommend the black, it suits you."
           }
         },
         {
           "slot": "this-one-is-nicer-than-that-one",
-          "arabic": "هَذَا أَحْلَى مِنْ دَاك",
-          "transliteration": "hadha a7la min daak"
+          "arabic": "هَذَا أَحْلَى مِنْ هَاذَاك",
+          "transliteration": "hadha a7la min hadhaak"
         },
         {
           "slot": "just-give-me-this-one",
@@ -446,8 +441,8 @@
         },
         {
           "slot": "i-haven-t-decided-yet",
-          "arabic": "لِسَّا مَا قَرَّرْت",
-          "transliteration": "lissa ma garrart"
+          "arabic": "لَمَّا مَا قَرَّرْت",
+          "transliteration": "lamma ma qarart"
         },
         {
           "slot": "do-you-have-gray",
@@ -461,8 +456,8 @@
         },
         {
           "slot": "this-is-too-dark-for-me",
-          "arabic": "هَذَا مَرَّة غَامِق عَلَيّ",
-          "transliteration": "hadha marra ghamiq 3alayya"
+          "arabic": "هَذَا كَثِير غَامِق عَلَيّ",
+          "transliteration": "hadha katheer ghamiq 3alayya"
         },
         {
           "slot": "which-is-nicer-red-or-blue",
@@ -478,14 +473,14 @@
       "dialogue": [
         {
           "speaker": "ليلى",
-          "arabic": "السَّلَامُ عَلَيْكُمْ، أَبْغَى فِسْتَان.",
-          "transliteration": "assalaam 3alaykum, abgha fistan.",
+          "arabic": "السَّلَامُ عَلَيْكُمْ، أَبِي فِسْتَان.",
+          "transliteration": "assalaam 3alaykum, abi fistan.",
           "english": "Hello, I want a dress."
         },
         {
           "speaker": "سَمِيرَة",
-          "arabic": "وَعَلَيْكُمُ السَّلَامُ، أَهْلًا وَسَهْلًا. أَيّ لَوْن تِبْغِي؟",
-          "transliteration": "wa 3alaykum assalaam, ahlan w sahlan. ayy lawn tibghi?",
+          "arabic": "وَعَلَيْكُمُ السَّلَامُ، أَهْلًا وَسَهْلًا. أَيّ لَوْن تَبْغَين؟",
+          "transliteration": "wa 3alaykum assalaam, ahlan w sahlan. ayy lawn tabghayn?",
           "english": "Welcome. What color do you like?"
         },
         {
@@ -506,14 +501,14 @@
         },
         {
           "speaker": "سَمِيرَة",
-          "arabic": "حِلْوَ مَرَّة عَلَيِك، بِس فِيه وَرْدِي أَحْلَى مِنْهُ.",
-          "transliteration": "hilwa marra 3aleek, bas feeh wardi a7la minuh.",
+          "arabic": "حِلْوَ كَثِير عَلَيِك، بِس فِي وَرْدِي أَحْلَى مِنْهُ.",
+          "transliteration": "hilwa katheer 3aleek, bas fi wardi a7la minuh.",
           "english": "It's very nice on you, but there's a pink one nicer than it."
         },
         {
           "speaker": "ليلى",
-          "arabic": "هَذَا الْوَرْدِي مَرَّة غَامِق عَلَيّ.",
-          "transliteration": "hadha l-wardi marra ghamiq 3alayya.",
+          "arabic": "هَذَا الْوَرْدِي كَثِير غَامِق عَلَيّ.",
+          "transliteration": "hadha l-wardi katheer ghamiq 3alayya.",
           "english": "This pink is too dark for me."
         },
         {
@@ -524,14 +519,14 @@
         },
         {
           "speaker": "ليلى",
-          "arabic": "تَسْلَم، دَحِين أَحْلَى.",
-          "transliteration": "yaslamu, da7een a7la.",
+          "arabic": "يَسْلَمُو، الْحِين أَحْلَى.",
+          "transliteration": "yaslamu, il-hiin a7la.",
           "english": "Thanks, now it's nicer."
         },
         {
           "speaker": "سَمِيرَة",
-          "arabic": "أَيّ وَاحِد تِبْغِي، الْأَزْرَق وَلَّا الْفَاتِح؟",
-          "transliteration": "ayy wa7id tibghi, l-azrag walla l-fati7?",
+          "arabic": "أَيّ وَاحِد تَبْغَين، الْأَزْرَق وَلَّا الْفَاتِح؟",
+          "transliteration": "ayy wa7id tabghayn, l-azrag walla l-fati7?",
           "english": "Which one do you want, the blue or the light one?"
         },
         {
@@ -555,8 +550,8 @@
             "english": "What do you think of this dress?"
           },
           "response": {
-            "arabic": "حِلْوَ مَرَّة",
-            "transliteration": "hilwa marra",
+            "arabic": "حِلْوَ كَثِير",
+            "transliteration": "hilwa katheer",
             "english": "Very nice."
           }
         },
@@ -567,8 +562,8 @@
             "english": "Do you have another color?"
           },
           "response": {
-            "arabic": "إِيوه، عِنْدِي أَحْمَر وَأَسْوَد",
-            "transliteration": "eywa, 3indi a7mar w aswad",
+            "arabic": "إِيِه، عِنْدِي أَحْمَر وَأَسْوَد",
+            "transliteration": "eeeh, 3indi a7mar w aswad",
             "english": "Yes, I have red and black."
           }
         },
@@ -579,8 +574,8 @@
             "english": "Which one do you recommend?"
           },
           "response": {
-            "arabic": "أَنْصِحِك بِالْأَسْوَد، يَلِق عَلَيْك",
-            "transliteration": "ansahik bil-aswad, yali2 3aleek",
+            "arabic": "أَنْصِحِك بِالْأَسْوَد، يَلِق فِيك",
+            "transliteration": "ansahik bil-aswad, yali2 fiik",
             "english": "I recommend the black, it suits you."
           }
         },
@@ -603,11 +598,11 @@
           "id": "unit-06.lesson-02.reply.01",
           "type": "reply",
           "prompt": "A friend asks: \"إِيش رَأْيَك فِي هَذَا الْفِسْتَان؟\" Say it is very nice.",
-          "answer": "حِلْوَ مَرَّة",
+          "answer": "حِلْوَ كَثِير",
           "accepted": [
-            "حِلْوَ مَرَّة",
-            "حِلْوَ مَرَّة مَرَّة",
-            "مَرَّة حِلْوَ"
+            "حِلْوَ كَثِير",
+            "حِلْوَ كَثِير كَثِير",
+            "كَثِير حِلْوَ"
           ],
           "too_formal": {
             "item": "إِنَّهُ جَمِيل جِدًّا",
@@ -619,16 +614,16 @@
           "id": "unit-06.lesson-02.reply.02",
           "type": "reply",
           "prompt": "The shopkeeper asks: \"أَيّ وَاحِد تِنْصِحُنِي فِيهِ؟\" Recommend the black one and say it suits them.",
-          "answer": "أَنْصِحِك بِالْأَسْوَد، يَلِق عَلَيْك",
+          "answer": "أَنْصِحِك بِالْأَسْوَد، يَلِق فِيك",
           "accepted": [
-            "أَنْصِحِك بِالْأَسْوَد، يَلِق عَلَيْك",
-            "الْأَسْوَد، يَلِق عَلَيْك"
+            "أَنْصِحِك بِالْأَسْوَد، يَلِق فِيك",
+            "الْأَسْوَد، يَلِق فِيك"
           ],
           "too_formal": {
             "item": "أَنْصَحُكِ بِاللَّوْن الْأَسْوَد لِأَنَّهُ يَلِيق بِك",
             "feedback": "Grammatically correct, but far more formal than the quick, casual way a friend gives fashion advice."
           },
-          "tip": "يَلِق عَلَيْك (it suits you) is the natural compliment, dropped in casually."
+          "tip": "يَلِق فِيك (it suits you) is the natural compliment, dropped in casually."
         },
         {
           "id": "unit-06.lesson-02.fill_blank.01",
@@ -647,7 +642,7 @@
         {
           "id": "unit-06.lesson-02.fill_blank.02",
           "type": "fill_blank",
-          "prompt": "Complete the sentence: \"هَذَا مَرَّة _____ عَلَيّ.\" English meaning: This is too dark for me.",
+          "prompt": "Complete the sentence: \"هَذَا كَثِير _____ عَلَيّ.\" English meaning: This is too dark for me.",
           "answer": "غَامِق",
           "accepted": [
             "غَامِق"
@@ -665,7 +660,7 @@
           "answer": "عِنْدِك لَوْن ثَانِي؟",
           "accepted": [
             "عِنْدِك لَوْن ثَانِي؟",
-            "عِنْدَكُم لَوْن ثَانِي؟"
+            "في عِنْدِك لَوْن ثَانِي؟"
           ],
           "too_formal": {
             "item": "هَلْ تَتَوَفَّرُ لَدَيْكُمْ أَلْوَان أُخْرَى؟",
@@ -677,16 +672,16 @@
           "id": "unit-06.lesson-02.translate_to_arabic.02",
           "type": "translate_to_arabic",
           "prompt": "Say in Hejazi: \"I haven't decided yet.\"",
-          "answer": "لِسَّا مَا قَرَّرْت",
+          "answer": "لَمَّا مَا قَرَّرْت",
           "accepted": [
-            "لِسَّا مَا قَرَّرْت",
-            "لسا ما قررت"
+            "لَمَّا مَا قَرَّرْت",
+            "لما ما قررت"
           ],
           "too_formal": {
             "item": "لَمْ أَتَّخِذْ قَرَارِي بَعْدُ",
-            "feedback": "Correct but stiff; لِسَّا (not yet) is the spoken word."
+            "feedback": "Correct but stiff; لَمَّا (not yet) is the spoken word."
           },
-          "tip": "لِسَّا مَا + verb is the everyday way to say \"haven't yet\"."
+          "tip": "لَمَّا مَا + verb is the everyday way to say \"haven't yet\"."
         },
         {
           "id": "unit-06.lesson-02.choose.01",
@@ -716,8 +711,8 @@
           "options": [
             "أَعْطِينِي هَذَا بَس",
             "عِنْدِك لَوْن ثَانِي؟",
-            "لِسَّا مَا قَرَّرْت",
-            "هَذَا أَحْلَى مِنْ دَاك"
+            "لَمَّا مَا قَرَّرْت",
+            "هَذَا أَحْلَى مِنْ هَاذَاك"
           ]
         },
         {
@@ -759,14 +754,24 @@
       "lesson": "lesson-03",
       "phrases": [
         {
+          "slot": "how-much-is-this",
+          "arabic": "إِيش سِعْرُ هَذَا؟",
+          "transliteration": "eesh sir3 hadha?",
+          "reply": {
+            "arabic": "هَذَا بِأَلْفِين",
+            "transliteration": "hadha b-alfeen",
+            "english": "This is two thousand."
+          }
+        },
+        {
           "slot": "it-s-very-expensive",
-          "arabic": "غَالِي مَرَّة",
-          "transliteration": "ghali marra"
+          "arabic": "غَالِي كَثِير",
+          "transliteration": "ghali katheer"
         },
         {
           "slot": "can-you-lower-the-price",
-          "arabic": "تِقْدَر تِنْزِل بِالسِّعْر؟",
-          "transliteration": "tigdar tanzil bis-sir3?",
+          "arabic": "فِيك تِنْزِل بِالسِّعْر؟",
+          "transliteration": "fiik tanzil bis-sir3?",
           "reply": {
             "arabic": "شُوَيّ بَس، مُو كَثِير",
             "transliteration": "shwayy bas, mu katheer",
@@ -785,8 +790,8 @@
         },
         {
           "slot": "isn-t-there-cheaper-than-this",
-          "arabic": "مَا فِيه أَرْخَص مِنْ كِدَا؟",
-          "transliteration": "ma feeh arkhas min keda?"
+          "arabic": "مَا فِي أَرْخَص مِنْ هِيك؟",
+          "transliteration": "ma fi arkhas min heek?"
         },
         {
           "slot": "take-it-for-two-thousand",
@@ -795,13 +800,13 @@
         },
         {
           "slot": "i-can-t-i-ll-lose-money",
-          "arabic": "مَا أَقْدَر، حَاخْسَر",
-          "transliteration": "ma agdar, 7akhsar"
+          "arabic": "مَا فِيّ، بِخْسَر",
+          "transliteration": "ma fii, bikhsar"
         },
         {
           "slot": "i-want-a-discount-because-i-m-buying-a-lot",
-          "arabic": "أَبْغَى خَصْم لِأَنِّي حَشْتَرِي كَثِير",
-          "transliteration": "abgha khasm li2anni 7ashtri katheer"
+          "arabic": "أَبِي خَصْم لِأَنِّي بِشْتْرِي كَثِير",
+          "transliteration": "abi khasm li2anni bishtri katheer"
         },
         {
           "slot": "ok-we-agreed",
@@ -815,8 +820,8 @@
         },
         {
           "slot": "that-s-fine-take-it",
-          "arabic": "كِدَا تَمَام، خُذْهَا",
-          "transliteration": "keda tamam, khudha"
+          "arabic": "هِيك تَمَام، خُذْهَا",
+          "transliteration": "heek tamam, khudha"
         },
         {
           "slot": "how-much-did-the-total-come-to",
@@ -844,8 +849,8 @@
         },
         {
           "speaker": "محمود",
-          "arabic": "غَالِي مَرَّة، تِقْدَر تِنْزِل بِالسِّعْر؟",
-          "transliteration": "ghali marra, tigdar tanzil bis-sir3?",
+          "arabic": "غَالِي كَثِير، فِيك تِنْزِل بِالسِّعْر؟",
+          "transliteration": "ghali katheer, fiik tanzil bis-sir3?",
           "english": "Very expensive, can you lower the price?"
         },
         {
@@ -861,8 +866,8 @@
         },
         {
           "speaker": "أَبُو عَلِي",
-          "arabic": "مَا أَقْدَر، حَاخْسَر بِالسِّعْرِ هَذَا.",
-          "transliteration": "ma agdar, 7akhsar bis-sir3 hadha.",
+          "arabic": "مَا فِيّ، بِخْسَر بِالسِّعْرِ هَذَا.",
+          "transliteration": "ma fii, bikhsar bis-sir3 hadha.",
           "english": "I can't, I'll lose money at this price."
         },
         {
@@ -889,8 +894,8 @@
         },
         {
           "speaker": "محمود",
-          "arabic": "تَسْلَم، دَحِين أَنَا فِزْت كَمَان.",
-          "transliteration": "yaslamu, da7een ana fizt kaman.",
+          "arabic": "يَسْلَمُو، الْحِين أَنَا فِزْت كَمَان.",
+          "transliteration": "yaslamu, il-hiin ana fizt kaman.",
           "english": "Thanks, now I'm winning too."
         },
         {
@@ -915,8 +920,8 @@
         },
         {
           "pair": {
-            "arabic": "تِقْدَر تِنْزِل بِالسِّعْر؟",
-            "transliteration": "tigdar tanzil bis-sir3?",
+            "arabic": "فِيك تِنْزِل بِالسِّعْر؟",
+            "transliteration": "fiik tanzil bis-sir3?",
             "english": "Can you lower the price?"
           },
           "response": {
@@ -927,8 +932,8 @@
         },
         {
           "pair": {
-            "arabic": "مَا فِيه أَرْخَص مِنْ كِدَا؟",
-            "transliteration": "ma feeh arkhas min keda?",
+            "arabic": "مَا فِي أَرْخَص مِنْ هِيك؟",
+            "transliteration": "ma fi arkhas min heek?",
             "english": "Isn't there cheaper than this?"
           },
           "response": {
@@ -956,10 +961,10 @@
           "id": "unit-06.lesson-03.reply.01",
           "type": "reply",
           "prompt": "You ask \"إِيش سِعْرُ هَذَا؟\" and the shopkeeper waits. Say it is very expensive.",
-          "answer": "غَالِي مَرَّة",
+          "answer": "غَالِي كَثِير",
           "accepted": [
-            "غَالِي مَرَّة",
-            "مَرَّة غَالِي"
+            "غَالِي كَثِير",
+            "كَثِير غَالِي"
           ],
           "too_formal": {
             "item": "إِنَّ سِعْرَهُ مُرْتَفِعٌ جِدًّا",
@@ -1014,31 +1019,31 @@
           "id": "unit-06.lesson-03.translate_to_arabic.01",
           "type": "translate_to_arabic",
           "prompt": "Say in Hejazi: \"Can you lower the price?\"",
-          "answer": "تِقْدَر تِنْزِل بِالسِّعْر؟",
+          "answer": "فِيك تِنْزِل بِالسِّعْر؟",
           "accepted": [
-            "تِقْدَر تِنْزِل بِالسِّعْر؟",
-            "تِقْدَر تِنَزِّل لِي شُوَيّ؟"
+            "فِيك تِنْزِل بِالسِّعْر؟",
+            "فِيك تِنْزِلِي شُوَيّ؟"
           ],
           "too_formal": {
             "item": "هَلْ يُمْكِنُكَ تَخْفِيضُ السِّعْرِ؟",
             "feedback": "Correct meaning, but this is how a formal request would be written, not asked across a counter."
           },
-          "tip": "تِقْدَر (can you) plus تِنْزِل بِالسِّعْر (lower the price) is the everyday ask."
+          "tip": "فِيك (can you) plus تِنْزِل بِالسِّعْر (lower the price) is the everyday ask."
         },
         {
           "id": "unit-06.lesson-03.translate_to_arabic.02",
           "type": "translate_to_arabic",
           "prompt": "Say in Hejazi: \"Isn't there cheaper than this?\"",
-          "answer": "مَا فِيه أَرْخَص مِنْ كِدَا؟",
+          "answer": "مَا فِي أَرْخَص مِنْ هِيك؟",
           "accepted": [
-            "مَا فِيه أَرْخَص مِنْ كِدَا؟",
-            "فيه أرخص من كدا؟"
+            "مَا فِي أَرْخَص مِنْ هِيك؟",
+            "في أرخص من هيك؟"
           ],
           "too_formal": {
             "item": "أَلَا يُوجَدُ شَيْءٌ أَرْخَصُ مِنْ هَذَا؟",
-            "feedback": "Correct but stilted; the spoken form drops straight to مَا فِيه (isn't there)."
+            "feedback": "Correct but stilted; the spoken form drops straight to مَا فِي (isn't there)."
           },
-          "tip": "مَا فِيه is the everyday contraction meaning \"there isn't.\"."
+          "tip": "مَا فِي is the everyday contraction meaning \"there isn't.\"."
         },
         {
           "id": "unit-06.lesson-03.choose.01",
@@ -1076,16 +1081,16 @@
           "id": "unit-06.lesson-03.reorder.01",
           "type": "reorder",
           "prompt": "Arrange the words to say: \"I want a discount because I'm buying a lot.\"",
-          "answer": "أَبْغَى خَصْم لِأَنِّي حَشْتَرِي كَثِير",
+          "answer": "أَبِي خَصْم لِأَنِّي بِشْتْرِي كَثِير",
           "accepted": [
-            "أَبْغَى خَصْم لِأَنِّي حَشْتَرِي كَثِير"
+            "أَبِي خَصْم لِأَنِّي بِشْتْرِي كَثِير"
           ],
           "tip": "لِأَنِّي (because I) links the reason to the request.",
           "words": [
-            "أَبْغَى",
+            "أَبِي",
             "خَصْم",
             "لِأَنِّي",
-            "حَشْتَرِي",
+            "بِشْتْرِي",
             "كَثِير"
           ]
         },
@@ -1111,11 +1116,11 @@
       "phrases": [
         {
           "slot": "i-want-to-return-this-shirt",
-          "arabic": "أَبْغَى أَرْجِع هَذَا الْقَمِيص",
-          "transliteration": "abgha arji3 hadha l-gamiis",
+          "arabic": "أَبِي أَرْجِع هَذَا الْقَمِيص",
+          "transliteration": "abi arji3 hadha l-gamiis",
           "reply": {
-            "arabic": "إِيش فِيهِ، فِيه مُشْكِلَة؟",
-            "transliteration": "eesh fiih, feeh mushkila?",
+            "arabic": "إِيش فِيهِ، في مُشْكِلَة؟",
+            "transliteration": "eesh fiih, fi mushkila?",
             "english": "What's wrong, is there a problem?"
           }
         },
@@ -1131,16 +1136,16 @@
         },
         {
           "slot": "i-want-to-exchange-it-for-another-one",
-          "arabic": "أَبْغَى أَبْدِّلُهْ بِغَيْرَهْ",
-          "transliteration": "abgha abaddiluh bi-ghayrah"
+          "arabic": "أَبِي أَبْدِّلُهْ بِغَيْرَهْ",
+          "transliteration": "abi abaddiluh bi-ghayrah"
         },
         {
           "slot": "i-have-the-receipt",
           "arabic": "مَعِي الْفَاتُورَة",
           "transliteration": "ma3i l-faatira",
           "reply": {
-            "arabic": "حَتْمًا، كِدَا أَسْهَل",
-            "transliteration": "hatman, keda ashal",
+            "arabic": "حَتْمًا، هِيك أَسْهَل",
+            "transliteration": "hatman, heek ashal",
             "english": "Sure, that makes it easier."
           }
         },
@@ -1161,11 +1166,11 @@
         },
         {
           "slot": "do-you-give-money-back",
-          "arabic": "تِرَجِّع لِي فُلُوسِي؟",
-          "transliteration": "tirajji3 li fuloosi?",
+          "arabic": "بِتْرَجِعْنِي مَصَارِي؟",
+          "transliteration": "btraji3ni masari?",
           "reply": {
-            "arabic": "لاَ، بَس أَبْدِّلْهَا لَك",
-            "transliteration": "la, bas abdilha lak",
+            "arabic": "لاَ، بَس فِيّ أَبْدِّلْهَا بَس",
+            "transliteration": "la, bas fii abdilha bas",
             "english": "No, but I can only exchange it."
           }
         },
@@ -1181,8 +1186,8 @@
         },
         {
           "slot": "can-i-exchange-it-for-a-bigger-size",
-          "arabic": "أَقْدَر أَبْدِّلُهْ بِمِقْيَاس أَكْبَر؟",
-          "transliteration": "agdar abdiluh bi-migyaas akbar?",
+          "arabic": "فِيّ أَبْدِّلُهْ بِمِقْيَاس أَكْبَر؟",
+          "transliteration": "fii abdiluh bi-migyaas akbar?",
           "reply": {
             "arabic": "حَتْمًا، وَلَا يِهِمَّك",
             "transliteration": "hatman, wala yhimak",
@@ -1198,14 +1203,14 @@
       "dialogue": [
         {
           "speaker": "ليلى",
-          "arabic": "السَّلَامُ عَلَيْكُمْ، أَبْغَى أَرْجِع هَالْقَمِيص.",
-          "transliteration": "assalaam 3alaykum, abgha arji3 hal-gamiis.",
+          "arabic": "السَّلَامُ عَلَيْكُمْ، أَبِي أَرْجِع هَالْقَمِيص.",
+          "transliteration": "assalaam 3alaykum, abi arji3 hal-gamiis.",
           "english": "Hello, I want to return this shirt."
         },
         {
           "speaker": "أُمّ سَامِر",
-          "arabic": "وَعَلَيْكُمُ السَّلَامُ، إِيش فِيهِ، فِيه مُشْكِلَة؟",
-          "transliteration": "wa 3alaykum assalaam, eesh fiih, feeh mushkila?",
+          "arabic": "وَعَلَيْكُمُ السَّلَامُ، إِيش فِيهِ، في مُشْكِلَة؟",
+          "transliteration": "wa 3alaykum assalaam, eesh fiih, fi mushkila?",
           "english": "Welcome, what's wrong, is there a problem?"
         },
         {
@@ -1222,14 +1227,14 @@
         },
         {
           "speaker": "ليلى",
-          "arabic": "إِيوه، مَعِي.",
-          "transliteration": "eywa, ma3i.",
+          "arabic": "إِيِه، مَعِي.",
+          "transliteration": "eeeh, ma3i.",
           "english": "Yes, I have it."
         },
         {
           "speaker": "أُمّ سَامِر",
-          "arabic": "حَتْمًا، كِدَا أَسْهَل. مِنْ إِمْتَى اشْتَرِيتِيهَا؟",
-          "transliteration": "hatman, keda ashal. min eemta shtareeteeha?",
+          "arabic": "حَتْمًا، هِيك أَسْهَل. مِنْ إِمْتَى اشْتَرِيتِيهَا؟",
+          "transliteration": "hatman, heek ashal. min eemta shtareeteeha?",
           "english": "Sure, that makes it easier. When did you buy it?"
         },
         {
@@ -1239,20 +1244,20 @@
         },
         {
           "speaker": "أُمّ سَامِر",
-          "arabic": "حَتْمًا، تِبْغِي فُلُوسِك وِلَّا تِبَدِّلِيهَا؟",
-          "transliteration": "hatman, tibghi fuloosik willa tibaddiliha?",
+          "arabic": "حَتْمًا، بِتْرَجِعِك الْمَصَارِي وَلَّا بِتَبْغَيْ تَبْدِلِيهَا؟",
+          "transliteration": "hatman, btraji3ik il-masari walla bit-tabghayn tabdiliha?",
           "english": "Sure, should I give you the money back or would you like to exchange it?"
         },
         {
           "speaker": "ليلى",
-          "arabic": "أَبْغَى أَبْدِّلِهَا بِغَيْرِهَا.",
-          "transliteration": "abgha abdiliha bi-ghayirha.",
+          "arabic": "أَبِي أَبْدِّلِهَا بِغَيْرِهَا.",
+          "transliteration": "abi abdiliha bi-ghayirha.",
           "english": "I want to exchange it for another one."
         },
         {
           "speaker": "أُمّ سَامِر",
-          "arabic": "تَفَضَّلِي شُوفِي إِيش فِيه.",
-          "transliteration": "tafaddali shuufi eesh feeh.",
+          "arabic": "تَفَضَّلِي شُوفِي إِيش فِي.",
+          "transliteration": "tafaddali shuufi eesh fi.",
           "english": "Go ahead, see what's there."
         },
         {
@@ -1271,13 +1276,13 @@
       "de_book": [
         {
           "pair": {
-            "arabic": "أَبْغَى أَرْجِع هَذَا الْقَمِيص",
-            "transliteration": "abgha arji3 hadha l-gamiis",
+            "arabic": "أَبِي أَرْجِع هَذَا الْقَمِيص",
+            "transliteration": "abi arji3 hadha l-gamiis",
             "english": "I want to return this shirt."
           },
           "response": {
-            "arabic": "إِيش فِيهِ، فِيه مُشْكِلَة؟",
-            "transliteration": "eesh fiih, feeh mushkila?",
+            "arabic": "إِيش فِيهِ، في مُشْكِلَة؟",
+            "transliteration": "eesh fiih, fi mushkila?",
             "english": "What's wrong, is there a problem?"
           }
         },
@@ -1288,27 +1293,27 @@
             "english": "I have the receipt."
           },
           "response": {
-            "arabic": "حَتْمًا، كِدَا أَسْهَل",
-            "transliteration": "hatman, keda ashal",
+            "arabic": "حَتْمًا، هِيك أَسْهَل",
+            "transliteration": "hatman, heek ashal",
             "english": "Sure, that makes it easier."
           }
         },
         {
           "pair": {
-            "arabic": "تِرَجِّع لِي فُلُوسِي؟",
-            "transliteration": "tirajji3 li fuloosi?",
+            "arabic": "بِتْرَجِعْنِي مَصَارِي؟",
+            "transliteration": "btraji3ni masari?",
             "english": "Do you give money back?"
           },
           "response": {
-            "arabic": "لاَ، بَس أَبْدِّلْهَا لَك",
-            "transliteration": "la, bas abdilha lak",
+            "arabic": "لاَ، بَس فِيّ أَبْدِّلْهَا بَس",
+            "transliteration": "la, bas fii abdilha bas",
             "english": "No, but I can only exchange it."
           }
         },
         {
           "pair": {
-            "arabic": "أَقْدَر أَبْدِّلُهْ بِمِقْيَاس أَكْبَر؟",
-            "transliteration": "agdar abdiluh bi-migyaas akbar?",
+            "arabic": "فِيّ أَبْدِّلُهْ بِمِقْيَاس أَكْبَر؟",
+            "transliteration": "fii abdiluh bi-migyaas akbar?",
             "english": "Can I exchange it for a bigger size?"
           },
           "response": {
@@ -1323,11 +1328,11 @@
         {
           "id": "unit-06.lesson-04.reply.01",
           "type": "reply",
-          "prompt": "The shopkeeper asks: \"إِيش فِيهِ، فِيه مُشْكِلَة؟\" Say there is a defect.",
+          "prompt": "The shopkeeper asks: \"إِيش فِيهِ، في مُشْكِلَة؟\" Say there is a defect.",
           "answer": "فِيهِ عَيْب",
           "accepted": [
             "فِيهِ عَيْب",
-            "فِيه عَيْب فِيهِ"
+            "في عَيْب فِيهِ"
           ],
           "too_formal": {
             "item": "يُوجَدُ فِيهِ عَيْبٌ مَصْنَعِيٌّ",
@@ -1338,10 +1343,11 @@
         {
           "id": "unit-06.lesson-04.reply.02",
           "type": "reply",
-          "prompt": "The shopkeeper asks \"تِرَجِّع لِي فُلُوسِي؟\" implicitly by explaining store policy. Ask: \"Can I exchange it for a bigger size?\"",
-          "answer": "أَقْدَر أَبْدِّلُهْ بِمِقْيَاس أَكْبَر؟",
+          "prompt": "The shopkeeper asks \"بِتْرَجِعْنِي مَصَارِي؟\" implicitly by explaining store policy. Ask: \"Can I exchange it for a bigger size?\"",
+          "answer": "فِيّ أَبْدِّلُهْ بِمِقْيَاس أَكْبَر؟",
           "accepted": [
-            "أَقْدَر أَبْدِّلُهْ بِمِقْيَاس أَكْبَر؟"
+            "فِيّ أَبْدِّلُهْ بِمِقْيَاس أَكْبَر؟",
+            "فِيّ أَبْدِّلُهْ بِمِقْيَاس أَكْبَر؟"
           ],
           "too_formal": {
             "item": "هَلْ بِإِمْكَانِي اسْتِبْدَالُهُ بِمِقْيَاسٍ أَكْبَرَ؟",
@@ -1381,16 +1387,16 @@
           "id": "unit-06.lesson-04.translate_to_arabic.01",
           "type": "translate_to_arabic",
           "prompt": "Say in Hejazi: \"I want to return this shirt.\"",
-          "answer": "أَبْغَى أَرْجِع هَذَا الْقَمِيص",
+          "answer": "أَبِي أَرْجِع هَذَا الْقَمِيص",
           "accepted": [
-            "أَبْغَى أَرْجِع هَذَا الْقَمِيص",
-            "أَبْغَى أَرْجِع الْقَمِيص هَذَا"
+            "أَبِي أَرْجِع هَذَا الْقَمِيص",
+            "أَبِي أَرْجِع الْقَمِيص هَذَا"
           ],
           "too_formal": {
             "item": "أَرْغَبُ فِي إِرْجَاعِ هَذَا الْقَمِيصِ",
             "feedback": "Correct meaning, but this is formal phrasing, not what is said walking up to the counter."
           },
-          "tip": "أَبْغَى أَرْجِع (I want to return) opens the request plainly."
+          "tip": "أَبِي أَرْجِع (I want to return) opens the request plainly."
         },
         {
           "id": "unit-06.lesson-04.translate_to_arabic.02",
@@ -1435,7 +1441,7 @@
           "options": [
             "مَا مَعِي الْفَاتُورَة",
             "مَعِي الْفَاتُورَة",
-            "أَبْغَى أَبْدِّلُهْ بِغَيْرَهْ",
+            "أَبِي أَبْدِّلُهْ بِغَيْرَهْ",
             "هَذَا مُو الَّلِي طَلَبْتُهْ"
           ]
         },
@@ -1459,784 +1465,16 @@
           "id": "unit-06.lesson-04.reorder.02",
           "type": "reorder",
           "prompt": "Arrange the words to say: \"I want to exchange it for another one.\"",
-          "answer": "أَبْغَى أَبْدِّلُهْ بِغَيْرَهْ",
+          "answer": "أَبِي أَبْدِّلُهْ بِغَيْرَهْ",
           "accepted": [
-            "أَبْغَى أَبْدِّلُهْ بِغَيْرَهْ"
+            "أَبِي أَبْدِّلُهْ بِغَيْرَهْ"
           ],
           "tip": "بِغَيْرَهْ (for another one of it) follows the verb أَبْدِّلُهْ (exchange it).",
           "words": [
-            "أَبْغَى",
+            "أَبِي",
             "أَبْدِّلُهْ",
             "بِغَيْرَهْ"
           ]
-        }
-      ]
-    },
-    {
-      "lesson": "lesson-05",
-      "phrases": [
-        {
-          "slot": "where-is-the-escalator",
-          "arabic": "فين السلّم الكهربائي؟",
-          "transliteration": "feen is-sillim il-kahrabaa2i?"
-        },
-        {
-          "slot": "where-is-the-food-court",
-          "arabic": "فين الفود كورت؟",
-          "transliteration": "feen il-food kort?"
-        },
-        {
-          "slot": "which-floor-is-the-shoe-shop-on",
-          "arabic": "محلّ الجزم في أيّ دور؟",
-          "transliteration": "ma7all ij-jizam fi ayy door?",
-          "reply": {
-            "arabic": "في الدور التاني",
-            "transliteration": "fid-door it-taani",
-            "english": "On the second floor."
-          }
-        },
-        {
-          "slot": "where-is-the-elevator",
-          "arabic": "فين المصعد؟",
-          "transliteration": "feen il-maS3ad?"
-        },
-        {
-          "slot": "when-does-the-mall-close",
-          "arabic": "المول متى يقفل؟",
-          "transliteration": "il-mool mata yigfil?",
-          "reply": {
-            "arabic": "الساعة اتناشر بالليل",
-            "transliteration": "is-saa3a itnaashar bil-leel",
-            "english": "At twelve at night."
-          }
-        },
-        {
-          "slot": "is-there-a-sale-in-this-shop",
-          "arabic": "فيه تخفيضات في المحلّ دا؟",
-          "transliteration": "fee takhfeeDaat fil-ma7all da?",
-          "reply": {
-            "arabic": "إيوه، خصم خمسين في المية",
-            "transliteration": "eewa, khaSm khamseen fil-meeya",
-            "english": "Yes, fifty percent off."
-          }
-        },
-        {
-          "slot": "where-is-the-prayer-room",
-          "arabic": "فين المصلّى؟",
-          "transliteration": "feen il-muSalla?"
-        },
-        {
-          "slot": "i-m-just-looking",
-          "arabic": "بس أتفرّج",
-          "transliteration": "bas atfarraj"
-        },
-        {
-          "slot": "i-have-many-shopping-bags",
-          "arabic": "معايا أكياس كتير",
-          "transliteration": "ma3aaya akyaas kteer"
-        },
-        {
-          "slot": "where-is-the-place-to-pay",
-          "arabic": "فين الكاشير؟",
-          "transliteration": "feen il-kaasheer?",
-          "english": "Where is the cashier?"
-        },
-        {
-          "slot": "where-did-you-park-the-car",
-          "arabic": "فين وقّفت السيّارة؟",
-          "transliteration": "feen waggaft is-sayyaara?",
-          "reply": {
-            "arabic": "في الموقف تحت",
-            "transliteration": "fil-mawgif ta7t",
-            "english": "In the car park downstairs."
-          }
-        },
-        {
-          "slot": "shall-we-meet-at-the-entrance",
-          "arabic": "نتقابل عند المدخل؟",
-          "transliteration": "nitgaabal 3ind il-madkhal?"
-        }
-      ],
-      "dialogue": [
-        {
-          "speaker": "سميرة",
-          "slot": "when-does-the-mall-close"
-        },
-        {
-          "speaker": "محمود",
-          "slot": "when-does-the-mall-close",
-          "reply": true
-        },
-        {
-          "speaker": "سميرة",
-          "arabic": "طيّب، أبغى أشتري جزمة للعيد.",
-          "transliteration": "Tayyib, abgha ashtari jazma lil-3eed.",
-          "english": "OK, I want to buy shoes for Eid."
-        },
-        {
-          "speaker": "محمود",
-          "slot": "which-floor-is-the-shoe-shop-on"
-        },
-        {
-          "speaker": "الحارس",
-          "slot": "which-floor-is-the-shoe-shop-on",
-          "reply": true
-        },
-        {
-          "speaker": "محمود",
-          "slot": "where-is-the-escalator"
-        },
-        {
-          "speaker": "الحارس",
-          "arabic": "هناك، جنب المصعد.",
-          "transliteration": "hinaak, jamb il-maS3ad.",
-          "english": "Over there, next to the lift."
-        },
-        {
-          "speaker": "سميرة",
-          "slot": "is-there-a-sale-in-this-shop"
-        },
-        {
-          "speaker": "البيّاع",
-          "slot": "is-there-a-sale-in-this-shop",
-          "reply": true
-        },
-        {
-          "speaker": "سميرة",
-          "arabic": "ما شاء الله! دي حلوة مرّة.",
-          "transliteration": "maa shaa2 allah! di 7ilwa marra.",
-          "english": "Masha Allah! These are really nice."
-        },
-        {
-          "speaker": "سميرة",
-          "slot": "where-is-the-place-to-pay"
-        },
-        {
-          "speaker": "البيّاع",
-          "arabic": "عند الباب، على يمينك.",
-          "transliteration": "3ind il-baab, 3ala yimeenik.",
-          "english": "By the door, on your right."
-        },
-        {
-          "speaker": "محمود",
-          "slot": "i-have-many-shopping-bags"
-        },
-        {
-          "speaker": "سميرة",
-          "slot": "where-did-you-park-the-car"
-        },
-        {
-          "speaker": "محمود",
-          "slot": "where-did-you-park-the-car",
-          "reply": true
-        }
-      ],
-      "de_book": [
-        {
-          "pair": {
-            "arabic": "محلّ الجزم في أيّ دور؟",
-            "transliteration": "ma7all ij-jizam fi ayy door?",
-            "english": "Which floor is the shoe shop on?"
-          },
-          "response": {
-            "arabic": "في الدور التاني.",
-            "transliteration": "fid-door it-taani.",
-            "english": "On the second floor."
-          }
-        },
-        {
-          "pair": {
-            "arabic": "المول متى يقفل؟",
-            "transliteration": "il-mool mata yigfil?",
-            "english": "When does the mall close?"
-          },
-          "response": {
-            "arabic": "الساعة اتناشر بالليل.",
-            "transliteration": "is-saa3a itnaashar bil-leel.",
-            "english": "At twelve at night."
-          }
-        },
-        {
-          "pair": {
-            "arabic": "فيه تخفيضات في المحلّ دا؟",
-            "transliteration": "fee takhfeeDaat fil-ma7all da?",
-            "english": "Is there a sale in this shop?"
-          },
-          "response": {
-            "arabic": "إيوه، خصم خمسين في المية.",
-            "transliteration": "eewa, khaSm khamseen fil-meeya.",
-            "english": "Yes, fifty percent off."
-          }
-        },
-        {
-          "pair": {
-            "arabic": "فين وقّفت السيّارة؟",
-            "transliteration": "feen waggaft is-sayyaara?",
-            "english": "Where did you park the car?"
-          },
-          "response": {
-            "arabic": "في الموقف تحت.",
-            "transliteration": "fil-mawgif ta7t.",
-            "english": "In the car park downstairs."
-          }
-        },
-        {
-          "pair": {
-            "arabic": "تبغى مساعدة؟",
-            "transliteration": "tibgha musaa3ada?",
-            "english": "Do you need help?"
-          },
-          "response": {
-            "arabic": "لا شكرًا، بس أتفرّج.",
-            "transliteration": "la shukran, bas atfarraj.",
-            "english": "No thanks, I'm just looking."
-          }
-        }
-      ],
-      "culture": "Jeddah malls fill up after the evening prayer and stay open until around midnight, longer in Ramadan. Every mall has a مصلّى for men and one for women, and the big sales, تخفيضات, come before Eid and in the summer; prices are fixed, so people ask about a sale rather than bargain.",
-      "exercises": [
-        {
-          "id": "unit-06.lesson-05.translate_to_arabic.01",
-          "type": "translate_to_arabic",
-          "prompt": "Translate: \"Where is the prayer room?\"",
-          "answer": "فين المصلّى؟",
-          "accepted": [
-            "فين المصلّى؟",
-            "feen il-muSalla?",
-            "فين المصلى؟",
-            "فين المصلى"
-          ],
-          "too_formal": {
-            "item": "أين المصلّى؟",
-            "feedback": "أين is written Arabic. Hejazi asks \"where\" with فين."
-          },
-          "tip": "فين (feen) is the Hejazi \"where\"."
-        },
-        {
-          "id": "unit-06.lesson-05.translate_to_arabic.02",
-          "type": "translate_to_arabic",
-          "prompt": "Translate: \"I'm just looking.\"",
-          "answer": "بس أتفرّج",
-          "accepted": [
-            "بس أتفرّج",
-            "bas atfarraj",
-            "بس أتفرج",
-            "أتفرّج بس",
-            "بس اتفرج"
-          ],
-          "too_formal": {
-            "item": "أنا أتفرّج فقط",
-            "feedback": "فقط is the written \"only\". In speech it is بس."
-          }
-        },
-        {
-          "id": "unit-06.lesson-05.choose.01",
-          "type": "choose",
-          "prompt": "Which word means \"floor\" (storey) in a Saudi mall?",
-          "options": [
-            "دور",
-            "مدخل",
-            "مصعد",
-            "محلّ"
-          ],
-          "answer": "دور",
-          "accepted": [
-            "دور",
-            "door"
-          ],
-          "tip": "الدور التاني is the second floor."
-        },
-        {
-          "id": "unit-06.lesson-05.choose.02",
-          "type": "choose",
-          "prompt": "Which sentence asks where to pay?",
-          "options": [
-            "فين الكاشير؟",
-            "فين المصلّى؟",
-            "فين المصعد؟",
-            "فين الفود كورت؟"
-          ],
-          "answer": "فين الكاشير؟",
-          "accepted": [
-            "فين الكاشير؟",
-            "feen il-kaasheer?"
-          ]
-        },
-        {
-          "id": "unit-06.lesson-05.fill_blank.01",
-          "type": "fill_blank",
-          "prompt": "Complete: \"فين _____ الكهربائي؟\" (Where is the escalator?)",
-          "answer": "السلّم",
-          "accepted": [
-            "السلّم",
-            "is-sillim",
-            "السلم",
-            "الدرج"
-          ],
-          "tip": "Many people also call it الدرج الكهربائي."
-        },
-        {
-          "id": "unit-06.lesson-05.fill_blank.02",
-          "type": "fill_blank",
-          "prompt": "Complete: \"المول متى _____؟\" (When does the mall close?)",
-          "answer": "يقفل",
-          "accepted": [
-            "يقفل",
-            "yigfil",
-            "يسكّر"
-          ],
-          "too_formal": {
-            "item": "يُغلق",
-            "feedback": "يُغلق is what a sign says. People ask متى يقفل؟"
-          }
-        },
-        {
-          "id": "unit-06.lesson-05.reorder.01",
-          "type": "reorder",
-          "prompt": "Put the words in order: \"عند / نتقابل / المدخل؟\" (Shall we meet at the entrance?)",
-          "answer": "نتقابل عند المدخل؟",
-          "accepted": [
-            "نتقابل عند المدخل؟",
-            "nitgaabal 3ind il-madkhal?",
-            "نتقابل عند المدخل"
-          ]
-        },
-        {
-          "id": "unit-06.lesson-05.reorder.02",
-          "type": "reorder",
-          "prompt": "Put the words in order: \"دور؟ / الجزم / في / أيّ / محلّ\" (Which floor is the shoe shop on?)",
-          "answer": "محلّ الجزم في أيّ دور؟",
-          "accepted": [
-            "محلّ الجزم في أيّ دور؟",
-            "ma7all ij-jizam fi ayy door?",
-            "محل الجزم في أي دور؟",
-            "محل الجزم في أي دور"
-          ],
-          "tip": "Hejazi often puts the thing first and the question word after it."
-        },
-        {
-          "id": "unit-06.lesson-05.reply.01",
-          "type": "reply",
-          "prompt": "Your friend asks: \"فين وقّفت السيّارة؟\" Say in the car park downstairs.",
-          "answer": "في الموقف تحت",
-          "accepted": [
-            "في الموقف تحت",
-            "fil-mawgif ta7t",
-            "بالموقف تحت",
-            "تحت في الموقف"
-          ],
-          "too_formal": {
-            "item": "في الموقف الموجود تحت الأرض",
-            "feedback": "Correct, but nobody spells it out like that. في الموقف تحت is enough."
-          }
-        },
-        {
-          "id": "unit-06.lesson-05.reply.02",
-          "type": "reply",
-          "prompt": "The shop assistant asks: \"تبغى مساعدة؟\" Tell him you're just looking.",
-          "answer": "لا شكرًا، بس أتفرّج",
-          "accepted": [
-            "لا شكرًا، بس أتفرّج",
-            "la shukran, bas atfarraj",
-            "لا شكرا، بس أتفرج",
-            "لا شكرا بس اتفرج",
-            "بس أتفرّج"
-          ],
-          "tip": "A woman would be asked تبغي مساعدة؟ and answers the same way."
-        },
-        {
-          "id": "unit-06.lesson-05.translate_to_arabic.03",
-          "type": "translate_to_arabic",
-          "prompt": "Translate: \"Is there a sale in this shop?\"",
-          "answer": "فيه تخفيضات في المحلّ دا؟",
-          "accepted": [
-            "فيه تخفيضات في المحلّ دا؟",
-            "fee takhfeeDaat fil-ma7all da?",
-            "فيه تخفيضات في المحل دا؟",
-            "في تخفيضات في المحل دا",
-            "فيه تنزيلات في المحلّ دا؟"
-          ],
-          "too_formal": {
-            "item": "هل يوجد تخفيضات في هذا المحلّ؟",
-            "feedback": "هل يوجد is written Arabic. In speech \"there is\" is فيه, and دا comes after the noun."
-          },
-          "tip": "فيه (fee) means \"there is\"; the question is only in the voice."
-        }
-      ]
-    },
-    {
-      "lesson": "lesson-06",
-      "phrases": [
-        {
-          "slot": "i-ordered-a-phone-online",
-          "arabic": "طلبت جوّال أونلاين",
-          "transliteration": "Talabt jawwaal onlaayn"
-        },
-        {
-          "slot": "where-is-my-order",
-          "arabic": "فين طلبي؟",
-          "transliteration": "feen Talabi?",
-          "reply": {
-            "arabic": "في الطريق",
-            "transliteration": "fiT-Tareeg",
-            "english": "On its way."
-          }
-        },
-        {
-          "slot": "when-will-the-parcel-arrive",
-          "arabic": "الشحنة متى حتوصل؟",
-          "transliteration": "ish-sha7na mata 7atiwSal?",
-          "reply": {
-            "arabic": "بعد يومين إن شاء الله",
-            "transliteration": "ba3d yoomeen in shaa2 allah",
-            "english": "In two days, God willing."
-          }
-        },
-        {
-          "slot": "is-delivery-free",
-          "arabic": "التوصيل مجّاني؟",
-          "transliteration": "it-tawSeel majjaani?",
-          "reply": {
-            "arabic": "إيوه، فوق مية ريال",
-            "transliteration": "eewa, foog meeyat riyaal",
-            "english": "Yes, over a hundred riyals."
-          }
-        },
-        {
-          "slot": "how-much-is-the-delivery-fee",
-          "arabic": "التوصيل بكم؟",
-          "transliteration": "it-tawSeel bi-kam?"
-        },
-        {
-          "slot": "i-want-to-pay-by-credit-card",
-          "arabic": "أبغى أدفع بالبطاقة",
-          "transliteration": "abgha adfa3 bil-biTaaga",
-          "english": "I want to pay by card."
-        },
-        {
-          "slot": "can-i-pay-on-delivery",
-          "arabic": "أقدر أدفع عند الاستلام؟",
-          "transliteration": "agdar adfa3 3ind il-istilaam?"
-        },
-        {
-          "slot": "add-it-to-the-cart",
-          "arabic": "حطّه في السلّة",
-          "transliteration": "7uTTu fis-salla"
-        },
-        {
-          "slot": "please-enter-your-address",
-          "arabic": "دخّل عنوانك، لو سمحت",
-          "transliteration": "dakhkhil 3inwaanak, law sama7t"
-        },
-        {
-          "slot": "the-parcel-arrived-damaged",
-          "arabic": "الشحنة وصلت خربانة",
-          "transliteration": "ish-sha7na wiSlat kharbaana"
-        },
-        {
-          "slot": "i-want-to-track-my-order",
-          "arabic": "أبغى أتابع طلبي",
-          "transliteration": "abgha ataaba3 Talabi"
-        },
-        {
-          "slot": "i-ll-write-a-review-of-the-product",
-          "arabic": "حكتب تقييم للمنتج",
-          "transliteration": "7aktub tagyeem lil-muntaj"
-        }
-      ],
-      "dialogue": [
-        {
-          "speaker": "ليلى",
-          "slot": "i-ordered-a-phone-online"
-        },
-        {
-          "speaker": "خدمة العملاء",
-          "arabic": "أهلين، إيش رقم الطلب؟",
-          "transliteration": "ahleen, eesh ragam iT-Talab?",
-          "english": "Hello, what's the order number?"
-        },
-        {
-          "speaker": "ليلى",
-          "arabic": "تسعة، تمانية، سبعة، ستّة.",
-          "transliteration": "tis3a, tamaanya, sab3a, sitta.",
-          "english": "Nine, eight, seven, six."
-        },
-        {
-          "speaker": "خدمة العملاء",
-          "arabic": "لحظة لو سمحتي... إيوه، طلبك في الطريق.",
-          "transliteration": "la7za law sama7ti... eewa, Talabik fiT-Tareeg.",
-          "english": "One moment please... yes, your order is on its way."
-        },
-        {
-          "speaker": "ليلى",
-          "slot": "when-will-the-parcel-arrive"
-        },
-        {
-          "speaker": "خدمة العملاء",
-          "slot": "when-will-the-parcel-arrive",
-          "reply": true
-        },
-        {
-          "speaker": "ليلى",
-          "slot": "i-want-to-track-my-order"
-        },
-        {
-          "speaker": "خدمة العملاء",
-          "arabic": "تقدري تتابعيه من التطبيق.",
-          "transliteration": "tigdari titaab3ee min it-taTbeeg.",
-          "english": "You can track it in the app."
-        },
-        {
-          "speaker": "ليلى",
-          "slot": "the-parcel-arrived-damaged"
-        },
-        {
-          "speaker": "خدمة العملاء",
-          "arabic": "نعتذر منك مرّة، حنرسل لك جوّال تاني.",
-          "transliteration": "ni3tazir minnik marra, 7anirsil lik jawwaal taani.",
-          "english": "We're very sorry, we'll send you another phone."
-        },
-        {
-          "speaker": "ليلى",
-          "arabic": "طيّب، والتوصيل عليّا؟",
-          "transliteration": "Tayyib, wit-tawSeel 3alayya?",
-          "english": "OK, and do I pay for the delivery?"
-        },
-        {
-          "speaker": "خدمة العملاء",
-          "arabic": "لا، التوصيل مجّاني.",
-          "transliteration": "la, it-tawSeel majjaani.",
-          "english": "No, delivery is free."
-        },
-        {
-          "speaker": "ليلى",
-          "slot": "i-ll-write-a-review-of-the-product"
-        },
-        {
-          "speaker": "خدمة العملاء",
-          "arabic": "الله يعطيكي العافية.",
-          "transliteration": "allah ya3Teeki il-3aafya.",
-          "english": "Thank you very much."
-        }
-      ],
-      "de_book": [
-        {
-          "pair": {
-            "arabic": "التوصيل مجّاني؟",
-            "transliteration": "it-tawSeel majjaani?",
-            "english": "Is delivery free?"
-          },
-          "response": {
-            "arabic": "لا، التوصيل بعشرين ريال.",
-            "transliteration": "la, it-tawSeel bi-3ishreen riyaal.",
-            "english": "No, delivery is twenty riyals."
-          }
-        },
-        {
-          "pair": {
-            "arabic": "الشحنة متى حتوصل؟",
-            "transliteration": "ish-sha7na mata 7atiwSal?",
-            "english": "When will the parcel arrive?"
-          },
-          "response": {
-            "arabic": "بعد يومين إن شاء الله.",
-            "transliteration": "ba3d yoomeen in shaa2 allah.",
-            "english": "In two days, God willing."
-          }
-        },
-        {
-          "pair": {
-            "arabic": "فين طلبي؟",
-            "transliteration": "feen Talabi?",
-            "english": "Where is my order?"
-          },
-          "response": {
-            "arabic": "في الطريق.",
-            "transliteration": "fiT-Tareeg.",
-            "english": "On its way."
-          }
-        },
-        {
-          "pair": {
-            "arabic": "أقدر أدفع عند الاستلام؟",
-            "transliteration": "agdar adfa3 3ind il-istilaam?",
-            "english": "Can I pay on delivery?"
-          },
-          "response": {
-            "arabic": "إيوه، كاش أو شبكة.",
-            "transliteration": "eewa, kaash aw shabaka.",
-            "english": "Yes, cash or card."
-          }
-        }
-      ],
-      "culture": "Saudis shop online a great deal, and الدفع عند الاستلام, paying on delivery, is still common; paying by card at the door is called دفع بالشبكة. Couriers phone before they come and often find you by the national short address, العنوان الوطني, rather than a street name.",
-      "exercises": [
-        {
-          "id": "unit-06.lesson-06.translate_to_arabic.01",
-          "type": "translate_to_arabic",
-          "prompt": "Translate: \"Where is my order?\"",
-          "answer": "فين طلبي؟",
-          "accepted": [
-            "فين طلبي؟",
-            "feen Talabi?",
-            "فين طلبي",
-            "فين الطلب حقّي؟"
-          ],
-          "too_formal": {
-            "item": "أين طلبي؟",
-            "feedback": "أين is written Arabic; Hejazi asks with فين."
-          }
-        },
-        {
-          "id": "unit-06.lesson-06.translate_to_arabic.02",
-          "type": "translate_to_arabic",
-          "prompt": "Translate: \"Is delivery free?\"",
-          "answer": "التوصيل مجّاني؟",
-          "accepted": [
-            "التوصيل مجّاني؟",
-            "it-tawSeel majjaani?",
-            "التوصيل مجاني؟",
-            "التوصيل مجاني",
-            "التوصيل ببلاش؟"
-          ],
-          "too_formal": {
-            "item": "هل التوصيل مجّاني؟",
-            "feedback": "هل is left out in speech; the rising voice makes the question."
-          },
-          "tip": "ببلاش (bi-balaash) is another everyday word for \"free\"."
-        },
-        {
-          "id": "unit-06.lesson-06.choose.01",
-          "type": "choose",
-          "prompt": "Which sentence means \"Add it to the cart\"?",
-          "options": [
-            "حطّه في السلّة",
-            "دخّل عنوانك، لو سمحت",
-            "فين طلبي؟",
-            "أبغى أتابع طلبي"
-          ],
-          "answer": "حطّه في السلّة",
-          "accepted": [
-            "حطّه في السلّة",
-            "7uTTu fis-salla",
-            "حطه في السلة"
-          ]
-        },
-        {
-          "id": "unit-06.lesson-06.choose.02",
-          "type": "choose",
-          "prompt": "Which word means \"address\"?",
-          "options": [
-            "عنوان",
-            "شحنة",
-            "سلّة",
-            "تطبيق"
-          ],
-          "answer": "عنوان",
-          "accepted": [
-            "عنوان",
-            "3inwaan"
-          ]
-        },
-        {
-          "id": "unit-06.lesson-06.fill_blank.01",
-          "type": "fill_blank",
-          "prompt": "Complete: \"أقدر أدفع عند _____؟\" (Can I pay on delivery?)",
-          "answer": "الاستلام",
-          "accepted": [
-            "الاستلام",
-            "il-istilaam",
-            "الإستلام"
-          ],
-          "tip": "الدفع عند الاستلام is how Saudi shops write \"cash on delivery\"."
-        },
-        {
-          "id": "unit-06.lesson-06.fill_blank.02",
-          "type": "fill_blank",
-          "prompt": "Complete: \"الشحنة وصلت _____.\" (The parcel arrived damaged.)",
-          "answer": "خربانة",
-          "accepted": [
-            "خربانة",
-            "kharbaana",
-            "تالفة"
-          ],
-          "tip": "خربان / خربانة is the everyday word for broken or damaged."
-        },
-        {
-          "id": "unit-06.lesson-06.reorder.01",
-          "type": "reorder",
-          "prompt": "Put the words in order: \"بالبطاقة / أدفع / أبغى\" (I want to pay by card.)",
-          "answer": "أبغى أدفع بالبطاقة",
-          "accepted": [
-            "أبغى أدفع بالبطاقة",
-            "abgha adfa3 bil-biTaaga",
-            "ابغى ادفع بالبطاقة",
-            "أبغي أدفع بالبطاقة"
-          ]
-        },
-        {
-          "id": "unit-06.lesson-06.reorder.02",
-          "type": "reorder",
-          "prompt": "Put the words in order: \"للمنتج / تقييم / حكتب\" (I'll write a review of the product.)",
-          "answer": "حكتب تقييم للمنتج",
-          "accepted": [
-            "حكتب تقييم للمنتج",
-            "7aktub tagyeem lil-muntaj",
-            "حاكتب تقييم للمنتج"
-          ],
-          "too_formal": {
-            "item": "سأكتب تقييمًا للمنتج",
-            "feedback": "سـ is the written future; Hejazi uses حـ: حكتب."
-          }
-        },
-        {
-          "id": "unit-06.lesson-06.reply.01",
-          "type": "reply",
-          "prompt": "Customer service asks: \"إيش المشكلة؟\" Say the parcel arrived damaged.",
-          "answer": "الشحنة وصلت خربانة",
-          "accepted": [
-            "الشحنة وصلت خربانة",
-            "ish-sha7na wiSlat kharbaana",
-            "الشحنة وصلت تالفة",
-            "الطرد وصل خربان"
-          ],
-          "too_formal": {
-            "item": "لقد وصل الطرد تالفًا",
-            "feedback": "Grammatical but written. On the phone you say الشحنة وصلت خربانة."
-          }
-        },
-        {
-          "id": "unit-06.lesson-06.reply.02",
-          "type": "reply",
-          "prompt": "The seller asks: \"تدفع بالبطاقة؟\" Ask whether you can pay on delivery instead.",
-          "answer": "أقدر أدفع عند الاستلام؟",
-          "accepted": [
-            "أقدر أدفع عند الاستلام؟",
-            "agdar adfa3 3ind il-istilaam?",
-            "اقدر ادفع عند الاستلام",
-            "ينفع أدفع عند الاستلام؟"
-          ],
-          "too_formal": {
-            "item": "هل يمكنني الدفع عند الاستلام؟",
-            "feedback": "هل يمكنني is written Arabic. In speech \"can I\" is أقدر."
-          }
-        },
-        {
-          "id": "unit-06.lesson-06.translate_to_arabic.03",
-          "type": "translate_to_arabic",
-          "prompt": "Translate: \"How much is the delivery fee?\"",
-          "answer": "التوصيل بكم؟",
-          "accepted": [
-            "التوصيل بكم؟",
-            "it-tawSeel bi-kam?",
-            "بكم التوصيل؟",
-            "كم التوصيل؟"
-          ],
-          "too_formal": {
-            "item": "كم رسوم التوصيل؟",
-            "feedback": "رسوم is the word on the website. Speaking, people just ask التوصيل بكم؟"
-          },
-          "tip": "بكم (bi-kam) asks a price."
         }
       ]
     }
@@ -2245,22 +1483,22 @@
     "title": "A Shopping Trip in the Souk",
     "instructions": "Write and act a shopping conversation that lasts at least 10 lines. It must include asking for an item by size, discussing a color choice, checking the price, bargaining at least once, and a return or exchange with the receipt mentioned. Use at least 8 target phrases from Unit 6 and include both a masculine-address and a feminine-address form.",
     "required_elements": [
-      "An opening request using أَبْغَى and a clothing item.",
+      "An opening request using أَبِي and a clothing item.",
       "A size question using إِيش مِقْيَاسَك or إِيش مِقْيَاسِك.",
       "A color question or preference using اللَّوْن.",
       "A price question using إِيش سِعْرُ.",
-      "At least one bargaining line using تِقْدَر تِنْزِل بِالسِّعْر أو نَزِّلِي شُوَيّ.",
+      "At least one bargaining line using فِيك تِنْزِل بِالسِّعْر أو نَزِّلِي شُوَيّ.",
       "A final price line using آخِر سِعْر.",
-      "A return or exchange line using أَبْغَى أَرْجِع or أَبْغَى أَبْدِّلُهْ.",
+      "A return or exchange line using أَبِي أَرْجِع or أَبِي أَبْدِّلُهْ.",
       "A mention of the receipt using الْفَاتُورَة.",
-      "A closing thank-you or blessing such as تَسْلَم or اللَّهُ يُبَارِك فِيك."
+      "A closing thank-you or blessing such as يَسْلَمُو or اللَّهُ يُبَارِك فِيك."
     ],
     "model": {
       "dialogue": [
         {
           "speaker": "سَامِر",
-          "arabic": "السَّلَامُ عَلَيْكُمْ، أَبْغَى قَمِيص، مِقْيَاسِي لَارْج.",
-          "transliteration": "assalaam 3alaykum, abgha gamiis, migyaasi laraj.",
+          "arabic": "السَّلَامُ عَلَيْكُمْ، أَبِي قَمِيص، مِقْيَاسِي لَارْج.",
+          "transliteration": "assalaam 3alaykum, abi gamiis, migyaasi laraj.",
           "english": "Hello, I want a shirt, my size is large."
         },
         {
@@ -2283,8 +1521,8 @@
         },
         {
           "speaker": "سَامِر",
-          "arabic": "غَالِي مَرَّة، تِقْدَر تِنْزِل بِالسِّعْر؟",
-          "transliteration": "ghali marra, tigdar tanzil bis-sir3?",
+          "arabic": "غَالِي كَثِير، فِيك تِنْزِل بِالسِّعْر؟",
+          "transliteration": "ghali katheer, fiik tanzil bis-sir3?",
           "english": "Very expensive, can you lower the price?"
         },
         {
@@ -2301,8 +1539,8 @@
         },
         {
           "speaker": "ليلى",
-          "arabic": "(بَعْدَ يَوْمِينِ) السَّلَامُ عَلَيْكُمْ، أَبْغَى أَرْجِع هَالْقَمِيص، فِيهِ عَيْب.",
-          "transliteration": "(ba3d yawmain) assalaam 3alaykum, abgha arji3 hal-gamiis, fiih 3ayb.",
+          "arabic": "(بَعْدَ يَوْمِينِ) السَّلَامُ عَلَيْكُمْ، أَبِي أَرْجِع هَالْقَمِيص، فِيهِ عَيْب.",
+          "transliteration": "(ba3d yawmain) assalaam 3alaykum, abi arji3 hal-gamiis, fiih 3ayb.",
           "english": "(two days later) Hello, I want to return this shirt, there's a defect."
         },
         {
@@ -2313,31 +1551,31 @@
         },
         {
           "speaker": "ليلى",
-          "arabic": "إِيوه، مَعِي. خَيْط مَفْكُوك.",
-          "transliteration": "eywa, ma3i. khayT mafkuk.",
+          "arabic": "إِيِه، مَعِي. خَيْط مَفْكُوك.",
+          "transliteration": "eeeh, ma3i. khayT mafkuk.",
           "english": "Yes, I have it. A loose thread."
         },
         {
           "speaker": "أَبُو عَلِي",
-          "arabic": "حَتْمًا، كِدَا أَسْهَل. تِبْغِي تِرَجِّعِيهَا وِلَّا تِبَدِّلِيهَا؟",
-          "transliteration": "hatman, keda ashal. tibghi tirajji3iha willa tibaddiliha?",
+          "arabic": "حَتْمًا، هِيك أَسْهَل. بِتَبْغَيْ تَرْجِعِيهَا وَلَّا تَبْدِلِيهَا؟",
+          "transliteration": "hatman, heek ashal. bit-tabghayn tarji3iha walla tabdiliha?",
           "english": "Sure, that makes it easier. Do you want to return it or exchange it?"
         },
         {
           "speaker": "ليلى",
-          "arabic": "أَبْغَى أَبْدِّلِهَا بِغَيْرِهَا، بِمِقْيَاس أَكْبَر شُوَيّ.",
-          "transliteration": "abgha abdiliha bi-ghayirha, bi-migyaas akbar shwayy.",
+          "arabic": "أَبِي أَبْدِّلِهَا بِغَيْرِهَا، بِمِقْيَاس أَكْبَر شُوَيّ.",
+          "transliteration": "abi abdiliha bi-ghayirha, bi-migyaas akbar shwayy.",
           "english": "I want to exchange it for another, a slightly bigger size."
         },
         {
           "speaker": "أَبُو عَلِي",
-          "arabic": "حَتْمًا، وَلَا يِهِمَّك، تَفَضَّلِي شُوفِي إِيش فِيه.",
-          "transliteration": "hatman, wala yhimak, tafaddali shuufi eesh feeh.",
+          "arabic": "حَتْمًا، وَلَا يِهِمَّك، تَفَضَّلِي شُوفِي إِيش فِي.",
+          "transliteration": "hatman, wala yhimak, tafaddali shuufi eesh fi.",
           "english": "Sure, don't worry, go ahead and see what's there."
         },
         {
           "speaker": "ليلى",
-          "arabic": "تَسْلَم كَثِير، اللَّهُ يُبَارِك فِيك.",
+          "arabic": "يَسْلَمُو كَثِير، اللَّهُ يُبَارِك فِيك.",
           "transliteration": "yaslamu katheer, alla ybarik fiik.",
           "english": "Thanks a lot, God bless you."
         }

@@ -1,6 +1,6 @@
 """The ears, and the order they are asked in.
 
-An ear turns sound into words. There are three, they do the same job at very
+An ear turns sound into words. There are two, they do the same job at very
 different speeds, and nothing above this file knows which one answered:
 
     hosted   Groq's machines, `listening_model`         about 250ms, one per key
@@ -22,7 +22,7 @@ struck off for the rest of the run (services/ai). Listening had the same shape
 written a second, rougher way, and it showed. A rejected key was retried on
 every single recording, three in a row in the log, each paying a full round trip
 to be told the same thing. Both sides now retire an engine the same way, through
-services/core/fallback.
+services/fallback.
 
 One ear per key
 ---------------
@@ -31,14 +31,14 @@ reading every three seconds and the page ran that far behind the voice. Each
 key in `listening_keys` is its own hosted ear: they take turns, the one used
 longest ago first, and a key that is refused rests on its own while the other
 answers. /api/health says how many readings a minute that makes
-(`listen_per_minute`), and the page paces itself by it.
+(`per_minute`), and the page paces itself by it.
 
 Word sureness
 -------------
 Checking a recitation asks how sure the ear is of each word the page expects,
 and only the ear on this machine can answer that: Groq returns text and nothing
 else. So checking (services/recitation/__init__.py's `check`) never comes
-through here at all, it asks the model on this machine directly (checker.py). This file is
+through here at all, it calls the model on this machine directly. This file is
 only about which ear writes the words down, and every ear can do that.
 """
 from __future__ import annotations
@@ -49,13 +49,23 @@ import time
 from abc import ABC, abstractmethod
 
 from backend.config import get_settings
-from backend.services.learner import journal
-from backend.services.core.fallback import Retirable, permanent_failure, retry_after
-from backend.services.recitation import hosted, letters, whisper
-from backend.services.recitation.errors import NotInstalled, Unreadable
-from backend.services.core.timing import timed
+from backend.services import journal
+from backend.services.fallback import Retirable, permanent_failure, retry_after
+from backend.services.recitation import hosted, letters, listen
+from backend.services.timing import timed
 
 log = logging.getLogger(__name__)
+
+
+class Unreadable(RuntimeError):
+    """The recording itself cannot be decoded, so no ear will ever read it.
+
+    Not an engine failing: falling through to the next one only spends another
+    few seconds reaching the same answer. It has happened, from a truncated
+    browser recording that carried a valid webm header and nothing playable
+    behind it, and it reached the reader as "Could not make that out", which
+    blames the listening for something the recording did.
+    """
 
 
 class Ear(Retirable, ABC):
@@ -67,16 +77,12 @@ class Ear(Retirable, ABC):
     reciting_only: bool = False
 
     @abstractmethod
-    def transcribe(self, audio: bytes, language: str | None, hint: str, languages: list[str] | None) -> str:
-        """What was said. Name a language to hear it in that one; else heard in one of `languages`."""
+    def transcribe(self, audio: bytes, language: str | None, hint: str) -> str:
+        """What was said. Name a language to hear it in that one."""
 
     @abstractmethod
     def is_available(self) -> bool:
         """True when this ear can be asked right now."""
-
-    def warm(self) -> None:
-        """Load whatever is slow the first time, so nobody waits for it. Never
-        raises. Nothing to load by default."""
 
     @abstractmethod
     def name(self, reciting: bool = False) -> str:
@@ -101,9 +107,9 @@ class HostedEar(Ear):
         #: Which ask this key last answered, so turns go round.
         self.used = 0
 
-    def transcribe(self, audio: bytes, language: str | None, hint: str, languages: list[str] | None) -> str:
+    def transcribe(self, audio: bytes, language: str | None, hint: str) -> str:
         self.used = next(HostedEar._asks)
-        return hosted.transcribe(audio, self.key, language, hint, languages)
+        return hosted.transcribe(audio, self.key, language, hint)
 
     def is_available(self) -> bool:
         return hosted.is_available(self.key)
@@ -126,14 +132,11 @@ class LocalEar(Ear):
 
     local = True
 
-    def transcribe(self, audio: bytes, language: str | None, hint: str, languages: list[str] | None) -> str:
-        return whisper.transcribe(audio, language, hint, languages)
+    def transcribe(self, audio: bytes, language: str | None, hint: str) -> str:
+        return listen.transcribe(audio, language, hint)
 
     def is_available(self) -> bool:
         return True
-
-    def warm(self) -> None:
-        whisper.warm()
 
     def name(self, reciting: bool = False) -> str:
         settings = get_settings()
@@ -151,14 +154,11 @@ class LettersEar(Ear):
     local = True
     reciting_only = True
 
-    def transcribe(self, audio: bytes, language: str | None, hint: str, languages: list[str] | None) -> str:
-        return letters.read(whisper.sound_of(audio))
+    def transcribe(self, audio: bytes, language: str | None, hint: str) -> str:
+        return letters.read(listen.sound_of(audio))
 
     def is_available(self) -> bool:
         return letters.installed()
-
-    def warm(self) -> None:
-        letters.warm()
 
     def name(self, reciting: bool = False) -> str:
         return "letters"
@@ -222,7 +222,7 @@ def order(reciting: bool = False) -> list[Ear]:
     return chain
 
 
-def hear(audio: bytes, language: str | None, hint: str, languages: list[str] | None = None) -> str:
+def hear(audio: bytes, language: str | None, hint: str) -> str:
     """Ask each ear in turn until one answers. Raises only when none can.
 
     Every way of not answering is the same thing to the reader, a moment longer,
@@ -242,7 +242,7 @@ def hear(audio: bytes, language: str | None, hint: str, languages: list[str] | N
         name = ear.name(reciting)
         try:
             started = time.perf_counter()
-            heard = timed("heard", ear.transcribe, audio, language, hint, languages,
+            heard = timed("heard", ear.transcribe, audio, language, hint,
                          ear=name, bytes=len(audio), hint=bool(hint))
             # Written here, inside the ear that actually answered, rather than
             # by the caller guessing from `active()`: the router used to log
@@ -270,7 +270,7 @@ def hear(audio: bytes, language: str | None, hint: str, languages: list[str] | N
                 journal.note("ear.resting", ear=name, seconds=rest_s, reason=journal.scrub(str(exc)))
     if last is not None:
         raise last
-    raise NotInstalled("No ear is available on this machine.")
+    raise listen.NotInstalled("No ear is available on this machine.")
 
 
 def active(reciting: bool = False) -> str:
@@ -283,12 +283,6 @@ def active(reciting: bool = False) -> str:
         if _ready(ear):
             return ear.name(reciting)
     return "none"
-
-
-def warm() -> None:
-    """Warm every ear a recitation may be sent to. Never raises."""
-    for ear in order(reciting=True):
-        ear.warm()
 
 
 def would_answer_locally(reciting: bool = True) -> bool:

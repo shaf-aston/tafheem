@@ -7,13 +7,13 @@ import { useEffect, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 
 import { getTamreen } from '../../api'
-import { readViewParam, writeViewParams } from '../../lib/nav/tabUrl'
-import { useRemembered } from '../../lib/store/useRemembered'
+import { readViewParam, writeViewParams } from '../../lib/tabUrl'
+import { useRemembered } from '../../lib/useRemembered'
 
-import Segmented from '../ui/inputs/Segmented'
-import ErrorAlert from '../ui/feedback/ErrorAlert'
-import EmptyState from '../ui/feedback/EmptyState'
-import { AnalyzerSkeleton } from '../ui/feedback/Skeleton'
+import Segmented from '../ui/Segmented'
+import ErrorAlert from '../ui/ErrorAlert'
+import EmptyState from '../ui/EmptyState'
+import { AnalyzerSkeleton } from '../ui/Skeleton'
 import TamreenPractise from './TamreenPractise'
 import TamreenBrowse from './TamreenBrowse'
 
@@ -38,7 +38,7 @@ export default function TamreenPanel({ accent, onProgress, onNotes }) {
   if (isPending) {
     return (
       <div className="space-y-3">
-        <Segmented label="How to use Tamreen" value={mode} onChange={setMode} accent={accent} options={MODES} className="w-fit" />
+        <Segmented value={mode} onChange={setMode} accent={accent} options={MODES} className="w-fit" />
         <AnalyzerSkeleton />
       </div>
     )
@@ -54,7 +54,7 @@ export default function TamreenPanel({ accent, onProgress, onNotes }) {
 
   return (
     <div className="space-y-3">
-      <Segmented label="How to use Tamreen" value={mode} onChange={setMode} accent={accent} options={MODES} className="w-fit" />
+      <Segmented value={mode} onChange={setMode} accent={accent} options={MODES} className="w-fit" />
       {mode === 'practise'
         ? <TamreenPractise exercises={data.exercises} tags={data.tags} accent={accent} onProgress={onProgress} onNotes={onNotes} />
         : <TamreenBrowse exercises={data.exercises} tags={data.tags} coverage={data.coverage} accent={accent} />}
