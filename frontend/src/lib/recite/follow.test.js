@@ -433,8 +433,10 @@ describe('weighing in the ear', () => {
   })
 
   it('blames a said word under wrong-below, passes a missed one only at said-at', () => {
-    expect(states([0.0001, 1, 0.5, 0])).toEqual([WRONG, SAID, MISSED, WAITING])
-    expect(states([0.001])[0]).toBe(SAID)
+    // The cut moves with each ear (finetune_ear/cloud.py --ship), so the words sit either side of it.
+    const cut = config['wrong-below']
+    expect(states([cut / 2, 1, 0.5, 0])).toEqual([WRONG, SAID, MISSED, WAITING])
+    expect(states([cut * 2])[0]).toBe(SAID)
     expect(states([0.5, 0.94])).toEqual([SAID, WRONG, CHECK, WAITING])
     expect(states([0.1, 0.95])).toEqual([SAID, SAID, CHECK, WAITING])
   })
