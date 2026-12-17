@@ -52,7 +52,7 @@ function Facts({ name }) {
         <dl>
           <Fact name={copy.streak} value={streak !== undefined && fill(copy[streak === 1 ? 'days-one' : 'days-many'], { n: streak })} />
         </dl>
-        <Ranking board={board} name={name} title={copy.board} limit={TOP} compact />
+        <Ranking board={board} name={name} title={copy.board} limit={TOP} />
       </div>
       <SmallButton onClick={() => setOpen(true)}>{copy.open} →</SmallButton>
       {open && <ProfileDialog onClose={() => setOpen(false)} />}
