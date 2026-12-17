@@ -43,6 +43,11 @@ SKIP_GLOSS = re.compile(r"^(plural|singular|dual|feminine|masculine) of ", re.I)
 # definition stands beside it; when it is the whole entry (2,103 nouns) it is
 # kept, cut to "verbal noun of فَهِمَ", so the word still has an entry.
 POINTER_GLOSS = re.compile(r"^verbal noun of (\S+).*", re.I)
+# A gloss that uses an English slur is dropped: عبد carried a racial slur as
+# one of its meanings. Matched on the gloss text, not Wiktionary's "slur" tag,
+# which also sits on real meanings (كافر "disbeliever", بربر "Berbers").
+SLUR_GLOSS = re.compile(
+    r"\b(nigg(er|a)s?|mudslimes?|muzzies?|faggots?|kikes?|spics?|wogs?|pakis?|coons?)\b", re.I)
 # "Derived from the active participle of اِشْتَاقَ": the word an entry comes
 # from, named in its etymology. Wiktionary tags مُشْتَاق with no root but tags
 # اِشْتَاقَ ش و ق, so a rootless entry takes the root of the word it names.
@@ -203,7 +208,7 @@ def senses_of(entry: dict) -> tuple[list[str], list[list[str]]]:
         for gloss in sense.get("glosses", []):
             # This app writes no em dashes; one Wiktionary gloss carries one.
             gloss = gloss.strip().replace(" — ", ", ").replace("—", ", ")
-            if not gloss or SKIP_GLOSS.match(gloss) or gloss in definitions:
+            if not gloss or SKIP_GLOSS.match(gloss) or SLUR_GLOSS.search(gloss) or gloss in definitions:
                 continue
             definitions.append(gloss)
             synonyms.append(synonyms_of(sense, entry.get("word", "")))

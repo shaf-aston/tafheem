@@ -69,3 +69,9 @@ def test_the_shipped_dictionary_has_one_synonym_list_per_definition():
     entries = json.loads(Path(OUTPUT).read_text(encoding="utf-8"))
     slipped = [e["arabic"] for e in entries if len(e["synonyms"]) != len(e["definitions"])]
     assert not slipped, f"{len(slipped)} entries have their synonyms out of step: {slipped[:5]}"
+
+
+def test_a_sense_tagged_as_a_slur_is_dropped_and_its_neighbours_kept():
+    slur = _sense("term of abuse for a black person, equivalent to English nigger")
+    definitions, _ = senses_of({"word": "عبد", "senses": [_sense("slave"), slur, _sense("to retard")]})
+    assert definitions == ["slave", "to retard"]
