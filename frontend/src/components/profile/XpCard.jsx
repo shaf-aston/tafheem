@@ -16,7 +16,6 @@ export default function XpCard({ rewards }) {
   }
   const rank = rankOf(rewards.level)
   const share = shareOf(rewards)
-  const next = config.ranks.find((r) => r.from > rewards.level)
   const tone = colorFor('tab', 'grow')
   return (
     <div
@@ -47,11 +46,6 @@ export default function XpCard({ rewards }) {
           )
         })}
       </ol>
-      {next && (
-        <div className="type-small text-[var(--text-dim)]">
-          Next rank: {next.en} <span dir="rtl">{next.ar}</span> at step {next.from}
-        </div>
-      )}
     </div>
   )
 }
