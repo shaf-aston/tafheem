@@ -22,7 +22,6 @@ import CirclesView from './CirclesView'
 import ModuleRows from './ModuleRows'
 import Ranking from './Ranking'
 import RecoveryCode from './RecoveryCode'
-import SavedByRoot from './SavedByRoot'
 import XpCard from './XpCard'
 import LevelSetting from '../level/LevelSetting'
 import ErrorAlert from '../ui/feedback/ErrorAlert'
@@ -48,7 +47,6 @@ export default function ProfileView({ name, onHold = () => {} }) {
           <Fact name="Joined" value={account.data && new Date(account.data.joined).toLocaleDateString()} />
         </dl>
         <ModuleRows overview={overview} />
-        <SavedByRoot />
         <CirclesView name={name} module={module} />
         <Global name={name} module={module} account={account} />
       </div>
