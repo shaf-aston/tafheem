@@ -82,6 +82,14 @@ def slip_cell(meant: list[str], said: list[str]) -> tuple[str, str, str]:
     return kind, _letter(a), sound_context(meant, i1)
 
 
+TASHKEEL = ("vowel dropped", "vowel swapped", "vowel length")  # a short vowel's mark wrong, gone, or its length
+
+
+def tashkeel_clips() -> set[str]:
+    """IqraEval clips whose one slip is in the tashkeel: the letters stay the same, so only sureness can hear it."""
+    return {row["id"] for words, k, (kind, _, _), row in cases("iqra") if kind in TASHKEEL}
+
+
 def written_context(word: str, i: int) -> str:
     """The vowel state of letter word[i] as the ear's spelling writes it."""
     marks = []

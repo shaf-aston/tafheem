@@ -12,6 +12,7 @@ from pathlib import Path
 from backend.config import data_path, get_settings
 from backend.services.recitation.checker import aggregate
 from backend.scripts.recitation.ear_bench import iqra, keep, measures
+from backend.scripts.recitation.ear_bench.letters import tashkeel_clips
 from backend.scripts.recitation.ear_bench.words import RIGHT, SLIPS, labelled
 from backend.scripts.recitation.paths import CHECKS
 from backend.scripts.recitation.rescore_recitation import run as rescore
@@ -53,7 +54,11 @@ def judged(words: list[measures.Word]) -> list[measures.Word]:
 def sets(ayahs: dict, model: str) -> dict[str, list[measures.Word]]:
     """Every set an ear is graded on, the deciding one first. Each scores the clips this ear has not heard yet."""
     rescore(ayahs, None, model)
-    return {DECIDES: iqra.graded_words(model, get_settings().recitation_sure_of_word),
+    words = iqra.graded_words(model, get_settings().recitation_sure_of_word)
+    vowels = tashkeel_clips()
+    # Its own set, so a gain on letters cannot hide a loss on vowels: the same right words, tashkeel slips only.
+    return {DECIDES: words,
+            "IqraEval tashkeel slips": [w for w in words if not w.slip or w.recording in vowels],
             "marked recordings never trained on": judged(graded_words(ayahs, model))}
 
 

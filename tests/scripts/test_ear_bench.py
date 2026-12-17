@@ -82,6 +82,12 @@ OLD = _words([(s, False) for s in RIGHTS] + [(0.1, True), (0.3, True), (0.5, Tru
 SURER = _words([(s + 0.15, False) for s in RIGHTS] + [(0.2, True), (0.6, True), (0.7, True)])
 
 
+def test_harms_refuses_surely_fewer_caught():
+    # A small set (tashkeel slips alone) can refuse on caught slips even when the deciding set passes.
+    why = keep.harms(BASE, NEW, SURE_WIN._replace(caught=(-0.05, -0.01)))
+    assert len(why) == 1 and why[0].startswith("surely catches fewer slips")
+
+
 def test_matched_cut_reds_the_same_share():
     red = measures.at_cut(OLD, 0.5).false_red  # 0.2 and 0.4: half the right words
     cut = measures.matched_cut(SURER, red)
