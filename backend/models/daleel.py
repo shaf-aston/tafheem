@@ -67,3 +67,5 @@ class DaleelResponse(BaseModel):
     # False when the index has not been built yet, so the panel can say that
     # instead of showing an empty list, which would read as "not in any book".
     ready: bool = True
+    root: str = ""
+    """The root of the question when it is one Arabic word, else empty; kept with a saved passage."""

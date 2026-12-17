@@ -32,6 +32,7 @@ from backend.services.text.harakat import HIDDEN_CASE
 from backend.services.text.arabic_text import (
     as_root_letters,
     bare_letters,
+    has_arabic,
     normalize_root,
     root_letters_in_order,
     strip_diacritics,
@@ -245,3 +246,10 @@ def roots_of(word: str) -> tuple[str, ...]:
 def root_of(word: str) -> str:
     """The likeliest root of `word`, or "" when nothing can place it."""
     return next(iter(roots_of(word)), "")
+
+
+def query_root(query: str) -> str:
+    """The root of a search query that is one Arabic word, else "": English, several words
+    or an unplaceable word have none to give, and a root is never guessed for them."""
+    words = query.split()
+    return root_of(words[0]) if len(words) == 1 and has_arabic(words[0]) else ""

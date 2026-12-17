@@ -3,25 +3,26 @@ import { useQuery } from '@tanstack/react-query'
 
 import { useSavedState } from '../store/stored'
 import { allWordsQuery, coverageQuery } from './quizBanks'
-import { SAVED_WORDS, savedEntry, seenAt, tableWordFor } from './savedWords'
+import { SAVED_WORDS, savedEntry, tableWordFor } from './savedWords'
 
 /**
- * `{ canSave, saved, toggle }` for one word of the Qur'an reader (lib/quiz/savedWords.js).
- * The word table and coverage are the reader's own cache (useLearntLemmas), so
- * this mostly asks for nothing new; a word from outside the Qur'an is never saved.
+ * `{ canSave, saved, inReview, toggle }` for one word `{ lemma, root }` (lib/quiz/savedWords.js).
+ * Any word saves; one the quiz table holds also comes back in Review.
  */
 export function useSavedWord(word) {
-  const quranic = Boolean(seenAt(word) && word?.lemma)
-  const words = useQuery({ ...allWordsQuery, enabled: quranic })
-  const covering = useQuery({ ...coverageQuery, enabled: quranic })
+  const lemma = word?.lemma
+  const words = useQuery({ ...allWordsQuery, enabled: Boolean(lemma) })
+  const covering = useQuery({ ...coverageQuery, enabled: Boolean(lemma) })
   const match = useMemo(
-    () => (quranic && words.data && covering.data ? tableWordFor(word.lemma, words.data, covering.data) : null),
-    [quranic, word, words.data, covering.data],
+    () => (lemma && words.data && covering.data ? tableWordFor(lemma, words.data, covering.data) : null),
+    [lemma, words.data, covering.data],
   )
   const [list, setList] = useSavedState(SAVED_WORDS, [])
-  const saved = Boolean(match) && list.some((entry) => entry.lemma === word.lemma)
+  const saved = Boolean(lemma) && list.some((entry) => entry.lemma === lemma)
   const toggle = () => setList((was) => (saved
-    ? was.filter((entry) => entry.lemma !== word.lemma)
+    ? was.filter((entry) => entry.lemma !== lemma)
     : [...was, savedEntry(word, match)]))
-  return { canSave: Boolean(match), saved, toggle }
+  // Offered once the table has answered, so a quick press never files a Review word as Review-less.
+  const ready = Boolean(lemma) && !words.isPending && !covering.isPending
+  return { canSave: ready, saved, inReview: Boolean(match), toggle }
 }
