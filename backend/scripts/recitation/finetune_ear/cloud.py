@@ -172,8 +172,8 @@ def git(*args):
 
 
 def ship():
-    """Upload a kept ear and serve it: on master, the app's recitation_model and the run's CHAMPION both move to
-    it. The server's 5-minute pull of master serves it."""
+    """Upload a kept ear and serve it: on master, the app's recitation_model, its cut (recite.json wrong-below)
+    and the run's CHAMPION all move to it. The server's 5-minute pull of master serves it."""
     from huggingface_hub import HfApi
     verdict = json.loads((LANDS / 'verdict.json').read_text(encoding='utf-8'))
     if not verdict['keep']:
@@ -187,8 +187,12 @@ def ship():
         text, pins = config.read_text(encoding='utf-8'), champion.read_text(encoding='utf-8')
         # The word-error judge on Kaggle never measures slip detection, so the product's own bench decides,
         # against the ear users get today: a DROP exits non-zero and nothing is uploaded.
-        subprocess.run([sys.executable, '-m', 'backend.scripts.recitation.ear_bench', SERVED.search(text)[1], str(LANDS / 'ear-tuned')],
-                       cwd=HERE.parents[3], check=True, env=ENV)
+        # On a KEEP it also sets master's wrong-below to the new ear's cut, the one that reds as many right
+        # words as the served ear does now: a cut tuned to one ear moves with it, or the new ear is judged and
+        # served at the old ear's cut and catches fewer slips than it can.
+        recite = tree / 'frontend' / 'src' / 'config' / 'recite.json'
+        subprocess.run([sys.executable, '-m', 'backend.scripts.recitation.ear_bench', SERVED.search(text)[1], str(LANDS / 'ear-tuned'),
+                        '--recite', str(recite), '--write-cut'], cwd=HERE.parents[3], check=True, env=ENV)
         repo = CHAMPION.search(pins)[1]
         # From the winning step, so an ear saved before a later crash ships with its own scores.
         won = next(s['scores'] for s in verdict['steps'] if s['ear'] == verdict['ear'])
@@ -198,7 +202,7 @@ def ship():
         champion.write_text(CHAMPION.sub(f"CHAMPION = '{repo}@{done.oid}'", pins), encoding='utf-8')
         # The old pin rides in the message: reverting this commit serves it again (Hugging Face keeps every revision).
         git('-C', str(tree), 'commit', '-q', '-m', f'Serve the ear {done.oid}\n\nwas {SERVED.search(text)[1]}\n{scores}', '--',
-            'backend/config.py', (HERE.relative_to(HERE.parents[3]) / 'ear' / 'settings.py').as_posix())
+            'backend/config.py', 'frontend/src/config/recite.json', (HERE.relative_to(HERE.parents[3]) / 'ear' / 'settings.py').as_posix())
         git('-C', str(tree), 'push', '-q', 'origin', 'HEAD:master')
     finally:
         git('worktree', 'remove', '--force', str(tree))

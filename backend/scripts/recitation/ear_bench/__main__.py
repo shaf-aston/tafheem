@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 from pathlib import Path
 
 from backend.config import data_path, get_settings
@@ -56,24 +57,39 @@ def sets(ayahs: dict, model: str) -> dict[str, list[measures.Word]]:
             "marked recordings never trained on": judged(graded_words(ayahs, model))}
 
 
-def compared(old: list[measures.Word], new: list[measures.Word], cut: float):
-    """Both ears' grades, the 95% gains, and how many words both were graded on."""
+def compared(old: list[measures.Word], new: list[measures.Word], cut: float, new_cut: float):
+    """Both ears' grades (old at the app's cut, new at its own), the 95% gains, and how many words both were graded on."""
     keys = {(w.recording, w.at) for w in old} & {(w.recording, w.at) for w in new}
     old, new = ([w for w in ws if (w.recording, w.at) in keys] for ws in (old, new))
-    gains = keep.Gains(*(measures.gain(old, new, metric, KNOBS["draws"], KNOBS["seed"]) for metric in (
-        measures.auc, lambda ws: measures.at_cut(ws, cut).f1, lambda ws: measures.at_cut(ws, cut).false_red)))
-    return grade(old, cut), grade(new, cut), gains, len(keys)
+    d, s = KNOBS["draws"], KNOBS["seed"]
+    gains = keep.Gains(
+        measures.gain(old, new, measures.auc, d, s),
+        measures.paired(old, new, lambda b, n: measures.at_cut(n, new_cut).f1 - measures.at_cut(b, cut).f1, d, s),
+        measures.paired(old, new, lambda b, n: measures.at_cut(n, new_cut).false_red
+                        - measures.at_cut(b, cut).false_red, d, s),
+        measures.paired(old, new, lambda b, n: measures.caught_at_red(b, n, cut), d, s))
+    return grade(old, cut), grade(new, new_cut), gains, len(keys)
+
+
+def write_cut(recite: Path, cut: float) -> None:
+    """Set `wrong-below` in a recite.json in place, leaving every other line as it is."""
+    text, n = re.subn(r'("wrong-below":\s*)[0-9.e-]+', rf"\g<1>{cut:.6g}", recite.read_text(encoding="utf-8"))
+    if n != 1:
+        raise SystemExit(f"no single wrong-below in {recite}")
+    recite.write_text(text, encoding="utf-8", newline="\n")
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("models", nargs="*", help="one ear to grade, or OLD NEW; the ear in config by default")
+    parser.add_argument("--recite", type=Path, default=RECITE, help="the recite.json whose wrong-below is the app's cut")
+    parser.add_argument("--write-cut", action="store_true", help="on KEEP, set NEW's matched cut as that file's wrong-below")
     args = parser.parse_args()
     models = args.models or [get_settings().recitation_model]
     if len(models) > 2:
         raise SystemExit("one ear, or two to compare")
     ayahs = json.loads(data_path("quran_imlaei_path").read_text(encoding="utf-8"))
-    cut = json.loads(RECITE.read_text(encoding="utf-8"))["wrong-below"]
+    cut = json.loads(args.recite.read_text(encoding="utf-8"))["wrong-below"]
     by_model = {m: sets(ayahs, m) for m in models}
     out = []
     for m, graded in by_model.items():
@@ -82,8 +98,12 @@ def main() -> None:
         out += [""]
     if len(models) == 2:
         why = []
+        decides = [by_model[m][DECIDES] for m in models]
+        # The new ear's cut: as many right words red as the current ear marks at the app's cut.
+        new_cut = measures.matched_cut(decides[1], measures.at_cut(decides[0], cut).false_red)
+        out += [f"{models[1]}'s cut, matching {models[0]}'s right words red on {DECIDES}: {new_cut:.6g}"]
         for name in by_model[models[0]]:
-            base, new, gains, shared = compared(*(by_model[m][name] for m in models), cut)
+            base, new, gains, shared = compared(*(by_model[m][name] for m in models), cut, new_cut)
             out += [f"{name}, {metric} change on {shared:,} shared words: {lo:+.3f} to {hi:+.3f}"
                     for metric, (lo, hi) in gains._asdict().items()]
             why += [f"{name}: {w}" for w in (keep.verdict(base, new, gains, KNOBS["fewest-slips"])[1]
@@ -94,6 +114,8 @@ def main() -> None:
     print(text)
     if len(models) == 2 and why:
         raise SystemExit(1)  # a caller (cloud.py --ship) stops on a DROP
+    if len(models) == 2 and args.write_cut:
+        write_cut(args.recite, new_cut)
 
 
 if __name__ == "__main__":

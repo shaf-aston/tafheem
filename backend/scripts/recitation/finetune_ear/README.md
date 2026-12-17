@@ -20,14 +20,14 @@ IqraEval (`../ear_bench/iqra.py`): 15 ordinary speakers, 955 planted slips, 3,71
 - **Caught at 7.2% red**: each ear at the cut that reddens as many right words as the champion did, so ears compare at one cost.
 
 v28 was refused on 2026-11-07 under the old word rule (`worst-but-one`) and never re-graded after the rule became `worst` (#847). Re-graded against the champion, paired over clips: AUC +0.002 to +0.010, F1 +0.017 to +0.045, right words red -2.8 to -4.0 points, caught at 7.2% red +0.3 to +4.5 points, all sure; caught at the app's cut -2.2 to -5.3 points (the price of half the false red). The full `ear_bench` check (2026-11-26) says KEEP: on the marked recordings no sure harm, and right words red -0.8 to -2.2 points. It sits in `backend/data/models/finetune-ear/ear-tuned/`, ready for `--ship`.
-Lesson: when the word rule or the cut changes, re-grade every kept candidate, not only the next one.
+Lesson: when the word rule or the cut changes, re-grade every kept candidate, not only the next one. And a cut is tuned to one ear: judging and serving a new ear at the old ear's cut hid v28's gain, so `--ship` now moves the cut with the ear (2026-12-17: v28 at cut 0.00211 catches 83.0% against 81.4%, both 7.2% red, gain +0.2 to +3.1 points sure).
 
 | Step | Command or file | Why it exists |
 |---|---|---|
 | 1. Change the recipe | `ear/settings.py` | every knob, including `PLAN`, the list of candidates a run tries |
 | 2. Run | `python backend/scripts/recitation/finetune_ear/cloud.py` | bundles `ear/` (plus the app's `spelling.py`) into one file, pushes it to Kaggle's free GPU, waits, fetches |
 | 3. Judge | `backend/data/models/finetune-ear/verdict.json` | every candidate scored on the same held clips as the champion and untuned ears |
-| 4. Ship | `python backend/scripts/recitation/finetune_ear/cloud.py --ship` | runs `ear_bench` (slip catching on IqraEval, ~20 min the first time for a new ear) against `recitation_model`; a DROP stops here. Otherwise uploads `ear-tuned/` and moves both pins on master: `recitation_model` in `config.py` and `CHAMPION` in `settings.py` |
+| 4. Ship | `python backend/scripts/recitation/finetune_ear/cloud.py --ship` | runs `ear_bench` (slip catching on IqraEval, ~20 min the first time for a new ear) against `recitation_model`, the new ear at its own cut (the one marking as many right words red as the served ear does now); it keeps only on a sure gain in AUC and in slips caught at that cut, with no sure harm. A DROP stops here. Otherwise uploads `ear-tuned/` and moves three pins on master: `recitation_model` in `config.py`, `wrong-below` in `recite.json` and `CHAMPION` in `settings.py` |
 | 5. Serve | nothing to do | Oracle pulls master every 5 minutes and loads that revision (`services/recitation/whisper.py` `_engine`) |
 
 `--fetch` waits for the last run and fetches it. `--loop finetune_sounds` runs the sounds loop instead (`../finetune_sounds/README.md`). A run takes hours; watch it at the link `cloud.py` prints.
