@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-// Saving a Qur'an word from its card: the toggle says where it goes, the word
+// Saving a word from its card: the toggle says where it goes, the word
 // comes back in the quiz's Review pile, and unsaving takes it out again.
 import { beforeEach, describe, expect, it } from 'vitest'
 import { fireEvent, screen } from '@testing-library/react'
@@ -25,7 +25,7 @@ describe('Save word for review', () => {
 
     expect(screen.getByRole('status').textContent).toBe('Saved → comes back in Review')
     expect(screen.getByRole('button', { name: 'Saved' }).getAttribute('aria-pressed')).toBe('true')
-    expect(readSavedWords()).toEqual([{ key: 'first', lemma: 'أَوَّل' }])
+    expect(readSavedWords()).toEqual([{ key: 'first', lemma: 'أَوَّل', root: 'أول' }])
     expect(await reviewKeys()).toEqual(['first'])
 
     fireEvent.click(screen.getByRole('button', { name: 'Saved' }))
@@ -34,9 +34,11 @@ describe('Save word for review', () => {
     expect(await reviewKeys()).toEqual([])
   })
 
-  it('offers nothing for a word that is not from the Qur\'an', async () => {
-    renderScreen(<WordCard word={{ ...WORD, position: '1' }} onClose={() => {}} onGo={() => {}} />, { routes: ROUTES })
-    await screen.findByRole('button', { name: 'Conjugate' })
-    expect(screen.queryByRole('button', { name: 'Save' })).toBeNull()
+  it('saves a word the quiz table lacks, kept out of Review', async () => {
+    renderScreen(<WordCard word={{ ...WORD, lemma: 'حَاسُوب', root: 'حسب' }} onClose={() => {}} onGo={() => {}} />, { routes: ROUTES })
+    fireEvent.click(await screen.findByRole('button', { name: 'Save' }))
+    expect(screen.getByRole('status').textContent).toBe('Saved → listed in your profile')
+    expect(readSavedWords()).toEqual([{ key: null, lemma: 'حَاسُوب', root: 'حسب' }])
+    expect(await reviewKeys()).toEqual([])
   })
 })

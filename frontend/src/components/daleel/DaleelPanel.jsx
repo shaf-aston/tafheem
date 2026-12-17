@@ -49,6 +49,7 @@ import SectionHeader from '../ui/display/SectionHeader'
 import ShowRest from '../ui/buttons/ShowRest'
 import { AnalyzerSkeleton } from '../ui/feedback/Skeleton'
 import SourceBadge from '../ui/feedback/SourceBadge'
+import SaveWord from '../grammar/SaveWord'
 
 /**
  * How a hit was made, said in the reader's words beside it.
@@ -245,6 +246,8 @@ export default function DaleelPanel({ accent, incoming, arrival, onGo, onVisit }
             <p className="type-small text-[var(--text-faint)]">
               {passageCount} {passageCount === 1 ? 'passage' : 'passages'} · {bookCount} {bookCount === 1 ? 'book' : 'books'}
             </p>
+            {/* One Arabic word asked: it saves as a word, whichever book it came from. */}
+            {isArabic(data.query) && !/\s/.test(data.query.trim()) && <SaveWord word={{ lemma: data.query.trim(), root: data.root }} />}
             {/* Saving adds to a list at the foot of the page; this says it landed and goes there. */}
             {saved.length > 0 && (
               <SmallButton onClick={() => document.getElementById(SAVED_ID)?.scrollIntoView({ behavior: 'smooth' })}>
