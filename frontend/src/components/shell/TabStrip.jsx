@@ -2,16 +2,16 @@
  * The row of tabs under the header. Draws the list it is given, decides nothing:
  * which tab is active and what switching does belong to the caller.
  */
-import { useLayoutEffect, useRef } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 
 import { ahead } from '../../lib/api/warm'
 import ArabicText from '../ui/text/ArabicText'
 import KeyHint from './KeyHint'
 
 // `hint` puts the moving number-key hint under the strip (Home).
-// `places`: how many places the strip always has. Until an open tab off the strip takes one more,
-// that place is kept empty, so the tab arriving there does not squeeze every other tab and move the row.
 // The first `fixed` tabs always show; the rest wait for md. The open tab always shows.
+// `onMove(id, to)` is the reader's own arranging: drag a tab onto another to put it there,
+// Alt+arrow on a focused tab for the keyboard, right-click to take it off (to = null).
 const tierClass = (i, fixed) => (i < fixed ? '' : 'hidden md:flex')
 
 // The underline's own width in px (styles/components.css .tab-glide); scaleX stretches it to each tab.
@@ -20,8 +20,9 @@ const LINE_PX = 100
 // (components.css @supports), so there is nothing here to measure.
 const ANCHORED = globalThis.CSS?.supports?.('anchor-name: --tab-on') ?? false
 
-export default function TabStrip({ tabs, fixed, places = tabs.length, active, colorOf, onSelect, onAll, onHover, hint = false }) {
+export default function TabStrip({ tabs, fixed, active, colorOf, onSelect, onMove, onAll, onHover, hint = false }) {
   const list = useRef(null)
+  const [dragged, setDragged] = useState(null)
   const line = useRef(null)
   const placed = useRef(false)
   // One underline for the whole strip, gliding to the open tab rather than going
@@ -57,9 +58,8 @@ export default function TabStrip({ tabs, fixed, places = tabs.length, active, co
   return (
     // No overflow here on purpose: setting one axis to auto makes the other
     // auto too, and the 1px underline below the strip would then raise a
-    // scrollbar. `tabs` is already the strip (lib/nav/recent.js): the same eight
-    // tabs in the same places, and the open one after them when it is not among
-    // them, so it never outgrows the row; wrap is only the fallback.
+    // scrollbar. `tabs` is already the strip (lib/nav/recent.js): the reader's
+    // own list, capped in config so it fits the row; wrap is only the fallback.
     //
     // The labels are type-body, the same size as the English being read
     // in the panels below.
@@ -81,7 +81,18 @@ export default function TabStrip({ tabs, fixed, places = tabs.length, active, co
               aria-controls="tabpanel"
               onClick={() => onSelect(tab.id)}
               {...ahead(() => onHover?.(tab.id))}
-              title={`${tab.label} (press ${i + 1})`}
+              draggable
+              onDragStart={(e) => { setDragged(tab.id); e.dataTransfer.effectAllowed = 'move' }}
+              onDragEnd={() => setDragged(null)}
+              onDragOver={(e) => { if (dragged) e.preventDefault() }}
+              onDrop={(e) => { e.preventDefault(); if (dragged && dragged !== tab.id) onMove(dragged, i); setDragged(null) }}
+              onContextMenu={(e) => { e.preventDefault(); onMove(tab.id, null) }}
+              onKeyDown={(e) => {
+                if (!e.altKey || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return
+                e.preventDefault()
+                onMove(tab.id, Math.max(0, i + (e.key === 'ArrowRight' ? 1 : -1)))
+              }}
+              title={`${tab.label} (press ${i + 1}). Drag to move, right-click to remove`}
               style={{
                 '--c': tabAccent,
                 color: selected ? tabAccent : undefined,
@@ -89,8 +100,8 @@ export default function TabStrip({ tabs, fixed, places = tabs.length, active, co
                 // so a half tab really is half of a whole one.
                 flex: tab.half ? '0.5 1 0' : '1 1 0',
               }}
-              className={`tab-btn relative ${selected ? '' : tierClass(i, fixed)} ${tab.half ? 'min-w-[3rem] sm:min-w-[3.5rem]' : 'min-w-[4.5rem] sm:min-w-[5.5rem]'}
-                py-1.5 px-0.5 sm:px-2 type-body font-medium leading-tight flex items-baseline justify-center gap-2 whitespace-nowrap ${selected ? '' : 'tab-idle'}`}
+              className={`tab-btn relative max-w-[12rem] ${selected ? '' : tierClass(i, fixed)} ${tab.half ? 'min-w-[3rem] sm:min-w-[3.5rem]' : 'min-w-[4.5rem] sm:min-w-[5.5rem]'}
+                py-1.5 px-0.5 sm:px-2 type-body font-medium leading-tight flex items-baseline justify-center gap-2 whitespace-nowrap ${selected ? '' : 'tab-idle'} ${dragged === tab.id ? 'opacity-50' : ''}`}
             >
               <span className="sm:hidden">{tab.short}</span>
               <span className="hidden sm:inline">{tab.label}</span>
@@ -105,9 +116,6 @@ export default function TabStrip({ tabs, fixed, places = tabs.length, active, co
             </button>
           )
         })}
-        {tabs.length <= places && (
-          <span aria-hidden="true" className="min-w-[4.5rem] sm:min-w-[5.5rem]" style={{ flex: '1 1 0' }} />
-        )}
         {/* The lit underline (see the glide above). Its glow is the shared .glow
             utility, the same recipe as every other glow in the app. */}
         <span ref={line} aria-hidden="true" className="tab-glide glow" style={{ '--c': colorOf(active) }} />

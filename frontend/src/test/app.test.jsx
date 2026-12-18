@@ -2,7 +2,7 @@
 // The whole app opens with no backend: the shell draws its header, a tab, and
 // the offline banner, and moving to another tab shows that tab.
 import { beforeEach, describe, expect, it } from 'vitest'
-import { fireEvent, screen } from '@testing-library/react'
+import { fireEvent, screen, within } from '@testing-library/react'
 
 import { renderScreen } from './render'
 import App from '../App'
@@ -23,7 +23,10 @@ describe('app shell', () => {
     renderScreen(<App />)
     expect(await screen.findByRole('button', { name: 'Search or ask' })).toBeTruthy()
     expect(await screen.findByText(home.copy['offline-title'], {}, { timeout: 3000 })).toBeTruthy()
-    fireEvent.click(screen.getAllByRole('tab', { name: /Quiz/ })[0])
+    // Quiz is not on the default strip: opened from All sections, it joins the strip and stays.
+    fireEvent.click(screen.getAllByRole('button', { name: 'All sections' })[0])
+    fireEvent.click(within(await screen.findByRole('dialog')).getAllByRole('button', { name: /Quiz/ })[0])
     expect(await screen.findByRole('heading', { name: 'Quiz' }, { timeout: 3000 })).toBeTruthy()
+    expect(screen.getAllByRole('tab', { name: /Quiz/ }).length).toBeGreaterThan(0)
   })
 })

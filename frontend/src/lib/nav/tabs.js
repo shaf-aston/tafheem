@@ -101,16 +101,13 @@ export const TABS = [
 /** The tabs a person can browse to: strip, All sections, command bar, number keys. */
 export const LISTED = TABS.filter((tab) => !tab.hidden)
 
-// The default strip: FIXED's five places always show, phones too; WIDE's three
-// follow from md. A reader's own strip fills the same eight places with the tabs
-// they open most (lib/nav/used.js); these are what a first visit sees. An open
-// tab off the strip shows after them while it is open (lib/nav/recent.js).
-export const FIXED = ['home', 'quran', 'nahw', 'sarf', 'dict']
+// The strip a first visit sees; after that it is the reader's own list (lib/nav/recent.js).
+// This many places show on the narrowest screens too; the rest wait for md.
+export const FIXED = ['home', 'quran', 'nahw', 'dict']
 
 /** The tab the app opens on, and the group of All sections that holds only it. */
 export const HOME = FIXED[0]
 export const START = GROUPS[0].id
-export const WIDE = ['daleel', 'mem', 'quiz']
 
 // The phone's two tab places until the reader changes them (lib/nav/dock.js); Ask,
 // Learn and Me follow them (shell/BottomNav), so Ask stands in the middle.
