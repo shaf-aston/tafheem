@@ -1,25 +1,40 @@
-shafTheG/quran-ear@0034c0bd1dc1037b0571a5e8702d90128671fb7a, IqraEval: 4,674 words, 955 slips
-  AUC 0.918 (95% 0.905 to 0.931)
-  at the app's cut 0.000256: precision 0.74, recall 0.81, F1 0.78, right words red 7.2%
-  best F1 0.79 at cut 0.000
-shafTheG/quran-ear@0034c0bd1dc1037b0571a5e8702d90128671fb7a, marked recordings never trained on: 1,635 words, 35 slips
-  AUC 0.578 (95% 0.476 to 0.681)
-  at the app's cut 0.000256: precision 0.05, recall 0.06, F1 0.05, right words red 2.2%
-  best F1 0.07 at cut 0.010
+shafTheG/quran-ear@ba7b9dca9db7dfce83de409c44a5a65d30950a0f, IqraEval: 4,674 words, 955 slips
+  AUC 0.924 (95% 0.912 to 0.936)
+  at the app's cut 0.00210819: precision 0.75, recall 0.83, F1 0.79, right words red 7.1%
+  best F1 0.81 at cut 0.000
+shafTheG/quran-ear@ba7b9dca9db7dfce83de409c44a5a65d30950a0f, IqraEval tashkeel slips: 4,001 words, 282 slips
+  AUC 0.870 (95% 0.842 to 0.896)
+  at the app's cut 0.00210819: precision 0.44, recall 0.73, F1 0.55, right words red 7.1%
+  best F1 0.65 at cut 0.000
+shafTheG/quran-ear@ba7b9dca9db7dfce83de409c44a5a65d30950a0f, marked recordings never trained on: 1,635 words, 35 slips
+  AUC 0.607 (95% 0.494 to 0.715)
+  at the app's cut 0.00210819: precision 0.08, recall 0.06, F1 0.07, right words red 1.5%
+  best F1 0.14 at cut 0.004
 
-C:\Users\Shaf\Downloads\vibe-code-projs\aRABIC GRAMMAR TOOL\_wt-ear-v34\backend\data\models\finetune-ear\ear-tuned, IqraEval: 4,674 words, 955 slips
+backend/data/models/finetune-ear/ear-tuned, IqraEval: 4,674 words, 955 slips
   AUC 0.924 (95% 0.911 to 0.936)
-  at the app's cut 0.000256: precision 0.85, recall 0.65, F1 0.74, right words red 2.8%
+  at the app's cut 0.00210819: precision 0.80, recall 0.77, F1 0.79, right words red 4.9%
   best F1 0.79 at cut 0.002
-C:\Users\Shaf\Downloads\vibe-code-projs\aRABIC GRAMMAR TOOL\_wt-ear-v34\backend\data\models\finetune-ear\ear-tuned, marked recordings never trained on: 1,635 words, 35 slips
-  AUC 0.625 (95% 0.516 to 0.725)
-  at the app's cut 0.000256: precision 0.00, recall 0.00, F1 0.00, right words red 0.9%
-  best F1 0.12 at cut 0.008
+backend/data/models/finetune-ear/ear-tuned, IqraEval tashkeel slips: 4,001 words, 282 slips
+  AUC 0.874 (95% 0.847 to 0.900)
+  at the app's cut 0.00210819: precision 0.52, recall 0.71, F1 0.60, right words red 4.9%
+  best F1 0.62 at cut 0.000
+backend/data/models/finetune-ear/ear-tuned, marked recordings never trained on: 1,635 words, 35 slips
+  AUC 0.634 (95% 0.533 to 0.733)
+  at the app's cut 0.00210819: precision 0.04, recall 0.03, F1 0.03, right words red 1.6%
+  best F1 0.15 at cut 0.065
 
-IqraEval, auc change on 4,674 shared words: +0.001 to +0.010
-IqraEval, f1 change on 4,674 shared words: -0.060 to -0.022
-IqraEval, false_red change on 4,674 shared words: -0.050 to -0.037
-marked recordings never trained on, auc change on 1,635 shared words: -0.003 to +0.103
-marked recordings never trained on, f1 change on 1,635 shared words: -0.128 to +0.000
-marked recordings never trained on, false_red change on 1,635 shared words: -0.021 to -0.008
-DROP: IqraEval: F1 surely lower: 0.736 vs 0.777, change -0.060 to -0.022
+backend/data/models/finetune-ear/ear-tuned's cut, matching shafTheG/quran-ear@ba7b9dca9db7dfce83de409c44a5a65d30950a0f's right words red on IqraEval: 0.00618041
+IqraEval, auc change on 4,674 shared words: -0.003 to +0.003
+IqraEval, f1 change on 4,674 shared words: -0.025 to -0.004
+IqraEval, false_red change on 4,674 shared words: -0.005 to +0.006
+IqraEval, caught change on 4,674 shared words: -0.040 to -0.005
+IqraEval tashkeel slips, auc change on 4,001 shared words: -0.002 to +0.010
+IqraEval tashkeel slips, f1 change on 4,001 shared words: -0.018 to +0.015
+IqraEval tashkeel slips, false_red change on 4,001 shared words: -0.005 to +0.005
+IqraEval tashkeel slips, caught change on 4,001 shared words: -0.021 to +0.011
+marked recordings never trained on, auc change on 1,635 shared words: -0.011 to +0.062
+marked recordings never trained on, f1 change on 1,635 shared words: -0.013 to +0.126
+marked recordings never trained on, false_red change on 1,635 shared words: +0.002 to +0.010
+marked recordings never trained on, caught change on 1,635 shared words: -0.121 to +0.071
+DROP: IqraEval: slips caught at the same right words red could be chance: range -0.040 to -0.005; IqraEval: AUC gain could be chance: range -0.003 to 0.003; IqraEval: F1 surely lower: 0.774 vs 0.788, change -0.025 to -0.004; IqraEval: surely catches fewer slips at the same right words red: change -0.040 to -0.005; marked recordings never trained on: surely marks more right words red: 0.021 vs 0.015, change +0.002 to +0.010

@@ -22,6 +22,8 @@ IqraEval (`../ear_bench/iqra.py`): 15 ordinary speakers, 955 planted slips, 3,71
 v28 was refused on 2026-11-07 under the old word rule (`worst-but-one`) and never re-graded after the rule became `worst` (#847). Re-graded against the champion, paired over clips: AUC +0.002 to +0.010, F1 +0.017 to +0.045, right words red -2.8 to -4.0 points, caught at 7.2% red +0.3 to +4.5 points, all sure; caught at the app's cut -2.2 to -5.3 points (the price of half the false red). The full `ear_bench` check (2026-11-26) says KEEP: on the marked recordings no sure harm, and right words red -0.8 to -2.2 points. It sits in `backend/data/models/finetune-ear/ear-tuned/`, ready for `--ship`.
 Lesson: when the word rule or the cut changes, re-grade every kept candidate, not only the next one. And a cut is tuned to one ear: judging and serving a new ear at the old ear's cut hid v28's gain, so `--ship` now moves the cut with the ear (2026-12-17: v28 at cut 0.00211 catches 83.0% against 81.4%, both 7.2% red, gain +0.2 to +3.1 points sure).
 
+Run 35 (2026-12-18, the v34 recipe started from v28) was dropped by `ear_bench` against v28: AUC 0.924 on both, caught at matched red -0.5 to -4.0 points (surely fewer), F1 -0.4 to -2.5 points, and more right words red on the marked recordings (+0.2 to +1.0 points); tashkeel slips no different. Lone slips plus slip push only moves how sure v28 is, not how well it separates: do not rerun it.
+
 | Step | Command or file | Why it exists |
 |---|---|---|
 | 1. Change the recipe | `ear/settings.py` | every knob, including `PLAN`, the list of candidates a run tries |
