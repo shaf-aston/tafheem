@@ -82,7 +82,7 @@ def read_words(text: str) -> tuple[list[dict], str | None]:
     """
     try:
         read = iraab.analyze(text)
-        cards = [(c["word"], c["camel"], c.get("sense"), c.get("role_key") and c.get("role"), c.get("case"))
+        cards = [(c["word"], {**c["camel"], "root": c.get("root") or ""}, c.get("sense"), c.get("role_key") and c.get("role"), c.get("case"))
                  for c in read["words"]]
         summary = read["summary"]
     except Exception as exc:  # noqa: BLE001, the parser is optional here
@@ -91,7 +91,7 @@ def read_words(text: str) -> tuple[list[dict], str | None]:
         summary = None
     wide = get_settings().sentence_fact_senses
     return [{"arabic": word, "english": english(c, sense), "senses": english(c, sense, wide), "base": c.get("base") or word,
-             "lemma": c.get("lemma") or "", "pos": c.get("pos") or "", "state": c.get("state"),
+             "lemma": c.get("lemma") or "", "root": c.get("root") or "", "pos": c.get("pos") or "", "state": c.get("state"),
              "role": role or None, "case": case or None} for word, c, sense, role, case in cards], summary
 
 

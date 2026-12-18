@@ -44,9 +44,9 @@ def test_a_sentence_says_something_and_a_phrase_does_not(summary, read, kind) ->
 
 
 _CARDS = [
-    {"word": "البيت", "role": "مبتدأ", "role_key": "mubtada", "case": "raf'", "type": "ism",
+    {"word": "البيت", "role": "مبتدأ", "role_key": "mubtada", "case": "raf'", "type": "ism", "root": "بيت",
      "camel": {"gloss": "the+house", "base": "بيت", "lemma": "بَيْت", "pos": "noun", "state": "d"}},
-    {"word": "كبير", "role": "خبر", "role_key": "khabar", "case": "raf'", "type": "ism",
+    {"word": "كبير", "role": "خبر", "role_key": "khabar", "case": "raf'", "type": "ism", "root": "كبر",
      "camel": {"gloss": "large;great", "base": "كبير", "lemma": "كَبِير", "pos": "adj", "state": "i"}},
 ]
 
@@ -75,6 +75,7 @@ def test_words_come_from_the_iraab_cards(typed, monkeypatch) -> None:
     found = sentence_meaning.translate("البيت كبير")
     assert [(w["english"], w["role"], w["case"]) for w in found["words"]] == [
         ("the house", "مبتدأ", "raf'"), ("large/great", "خبر", "raf'")]
+    assert [w["root"] for w in found["words"]] == ["بيت", "كبر"]  # a word saved from a photo files under it
     assert found["kind"] == "sentence" and found["words_source"] == "camel"
 
 

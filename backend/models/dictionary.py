@@ -64,6 +64,7 @@ class SentenceWord(BaseModel):
     base: str  # the word without its joined pieces, what the dictionary looks up
     # What the grammar said of the word, when it was asked (Arabic sentences only).
     lemma: str = ""
+    root: str = ""  # so a word saved from a photo files under its root
     pos: str = ""
     role: str | None = None
     case: str | None = None
