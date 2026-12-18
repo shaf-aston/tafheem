@@ -24,7 +24,7 @@ describe('app shell', () => {
     expect(await screen.findByRole('button', { name: 'Search or ask' })).toBeTruthy()
     expect(await screen.findByText(home.copy['offline-title'], {}, { timeout: 3000 })).toBeTruthy()
     // Quiz is not on the default strip: opened from All sections, it joins the strip and stays.
-    fireEvent.click(screen.getByRole('button', { name: 'All sections' }))
+    fireEvent.click(screen.getAllByRole('button', { name: 'All sections' })[0])
     fireEvent.click(within(await screen.findByRole('dialog')).getAllByRole('button', { name: /Quiz/ })[0])
     expect(await screen.findByRole('heading', { name: 'Quiz' }, { timeout: 3000 })).toBeTruthy()
     expect(screen.getAllByRole('tab', { name: /Quiz/ }).length).toBeGreaterThan(0)
