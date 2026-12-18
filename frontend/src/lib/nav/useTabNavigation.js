@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 
-import { DOCK, FIXED, HOME, LISTED, TABS, WIDE } from './tabs'
-import { loadUses, noteUse, orderByUse } from './used'
+import { DOCK, FIXED, HOME, LISTED, TABS } from './tabs'
 import { useDock } from './dock'
 import { keepRecent, useStrip } from './recent'
 import { lastPlaceOn, onJump, ownsHome, startJourney, visit } from './journey'
@@ -88,7 +87,6 @@ export function useTabNavigation() {
   // to a tab's start but the back arrow.
   const switchTab = useCallback((id, handed = null) => {
     const again = handed == null && id === activeRef.current
-    if (id !== activeRef.current) noteUse(id, LISTED)
     const value = again ? null : handed ?? lastPlaceOn(id)
     if (!visit(id, value) && !again) return
     if (again) scrollToTop()
@@ -105,13 +103,8 @@ export function useTabNavigation() {
     return holdAt(top)
   }, [activeTab])
 
-  // The strip's places, from the tabs this reader opens most (lib/nav/used.js):
-  // worked out once per visit, so no tab moves while the app is open.
-  const [places] = useState(() => {
-    const ordered = orderByUse(LISTED, [...FIXED, ...WIDE], loadUses(LISTED), HOME)
-    return { fixed: ordered.slice(0, FIXED.length), seed: ordered.slice(FIXED.length) }
-  })
-  const strip = useStrip(LISTED, places.fixed, places.seed, activeTab)
+  // The strip is the reader's own list (lib/nav/recent.js).
+  const [strip, moveInStrip] = useStrip(LISTED, FIXED, activeTab)
   const [dock, placeInDock] = useDock(LISTED, DOCK)
 
   useTabShortcuts(strip, switchTab)
@@ -138,5 +131,5 @@ export function useTabNavigation() {
     onProgress: (report) => { if (activeRef.current === id) setRound(report) },
   }])), [])
 
-  return { activeTab, alive, handoffs, switchTab, said, round, strip, dock, placeInDock }
+  return { activeTab, alive, handoffs, switchTab, said, round, strip, moveInStrip, dock, placeInDock }
 }

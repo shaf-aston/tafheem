@@ -1,23 +1,53 @@
 /**
  * The tab strip, and which tabs stay alive. App sees only useStrip and keepRecent.
  *
- * Which tabs fill the places is the reader's own use (lib/nav/used.js), worked out once per visit.
- * Within a visit the strip's tabs keep their places: the fixed tabs, then the seed's, always in the same order, so a
- * tab is always where it was and keeps its number key. It used to swap the oldest seed tab out for each
- * new one opened, so one place showed Daleel on one screen and Quiz on the next. A tab off the strip
- * that is open shows after them while it is open, so the strip still says where you are.
+ * The strip is the reader's own list of tab ids, in their order, saved as plain text
+ * ("home,quran,nahw,dict"). A first visit gets the default list (tabs.js FIXED). A tab
+ * opened joins the end and stays; the reader drags a tab to move it and right-clicks
+ * to take it off. Nothing moves by itself, so a tab is always where the hand expects it.
+ * It used to fill itself from the tabs opened most, and an opened tab left again as
+ * soon as another was chosen, which no reader could change.
  */
-import { useMemo } from 'react'
+import { useCallback, useEffect, useMemo } from 'react'
 
-/** The strip for `active`: the fixed tabs, then the seed's, then `active` if it is listed and not among them. */
-export function stripOf(tabs, fixed, seed, active) {
-  const ids = [...fixed, ...seed]
-  if (tabs.some((t) => t.id === active) && !ids.includes(active)) ids.push(active)
-  return ids.map((id) => tabs.find((t) => t.id === id))
+import config from '../../config/session.json'
+import { useRemembered } from '../store/useRemembered'
+
+const STRIP_KEY = 'strip-tabs'
+const MAX = config['strip-max-tabs']
+
+/** Saved text back to the list: unknown tabs and repeats dropped, at most MAX; empty starts again from `seed`. */
+export function readStrip(text, tabs, seed) {
+  const ids = String(text ?? '').split(',').filter((id) => tabs.some((tab) => tab.id === id))
+  const kept = [...new Set(ids)].slice(0, MAX)
+  return kept.length ? kept : seed
 }
 
-export function useStrip(tabs, fixed, seed, active) {
-  return useMemo(() => stripOf(tabs, fixed, seed, active), [tabs, fixed, seed, active])
+/** Put `id` at place `to`, or take it off when `to` is null. Never fewer than one, never more than MAX. */
+export function moveStrip(strip, id, to) {
+  const rest = strip.filter((one) => one !== id)
+  if (to === null) return rest.length ? rest : strip
+  if (!strip.includes(id) && strip.length >= MAX) return strip
+  rest.splice(Math.min(to, rest.length), 0, id)
+  return rest
+}
+
+/** The list, then `active` after it while it is open and the list is full. */
+export function stripOf(tabs, ids, active) {
+  const shown = tabs.some((t) => t.id === active) && !ids.includes(active) ? [...ids, active] : ids
+  return shown.map((id) => tabs.find((t) => t.id === id))
+}
+
+/** [strip tabs, move]: the reader's list, `active` joining its end when opened. */
+export function useStrip(tabs, seed, active) {
+  const [saved, save] = useRemembered(STRIP_KEY)
+  const ids = useMemo(() => readStrip(saved, tabs, seed), [saved, tabs, seed])
+  const move = useCallback((id, to) => save(moveStrip(ids, id, to).join(',')), [ids, save])
+  useEffect(() => {
+    if (tabs.some((t) => t.id === active) && !ids.includes(active)) move(active, ids.length)
+  }, [active]) // eslint-disable-line react-hooks/exhaustive-deps -- only an arrival adds a tab
+  const strip = useMemo(() => stripOf(tabs, ids, active), [tabs, ids, active])
+  return [strip, move]
 }
 
 /** The tabs kept alive: `id` last, the oldest dropped past `max`. Pure, so it can be tested. */
