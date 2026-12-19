@@ -43,7 +43,7 @@ LEARNERS = {
         lambda r: (re.search(r'ID(\d+)V', r['audio']['path'] or '') or [None, None])[1]),
     # Learners from 81 countries, crowd-marked per clip. No licence stated: experiment only.
     # Its Aya field is the ayah's printed text, not a number, so it is matched by letters.
-    'RetaSy/quranic_audio_dataset': (
+    S.RETASY: (
         lambda r: r['final_label'] == 'correct', lambda r: SPELT.get(letters(r['Aya'] or '')),
         lambda r: None if r['reciter_id'] in (None, 'Unknown') else r['reciter_id']),
     # Tarteel v1 (2019): 18,400 phone recordings by app users, 5,846 ayahs. Already filtered by
@@ -221,32 +221,54 @@ def lone_files():
     return attached('lone-*.parquet', f'run cloud.py --lone, which uploads {S.LONE_COPY}')
 
 
-def tlog(skip, target):
-    """Real app users, taught only where the checker hears exactly the ayah meant.
-    The checker leaves the card before training."""
+def checked(name, batches, target):
+    """Clips whose label says only the ayah meant, taught only where TLOG_CHECKER hears exactly that ayah.
+    batches yields (who, [(key, bytes)]). Letters only, so about half of vowel and tajweed slips still pass
+    (Ikhlas marked clips, 2026-12-20). The checker leaves the card before training."""
     from faster_whisper import WhisperModel
     checker = WhisperModel(S.TLOG_CHECKER, device='cuda', compute_type='float16')
     rows, heard = [], 0
     CLIPS.mkdir(exist_ok=True)
-    for path in tlog_files():
+    for who, meant in batches:
         if len(rows) >= target:
             break
-        shard = path.name
-        clips = pq.read_table(path, columns=['audio']).column('audio').to_pylist()
-        meant = [('{}:{}'.format(*a['path'].split('_')[:2]), a) for a in clips]
-        meant = [(key, a) for key, a in meant if key in SAYABLE and canon(key) not in skip]
         # Decoded on the CPUs while the checker hears on the card, not one after the other.
-        for (key, _), sound in zip(meant, decoded(a['bytes'] for _, a in meant)):
+        for (key, _), sound in zip(meant, decoded(b for _, b in meant)):
             if len(rows) >= target:
                 break
             if not fits(sound):
                 continue
             heard += 1
             if letters(listen(checker, sound)) == letters(IMLAEI[key]):
-                saved(rows, (None, None, shard, key, 'train'), 'tlog', sound)
+                saved(rows, (None, None, who, key, 'train'), name, sound)
     del checker
-    print(f'tlog: {len(rows)} of {heard} clips heard as the ayah meant, taught (wanted {target})', flush=True)
-    return nonempty(rows, 'tlog train clips')
+    print(f'{name}: {len(rows)} of {heard} clips heard as the ayah meant, taught (wanted {target})', flush=True)
+    return nonempty(rows, f'{name} train clips')
+
+
+def tlog(skip, target):
+    """Real app users on their own phones."""
+    def batches():
+        for path in tlog_files():
+            clips = pq.read_table(path, columns=['audio']).column('audio').to_pylist()
+            meant = [('{}:{}'.format(*a['path'].split('_')[:2]), a['bytes']) for a in clips]
+            yield path.name, [(k, b) for k, b in meant if k in SAYABLE and canon(k) not in skip]
+    return checked('tlog', batches(), target)
+
+
+def retasy_unmarked(skip, target):
+    """RetaSy clips no reviewer marked, children's among them: the learner set teaches only 'correct', and no
+    child's clip is marked. A reciter with any marked clip is left out, so the learner tests' voices stay unheard."""
+    rows = load_dataset(S.RETASY, split='train').cast_column('audio', Audio(decode=False))
+    marked = {r for r, label in zip(rows['reciter_id'], rows['final_label']) if label is not None}
+    meant = []
+    for r in rows:
+        key = SPELT.get(letters(r['Aya'] or ''))
+        if (r['final_label'] is None and r['reciter_id'] not in marked and key in SAYABLE
+                and canon(key) not in skip):
+            meant.append((key, r['audio']['bytes'] or Path(r['audio']['path']).read_bytes()))
+    random.Random(29).shuffle(meant)
+    return checked('retasy unmarked', [('retasy', meant)], target)
 
 
 def lone(skip, target):

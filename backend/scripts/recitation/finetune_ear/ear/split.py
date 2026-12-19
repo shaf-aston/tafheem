@@ -54,6 +54,7 @@ def build():
     big = source('tadabur', S.TADABUR_SHARE, sources.tadabur, sources.parquet_clips)
     replay = source('replay', S.REPLAY_SHARE, sources.replay, sources.parquet_clips)
     tlog = source('tlog', S.TLOG_SHARE, sources.tlog, sources.parquet_clips)
+    unmarked = source('retasy unmarked', S.RETASY_UNMARKED_SHARE, sources.retasy_unmarked, sources.parquet_clips)
     # Downloads out of the folder Kaggle hands back: cloud.py fetches it whole, and wants only the result.
     shutil.rmtree(parquet.CLIPS)
     shutil.rmtree(parquet.FILES, ignore_errors=True)
@@ -63,7 +64,7 @@ def build():
     if empty:
         raise SystemExit(f'test groups with no clips: {empty}')
     taught = concatenate_datasets([learners.select_columns(KEPT), big.filter(lambda part: part == 'train', input_columns='part').select_columns(KEPT),
-                                   replay.select_columns(KEPT), tlog.select_columns(KEPT),
+                                   replay.select_columns(KEPT), tlog.select_columns(KEPT), unmarked.select_columns(KEPT),
                                    spoken.filter(lambda part: part == 'train', input_columns='part').select_columns(KEPT),
                                    real.select_columns(KEPT), lone.select_columns(KEPT)]).shuffle(seed=7)
     hours = Counter()
