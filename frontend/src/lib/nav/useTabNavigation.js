@@ -104,7 +104,7 @@ export function useTabNavigation() {
   }, [activeTab])
 
   // The strip is the reader's own list (lib/nav/recent.js).
-  const [strip, moveInStrip] = useStrip(LISTED, FIXED, activeTab)
+  const [strip, moveInStrip, pinned] = useStrip(LISTED, FIXED, activeTab)
   const [dock, placeInDock] = useDock(LISTED, DOCK)
 
   useTabShortcuts(strip, switchTab)
@@ -131,5 +131,5 @@ export function useTabNavigation() {
     onProgress: (report) => { if (activeRef.current === id) setRound(report) },
   }])), [])
 
-  return { activeTab, alive, handoffs, switchTab, said, round, strip, moveInStrip, dock, placeInDock }
+  return { activeTab, alive, handoffs, switchTab, said, round, strip, moveInStrip, pinned, dock, placeInDock }
 }
