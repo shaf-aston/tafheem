@@ -23,6 +23,9 @@ const ANCHORED = globalThis.CSS?.supports?.('anchor-name: --tab-on') ?? false
 export default function TabStrip({ tabs, fixed, active, colorOf, onSelect, onMove, onAll, onHover, hint = false }) {
   const list = useRef(null)
   const [dragged, setDragged] = useState(null)
+  const [folded, setFolded] = useState(false)
+  // The tabs that do not fit below md (tierClass): one "+N" button holds them, in strip order.
+  const extra = tabs.filter((tab, i) => i >= fixed && tab.id !== active)
   const line = useRef(null)
   const placed = useRef(false)
   // One underline for the whole strip, gliding to the open tab rather than going
@@ -120,6 +123,36 @@ export default function TabStrip({ tabs, fixed, active, colorOf, onSelect, onMov
             utility, the same recipe as every other glow in the app. */}
         <span ref={line} aria-hidden="true" className="tab-glide glow" style={{ '--c': colorOf(active) }} />
       </div>
+      {extra.length > 0 && (
+        <div className="relative md:hidden" onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setFolded(false) }} onKeyDown={(e) => { if (e.key === 'Escape') setFolded(false) }}>
+          <button
+            type="button"
+            onClick={() => setFolded((on) => !on)}
+            aria-expanded={folded}
+            aria-label={`${extra.length} more tabs`}
+            className="tab-btn h-full px-2 type-small font-medium text-[var(--text-dim)] hover:text-[var(--text)]"
+          >
+            +{extra.length}
+          </button>
+          {folded && (
+            <div className="absolute end-0 top-full mt-1 z-[var(--layer-popover)] min-w-40 p-1 rounded-[var(--radius-md)]
+              border border-[var(--border-hi)] bg-[var(--surface-hi)] shadow-[var(--shadow-pop)]">
+              {extra.map((tab) => (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => { setFolded(false); onSelect(tab.id) }}
+                  style={{ '--c': colorOf(tab.id) }}
+                  className="w-full flex items-baseline justify-between gap-3 px-3 py-2 rounded-[var(--radius-sm)] type-ui text-[var(--text)] hover:bg-[var(--surface)]"
+                >
+                  <span>{tab.label}</span>
+                  <ArabicText size="sm" className="text-[var(--c)]">{tab.arabic}</ArabicText>
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
       {hint && <KeyHint strip={list} />}
       <button
         type="button"

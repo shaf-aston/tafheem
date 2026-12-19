@@ -38,7 +38,7 @@ export function stripOf(tabs, ids, active) {
   return shown.map((id) => tabs.find((t) => t.id === id))
 }
 
-/** [strip tabs, move]: the reader's list, `active` joining its end when opened. */
+/** [strip tabs, move, saved ids]: the reader's list, `active` joining its end when opened. */
 export function useStrip(tabs, seed, active) {
   const [saved, save] = useRemembered(STRIP_KEY)
   const ids = useMemo(() => readStrip(saved, tabs, seed), [saved, tabs, seed])
@@ -47,7 +47,7 @@ export function useStrip(tabs, seed, active) {
     if (tabs.some((t) => t.id === active) && !ids.includes(active)) move(active, ids.length)
   }, [active]) // eslint-disable-line react-hooks/exhaustive-deps -- only an arrival adds a tab
   const strip = useMemo(() => stripOf(tabs, ids, active), [tabs, ids, active])
-  return [strip, move]
+  return [strip, move, ids]
 }
 
 /** The tabs kept alive: `id` last, the oldest dropped past `max`. Pure, so it can be tested. */

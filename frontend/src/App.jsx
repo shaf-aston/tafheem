@@ -46,7 +46,7 @@ const openTab = (id) => {
 }
 
 function AppContent() {
-  const { activeTab, alive, handoffs, switchTab, said, round, strip, moveInStrip, dock, placeInDock } = useTabNavigation()
+  const { activeTab, alive, handoffs, switchTab, said, round, strip, moveInStrip, pinned, dock, placeInDock } = useTabNavigation()
   const [settingsOpen, setSettingsOpen] = useState(false)
   const [sectionsOpen, setSectionsOpen] = useState(false)
   // The phone bar's Ask and Me: each a sheet, mounted only while open.
@@ -209,6 +209,8 @@ function AppContent() {
       <SectionsMenu
         open={sectionsOpen}
         onClose={() => setSectionsOpen(false)}
+        pinned={pinned}
+        onPin={(id) => moveInStrip(id, pinned.includes(id) ? null : pinned.length)}
         onHover={openTab}
         groups={GROUPS}
         tabs={LISTED}

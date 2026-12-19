@@ -15,8 +15,9 @@ import DockSlots from './DockSlots'
 
 // `dock` is the ids on the phone bar, `onDock(id, slot)` changes it (lib/nav/dock.js);
 // both left out, there is no bar to edit; `size` is how many tab places the bar has.
-// Editing is the phone's: the strip a wider screen has is its own rule.
-export default function SectionsMenu({ open, onClose, groups, tabs, colorOf, onGo, here, dock, onDock, size: places = 0, onHover, children }) {
+// Editing is the phone's. On a wider screen each tab has a pin instead: `pinned` is the
+// strip's saved ids, `onPin(id)` puts a tab on the strip or takes it off (lib/nav/recent.js).
+export default function SectionsMenu({ open, onClose, groups, tabs, colorOf, onGo, here, dock, onDock, pinned, onPin, size: places = 0, onHover, children }) {
   const [editing, setEditing] = useState(false)
   const editable = Boolean(dock)
   const size = editable ? Math.max(dock.length, places) : 0
@@ -90,6 +91,22 @@ export default function SectionsMenu({ open, onClose, groups, tabs, colorOf, onG
                   </span>
                   <ArabicText size="lg" className="shrink-0 leading-tight text-[var(--c)]">{tab.arabic}</ArabicText>
                 </Tile>
+                {onPin && !editing && (
+                  <button
+                    type="button"
+                    onClick={() => onPin(tab.id)}
+                    aria-pressed={pinned.includes(tab.id)}
+                    aria-label={`${pinned.includes(tab.id) ? 'Take' : 'Put'} ${tab.label} ${pinned.includes(tab.id) ? 'off' : 'on'} the tab bar`}
+                    title={pinned.includes(tab.id) ? 'On your tab bar: click to take it off' : 'Pin to your tab bar'}
+                    style={{ '--c': colorOf(tab.id) }}
+                    className="hidden sm:grid place-items-center w-9 shrink-0 rounded-[var(--radius-sm)] border border-[var(--border)]
+                      text-[var(--text-faint)] hover:text-[var(--text)] aria-pressed:text-[var(--c)] aria-pressed:border-[var(--c)]"
+                  >
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill={pinned.includes(tab.id) ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                      <path d="M9 3h6l-1 6 4 4H6l4-4z" /><path d="M12 13v8" />
+                    </svg>
+                  </button>
+                )}
                 {editing && (
                   <span
                     {...grip(tab.id)}
