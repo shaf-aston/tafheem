@@ -103,7 +103,7 @@ export const LISTED = TABS.filter((tab) => !tab.hidden)
 
 // The strip a first visit sees; after that it is the reader's own list (lib/nav/recent.js).
 // This many places show on the narrowest screens too; the rest wait for md.
-export const FIXED = ['home', 'quran', 'nahw', 'dict']
+export const FIXED = ['home', 'quran', 'dict', 'nahw']
 
 /** The tab the app opens on, and the group of All sections that holds only it. */
 export const HOME = FIXED[0]
