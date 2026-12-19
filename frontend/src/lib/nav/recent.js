@@ -2,7 +2,7 @@
  * The tab strip, and which tabs stay alive. App sees only useStrip and keepRecent.
  *
  * The strip is the reader's own list of tab ids, in their order, saved as plain text
- * ("home,quran,nahw,dict"). A first visit gets the default list (tabs.js FIXED). A tab
+ * ("home,quran,dict,nahw"). A first visit gets the default list (tabs.js FIXED). A tab
  * opened joins the end and stays; the reader drags a tab to move it and right-clicks
  * to take it off. Nothing moves by itself, so a tab is always where the hand expects it.
  * It used to fill itself from the tabs opened most, and an opened tab left again as
