@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import spine from '../../../../backend/data/colloquial/spine.json'
+import vocabulary from '../../../../backend/data/colloquial/words.json'
+import { PLACES } from './placeBoards'
+import { SCENES } from './sceneBoards'
 import { pictureBoards } from './wordPictures'
 
 const topic = (title) => spine.units.flatMap((u) => u.lessons).find((l) => l.title === title)
@@ -82,6 +85,23 @@ describe('pictureBoards', () => {
           for (const b of dots.slice(i + 1)) {
             expect(Math.hypot(a.x - b.x, a.y - b.y), `${lesson.title}: ${board.id}: ${a.key} / ${b.key}`).toBeGreaterThanOrEqual(reach)
           }
+        }
+      }
+    }
+  })
+
+  it('keys every scene and place spot to a real word, and keeps each place board whole and tappable', () => {
+    for (const board of [...SCENES, ...PLACES]) {
+      for (const key of Object.keys(board.spots)) expect(vocabulary.words[key], `${board.id}: ${key}`).toBeDefined()
+    }
+    // With every word of the board present, no two dots touch (the per-topic check above only sees a topic's share).
+    for (const place of PLACES) {
+      const [built] = pictureBoards(wordsOf(Object.keys(place.spots))).filter((b) => b.id === place.id)
+      expect(inside(built), place.id).toBe(true)
+      const dots = built.spots.filter((x) => !x.area)
+      for (const [i, a] of dots.entries()) {
+        for (const b of dots.slice(i + 1)) {
+          expect(Math.hypot(a.x - b.x, a.y - b.y), `${place.id}: ${a.key} / ${b.key}`).toBeGreaterThanOrEqual(built.view[2] / 15)
         }
       }
     }

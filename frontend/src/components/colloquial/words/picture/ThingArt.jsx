@@ -5,13 +5,7 @@
  * in light and dark. The spots' places are lib/colloquial/sceneBoards.js, drawn to the same
  * viewBox; move a part here and move its spot there.
  */
-const SKIN = { fill: 'var(--surface-hi)', stroke: 'var(--border-hi)', strokeWidth: 2 }
-const mix = (token, pct, base = 'var(--surface-hi)') => `color-mix(in oklab, var(${token}) ${pct}%, ${base})`
-const EDGE = { stroke: 'var(--border-hi)', strokeWidth: 1.5, strokeLinejoin: 'round', strokeLinecap: 'round' }
-const CLOTH = (token, pct = 55) => ({ fill: mix(token, pct), ...EDGE })
-const WHITE = 'color-mix(in oklab, white 90%, var(--surface-hi))'
-const BLACK = 'color-mix(in oklab, black 78%, var(--surface-hi))'
-const STROKE = (c, w) => ({ fill: 'none', stroke: c, strokeWidth: w, strokeLinecap: 'round', strokeLinejoin: 'round' })
+import { BLACK, EDGE, SKIN, STROKE, WHITE, mix } from './artStyle'
 
 // ── Clothes: one figure wearing a little of everything ─────────────────────────
 

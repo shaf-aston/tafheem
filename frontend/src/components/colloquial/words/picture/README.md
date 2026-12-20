@@ -6,7 +6,7 @@ word and tap its place (Test). Every board, whatever it draws, is built and show
 ## What a board is (data)
 
 `lib/colloquial/wordPictures.js` builds a topic's boards from its words; `lib/colloquial/sceneBoards.js`
-holds the scene and panel layouts. A board is:
+holds the scene and panel layouts and `lib/colloquial/placeBoards.js` the place layouts (masjid, market, kitchen and so on). A board is:
 
 | field | what it is |
 |---|---|
@@ -23,7 +23,7 @@ A board is offered only when it places at least `least-picture-words` of the top
 `WordPicture.jsx` draws every board with the same parts, never a board-specific path:
 
 1. **The drawing**: `Art` picks the drawing by `art` (`BodyArt`, `SceneArt`, `PanelArt`, `ThingArt`,
-   `MapArt`); each draws only the boards it knows.
+   `PlaceArt` (its drawings live in `place/`), `MapArt`); each draws only the boards it knows.
 2. **The places** over it: dots and areas, one keyboard Tab stop for the whole picture, arrow keys between places.
 3. **The label rail**: the picture is the board's `view` widened by a rail on its right
    (`lib/colloquial/labelRail.js`, `label-rail` in config). A tapped place's word stands in the rail, level
@@ -35,6 +35,6 @@ A board is offered only when it places at least `least-picture-words` of the top
 
 ## Adding a board
 
-Add its layout to `sceneBoards.js` (or `wordPictures.js` for a body or a map) and, if it needs a new
+Add its layout to `sceneBoards.js` or `placeBoards.js` (or `wordPictures.js` for a body or a map) and, if it needs a new
 drawing, one `Art` component that draws it in the board's `view`. Nothing in `WordPicture.jsx` changes:
 places, the label rail, Test and the keyboard come with the pattern.

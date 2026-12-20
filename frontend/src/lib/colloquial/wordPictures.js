@@ -13,6 +13,7 @@
 import settings from '../../config/colloquial-display.json'
 import shapes from './countryShapes.json'
 import { project, viewOf } from './countryMap'
+import { PLACES } from './placeBoards'
 import { PANELS, SCENES, panelBoard, sceneBoard } from './sceneBoards'
 
 // Body boards: [x, y] in the drawing's own units (BodyArt.jsx draws to the same viewBox).
@@ -100,6 +101,7 @@ function buildBoards(words) {
     ...BODY.map((b) => sceneBoard(b, byId)),
     ...MAPS.map((b) => mapBoard(b, words)),
     ...SCENES.map((b) => sceneBoard(b, byId)),
+    ...PLACES.map((b) => sceneBoard(b, byId)),
     ...PANELS.map((b) => panelBoard(b, byId)),
   ]
   return boards.filter((b) => b.spots.reduce((n, s) => n + s.words.length, 0) >= LEAST)

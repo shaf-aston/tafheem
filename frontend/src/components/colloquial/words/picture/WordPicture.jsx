@@ -26,6 +26,7 @@ import BodyArt from './BodyArt'
 import Callout from './Callout'
 import MapArt from './MapArt'
 import PanelArt from './PanelArt'
+import PlaceArt from './PlaceArt'
 import SceneArt from './SceneArt'
 import ThingArt from './ThingArt'
 import usePictureSize from './usePictureSize'
@@ -61,7 +62,7 @@ function spotAt(event, board) {
 function Art({ board }) {
   if (board.art === 'map') return <MapArt view={board.view} keys={board.spots.map((s) => s.key)} />
   // Each draws only the boards it knows, and nothing for the rest.
-  return <><BodyArt art={board.art} /><SceneArt board={board} /><PanelArt board={board} /><ThingArt art={board.art} /></>
+  return <><BodyArt art={board.art} /><SceneArt board={board} /><PanelArt board={board} /><ThingArt art={board.art} /><PlaceArt art={board.art} /></>
 }
 
 // On a wide screen the drawing is held in view, as tall as the window allows, and the picker and the
