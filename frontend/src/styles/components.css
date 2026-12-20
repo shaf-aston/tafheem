@@ -183,7 +183,11 @@ dialog {
    sheet pinned to the bottom of a phone (.phone-sheet there, a BottomSheet's
    mt-auto) slides up instead, from where the finger is. */
 /* :where(), so the leave rule below, plainer, still wins while leaving. */
+/* No top-to-bottom uncover, and near opaque from the first frame: a pop-up's box
+   wiped in, or 60% see-through over the page, read as half-loaded (All sections). */
 dialog:where([open]) > * {
+  --rise-uncover: 0%;
+  --rise-from: var(--motion-screen-from);
   animation: rise-in calc(var(--motion-base-ms) * 1ms) var(--motion-slide-ease) backwards;
 }
 
