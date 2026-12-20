@@ -90,7 +90,7 @@ function Scene({ unit, lesson, number, place, onWords }) {
       )}
       {/* Where the words have a drawing (a family tree, a house, a clock), see them on it. */}
       {pictureBoards(lesson.vocabulary ?? []).length > 0 && (
-        <div className="max-w-3xl mx-auto">
+        <div className="max-w-5xl mx-auto">
           <Act kicker="See it" title="On the picture">
             <WordPicture words={lesson.vocabulary} />
           </Act>
