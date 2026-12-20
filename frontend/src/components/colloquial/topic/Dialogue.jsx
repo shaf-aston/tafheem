@@ -1,5 +1,5 @@
 // The dialogue as a stage: two speakers, one on each side, lines appearing as you tap through.
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 import ArabicText from '../../ui/text/ArabicText'
 import PrimaryButton from '../../ui/buttons/PrimaryButton'
@@ -9,8 +9,9 @@ import Spelling from '../parts/Spelling'
 import { useAccent } from '../../../lib/theme/accent'
 import { prepare } from '../../../lib/speech/speak'
 
-const SIDE_TINT = ['--primary', '--warn']
-const TINT_PERCENT = 18
+// Two far-apart hues so each speaker reads at a glance, as in a chat app.
+const SIDE_TINT = ['--primary', '--success']
+const TINT_PERCENT = 24
 
 const tone = (side) => `color-mix(in srgb, var(${SIDE_TINT[side]}) ${TINT_PERCENT}%, var(--surface-hi))`
 
@@ -60,13 +61,19 @@ export default function Dialogue({ lines }) {
   useEffect(() => {
     for (const line of lines.slice(Math.max(shown - 1, 0), shown + 1)) prepare(line.arabic, { accent, cast: line.cast })
   }, [lines, shown, accent])
+  // The thread keeps a fixed height and follows the newest line, so Next never grows the page.
+  const thread = useRef(null)
+  useEffect(() => {
+    const el = thread.current
+    el?.scrollTo?.({ top: el.scrollHeight, behavior: 'smooth' })
+  }, [shown])
 
   return (
     <div className="rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--surface)] overflow-hidden">
       <div className="flex justify-between px-6 py-4 border-b border-[var(--border)] bg-[var(--surface-hi)]">
         {names.slice(0, SIDE_TINT.length).map((n) => <Speaker key={n} name={n} side={side(n)} live={n === live} />)}
       </div>
-      <ol aria-live="polite" className="p-4 space-y-3 min-h-40">
+      <ol ref={thread} aria-live="polite" className="p-4 space-y-3 min-h-40 max-h-[min(28rem,55vh)] overflow-y-auto overscroll-contain">
         {shown === 0 && <li className="type-small text-[var(--text-faint)] text-center py-8">The scene has not started.</li>}
         {lines.slice(0, shown).map((line, i) => (
           <Line key={i} line={line} side={side(line.speaker)} latest={i === shown - 1} />
