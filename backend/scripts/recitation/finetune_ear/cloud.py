@@ -109,7 +109,7 @@ def copy_tlog():
     with tempfile.TemporaryDirectory() as folder:
         up, whole = Path(folder) / 'up', Path(folder) / 'whole'
         up.mkdir()
-        for n, shard in enumerate(evenly(files, S.TLOG_SHARDS)[:S.TLOG_SHARDS], 1):
+        for n, shard in enumerate(evenly(files, S.TLOG_SHARDS), 1):
             path = Path(hf_hub_download(S.TLOG, shard, repo_type='dataset', local_dir=whole))
             # From memory, not the file: Windows will not delete a file pyarrow still holds open.
             table = pq.read_table(pa.BufferReader(path.read_bytes()), columns=['audio'])
