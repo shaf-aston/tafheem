@@ -268,7 +268,8 @@ def test_a_dialect_is_said_by_its_own_speaker_first(monkeypatch, tmp_path):
     assert reply.headers["content-type"] == "audio/mpeg"
     assert heard == [("ar-SY-LaithNeural", "كيفك")] and calls == []
     assert app.get("/api/speak", params={"text": "كيفك", "accent": "fusha"}).status_code == 200
-    assert calls == ["كيفك"]  # a dialect with no speaker of its own keeps the Fusha voice
+    # A Fusha phrase has a speaker of its own too: the slow local voice took 3-11 s a word on the server.
+    assert heard[-1] == ("ar-SA-HamedNeural", "كيفك") and calls == []
     assert app.get("/api/speak", params={"text": "كيفك", "accent": "martian"}).status_code == 422
 
 
@@ -305,7 +306,7 @@ def test_a_line_is_said_by_the_voice_of_its_speakers_sex_and_seat(monkeypatch, t
     assert app.get("/api/speak", params={"text": "كيفك", "accent": "fusha", "cast": "woman-0"}).status_code == 200
     assert heard[-1] == "ar-SA-ZariyahNeural" and calls == []
     assert app.get("/api/speak", params={"text": "كيفك", "accent": "fusha", "cast": "man-0"}).status_code == 200
-    assert calls == ["كيفك"]  # Fusha has no man of its own: the usual voice
+    assert heard[-1] == "ar-SA-HamedNeural" and calls == []
     for wrong in ("girl-0", "woman-10", "../x"):
         assert app.get("/api/speak", params={"text": "كيفك", "accent": "damascene", "cast": wrong}).status_code == 422
 

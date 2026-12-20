@@ -13,7 +13,7 @@
       "countries": ["DZ", "BH", "KM", "DJ", "EG", "IQ", "JO", "KW", "LB", "LY", "MR", "MA", "OM", "PS", "QA", "SA", "SO", "SD", "SY", "TN", "AE", "YE"],
       "cities": [],
       "order": 0,
-      "voices": {"woman": ["edge:ar-SA-ZariyahNeural"]}
+      "voices": {"man": ["edge:ar-SA-HamedNeural"], "woman": ["edge:ar-SA-ZariyahNeural"]}
     },
     {
       "key": "damascene",
