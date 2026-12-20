@@ -67,7 +67,7 @@ function Art({ board }) {
 // On a wide screen the drawing is held in view, as tall as the window allows, and the picker and the
 // question are held to its right, so the whole of the exercise is on screen at once; on a phone, stacked.
 const CONTROLS = 'space-y-4 lg:col-start-2 lg:row-start-1 lg:sticky lg:top-[var(--app-header-h,0px)] lg:z-10 lg:bg-[color-mix(in_oklab,var(--bg)_88%,transparent)] lg:backdrop-blur-md lg:pt-4 lg:pb-2'
-const CANVAS = 'space-y-2 max-w-xl mx-auto w-full lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:sticky lg:top-[calc(var(--app-header-h,0px)+1rem)]'
+const CANVAS = 'space-y-2 max-w-2xl mx-auto w-full lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:sticky lg:top-[calc(var(--app-header-h,0px)+1rem)]'
 
 function Board({ board, step = 'test', toolbar = null }) {
   const [game, setGame] = useState(() => fresh(board))
@@ -261,7 +261,7 @@ export default function WordPicture({ words, children }) {
       </div>
   )
   return (
-    <div className="space-y-4 lg:grid lg:grid-cols-[minmax(0,32rem)_minmax(0,1fr)] lg:items-start lg:gap-x-8 lg:space-y-0">
+    <div className="space-y-4 lg:grid lg:grid-cols-[minmax(0,40rem)_minmax(16rem,1fr)] lg:items-start lg:gap-x-8 lg:space-y-0">
       <Board key={`${board.id}-${step}`} board={board} step={step} toolbar={toolbar} />
       {children != null && <div className="min-w-0 space-y-4 lg:col-start-2 lg:row-start-2">{children}</div>}
     </div>
