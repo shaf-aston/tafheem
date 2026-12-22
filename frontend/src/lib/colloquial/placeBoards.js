@@ -28,22 +28,22 @@ export const PLACES = [
     id: 'masjid', label: 'Masjid', art: 'masjid', view: [0, 0, 420, 320],
     spots: {
       minaret: [35, 170], muezzin: [35, 72], library: [101, 165], mushaf: [152, 180], qibla: [205, 165],
-      pulpit: [266, 186], preacher: [273, 152], khutbah: [318, 190], friday: [322, 142], imam: [205, 224], row: [200, 306], worshipper: [250, 273], 'prayer-mat': [293, 264],
-      entrance: [333, 262], 'wudu-area': [103, 275], 'shoe-rack': [384, 222], shoes: [384, 268],
+      pulpit: [265, 193], preacher: [274, 145], khutbah: [318, 190], friday: [322, 142], imam: [205, 224], row: [200, 306], worshipper: [244, 274], 'prayer-mat': [291, 263],
+      entrance: [339, 261], 'wudu-area': [103, 275], 'shoe-rack': [384, 221], shoes: [387, 270],
     },
   },
   {
     id: 'market', label: 'Market stall', art: 'market', view: [0, 0, 440, 330],
-    spots: { ...CRATES, stall: [220, 30], basket: [61, 300], scale: [190, 300], bag: [286, 304], seller: [408, 128], customer: [408, 240] },
+    spots: { ...CRATES, stall: [220, 30], basket: [61, 300], scale: [190, 300], bag: [286, 304], seller: [408, 136], customer: [408, 252] },
     also: { market: 'stall' },
   },
   {
     id: 'kitchen', label: 'Kitchen', art: 'kitchen', view: [0, 0, 460, 330],
     spots: {
-      freezer: [49, 92], fridge: [49, 225], cupboard: [154, 56], ladle: [130, 150], grater: [176, 152],
-      'cutting-board': [226, 152], knife: [276, 152], lid: [324, 150], colander: [376, 148], apron: [432, 82],
-      tap: [126, 210], kettle: [170, 222], blender: [214, 220], toaster: [257, 226], microwave: [311, 217],
-      dishwasher: [151, 280], pot: [372, 186], 'frying-pan': [421, 194], cooker: [395, 217], oven: [395, 265],
+      freezer: [49, 92], fridge: [49, 225], cupboard: [154, 56], ladle: [119, 149], grater: [172, 153],
+      'cutting-board': [225, 152], knife: [278, 153], lid: [330, 145], colander: [383, 139], apron: [432, 82],
+      tap: [116, 207], kettle: [164, 228], blender: [215, 214], toaster: [266, 231], microwave: [317, 216],
+      dishwasher: [151, 280], pot: [362, 188], 'frying-pan': [430, 183], cooker: [399, 225], oven: [394, 278],
     },
     also: { water: 'tap', dishes: 'dishwasher' },
   },
@@ -59,9 +59,9 @@ export const PLACES = [
     id: 'landscape', label: 'Land and sky', art: 'landscape', view: [0, 0, 480, 340],
     spots: {
       sky: [0, 0, 480, 36], sun: [50, 72], moon: [112, 72], star: [172, 74], cloud: [240, 72], rainbow: [325, 87],
-      mountain: [62, 160], cave: [42, 198], volcano: [195, 170], valley: [140, 205], hill: [300, 185], forest: [306, 232],
+      mountain: [65, 155], cave: [39, 203], volcano: [195, 170], valley: [140, 205], hill: [300, 181], forest: [306, 236],
       desert: [40, 262], oasis: [116, 300], waterfall: [213, 245], lake: [240, 304], river: [345, 305],
-      coast: [396, 240], sea: [412, 168, 68, 168], horizon: [440, 152], island: [450, 238], rock: [455, 308],
+      coast: [395, 240], sea: [412, 168, 68, 168], horizon: [440, 152], island: [451, 238], rock: [455, 308],
     },
   },
   {
@@ -81,43 +81,43 @@ export const PLACES = [
   {
     id: 'classroom', label: 'Classroom', art: 'classroom', view: [0, 0, 440, 300],
     spots: {
-      whiteboard: [100, 56], blackboard: [263, 56], bookcase: [390, 110], book: [50, 156], notebook: [103, 156],
-      desk: [130, 176], chair: [168, 190], keyboard: [241, 184], 'computer-mouse': [294, 180], globe: [330, 140],
+      whiteboard: [100, 56], blackboard: [263, 56], bookcase: [390, 110], book: [46, 157], notebook: [95, 146],
+      desk: [130, 183], chair: [180, 193], keyboard: [241, 184], 'computer-mouse': [294, 180], globe: [330, 140],
       pen: [36, 263], pencil: [96, 262], eraser: [150, 262], ruler: [222, 265], 'pencil-case': [305, 264],
-      calculator: [367, 260], 'school-bag': [404, 238],
+      calculator: [364, 262], 'school-bag': [407, 236],
     },
     also: { page: 'notebook' },
   },
   {
     id: 'street', label: 'Street', art: 'street', view: [0, 0, 440, 330],
     spots: {
-      building: [57, 84], tower: [130, 70], 'petrol-station': [235, 108], bridge: [360, 112], pavement: [0, 130, 440, 26],
-      'traffic-light': [170, 88], 'pedestrian-crossing': [213, 200], bus: [68, 190], taxi: [160, 200], truck: [282, 192], car: [400, 204],
-      bicycle: [58, 292], motorbike: [158, 282], windscreen: [336, 247], headlight: [271, 276], 'number-plate': [340, 294], tyre: [258, 311],
+      building: [57, 84], tower: [127, 69], 'petrol-station': [235, 108], bridge: [360, 112], pavement: [0, 130, 440, 26],
+      'traffic-light': [173, 89], 'pedestrian-crossing': [213, 200], bus: [68, 190], taxi: [160, 200], truck: [282, 192], car: [400, 204],
+      bicycle: [58, 292], motorbike: [158, 282], windscreen: [336, 245], headlight: [273, 270], 'number-plate': [340, 296], tyre: [256, 317],
     },
   },
   {
     id: 'hospital', label: 'Hospital', art: 'hospital', view: [0, 0, 520, 310],
     spots: {
-      temperature: [126, 52], 'blood-pressure': [180, 50], 'emergency-room': [480, 38], surgeon: [470, 185],
-      operation: [480, 224], 'first-aid': [402, 268], patient: [62, 156], bed: [122, 172], nurse: [176, 125], injection: [214, 104], doctor: [262, 125], 'x-ray': [272, 40],
-      medicine: [190, 182], 'reception-desk': [372, 198], stretcher: [288, 262], ambulance: [82, 266],
+      temperature: [123, 52], 'blood-pressure': [182, 49], 'emergency-room': [480, 38], surgeon: [468, 176],
+      operation: [482, 233], 'first-aid': [402, 268], patient: [62, 156], bed: [122, 172], nurse: [167, 129], injection: [217, 97], doctor: [268, 129], 'x-ray': [272, 40],
+      medicine: [191, 183], 'reception-desk': [372, 198], stretcher: [288, 262], ambulance: [82, 266],
     },
   },
   {
     id: 'tools', label: 'Tool wall', art: 'tools', view: [0, 0, 420, 300],
     spots: {
-      hammer: [43, 50], saw: [121, 42], screwdriver: [196, 66], paintbrush: [254, 74],
-      spanner: [45, 112], pliers: [112, 118], drill: [186, 104], 'measuring-tape': [248, 118],
-      ladder: [346, 130], nail: [232, 180], screw: [270, 182], bucket: [50, 252], broom: [120, 280], mop: [190, 280], toolbox: [270, 266],
+      hammer: [43, 50], saw: [121, 42], screwdriver: [197, 62], paintbrush: [254, 72],
+      spanner: [45, 112], pliers: [112, 118], drill: [185, 108], 'measuring-tape': [248, 120],
+      ladder: [346, 130], nail: [227, 180], screw: [275, 182], bucket: [50, 252], broom: [120, 280], mop: [190, 280], toolbox: [270, 266],
       bulb: [400, 36], tap: [400, 122], leak: [400, 176],
     },
   },
   {
     id: 'wudu', label: 'Wudu', art: 'wudu', view: [0, 0, 380, 300],
     spots: {
-      face: [130, 128], wudu: [130, 168], hand: [194, 142], elbow: [100, 176], foot: [121, 217], water: [200, 112],
-      'wudu-area': [228, 212], 'shoe-rack': [48, 186], shoes: [50, 262], clothes: [322, 104], bag: [317, 184], phone: [352, 186],
+      face: [130, 126], wudu: [137, 169], hand: [193, 149], elbow: [93, 177], foot: [121, 217], water: [201, 105],
+      'wudu-area': [228, 212], 'shoe-rack': [48, 186], shoes: [50, 262], clothes: [322, 104], bag: [313, 184], phone: [356, 186],
     },
   },
   {
@@ -148,32 +148,32 @@ export const PLACES = [
     id: 'pitch', label: 'Football pitch', art: 'pitch', view: [0, 0, 520, 330],
     spots: {
       stadium: [64, 30], points: [260, 26], supporter: [422, 40], goal: [28, 206], goalkeeper: [96, 208], team: [184, 247], pitch: [250, 250],
-      referee: [230, 156], whistle: [270, 150], player: [290, 200], ball: [322, 238], captain: [400, 180], coach: [130, 284], trophy: [361, 293], medal: [440, 312],
+      referee: [220, 157], whistle: [278, 142], player: [286, 201], ball: [327, 244], captain: [400, 180], coach: [130, 284], trophy: [361, 293], medal: [440, 312],
     },
     also: { football: 'ball' },
   },
   {
     id: 'hotel', label: 'Hotel', art: 'hotel', view: [0, 0, 480, 330],
     spots: {
-      hotel: [240, 25], receptionist: [86, 155], key: [43, 119], price: [137, 99], reception: [95, 210], passport: [132, 172], lift: [228, 156],
-      room: [298, 193], night: [368, 109], bed: [338, 212], breakfast: [410, 186], bathroom: [451, 190], luggage: [43, 282], 'room-service': [258, 266], pool: [390, 290], pillow: [337, 194],
+      hotel: [240, 25], receptionist: [84, 155], key: [42, 118], price: [137, 99], reception: [95, 210], passport: [136, 173], lift: [228, 156],
+      room: [291, 192], night: [368, 109], bed: [343, 218], breakfast: [403, 185], bathroom: [458, 191], luggage: [43, 282], 'room-service': [258, 266], pool: [390, 290], pillow: [337, 194],
     },
-    lead: { pillow: [338, 168] },
+    lead: { pillow: [340, 163] },
     also: { mattress: 'bed', bedding: 'bed', 'bed-sheet': 'bed' },
   },
   {
     id: 'dentist', label: 'At the dentist', art: 'dentist', view: [0, 0, 480, 320],
     spots: {
-      gum: [190, 66], molar: [75, 104], tooth: [120, 104], cavity: [210, 104], filling: [255, 104], braces: [135, 214], teeth: [270, 214],
+      gum: [187, 60], molar: [70, 104], tooth: [125, 104], cavity: [207, 111], filling: [261, 103], braces: [135, 214], teeth: [270, 214],
       mouth: [190, 186], dentist: [420, 185], 'x-ray': [430, 53], injection: [418, 258], extraction: [360, 260],
     },
   },
   {
     id: 'bakery', label: 'Bakery and butcher', art: 'bakery', view: [0, 0, 520, 340],
     spots: {
-      bakery: [130, 29], oven: [42, 128], baker: [118, 128], bread: [50, 228], 'pita-bread': [105, 226], 'thin-bread': [161, 232], loaf: [220, 223],
-      pastry: [70, 284], biscuit: [144, 282], lamb: [306, 108], beef: [366, 110], chicken: [426, 96], butcher: [488, 135],
-      fish: [298, 230], 'minced-meat': [351, 220], kofta: [405, 229], bone: [455, 228], meat: [326, 286], kilo: [419, 284],
+      bakery: [130, 29], oven: [42, 128], baker: [118, 128], bread: [45, 228], 'pita-bread': [105, 225], 'thin-bread': [164, 230], loaf: [223, 223],
+      pastry: [70, 284], biscuit: [143, 285], lamb: [306, 108], beef: [366, 110], chicken: [426, 96], butcher: [488, 135],
+      fish: [290, 232], 'minced-meat': [347, 216], kofta: [406, 229], bone: [465, 228], meat: [326, 286], kilo: [420, 287],
     },
   },
 ]
