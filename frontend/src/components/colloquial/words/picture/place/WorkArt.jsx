@@ -253,6 +253,11 @@ function Tools() {
       <path d="M254 246 V238 H286 V246" {...STROKE(BLACK, 4)} />
       <path d="M238 262 H302" {...STROKE(BLACK, 2)} />
       <Box x="264" y="258" width="12" height="9" rx="2" fill={YELLOW} />
+      {/* A hanging bulb, and a wall pipe with a dripping tap. */}
+      <path d="M400 0 V26" {...STROKE(BLACK, 2)} /><circle cx="400" cy="36" r="9" fill={YELLOW} {...EDGE} />
+      <path d="M400 112 V150" {...STROKE(METAL, 6)} /><Box x="388" y="114" width="24" height="8" rx="2" fill={steel} />
+      <path d="M400 114 V104 M394 104 H406" {...STROKE(RED, 3)} />
+      <ellipse cx="400" cy="170" rx="3" ry="5" fill={BLUE_PAIL} /><ellipse cx="400" cy="190" rx="3" ry="5" fill={BLUE_PAIL} />
     </g>
   )
 }
