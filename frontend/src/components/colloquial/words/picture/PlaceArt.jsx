@@ -1,7 +1,9 @@
 /**
  * The drawings of places behind WordPicture's spots, beside the body, the everyday scenes and
- * the things (BodyArt, SceneArt, ThingArt): a masjid, a market stall, a kitchen, a farm, a
- * landscape, a beach, an airport, a classroom, a street, a hospital room and a tool wall. Plain
+ * the things (BodyArt, SceneArt, ThingArt): a masjid with its wudu corner and study circle, a
+ * market stall, a kitchen, a farm, a zoo, the sea and sky, a landscape, a beach, an airport, a
+ * classroom, a street, a town, a hospital room, a dentist, a hotel, a bakery with a butcher, a
+ * football pitch and a tool wall. Plain
  * shapes in theme colours so they read in light and dark. The spots' places are
  * lib/colloquial/sceneBoards.js, drawn to the same viewBox; move a part there and move its spot here.
  */

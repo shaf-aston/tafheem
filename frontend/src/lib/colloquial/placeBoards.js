@@ -34,7 +34,8 @@ export const PLACES = [
   },
   {
     id: 'market', label: 'Market stall', art: 'market', view: [0, 0, 440, 330],
-    spots: { ...CRATES, basket: [61, 300], scale: [190, 300], bag: [286, 304], seller: [408, 128], customer: [408, 240] },
+    spots: { ...CRATES, stall: [220, 30], basket: [61, 300], scale: [190, 300], bag: [286, 304], seller: [408, 128], customer: [408, 240] },
+    also: { market: 'stall' },
   },
   {
     id: 'kitchen', label: 'Kitchen', art: 'kitchen', view: [0, 0, 460, 330],
@@ -44,6 +45,7 @@ export const PLACES = [
       tap: [126, 210], kettle: [170, 222], blender: [214, 220], toaster: [257, 226], microwave: [311, 217],
       dishwasher: [151, 280], pot: [372, 186], 'frying-pan': [421, 194], cooker: [395, 217], oven: [395, 265],
     },
+    also: { water: 'tap', dishes: 'dishwasher' },
   },
   {
     id: 'farm', label: 'Farm', art: 'farm', view: [0, 0, 440, 320],
@@ -84,6 +86,7 @@ export const PLACES = [
       pen: [36, 263], pencil: [96, 262], eraser: [150, 262], ruler: [222, 265], 'pencil-case': [305, 264],
       calculator: [367, 260], 'school-bag': [404, 238],
     },
+    also: { page: 'notebook' },
   },
   {
     id: 'street', label: 'Street', art: 'street', view: [0, 0, 440, 330],
@@ -107,6 +110,7 @@ export const PLACES = [
       hammer: [43, 50], saw: [121, 42], screwdriver: [196, 66], paintbrush: [254, 74],
       spanner: [45, 112], pliers: [112, 118], drill: [186, 104], 'measuring-tape': [248, 118],
       ladder: [346, 130], nail: [232, 180], screw: [270, 182], bucket: [50, 252], broom: [120, 280], mop: [190, 280], toolbox: [270, 266],
+      bulb: [400, 36], tap: [400, 122], leak: [400, 176],
     },
   },
   {
@@ -146,13 +150,16 @@ export const PLACES = [
       stadium: [64, 30], points: [260, 26], supporter: [422, 40], goal: [28, 206], goalkeeper: [96, 208], team: [184, 247], pitch: [250, 250],
       referee: [230, 156], whistle: [270, 150], player: [290, 200], ball: [322, 238], captain: [400, 180], coach: [130, 284], trophy: [361, 293], medal: [440, 312],
     },
+    also: { football: 'ball' },
   },
   {
     id: 'hotel', label: 'Hotel', art: 'hotel', view: [0, 0, 480, 330],
     spots: {
       hotel: [240, 25], receptionist: [86, 155], key: [43, 119], price: [137, 99], reception: [95, 210], passport: [132, 172], lift: [228, 156],
-      room: [298, 193], night: [368, 109], bed: [338, 212], breakfast: [410, 186], bathroom: [451, 190], luggage: [43, 282], 'room-service': [258, 266], pool: [390, 290],
+      room: [298, 193], night: [368, 109], bed: [338, 212], breakfast: [410, 186], bathroom: [451, 190], luggage: [43, 282], 'room-service': [258, 266], pool: [390, 290], pillow: [337, 194],
     },
+    lead: { pillow: [338, 168] },
+    also: { mattress: 'bed', bedding: 'bed', 'bed-sheet': 'bed' },
   },
   {
     id: 'dentist', label: 'At the dentist', art: 'dentist', view: [0, 0, 480, 320],

@@ -54,8 +54,9 @@ export const SCENES = [
     id: 'crossroads', label: 'Crossroads', art: 'crossroads', view: [0, 0, 300, 300],
     spots: {
       'straight-ahead': [150, 42], left: [42, 150], 'right-direction': [258, 150],
-      corner: [112, 188], 'traffic-light': [198, 92], sign: [212, 222], masjid: [62, 62], pharmacy: [240, 62],
+      corner: [112, 188], 'traffic-light': [198, 92], sign: [212, 222], masjid: [62, 62], pharmacy: [240, 62], street: [150, 150],
     },
+    also: { shop: 'pharmacy' },
   },
   {
     id: 'compass', label: 'Compass', art: 'compass', view: [0, 0, 300, 300],
@@ -84,7 +85,7 @@ export const SCENES = [
       belt: [104, 237], watch: [210, 234], glove: [70, 252], trousers: [122, 300], handbag: [210, 298],
       sock: [118, 384], shoe: [112, 412],
     },
-    also: { jeans: 'trousers' },
+    also: { jeans: 'trousers', shoes: 'shoe', coat: 'jacket', suit: 'jacket', trainers: 'shoe' },
   },
   {
     id: 'traditional', label: 'Traditional dress', art: 'traditional', view: [0, 0, 360, 380],
@@ -97,7 +98,7 @@ export const SCENES = [
       bowl: [262, 180], 'glass-cup': [238, 60], cup: [58, 206], teaspoon: [112, 226], kettle: [172, 232],
       'salt-shaker': [244, 226], 'sugar-bowl': [238, 262],
     },
-    also: { teapot: 'kettle' },
+    also: { teapot: 'kettle', dish: 'plate', meal: 'plate', 'dining-table': 'tablecloth' },
   },
   {
     id: 'plant', label: 'Plant', art: 'plant', view: [0, 0, 300, 400],
