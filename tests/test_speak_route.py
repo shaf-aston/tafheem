@@ -280,7 +280,7 @@ def test_a_dialect_speaker_out_of_reach_falls_back_to_the_fusha_voice(monkeypatc
         raise OSError("offline")
 
     monkeypatch.setattr(speech.EdgeVoice, "say", offline)
-    voice = speech.voice_named("edge:ar-EG-ShakirNeural")
+    voice = speech.voice_named("edge:ar-SA-HamedNeural")
     monkeypatch.setattr(voice, "_resting_until", 0.0)
     assert app.get("/api/speak", params={"text": "إزيك", "accent": "egyptian"}).status_code == 200
     assert calls == ["إزيك"] and voice.resting()
