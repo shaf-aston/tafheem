@@ -19,7 +19,7 @@ from .judge import listen
 from .parquet import CLIPS, attached, balanced, fetch, index, nonempty, saved
 from .sound import decoded, opened, sound_of
 from .spelling import as_heard
-from .text import IMLAEI, SAID, SAYABLE, SPELT, WRITABLE, ayahs_of, canon, letters
+from .text import IMLAEI, SAID, SAYABLE, SPELT, WRITABLE, ayahs_of, canon, letters, vowelled
 
 
 def clip(sound, key, who, src, said=None, page='', **more):
@@ -222,11 +222,12 @@ def lone_files():
 
 
 def checked(name, batches, target):
-    """Clips whose label says only the ayah meant, taught only where TLOG_CHECKER hears exactly that ayah.
-    batches yields (who, [(key, bytes)]). Letters only, so about half of vowel and tajweed slips still pass
-    (Ikhlas marked clips, 2026-12-20). The checker leaves the card before training."""
+    """Clips whose label says only the ayah meant, taught only where TLOG_CHECKER hears exactly its letters and
+    VOWEL_CHECKER its letters and marks. batches yields (who, [(key, bytes)]). The checkers leave the card
+    before training."""
     from faster_whisper import WhisperModel
     checker = WhisperModel(S.TLOG_CHECKER, device='cuda', compute_type='float16')
+    vowels = WhisperModel(S.VOWEL_CHECKER, device='cuda', compute_type='float16')
     rows, heard = [], 0
     CLIPS.mkdir(exist_ok=True)
     for who, meant in batches:
@@ -239,9 +240,10 @@ def checked(name, batches, target):
             if not fits(sound):
                 continue
             heard += 1
-            if letters(listen(checker, sound)) == letters(IMLAEI[key]):
+            if (letters(listen(checker, sound)) == letters(IMLAEI[key])
+                    and vowelled(listen(vowels, sound)) == vowelled(IMLAEI[key])):
                 saved(rows, (None, None, who, key, 'train'), name, sound)
-    del checker
+    del checker, vowels
     print(f'{name}: {len(rows)} of {heard} clips heard as the ayah meant, taught (wanted {target})', flush=True)
     return nonempty(rows, f'{name} train clips')
 
