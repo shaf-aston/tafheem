@@ -1,6 +1,8 @@
 /**
- * The place boards behind WordPicture: a masjid, a market stall, a kitchen, a farm, a landscape,
- * a beach, an airport, a classroom, a street, a hospital room and a tool wall. Pure data in the
+ * The place boards behind WordPicture: a masjid with its wudu corner and study circle, a market
+ * stall, a kitchen, a farm, a zoo, a landscape, a beach, the sea and sky, an airport, a classroom,
+ * a street, a town, a hospital room, a dentist, a hotel, a bakery with a butcher, a football pitch
+ * and a tool wall. Pure data in the
  * shape of sceneBoards.js SCENES (built by the same sceneBoard); words/picture/PlaceArt.jsx draws
  * each one to the same view. Move a part of a drawing there and move its spot here.
  */
@@ -13,12 +15,20 @@ const SHELVES = [
 ]
 const CRATES = Object.fromEntries(SHELVES.flatMap((row, r) => row.map((id, i) => [id, [52 + i * 62, 110 + r * 60]])))
 
+// The town's places, a row at a time, left to right (place/TownArt.jsx draws them in this order).
+export const TOWN = [
+  'hospital', 'school', 'bank', 'restaurant', 'cafe', 'masjid',
+  'market', 'bakery', 'pharmacy', 'hotel', 'library', 'museum',
+  'cinema', 'post-office', 'police-station', 'park', 'station', 'airport',
+]
+const TOWN_SPOTS = Object.fromEntries(TOWN.map((id, i) => [id, [45 + (i % 6) * 86, 66 + Math.floor(i / 6) * 100]]))
+
 export const PLACES = [
   {
     id: 'masjid', label: 'Masjid', art: 'masjid', view: [0, 0, 420, 320],
     spots: {
       minaret: [35, 170], muezzin: [35, 72], library: [101, 165], mushaf: [152, 180], qibla: [205, 165],
-      pulpit: [266, 186], imam: [205, 224], row: [200, 306], worshipper: [250, 273], 'prayer-mat': [293, 264],
+      pulpit: [266, 186], preacher: [273, 152], khutbah: [318, 190], friday: [322, 142], imam: [205, 224], row: [200, 306], worshipper: [250, 273], 'prayer-mat': [293, 264],
       entrance: [333, 262], 'wudu-area': [103, 275], 'shoe-rack': [384, 222], shoes: [384, 268],
     },
   },
@@ -97,6 +107,66 @@ export const PLACES = [
       hammer: [43, 50], saw: [121, 42], screwdriver: [196, 66], paintbrush: [254, 74],
       spanner: [45, 112], pliers: [112, 118], drill: [186, 104], 'measuring-tape': [248, 118],
       ladder: [346, 130], nail: [232, 180], screw: [270, 182], bucket: [50, 252], broom: [120, 280], mop: [190, 280], toolbox: [270, 266],
+    },
+  },
+  {
+    id: 'wudu', label: 'Wudu', art: 'wudu', view: [0, 0, 380, 300],
+    spots: {
+      face: [130, 128], wudu: [130, 168], hand: [194, 142], elbow: [100, 176], foot: [121, 217], water: [200, 112],
+      'wudu-area': [228, 212], 'shoe-rack': [48, 186], shoes: [50, 262], clothes: [322, 104], bag: [317, 184], phone: [352, 186],
+    },
+  },
+  {
+    id: 'study-circle', label: 'Study circle', art: 'halaqa', view: [0, 0, 440, 300],
+    spots: {
+      library: [39, 100], timetable: [116, 60], quran: [203, 59], lesson: [318, 67], teacher: [400, 141], sheikh: [190, 188],
+      mushaf: [250, 187], student: [110, 225], child: [160, 242], question: [310, 158], 'study-circle': [220, 272],
+    },
+  },
+  {
+    id: 'zoo', label: 'Zoo', art: 'zoo', view: [0, 0, 540, 340],
+    spots: {
+      zoo: [498, 24], giraffe: [84, 128], elephant: [204, 124], zebra: [322, 122], rhinoceros: [400, 126], hippopotamus: [506, 142],
+      lion: [60, 220], lioness: [150, 222], tiger: [240, 220], cheetah: [332, 220], wolf: [422, 222], bear: [504, 224],
+      fox: [58, 310], deer: [150, 304], monkey: [226, 292], kangaroo: [296, 296], snake: [376, 306], crocodile: [490, 306],
+    },
+  },
+  {
+    id: 'sealife', label: 'Sea and sky', art: 'sealife', view: [0, 0, 520, 340],
+    spots: {
+      owl: [36, 62], parrot: [96, 72], nest: [160, 76], eagle: [300, 50], seagull: [410, 84], bird: [230, 112], butterfly: [450, 30], bee: [350, 112],
+      whale: [96, 222], dolphin: [236, 186], shark: [392, 210], jellyfish: [476, 166], turtle: [180, 274], octopus: [322, 256],
+      crab: [62, 312], coral: [252, 306], pearl: [400, 314], shell: [470, 312],
+    },
+  },
+  { id: 'town', label: 'Town', art: 'town', view: [0, 0, 520, 340], spots: TOWN_SPOTS },
+  {
+    id: 'pitch', label: 'Football pitch', art: 'pitch', view: [0, 0, 520, 330],
+    spots: {
+      stadium: [64, 30], points: [260, 26], supporter: [422, 40], goal: [28, 206], goalkeeper: [96, 208], team: [184, 247], pitch: [250, 250],
+      referee: [230, 156], whistle: [270, 150], player: [290, 200], ball: [322, 238], captain: [400, 180], coach: [130, 284], trophy: [361, 293], medal: [440, 312],
+    },
+  },
+  {
+    id: 'hotel', label: 'Hotel', art: 'hotel', view: [0, 0, 480, 330],
+    spots: {
+      hotel: [240, 25], receptionist: [86, 155], key: [43, 119], price: [137, 99], reception: [95, 210], passport: [132, 172], lift: [228, 156],
+      room: [298, 193], night: [368, 109], bed: [338, 212], breakfast: [410, 186], bathroom: [451, 190], luggage: [43, 282], 'room-service': [258, 266], pool: [390, 290],
+    },
+  },
+  {
+    id: 'dentist', label: 'At the dentist', art: 'dentist', view: [0, 0, 480, 320],
+    spots: {
+      gum: [190, 66], molar: [75, 104], tooth: [120, 104], cavity: [210, 104], filling: [255, 104], braces: [135, 214], teeth: [270, 214],
+      mouth: [190, 186], dentist: [420, 185], 'x-ray': [430, 53], injection: [418, 258], extraction: [360, 260],
+    },
+  },
+  {
+    id: 'bakery', label: 'Bakery and butcher', art: 'bakery', view: [0, 0, 520, 340],
+    spots: {
+      bakery: [130, 29], oven: [42, 128], baker: [118, 128], bread: [50, 228], 'pita-bread': [105, 226], 'thin-bread': [161, 232], loaf: [220, 223],
+      pastry: [70, 284], biscuit: [144, 282], lamb: [306, 108], beef: [366, 110], chicken: [426, 96], butcher: [488, 135],
+      fish: [298, 230], 'minced-meat': [351, 220], kofta: [405, 229], bone: [455, 228], meat: [326, 286], kilo: [419, 284],
     },
   },
 ]

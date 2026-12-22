@@ -40,6 +40,15 @@ function Masjid() {
       {/* The pulpit: steps up to a canopied seat. */}
       <path d="M238 208 V190 H250 V178 H262 V166 H284 V208 Z" fill={WOOD} {...EDGE} />
       <path d="M262 166 V142 Q273 128 284 142 V166" fill={mix('--warn', 30, WOOD)} {...EDGE} />
+      {/* The preacher in the pulpit's canopy, his khutbah as a speech bubble, and Friday on a wall calendar. */}
+      <circle cx="273" cy="150" r="5" {...SKIN} />
+      <Box x="265" y="156" width="16" height="12" rx="4" fill={WHITE} />
+      <ellipse cx="318" cy="190" rx="20" ry="13" fill={WHITE} {...EDGE} />
+      <path d="M300 194 L288 200 L298 186 Z" fill={WHITE} {...EDGE} />
+      <path d="M306 186 H330 M306 192 H326 M306 198 H318" {...STROKE('var(--border-hi)', 2)} />
+      <Box x="308" y="128" width="28" height="28" rx="3" fill={WHITE} />
+      <rect x="308" y="128" width="28" height="8" rx="3" fill={RED} />
+      {[0, 1, 2].map((r) => [0, 1, 2].map((c) => <rect key={`${r}${c}`} x={312 + c * 8} y={140 + r * 5} width="5" height="3" fill={r === 2 && c === 1 ? GREEN : 'var(--border-hi)'} />))}
       {/* The imam in front, then the row of worshippers behind. */}
       <Box x="188" y="206" width="34" height="8" fill={rug} />
       <Person x={205} y={208} s={0.8} cloth={WHITE} />

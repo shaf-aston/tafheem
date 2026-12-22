@@ -25,7 +25,8 @@ function Landscape() {
       {/* Sun, moon, a star, a cloud, a rainbow. */}
       <circle cx="50" cy="72" r="16" fill={YELLOW} {...EDGE} />
       <path d="M50 46 V38 M50 98 V106 M24 72 H16 M76 72 H84 M32 54 L26 48 M68 90 L74 96 M68 54 L74 48 M32 90 L26 96" {...STROKE(YELLOW, 3)} />
-      <path d="M112 56 A16 16 0 1 0 112 88 A12 12 0 1 1 112 56 Z" fill={mix('--warn', 30, WHITE)} {...EDGE} />
+      <circle cx="112" cy="72" r="16" fill={mix('--warn', 30, WHITE)} {...EDGE} />
+      <circle cx="120" cy="67" r="14" fill={SKY} />
       <path d="M170 60 l4 10 l11 1 l-8 7 l3 11 l-10 -6 l-10 6 l3 -11 l-8 -7 l11 -1 Z" fill={YELLOW} {...EDGE} />
       <path d="M216 76 Q216 62 230 64 Q236 52 250 60 Q266 56 266 72 Q270 80 258 82 H222 Q210 82 216 76 Z" fill={WHITE} {...EDGE} />
       {[[75, RED], [67, ORANGE], [59, YELLOW], [51, GREEN], [43, WATER]].map(([r, c]) => <path key={r} d={`M${325 - r} 158 A${r} ${r} 0 0 1 ${325 + r} 158`} {...STROKE(c, 8)} />)}
@@ -41,8 +42,11 @@ function Landscape() {
       <rect x="0" y="210" width="480" height="130" fill={GRASS} />
       <path d="M0 210 H480" {...STROKE('var(--border-hi)', 1.5)} />
       {[[262, 244], [280, 232], [298, 246], [316, 230], [334, 244], [350, 232]].map(([x, y]) => <Pine key={x} x={x} y={y} />)}
-      <path d="M186 222 H252 V272 H186 Z" fill={mix('--text-faint', 40, BROWN)} {...EDGE} />
-      <path d="M206 222 V268 M220 222 V268" {...STROKE(WHITE, 8)} />
+      <path d="M182 272 V212 L196 200 L212 206 L232 196 L250 208 L258 218 V272 Z" fill={mix('--text-faint', 40, BROWN)} {...EDGE} />
+      <path d="M186 226 H254 M184 246 H256" {...STROKE(mix('--text-faint', 55, BLACK), 1.5)} opacity=".5" />
+      <path d="M206 204 H232 L238 262 H200 Z" fill={WATER} />
+      <path d="M212 206 L210 264 M222 206 L224 264 M230 208 L232 260" {...STROKE(WHITE, 4)} />
+      <ellipse cx="220" cy="270" rx="26" ry="6" fill={WHITE} opacity=".85" />
       <path d="M180 272 Q250 262 330 290 Q410 320 420 340 H180 Z" fill={WATER} {...EDGE} />
       <ellipse cx="240" cy="304" rx="52" ry="22" fill={WATER} {...EDGE} />
       <path d="M296 306 Q340 296 370 316 Q394 332 396 340" {...STROKE(WATER, 14)} />
