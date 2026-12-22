@@ -80,7 +80,8 @@ describe('pictureBoards', () => {
         expect(new Set(ids).size).toBe(ids.length)
         // Every dot is a finger-sized target: no two dots on top of each other (a map is tapped by country, not by dot).
         const dots = board.art === 'map' ? [] : board.spots.filter((x) => !x.area)
-        const reach = board.view[2] / 30 * 2
+        // A fingertip needs about 40 px; a board is drawn 358 px wide on a phone, so that is the least gap between two dots.
+        const reach = board.view[2] * 40 / 358
         for (const [i, a] of dots.entries()) {
           for (const b of dots.slice(i + 1)) {
             expect(Math.hypot(a.x - b.x, a.y - b.y), `${lesson.title}: ${board.id}: ${a.key} / ${b.key}`).toBeGreaterThanOrEqual(reach)

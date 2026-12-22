@@ -43,10 +43,10 @@ export const SCENES = [
       roof: [120, 50, 120, 44], garden: [0, 200, 56, 80], balcony: [302, 160, 46, 30],
       bedroom: [60, 100, 110, 90], bathroom: [170, 100, 60, 90], 'guest-room': [230, 100, 70, 90],
       kitchen: [60, 190, 80, 90], stairs: [140, 190, 40, 90], 'living-room': [180, 190, 120, 90],
-      window: [140, 125], wardrobe: [77, 158], bed: [130, 176], mirror: [200, 125], bath: [200, 178],
-      table: [255, 168], chair: [287, 166],
-      cupboard: [112, 209], fridge: [76, 245], cooker: [110, 262],
-      light: [210, 207], curtains: [250, 213], sofa: [216, 263], door: [280, 250],
+      window: [140, 125], wardrobe: [77, 158], bed: [131, 174], mirror: [200, 125], bath: [198, 172],
+      table: [250, 168], chair: [292, 166],
+      cupboard: [111, 211], fridge: [74, 244], cooker: [112, 263],
+      light: [210, 213], curtains: [252, 213], sofa: [216, 263], door: [280, 250],
     },
     also: { oven: 'cooker', lamp: 'light' },
   },
@@ -80,10 +80,10 @@ export const SCENES = [
   {
     id: 'outfit', label: 'Outfit', art: 'outfit', view: [0, 0, 280, 430],
     spots: {
-      hat: [140, 20], glasses: [140, 60], earring: [112, 73], collar: [130, 102], scarf: [168, 140], tie: [140, 148],
-      jacket: [108, 150], sleeve: [78, 172], shirt: [140, 190], pocket: [109, 207], button: [140, 214],
-      belt: [104, 237], watch: [210, 234], glove: [70, 252], trousers: [122, 300], handbag: [210, 298],
-      sock: [118, 384], shoe: [112, 412],
+      hat: [140, 20], glasses: [141, 60], earring: [111, 73], collar: [130, 102], scarf: [171, 139], tie: [139, 149],
+      jacket: [106, 150], sleeve: [78, 172], shirt: [140, 186], pocket: [109, 206], button: [140, 218],
+      belt: [104, 238], watch: [210, 234], glove: [70, 252], trousers: [122, 300], handbag: [210, 298],
+      sock: [118, 382], shoe: [112, 414],
     },
     also: { jeans: 'trousers', shoes: 'shoe', coat: 'jacket', suit: 'jacket', trainers: 'shoe' },
   },
@@ -104,7 +104,7 @@ export const SCENES = [
     id: 'plant', label: 'Plant', art: 'plant', view: [0, 0, 300, 400],
     spots: {
       tree: [150, 100], leaf: [130, 66], fruit: [196, 62], branch: [112, 153], bark: [141, 196], trunk: [158, 226],
-      root: [124, 335], seed: [238, 300], flower: [262, 214], petal: [272, 186], bud: [232, 232],
+      root: [124, 335], seed: [238, 300], flower: [262, 216], petal: [273, 183], bud: [231, 233],
     },
   },
 ]
