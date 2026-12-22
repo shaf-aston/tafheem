@@ -45,7 +45,7 @@
         }
       ],
       "order": 1,
-      "voices": {"man": ["edge:ar-SA-HamedNeural"], "woman": ["edge:ar-EG-SalmaNeural"]}
+      "voices": {"man": ["edge:ar-LY-OmarNeural"], "woman": ["edge:ar-EG-SalmaNeural"]}
     },
     {
       "key": "lebanese",
