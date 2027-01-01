@@ -14,6 +14,9 @@ from backend.services.learner.username import DEVICE, GUEST
 
 
 _local = threading.local()
+# Bumped by reset_connection: a thread whose connection is older opens a new one, so a reset
+# reaches server threads kept alive between requests, not only the thread that asked.
+_generation = 0
 
 SCHEMA = f"""
 CREATE TABLE IF NOT EXISTS attempts (
@@ -134,7 +137,9 @@ def connection() -> sqlite3.Connection:
     timeout because without one SQLite gives up the instant two writes overlap,
     which auto-advance answering makes ordinary rather than rare.
     """
-    if getattr(_local, "db", None) is None:
+    if getattr(_local, "db", None) is None or _local.generation != _generation:
+        if getattr(_local, "db", None) is not None:
+            _local.db.close()
         path = data_path("progress_db_path")
         path.parent.mkdir(parents=True, exist_ok=True)
         db = sqlite3.connect(path, check_same_thread=False)
@@ -146,12 +151,14 @@ def connection() -> sqlite3.Connection:
         for step, script in enumerate(MIGRATIONS[done:], start=done + 1):
             db.executescript(f"BEGIN; {script} PRAGMA user_version = {step}; COMMIT;")
         db.commit()
-        _local.db = db
+        _local.db, _local.generation = db, _generation
     return _local.db
 
 
 def reset_connection() -> None:
-    """Forget this thread's connection, so a test can point the setting elsewhere."""
+    """Forget every thread's connection, so a test can point the setting elsewhere."""
+    global _generation
+    _generation += 1
     db = getattr(_local, "db", None)
     if db is not None:
         db.close()
