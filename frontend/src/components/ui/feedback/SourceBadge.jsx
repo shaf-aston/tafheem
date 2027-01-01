@@ -6,6 +6,7 @@
  * the only thing that tells them apart, so it is never optional and never hidden
  * behind a hover. The wording comes from the backend, which reads it from
  * data/sources.json; nothing here decides what a source is called.
+ * Machine-made content (level.machine) wears a dashed outline, a checked source a solid one.
  */
 import { levelOf } from '../../../lib/text/confidence'
 
@@ -20,7 +21,7 @@ export default function SourceBadge({ source, className = '' }) {
   return (
     <span
       className={`inline-flex items-center gap-1.5 type-small leading-none
-        px-2 py-1 rounded-full border ${className}`}
+        px-2 py-1 rounded-full border ${level.machine ? 'border-dashed' : ''} ${className}`}
       style={{ color: level.color, borderColor: 'var(--border)' }}
       title={source.detail}
     >
