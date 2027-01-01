@@ -69,7 +69,7 @@ REPLAY_SHARE = 0.1  # as TADABUR_SHARE; ~3,700, as many as 0.15 gave before Tada
 TLOG = 'tarteel-ai/tlog'
 TLOG_COPY = 'shafeinhashmi/tlog-sample'
 TLOG_SHARDS = 150  # of 411 clean files, spread evenly, one or two ayahs each: ~300 ayahs (30 gave ~60)
-TLOG_TRY = 150  # clips copied per file (100 until run 37; the vowel check keeps about 3 in 4 of what letters kept), picked at random, and heard: more files beat more clips of one ayah
+TLOG_TRY = 100  # clips copied per file (run 37 reuses run 36's copy, so only the vowel check differs), picked at random, and heard: more files beat more clips of one ayah
 TLOG_SHARE = 0.2  # as TADABUR_SHARE. Run 36 (letters check only) heard right words better but taught vowel slips as right (RUNS.md 6)
 TLOG_CHECKER = 'large-v3-turbo'
 # Letters alone let 57% of Ikhlas vowel slips and 45% of tajweed slips through. This second ear, untuned here and
