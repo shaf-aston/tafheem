@@ -9,6 +9,7 @@ and replaces the live screen only once it is approved.
 | File | Shows | Blueprint box |
 |---|---|---|
 | `/proto1` → `frontend/public/proto1.html` | One Item shape drawn by one ItemPage frame: Al-Fatihah and Al-Baqarah. Approved, now in the app (a surah's own page) | Read · Item page (Step 1) |
+| `/proto2` → `frontend/public/proto2.html` | One Library: all 9 Hadith collections and 50 Daleel books, one search box (English or Arabic, harakat ignored), subject chips whose counts follow the search; a book opens its page in the Step 1 frame | Read · Library (Step 2) |
 | `quran-reader.prototype.html` | One surah read top to bottom, study opening under the tapped ayah | Read · Quran |
 | `quran-layouts.prototype.html` | Four ways to place the parts of one surah view | Read · Quran |
 | `mutashabihat.prototype.html` | Verses that look almost the same, and what tells them apart | Practise · Similar |

@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Tafheem v2 Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Bricolage+Grotesque:wght@400;500;700&family=Amiri:wght@400;700&family=Reem+Kufi:wght@500;700&display=swap">
+<style>
+/* Prototype 2, served at /proto2 (blueprint Step 2, docs/blueprint.md): one
+   Library, every book of Hadith and Daleel in it. The live app is not changed by this file.
+   Colours: config/theme.json looks "ink" (dark) and "parchment" (light). */
+:root {
+  --bg: #f1ece2; --surface: #f4efe6; --surface-hi: #ebe5d9;
+  --border: #d2c8b5; --border-hi: #8c8068;
+  --text: #332d27; --text-dim: #443d36; --text-faint: #5b5349;
+  --gold: #86600f; --gold-soft: color-mix(in srgb, #c9a24b 22%, transparent);
+  --on-gold: #f4efe6; --done: #0f6e5a;
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-ui: 'Bricolage Grotesque', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-ar: 'Amiri', 'Noto Naskh Arabic', serif;
+  --font-kufi: 'Reem Kufi', 'Amiri', serif;
+  --r: 14px;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #1b1916; --surface: #23201c; --surface-hi: #2c2823;
+  --border: #3a342c; --border-hi: #74695a;
+  --text: #dbd4c7; --text-dim: #d0c8ba; --text-faint: #b3aa9b;
+  --gold: #c9a24b; --gold-soft: color-mix(in srgb, #c9a24b 16%, transparent);
+  --on-gold: #1b1916; --done: #5eead4; color-scheme: dark;
+} }
+:root[data-theme="dark"] {
+  --bg: #1b1916; --surface: #23201c; --surface-hi: #2c2823;
+  --border: #3a342c; --border-hi: #74695a;
+  --text: #dbd4c7; --text-dim: #d0c8ba; --text-faint: #b3aa9b;
+  --gold: #c9a24b; --gold-soft: color-mix(in srgb, #c9a24b 16%, transparent);
+  --on-gold: #1b1916; --done: #5eead4; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.55 var(--font-ui);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 48px; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.wrap { max-width: 760px; margin: 0 auto; display: grid; gap: 20px; }
+
+/* Prototype bar: not part of the Library */
+.proto { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 12px 0; border-bottom: 1px dashed var(--border-hi); font-size: 14px; color: var(--text-faint); }
+.proto b { color: var(--text); font-weight: 500; }
+.wrap { max-width: 1040px; grid-template-columns: minmax(0, 1fr); }
+
+/* Cover: the book's own name on the lattice (the Step 1 cover) */
+.cover { max-width: 100%; border-radius: var(--r); border: 1px solid var(--border-hi);
+  background:
+    repeating-linear-gradient(45deg, var(--gold-soft) 0 1px, transparent 1px 14px),
+    repeating-linear-gradient(-45deg, var(--gold-soft) 0 1px, transparent 1px 14px),
+    var(--surface-hi);
+  display: grid; place-items: center; padding: 16px; text-align: center; }
+.cover span { font-family: var(--font-kufi); font-weight: 700; color: var(--gold); line-height: 1.35; }
+
+/* Library */
+.lib-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; }
+h1 { font-family: var(--font-display); font-weight: 600; font-size: clamp(30px, 6vw, 42px); line-height: 1.1; margin: 8px 0 0; }
+h1 .ar { font-family: var(--font-ar); color: var(--gold); font-size: .75em; margin-inline-start: 10px; }
+.lib-count { color: var(--text-faint); font-size: 14px; margin: 0; }
+.search { position: relative; }
+.search input { width: 100%; font: inherit; font-size: 17px; color: var(--text); background: var(--surface);
+  border: 1px solid var(--border-hi); border-radius: 999px; padding: 12px 48px 12px 44px; min-height: 52px; }
+.search input::placeholder { color: var(--text-faint); }
+.search svg { position: absolute; inset-inline-start: 16px; top: 50%; translate: 0 -50%; width: 18px; height: 18px; color: var(--text-faint); pointer-events: none; }
+.search .clear { position: absolute; inset-inline-end: 6px; top: 50%; translate: 0 -50%; width: 40px; height: 40px;
+  border: 0; border-radius: 50%; background: none; color: var(--text-faint); font-size: 18px; }
+.search .clear:hover { background: var(--surface-hi); }
+.chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
+.chip { flex: none; display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--border); background: var(--surface);
+  border-radius: 999px; padding: 6px 14px; min-height: 40px; font-size: 15px; white-space: nowrap; }
+.chip small { font-size: 13px; color: var(--text-faint); font-variant-numeric: tabular-nums; }
+.chip[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); color: var(--on-gold); }
+.chip[aria-pressed="true"] small { color: inherit; opacity: .85; }
+.chip:disabled { opacity: .45; cursor: default; }
+.grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+.book { width: 100%; height: 100%; text-align: start; display: grid; grid-template-rows: auto 1fr; border: 1px solid var(--border);
+  background: var(--surface); border-radius: var(--r); padding: 0; overflow: hidden; transition: border-color .15s, translate .15s; }
+.book:hover { border-color: var(--border-hi); translate: 0 -2px; }
+@media (prefers-reduced-motion: reduce) { .book { transition: none; } .book:hover { translate: none; } }
+.book .cover { aspect-ratio: auto; border: 0; border-bottom: 1px solid var(--border); border-radius: 0; min-height: 92px; padding: 12px; }
+.book .cover span { font-size: 24px; direction: rtl; }
+/* A phone: each book one row, the cover a small tile at the start */
+@media (max-width: 560px) {
+  .grid { grid-template-columns: 1fr; gap: 8px; }
+  .book { grid-template-rows: none; grid-template-columns: 92px 1fr; }
+  .book .cover { border-bottom: 0; border-inline-end: 1px solid var(--border); min-height: 96px; padding: 8px; }
+  .book .cover span { font-size: 17px; }
+  .book .cover span.latin { font-size: 14px; }
+}
+.book .cover span.latin { font-family: var(--font-display); font-size: 20px; direction: ltr; }
+.book .body { padding: 12px 14px 14px; display: grid; gap: 6px; align-content: start; min-width: 0; }
+.book .name { font-weight: 500; line-height: 1.3; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { font-size: 12px; letter-spacing: .05em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--border-hi); color: var(--text-dim); }
+.book .facts { font-size: 14px; color: var(--text-faint); margin: 0; }
+mark { background: var(--gold-soft); color: inherit; border-radius: 3px; padding: 0 1px; }
+.empty { text-align: center; padding: 40px 16px; color: var(--text-dim); display: grid; gap: 12px; justify-items: center; }
+.empty button { border: 1px solid var(--border-hi); background: var(--surface); border-radius: 999px; padding: 8px 16px; min-height: 44px; }
+
+/* Item page (opened from a book; the Step 1 frame) */
+.head { display: flex; align-items: center; gap: 10px; font-size: 15px; color: var(--text-dim); }
+.back { border: 1px solid var(--border); background: var(--surface); border-radius: 999px; width: 44px; height: 44px; font-size: 18px; }
+.hero { display: grid; grid-template-columns: 180px 1fr; gap: 24px; align-items: center; }
+@media (max-width: 560px) { .hero { grid-template-columns: 1fr; gap: 16px; } }
+.hero .cover { aspect-ratio: 3 / 4; }
+@media (max-width: 560px) { .hero .cover { aspect-ratio: 16 / 7; } }
+.hero .cover span { font-size: clamp(30px, 8vw, 42px); direction: rtl; }
+.title-ar { font-family: var(--font-ar); font-size: 28px; color: var(--gold); margin: 0; }
+.big-facts { display: flex; flex-wrap: wrap; gap: 18px; margin: 12px 0 16px; padding: 0; list-style: none; font-size: 14px; color: var(--text-faint); }
+.big-facts b { display: block; font-size: 20px; color: var(--text); font-weight: 500; }
+.start { display: inline-flex; align-items: center; gap: 8px; border: 0; background: var(--gold); color: var(--on-gold); text-decoration: none;
+  font-weight: 700; padding: 12px 22px; border-radius: 999px; min-height: 48px; font-size: 16px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 18px; min-width: 0; }
+h2 { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--text-faint); margin: 0 0 12px; font-weight: 500; }
+.near { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+.near button { width: 100%; text-align: start; border: 1px solid var(--border); background: var(--surface-hi); border-radius: 12px; padding: 12px; min-height: 64px; }
+.near .ar { font-family: var(--font-ar); color: var(--gold); display: block; direction: rtl; text-align: end; font-size: 20px; }
+.note { font-size: 14px; color: var(--text-faint); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="proto" role="region" aria-label="Prototype controls">
+    <span><b>v2 prototype</b> · live app unchanged · every Hadith and Daleel book in one Library</span>
+  </div>
+  <main id="page"></main>
+  <p class="note">Blueprint Step 2. One list, one search box, chips by subject with counts that follow the search.
+    Tapping a book opens its page in the Step 1 frame. Book names and counts are a snapshot of the live app's lists.</p>
+</div>
+
+<script>
+/* ---------- Data: a snapshot of /api/hadith/collections (+ each one's books) and /api/daleel/books ---------- */
+const ITEMS = [{"id":"hadith/bukhari","tab":"Hadith","subject":"Hadith","shelf":"Sahih","en":"Sahih al-Bukhari","ar":"صحيح البخاري","facts":[[97,"books"],[7274,"hadith"]]},{"id":"hadith/muslim","tab":"Hadith","subject":"Hadith","shelf":"Sahih","en":"Sahih Muslim","ar":"صحيح مسلم","facts":[[56,"books"],[7212,"hadith"]]},{"id":"hadith/abudawud","tab":"Hadith","subject":"Hadith","shelf":"Sunan","en":"Sunan Abi Dawud","ar":"سنن أبي داود","facts":[[43,"books"],[5272,"hadith"]]},{"id":"hadith/tirmidhi","tab":"Hadith","subject":"Hadith","shelf":"Sunan","en":"Jami at-Tirmidhi","ar":"جامع الترمذي","facts":[[49,"books"],[3924,"hadith"]]},{"id":"hadith/nasai","tab":"Hadith","subject":"Hadith","shelf":"Sunan","en":"Sunan an-Nasa'i","ar":"سنن النسائي","facts":[[51,"books"],[5679,"hadith"]]},{"id":"hadith/ibnmajah","tab":"Hadith","subject":"Hadith","shelf":"Sunan","en":"Sunan Ibn Majah","ar":"سنن ابن ماجه","facts":[[37,"books"],[4072,"hadith"]]},{"id":"hadith/mishkat","tab":"Hadith","subject":"Hadith","shelf":"Gathered by topic","en":"Mishkat al-Masabih","ar":"مشكاة المصابيح","facts":[[24,"books"],[4427,"hadith"]]},{"id":"hadith/nawawi","tab":"Hadith","subject":"Hadith","shelf":"Forty hadith","en":"Forty Hadith of an-Nawawi","ar":"الأربعون النووية","facts":[[1,"book"],[42,"hadith"]]},{"id":"hadith/qudsi","tab":"Hadith","subject":"Hadith","shelf":"Forty hadith","en":"Forty Hadith Qudsi","ar":"الأحاديث القدسية","facts":[[1,"book"],[40,"hadith"]]},{"id":"daleel/Quranic Arabic Corpus","tab":"Daleel","subject":"Qur'an","shelf":"","en":"Quranic Arabic Corpus","ar":"","facts":[]},{"id":"daleel/أصول الشاشي","tab":"Daleel","subject":"Fiqh","shelf":"","en":"Usul al-Shashi","ar":"أصول الشاشي","facts":[]},{"id":"daleel/الهداية في شرح بداية المبتدي","tab":"Daleel","subject":"Fiqh","shelf":"","en":"Al-Hidaya fi Sharh Bidayat al-Mubtadi","ar":"الهداية في شرح بداية المبتدي","facts":[]},{"id":"daleel/بداية المبتدي","tab":"Daleel","subject":"Fiqh","shelf":"","en":"Bidayat al-Mubtadi","ar":"بداية المبتدي","facts":[]},{"id":"daleel/مختصر القدوري","tab":"Daleel","subject":"Fiqh","shelf":"","en":"Mukhtasar al-Quduri","ar":"مختصر القدوري","facts":[]},{"id":"daleel/Al-Muqaddimah al-Jazariyyah","tab":"Daleel","subject":"Tajweed","shelf":"","en":"Al-Muqaddimah al-Jazariyyah","ar":"","facts":[]},{"id":"daleel/Lane's Arabic-English Lexicon","tab":"Daleel","subject":"Dictionary","shelf":"","en":"Lane's Arabic-English Lexicon","ar":"","facts":[]},{"id":"daleel/Maqayees al-Lugha (Ibn Faris)","tab":"Daleel","subject":"Dictionary","shelf":"","en":"Maqayees al-Lugha (Ibn Faris)","ar":"","facts":[]},{"id":"daleel/ألفية ابن مالك","tab":"Daleel","subject":"Grammar","shelf":"","en":"Alfiyya of Ibn Malik","ar":"ألفية ابن مالك","facts":[]},{"id":"daleel/أوضح المسالك إلى ألفية ابن مالك","tab":"Daleel","subject":"Grammar","shelf":"","en":"Awdah al-Masalik ila Alfiyyat Ibn Malik","ar":"أوضح المسالك إلى ألفية ابن مالك","facts":[]},{"id":"daleel/الآجرومية","tab":"Daleel","subject":"Grammar","shelf":"","en":"Al-Ajurrumiyya","ar":"الآجرومية","facts":[]},{"id":"daleel/الأصول في النحو","tab":"Daleel","subject":"Grammar","shelf":"","en":"Al-Usul fi al-Nahw","ar":"الأصول في النحو","facts":[]},{"id":"daleel/الإيضاح في علل النحو","tab":"Daleel","subject":"Grammar","shelf":"","en":"Al-Idah fi Ilal al-Nahw","ar":"الإيضاح في علل النحو","facts":[]},{"id":"daleel/الجمل في النحو","tab":"Daleel","subject":"Grammar","shelf":"","en":"Al-Jumal fi al-Nahw","ar":"الجمل في النحو","facts":[]},{"id":"daleel/الخصائص","tab":"Daleel","subject":"Grammar","shelf":"","en":"Al-Khasais","ar":"الخصائص","facts":[]},{"id":"daleel/الشافية في علم التصريف","tab":"Daleel","subject":"Grammar","shelf":"","en":"Al-Shafiya fi Ilm al-Tasrif","ar":"الشافية في علم التصريف","facts":[]},{"id":"daleel/الكافية في علم النحو","tab":"Daleel","subject":"Grammar","shelf":"","en":"Al-Kafiya fi Ilm al-Nahw","ar":"الكافية في علم النحو","facts":[]},{"id":"daleel/الكتاب","tab":"Daleel","subject":"Grammar","shelf":"","en":"Al-Kitab of Sibawayh","ar":"الكتاب","facts":[]},{"id":"daleel/اللمع في العربية","tab":"Daleel","subject":"Grammar","shelf":"","en":"Al-Luma fi al-Arabiyya","ar":"اللمع في العربية","facts":[]},{"id":"daleel/المفصل في صنعة الإعراب","tab":"Daleel","subject":"Grammar","shelf":"","en":"Al-Mufassal fi Sanat al-Irab","ar":"المفصل في صنعة الإعراب","facts":[]},{"id":"daleel/المقتضب","tab":"Daleel","subject":"Grammar","shelf":"","en":"Al-Muqtadab","ar":"المقتضب","facts":[]},{"id":"daleel/الممتع الكبير في التصريف","tab":"Daleel","subject":"Grammar","shelf":"","en":"Al-Mumti al-Kabir fi al-Tasrif","ar":"الممتع الكبير في التصريف","facts":[]},{"id":"daleel/المنصف","tab":"Daleel","subject":"Grammar","shelf":"","en":"Al-Munsif","ar":"المنصف","facts":[]},{"id":"daleel/تسهيل الفوائد وتكميل المقاصد","tab":"Daleel","subject":"Grammar","shelf":"","en":"Tasheel al-Fawaid wa Takmeel al-Maqasid","ar":"تسهيل الفوائد وتكميل المقاصد","facts":[]},{"id":"daleel/حروف المعاني","tab":"Daleel","subject":"Grammar","shelf":"","en":"Huruf al-Maani","ar":"حروف المعاني","facts":[]},{"id":"daleel/شرح ابن عقيل على الألفية","tab":"Daleel","subject":"Grammar","shelf":"","en":"Sharh Ibn Aqil ala al-Alfiyya","ar":"شرح ابن عقيل على الألفية","facts":[]},{"id":"daleel/شرح الأشموني على ألفية ابن مالك","tab":"Daleel","subject":"Grammar","shelf":"","en":"Sharh al-Ashmuni ala Alfiyyat Ibn Malik","ar":"شرح الأشموني على ألفية ابن مالك","facts":[]},{"id":"daleel/شرح التصريح على التوضيح","tab":"Daleel","subject":"Grammar","shelf":"","en":"Sharh al-Tasrih ala al-Tawdih","ar":"شرح التصريح على التوضيح","facts":[]},{"id":"daleel/شرح الكافية الشافية","tab":"Daleel","subject":"Grammar","shelf":"","en":"Sharh al-Kafiya al-Shafiya","ar":"شرح الكافية الشافية","facts":[]},{"id":"daleel/شرح المفصل","tab":"Daleel","subject":"Grammar","shelf":"","en":"Sharh al-Mufassal","ar":"شرح المفصل","facts":[]},{"id":"daleel/شرح شذور الذهب","tab":"Daleel","subject":"Grammar","shelf":"","en":"Sharh Shudhur al-Dhahab","ar":"شرح شذور الذهب","facts":[]},{"id":"daleel/شرح قطر الندى وبل الصدى","tab":"Daleel","subject":"Grammar","shelf":"","en":"Sharh Qatr al-Nada wa Ball al-Sada","ar":"شرح قطر الندى وبل الصدى","facts":[]},{"id":"daleel/شرحان على مراح الأرواح","tab":"Daleel","subject":"Grammar","shelf":"","en":"Sharhan ala Marah al-Arwah","ar":"شرحان على مراح الأرواح","facts":[]},{"id":"daleel/متن شذور الذهب","tab":"Daleel","subject":"Grammar","shelf":"","en":"Matn Shudhur al-Dhahab","ar":"متن شذور الذهب","facts":[]},{"id":"daleel/متن قطر الندى وبل الصدى","tab":"Daleel","subject":"Grammar","shelf":"","en":"Matn Qatr al-Nada wa Ball al-Sada","ar":"متن قطر الندى وبل الصدى","facts":[]},{"id":"daleel/مغني اللبيب عن كتب الأعاريب","tab":"Daleel","subject":"Grammar","shelf":"","en":"Mughni al-Labib an Kutub al-Aarib","ar":"مغني اللبيب عن كتب الأعاريب","facts":[]},{"id":"daleel/موصل الطلاب إلى قواعد الإعراب","tab":"Daleel","subject":"Grammar","shelf":"","en":"Musil al-Tullab ila Qawaid al-Irab","ar":"موصل الطلاب إلى قواعد الإعراب","facts":[]},{"id":"daleel/همع الهوامع في شرح جمع الجوامع","tab":"Daleel","subject":"Grammar","shelf":"","en":"Hama al-Hawami fi Sharh Jam al-Jawami","ar":"همع الهوامع في شرح جمع الجوامع","facts":[]},{"id":"daleel/تاج العروس","tab":"Daleel","subject":"Dictionary","shelf":"","en":"Taj al-Arus","ar":"تاج العروس","facts":[]},{"id":"daleel/لسان العرب","tab":"Daleel","subject":"Dictionary","shelf":"","en":"Lisan al-Arab","ar":"لسان العرب","facts":[]},{"id":"daleel/Al-Mukhtasar in Interpreting the Noble Quran","tab":"Daleel","subject":"Tafsir","shelf":"","en":"Al-Mukhtasar in Interpreting the Noble Quran","ar":"","facts":[]},{"id":"daleel/Maarif-ul-Quran","tab":"Daleel","subject":"Tafsir","shelf":"","en":"Maarif-ul-Quran","ar":"","facts":[]},{"id":"daleel/المختصر في تفسير القرآن الكريم","tab":"Daleel","subject":"Tafsir","shelf":"","en":"Al-Mukhtasar fi Tafsir al-Quran al-Karim","ar":"المختصر في تفسير القرآن الكريم","facts":[]},{"id":"daleel/تفسير ابن كثير","tab":"Daleel","subject":"Tafsir","shelf":"","en":"Tafsir Ibn Kathir (Arabic)","ar":"تفسير ابن كثير","facts":[]},{"id":"daleel/تفسير الجلالين","tab":"Daleel","subject":"Tafsir","shelf":"","en":"Tafsir al-Jalalayn","ar":"تفسير الجلالين","facts":[]},{"id":"daleel/تيسير الكريم الرحمن","tab":"Daleel","subject":"Tafsir","shelf":"","en":"Taysir al-Karim al-Rahman (Tafsir al-Saadi)","ar":"تيسير الكريم الرحمن","facts":[]},{"id":"daleel/Tafsir Ibn Kathir (Abridged)","tab":"Daleel","subject":"Tafsir","shelf":"","en":"Tafsir Ibn Kathir (Abridged)","ar":"","facts":[]},{"id":"daleel/Tasheel al-Nahw","tab":"Daleel","subject":"Grammar","shelf":"","en":"Tasheel al-Nahw","ar":"","facts":[]},{"id":"daleel/Saheeh International","tab":"Daleel","subject":"Qur'an","shelf":"","en":"Saheeh International","ar":"","facts":[]},{"id":"daleel/Wiktionary","tab":"Daleel","subject":"Dictionary","shelf":"","en":"Wiktionary","ar":"","facts":[]}];
+
+/* ---------- Words (in the app: config/library.json) ---------- */
+const WORDS = {
+  title: 'Library', titleAr: 'المكتبة', all: 'All', search: 'Search in English or Arabic',
+  count: (n, of) => n === of ? `${of} books` : `${n} of ${of} books`,
+  none: (q) => `No book matches “${q}”.`, clear: 'Show every book', back: 'Back to the Library',
+  start: { Hadith: 'Open the collection', Daleel: 'Search in this book' },
+  near: 'More in this subject',
+  opens: { Hadith: 'In the app this opens Hadith at this collection.', Daleel: 'In the app this opens Daleel, searching this book only.' },
+};
+
+/* ---------- Search: one normalised key per item, built once (logic/, no DOM) ---------- */
+const HARAKAT = /[\u064B-\u065F\u0670\u0640]/g;
+const fold = (s) => s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(HARAKAT, '')
+  .replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/['’`-]/g, '').replace(/\s+/g, ' ').trim();
+const KEYS = new Map(ITEMS.map((i) => [i.id, fold([i.en, i.ar, i.subject, i.shelf].join(' '))]));
+const SUBJECTS = [...new Set(ITEMS.map((i) => i.subject))];
+const matches = (q) => { const words = fold(q).split(' ').filter(Boolean); return ITEMS.filter((i) => words.every((w) => KEYS.get(i.id).includes(w))); };
+const countBy = (list) => list.reduce((m, i) => m.set(i.subject, (m.get(i.subject) || 0) + 1), new Map());
+
+/* ---------- State ---------- */
+let q = '', subject = null, open = null;
+const $ = (s) => document.querySelector(s);
+const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const num = (n) => n.toLocaleString('en');
+const hl = (text) => { const words = fold(q).split(' ').filter((w) => w.length > 1); if (!words.length || !text) return esc(text);
+  const f = fold(text); if (f.length !== text.toLowerCase().length) return esc(text);
+  const hits = []; words.forEach((w) => { let at = f.indexOf(w); while (at > -1) { hits.push([at, at + w.length]); at = f.indexOf(w, at + 1); } });
+  if (!hits.length) return esc(text); hits.sort((a, b) => a[0] - b[0]); let out = '', last = 0;
+  hits.forEach(([a, b]) => { if (a < last) return; out += esc(text.slice(last, a)) + '<mark>' + esc(text.slice(a, b)) + '</mark>'; last = b; });
+  return out + esc(text.slice(last)); };
+const factLine = (i) => i.facts.map(([n, w]) => `${num(n)} ${w}`).join(' · ');
+const tags = (i) => [i.subject, i.shelf].filter(Boolean).map((t) => `<span class="tag">${esc(t)}</span>`).join('');
+const cover = (i) => i.ar ? `<span>${esc(i.ar)}</span>` : `<span class="latin">${esc(i.en)}</span>`;
+
+function Library() {
+  const found = matches(q), counts = countBy(found), shown = subject ? found.filter((i) => i.subject === subject) : found;
+  return `
+  <div class="lib-head"><h1>${WORDS.title}<span class="ar" lang="ar">${WORDS.titleAr}</span></h1>
+    <p class="lib-count" role="status">${WORDS.count(shown.length, ITEMS.length)}</p></div>
+  <div class="search" role="search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="q" type="search" value="${esc(q)}" placeholder="${WORDS.search}" aria-label="Search the books" autocomplete="off">
+    ${q ? '<button class="clear" id="clear" aria-label="Clear the search">✕</button>' : ''}
+  </div>
+  <div class="chips" role="group" aria-label="Subject">
+    <button class="chip" data-s="" aria-pressed="${!subject}">${WORDS.all} <small>${found.length}</small></button>
+    ${SUBJECTS.map((s) => `<button class="chip" data-s="${esc(s)}" aria-pressed="${subject === s}" ${counts.get(s) ? '' : 'disabled'}>${esc(s)} <small>${counts.get(s) || 0}</small></button>`).join('')}
+  </div>
+  ${shown.length ? `<ul class="grid">${shown.map((i) => `<li><button class="book" data-id="${esc(i.id)}">
+      <span class="cover" aria-hidden="true">${cover(i)}</span>
+      <span class="body"><span class="name">${hl(i.en || i.ar)}</span>${i.en && i.ar ? `<span class="sr" lang="ar">${esc(i.ar)}</span>` : ''}
+        <span class="tags">${tags(i)}</span>${i.facts.length ? `<span class="facts">${factLine(i)}</span>` : ''}</span></button></li>`).join('')}</ul>`
+    : `<div class="empty"><p>${WORDS.none(esc(q))}</p><button id="reset">${WORDS.clear}</button></div>`}`;
+}
+
+function ItemPage(i) {
+  const near = ITEMS.filter((o) => o.subject === i.subject && o.id !== i.id).slice(0, 4);
+  return `
+  <div class="head"><button class="back" id="back" aria-label="${WORDS.back}">←</button><span>${WORDS.title} · <span lang="ar">${WORDS.titleAr}</span></span></div>
+  <section class="hero">
+    <div class="cover" aria-hidden="true">${cover(i)}</div>
+    <div><div class="tags">${tags(i)}</div>
+      <h1 id="item-title" tabindex="-1">${esc(i.en || i.ar)}</h1>${i.en && i.ar ? `<p class="title-ar" lang="ar">${esc(i.ar)}</p>` : ''}
+      ${i.facts.length ? `<ul class="big-facts">${i.facts.map(([n, w]) => `<li><b>${num(n)}</b>${w}</li>`).join('')}</ul>` : '<div style="height:16px"></div>'}
+      <button class="start" id="start">${WORDS.start[i.tab]} →</button>
+      <p class="note" id="opens" hidden>${WORDS.opens[i.tab]}</p></div>
+  </section>
+  ${near.length ? `<section class="card"><h2>${WORDS.near}</h2><ul class="near">${near.map((o) => `<li><button data-id="${esc(o.id)}">${esc(o.en || o.ar)}${o.en && o.ar ? `<span class="ar" lang="ar">${esc(o.ar)}</span>` : ''}${o.facts.length ? `<small class="note">${factLine(o)}</small>` : ''}</button></li>`).join('')}</ul></section>` : ''}`;
+}
+
+let scrollY = 0;
+function draw(focus) {
+  const item = open && ITEMS.find((i) => i.id === open);
+  $('#page').innerHTML = item ? ItemPage(item) : Library();
+  document.title = item ? `${item.en || item.ar} · Tafheem v2 Library` : 'Tafheem v2 Library';
+  if (focus === 'q') { const el = $('#q'); el.focus(); el.setSelectionRange(el.value.length, el.value.length); }
+  if (focus === 'item') { $('#item-title').focus({ preventScroll: true }); window.scrollTo(0, 0); }
+}
+document.addEventListener('input', (e) => { if (e.target.id === 'q') { q = e.target.value; draw('q'); } });
+document.addEventListener('click', (e) => {
+  const t = e.target.closest('button'); if (!t) return;
+  if (t.id === 'clear' || t.id === 'reset') { q = ''; subject = null; draw('q'); }
+  else if (t.matches('.chip')) { subject = t.dataset.s || null; draw(); document.querySelector(`.chip[data-s="${CSS.escape(t.dataset.s)}"]`).focus(); }
+  else if (t.dataset.id) { if (!open) scrollY = window.scrollY; open = t.dataset.id; draw('item'); }
+  else if (t.id === 'back') { const was = open; open = null; draw(); window.scrollTo(0, scrollY); document.querySelector(`.book[data-id="${CSS.escape(was)}"]`)?.focus({ preventScroll: true }); }
+  else if (t.id === 'start') { $('#opens').hidden = false; }
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === '/' && !open && document.activeElement?.id !== 'q') { e.preventDefault(); $('#q').focus(); }
+  if (e.key === 'Escape' && open) $('#back').click();
+});
+draw();
+</script>
+</body>
+</html>
