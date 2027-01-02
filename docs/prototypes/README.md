@@ -1,0 +1,15 @@
+# Prototypes
+
+Stand-alone pages, opened straight in a browser. Nothing here is loaded by the app.
+A new version of a screen starts here, beside the live one (rule 7 in `docs/blueprint.md`),
+and replaces the live screen only once it is approved.
+
+| File | Shows | Blueprint box |
+|---|---|---|
+| `v2-item-page.prototype.html` | One Item shape drawn by one ItemPage frame: Al-Fatihah and Al-Baqarah | Read · Item page (Step 1) |
+| `quran-reader.prototype.html` | One surah read top to bottom, study opening under the tapped ayah | Read · Quran |
+| `quran-layouts.prototype.html` | Four ways to place the parts of one surah view | Read · Quran |
+| `mutashabihat.prototype.html` | Verses that look almost the same, and what tells them apart | Practise · Similar |
+| `phone-study-and-quiz.prototype.html` | The Quran study panel and the Quiz on a phone, three ways each | Practise · Exercises |
+| `timelines.prototype.html` | Three timeline layouts: river, journey path, map with scrubber | Read · Timelines |
+| `tab-keys.prototype.html` | The “press 1–8” tab key hint, several ways | App · nav |

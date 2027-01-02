@@ -1,0 +1,234 @@
+<title>Tafheem v2 Item Page</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Bricolage+Grotesque:wght@400;500;700&family=Amiri:wght@400;700&family=Reem+Kufi:wght@500;700&display=swap">
+<style>
+/* v2 prototype, blueprint Step 1 (docs/blueprint.md): one Item shape, one
+   ItemPage frame. The live app is not changed by this file.
+   Colours: config/theme.json looks "ink" (dark) and "parchment" (light). */
+:root {
+  --bg: #f1ece2; --surface: #f4efe6; --surface-hi: #ebe5d9;
+  --border: #d2c8b5; --border-hi: #8c8068;
+  --text: #332d27; --text-dim: #443d36; --text-faint: #5b5349;
+  --gold: #86600f; --gold-soft: color-mix(in srgb, #c9a24b 22%, transparent);
+  --on-gold: #f4efe6; --done: #0f6e5a;
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-ui: 'Bricolage Grotesque', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-ar: 'Amiri', 'Noto Naskh Arabic', serif;
+  --font-kufi: 'Reem Kufi', 'Amiri', serif;
+  --r: 14px;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #1b1916; --surface: #23201c; --surface-hi: #2c2823;
+  --border: #3a342c; --border-hi: #74695a;
+  --text: #dbd4c7; --text-dim: #d0c8ba; --text-faint: #b3aa9b;
+  --gold: #c9a24b; --gold-soft: color-mix(in srgb, #c9a24b 16%, transparent);
+  --on-gold: #1b1916; --done: #5eead4; color-scheme: dark;
+} }
+:root[data-theme="dark"] {
+  --bg: #1b1916; --surface: #23201c; --surface-hi: #2c2823;
+  --border: #3a342c; --border-hi: #74695a;
+  --text: #dbd4c7; --text-dim: #d0c8ba; --text-faint: #b3aa9b;
+  --gold: #c9a24b; --gold-soft: color-mix(in srgb, #c9a24b 16%, transparent);
+  --on-gold: #1b1916; --done: #5eead4; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--text); font: 16px/1.55 var(--font-ui);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 48px; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.wrap { max-width: 760px; margin: 0 auto; display: grid; gap: 20px; }
+
+/* Prototype bar: not part of the ItemPage frame */
+.proto { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 12px 0; border-bottom: 1px dashed var(--border-hi); font-size: 14px; color: var(--text-faint); }
+.proto b { color: var(--text); font-weight: 500; }
+.seg { display: inline-flex; border: 1px solid var(--border); border-radius: 999px; padding: 3px; gap: 2px; }
+.seg button { border: 0; background: none; padding: 6px 12px; border-radius: 999px; font-size: 14px; min-height: 36px; }
+.seg button[aria-pressed="true"] { background: var(--gold); color: var(--on-gold); }
+
+/* ItemPage frame */
+.head { display: flex; align-items: center; gap: 10px; font-size: 15px; color: var(--text-dim); }
+.back { border: 1px solid var(--border); background: var(--surface); border-radius: 999px; width: 40px; height: 40px; }
+.head .ar { font-family: var(--font-ar); }
+.hero { display: grid; grid-template-columns: 180px 1fr; gap: 24px; align-items: center; }
+@media (max-width: 560px) { .hero { grid-template-columns: 1fr; gap: 16px; } }
+.cover { aspect-ratio: 3 / 4; max-width: 100%; border-radius: var(--r); border: 1px solid var(--border-hi);
+  background:
+    repeating-linear-gradient(45deg, var(--gold-soft) 0 1px, transparent 1px 14px),
+    repeating-linear-gradient(-45deg, var(--gold-soft) 0 1px, transparent 1px 14px),
+    var(--surface-hi);
+  display: grid; place-items: center; padding: 16px; text-align: center; }
+@media (max-width: 560px) { .cover { aspect-ratio: 16 / 7; } }
+.cover span { font-family: var(--font-kufi); font-weight: 700; color: var(--gold); font-size: clamp(34px, 9vw, 48px); line-height: 1.2; }
+.pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.pill { font-size: 13px; letter-spacing: .04em; text-transform: uppercase; padding: 3px 10px; border-radius: 999px;
+  border: 1px solid var(--border-hi); color: var(--text-dim); }
+.pill.level { border-color: var(--gold); color: var(--gold); }
+h1 { font-family: var(--font-display); font-weight: 600; font-size: clamp(30px, 6vw, 42px); line-height: 1.1; margin: 10px 0 2px; text-wrap: balance; }
+.title-ar { font-family: var(--font-ar); font-size: 28px; color: var(--gold); margin: 0; }
+.blurb { color: var(--text-dim); margin: 8px 0 14px; max-width: 60ch; }
+.facts { display: flex; flex-wrap: wrap; gap: 18px; margin: 0 0 16px; padding: 0; list-style: none; font-size: 14px; color: var(--text-faint); }
+.facts b { display: block; font-size: 20px; color: var(--text); font-weight: 500; }
+.start { display: inline-flex; align-items: center; gap: 8px; border: 0; background: var(--gold); color: var(--on-gold);
+  font-weight: 700; padding: 12px 22px; border-radius: 999px; min-height: 48px; font-size: 16px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 18px; min-width: 0; }
+h2 { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--text-faint); margin: 0 0 12px; font-weight: 500; }
+.gets { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
+.get { display: flex; gap: 10px; align-items: flex-start; }
+.get .tick { flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--gold-soft); color: var(--gold); display: grid; place-items: center; font-size: 14px; }
+.get small { display: block; color: var(--text-faint); font-size: 14px; }
+.parts { list-style: none; margin: 0; padding: 0; display: grid; }
+.part { display: grid; grid-template-columns: 36px 1fr; gap: 12px; padding: 14px 0; border-top: 1px solid var(--border); }
+.part:first-child { border-top: 0; padding-top: 0; }
+.num { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--border-hi); display: grid; place-items: center; font-size: 13px; }
+.part[data-done="true"] .num { border-color: var(--done); color: var(--done); }
+.part .ar { font-family: var(--font-ar); font-size: 24px; line-height: 1.9; direction: rtl; text-align: right; margin: 0; }
+.part .en { color: var(--text-dim); margin: 2px 0 8px; }
+.mark { border: 1px solid var(--border); background: none; border-radius: 999px; padding: 4px 12px; font-size: 14px; min-height: 36px; }
+.part[data-done="true"] .mark { border-color: var(--done); color: var(--done); }
+.more { color: var(--text-faint); font-size: 14px; padding-top: 12px; border-top: 1px solid var(--border); }
+.next { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+.next button { text-align: left; border: 1px solid var(--border); background: var(--surface-hi); border-radius: 12px; padding: 12px; min-height: 64px; }
+.next button:disabled { cursor: default; opacity: .75; }
+.next .ar { font-family: var(--font-ar); color: var(--gold); float: right; font-size: 20px; }
+.next small { display: block; color: var(--text-faint); font-size: 13px; }
+.note { font-size: 14px; color: var(--text-faint); }
+</style>
+
+<div class="wrap">
+  <div class="proto" role="region" aria-label="Prototype controls">
+    <span><b>v2 prototype</b> · live app unchanged · same frame, two items</span>
+    <div class="seg" id="switch" role="group" aria-label="Pick an item"></div>
+  </div>
+  <main id="page" aria-live="polite"></main>
+  <p class="note">Blueprint Step 1. The page above is drawn by one function, <code>ItemPage(item, record)</code>, from the plain
+    <code>Item</code> object of <code>docs/blueprint.md</code>. Switching items changes only data. Tap “Mark read” to see Start become Continue.</p>
+</div>
+
+<script>
+/* ---------- Config (in the app: config/levels.json + the tab's config) ---------- */
+const LEVELS = { beginner: 'Beginner', intermediate: 'Intermediate', advanced: 'Advanced' };
+const STAGES = { read: { en: 'Read', ar: 'اقرأ' } };
+const GETS = {
+  read: { en: 'Read', say: 'Arabic with English, ayah by ayah' },
+  understand: { en: 'Understand', say: 'Tap a word: meaning, root, grammar' },
+  practise: { en: 'Practise', say: 'Memorise it, then test yourself' },
+};
+
+/* ---------- Items: the one shape every tab gives ----------
+   Text: Uthmani (Hafs), English: Saheeh International, copied from
+   docs/prototypes/quran-reader.prototype.html. Counts: lib/quran/surahs.json.
+   Place: backend/data/quran/surah-type.json. */
+const ITEMS = {
+  'quran/1': {
+    id: 'quran/1', stage: 'read', level: 'beginner',
+    title: { en: 'Al-Fatihah', ar: 'الفاتحة' },
+    blurb: 'The opening of the Quran, read in every prayer. Seven ayat, the first a learner meets.',
+    facts: [{ label: 'Ayat', value: 7 }, { label: 'Words', value: 29 }, { label: 'Came down', value: 'Makkah' }],
+    gets: ['read', 'understand', 'practise'],
+    parts: [
+      { id: '1:1', ar: 'بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ', en: 'In the name of Allah, the Entirely Merciful, the Especially Merciful.' },
+      { id: '1:2', ar: 'ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ', en: '[All] praise is [due] to Allah, Lord of the worlds -' },
+      { id: '1:3', ar: 'ٱلرَّحْمَٰنِ ٱلرَّحِيمِ', en: 'The Entirely Merciful, the Especially Merciful,' },
+      { id: '1:4', ar: 'مَٰلِكِ يَوْمِ ٱلدِّينِ', en: 'Sovereign of the Day of Recompense.' },
+      { id: '1:5', ar: 'إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ', en: 'It is You we worship and You we ask for help.' },
+      { id: '1:6', ar: 'ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ', en: 'Guide us to the straight path -' },
+      { id: '1:7', ar: 'صِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ ٱلْمَغْضُوبِ عَلَيْهِمْ وَلَا ٱلضَّآلِّينَ', en: 'The path of those upon whom You have bestowed favor, not of those who have evoked [Your] anger or of those who are astray.' },
+    ],
+    total: 7,
+    start: { label: 'Start reading', to: '/app/quran/1' },
+    next: ['quran/2', 'quran/3'],
+  },
+  'quran/2': {
+    id: 'quran/2', stage: 'read', level: 'intermediate',
+    title: { en: 'Al-Baqarah', ar: 'البقرة' },
+    blurb: 'The longest surah. The prototype shows its first two ayat; the app lists all of them.',
+    facts: [{ label: 'Ayat', value: 286 }, { label: 'Came down', value: 'Madinah' }],
+    gets: ['read', 'understand', 'practise'],
+    parts: [
+      { id: '2:1', ar: 'الٓمٓ', en: 'Alif, Lām, Meem.' },
+      { id: '2:2', ar: 'ذَٰلِكَ ٱلْكِتَٰبُ لَا رَيْبَ ۛ فِيهِ ۛ هُدًى لِّلْمُتَّقِينَ', en: 'This is the Book about which there is no doubt, a guidance for those conscious of Allah -' },
+    ],
+    total: 286,
+    start: { label: 'Start reading', to: '/app/quran/2' },
+    next: ['quran/3'],
+  },
+};
+/* Names only, for "next" cards of items the prototype does not hold (lib/quran/surahs.json). */
+const INDEX = { 'quran/3': { title: { en: "Ali 'Imran", ar: 'آل عمران' }, facts: [{ label: 'Ayat', value: 200 }] } };
+
+/* ---------- Record: what is done, per item (in the app: stages/keep/record) ---------- */
+const record = {};
+const doneOf = id => (record[id] ??= new Set());
+
+/* ---------- ItemPage: the one frame ---------- */
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+function Header(item) {
+  const st = STAGES[item.stage];
+  return `<div class="head"><button class="back" aria-label="Back to ${esc(st.en)}">←</button>
+    <span>${esc(st.en)} · <span class="ar" lang="ar">${esc(st.ar)}</span></span></div>`;
+}
+function StartAction(item, done) {
+  const firstOpen = item.parts.find(p => !done.has(p.id));
+  const label = done.size === 0 ? item.start.label
+    : firstOpen ? `Continue at ayah ${firstOpen.id.split(':')[1]}` : 'Read again';
+  return `<button class="start" data-go="${esc(item.start.to)}">${esc(label)} →</button>`;
+}
+function Hero(item, done) {
+  return `<section class="hero">
+    <div class="cover" aria-hidden="true"><span lang="ar">${esc(item.title.ar)}</span></div>
+    <div>
+      <div class="pills"><span class="pill level">${esc(LEVELS[item.level])}</span><span class="pill">Quran</span></div>
+      <h1>${esc(item.title.en)}</h1>
+      <p class="title-ar" lang="ar">${esc(item.title.ar)}</p>
+      <p class="blurb">${esc(item.blurb)}</p>
+      <ul class="facts">${item.facts.map(f => `<li><b>${esc(f.value)}</b>${esc(f.label)}</li>`).join('')}</ul>
+      ${StartAction(item, done)}
+    </div></section>`;
+}
+function Gets(item) {
+  return `<section class="card"><h2>What you get</h2><div class="gets">${item.gets.map(g =>
+    `<div class="get"><span class="tick" aria-hidden="true">✓</span><div>${esc(GETS[g].en)}<small>${esc(GETS[g].say)}</small></div></div>`).join('')}</div></section>`;
+}
+function Parts(item, done) {
+  const rows = item.parts.map(p => {
+    const d = done.has(p.id);
+    return `<li class="part" data-done="${d}"><span class="num">${esc(p.id.split(':')[1])}</span><div>
+      <p class="ar" lang="ar">${esc(p.ar)}</p><p class="en">${esc(p.en)}</p>
+      <button class="mark" data-part="${esc(p.id)}" aria-pressed="${d}">${d ? '✓ Read' : 'Mark read'}</button></div></li>`;
+  }).join('');
+  const rest = item.total - item.parts.length;
+  return `<section class="card"><h2>Ayat · ${done.size} of ${item.total} read</h2><ol class="parts">${rows}</ol>
+    ${rest > 0 ? `<p class="more">${rest} more ayat in the app</p>` : ''}</section>`;
+}
+function Next(item) {
+  return `<section class="card"><h2>Next on the road</h2><div class="next">${item.next.map(id => {
+    const n = ITEMS[id] || INDEX[id];
+    return `<button data-item="${esc(id)}" ${ITEMS[id] ? '' : 'disabled'}><span class="ar" lang="ar">${esc(n.title.ar)}</span>
+      ${esc(n.title.en)}<small>${esc(n.facts[0].value)} ${esc(n.facts[0].label.toLowerCase())}${ITEMS[id] ? '' : ' · not in the prototype'}</small></button>`;
+  }).join('')}</div></section>`;
+}
+function ItemPage(item, done) {
+  return [Header(item), Hero(item, done), Gets(item), Parts(item, done), Next(item)].join('');
+}
+
+/* ---------- Prototype wiring ---------- */
+let current = 'quran/1';
+const page = document.getElementById('page');
+const sw = document.getElementById('switch');
+function render() {
+  page.innerHTML = `<div class="wrap">${ItemPage(ITEMS[current], doneOf(current))}</div>`;
+  sw.innerHTML = Object.values(ITEMS).map(i =>
+    `<button data-item="${i.id}" aria-pressed="${i.id === current}">${esc(i.title.en)}</button>`).join('');
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.item && ITEMS[b.dataset.item]) { current = b.dataset.item; render(); scrollTo({ top: 0 }); return; }
+  if (b.dataset.part) { const d = doneOf(current); d.has(b.dataset.part) ? d.delete(b.dataset.part) : d.add(b.dataset.part); render(); }
+});
+render();
+</script>

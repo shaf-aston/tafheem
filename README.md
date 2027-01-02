@@ -27,6 +27,8 @@ Commands to run the app, the tests and the data builds: `CORE-FLOW.md` (Run it) 
 ## Docs
 
 - `CORE-FLOW.md`: what it does, the flow, the glossary
+- `docs/blueprint.md`: the map every change follows: stages, module dolls, the Item template, build order
+- `docs/prototypes/`: new versions of screens, seen before they replace the live ones
 - `docs/core-flow-detail.md`: long notes; `docs/glossary/`: per module
 - `docs/plans/2026-09-05-recite.md`: reciting rules and open work
 - `docs/strategy/README.md`: product strategy
