@@ -1,0 +1,6 @@
+{
+  "_comment": "The words ItemPage draws round any item. What an item says about itself (its title, facts, parts, the Start label) is the tab's, in the Item it builds; these are only the frame's headings. docs/blueprint.md, The screen template.",
+  "gets-heading": "What you get",
+  "next-heading": "Next",
+  "back": "Back"
+}

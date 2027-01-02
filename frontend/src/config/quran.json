@@ -21,5 +21,21 @@
     "hint-ms": 4000,
     "drag": 0.996,
     "still": 0.02
+  },
+  "_comment-surah-page": "A surah as an Item (lib/quran/surahItem.js, drawn by stages/read/item-page): what its page says. {n} is a number filled in. `next` is how many surahs after it, in mushaf order, the page offers.",
+  "surah-page": {
+    "start": "Start reading",
+    "continue": "Continue at ayah {n}",
+    "facts": { "ayahs": "Ayat", "known": "Words you know" },
+    "parts": "Ayat",
+    "ayah": "Ayah {n}",
+    "ayah-reached": "Ayah {n}, reached",
+    "gets": [
+      { "id": "read", "label": "Read", "say": "Arabic with English, ayah by ayah" },
+      { "id": "understand", "label": "Understand", "say": "Tap a word: meaning, root, grammar" },
+      { "id": "practise", "label": "Practise", "say": "Memorise it, line by line" }
+    ],
+    "next": 2,
+    "next-say": "{n} ayat"
   }
 }
