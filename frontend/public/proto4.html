@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Tafheem v2 Keep</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Bricolage+Grotesque:wght@400;500;700&family=Amiri:wght@400;700&family=Reem+Kufi:wght@500;700&display=swap">
+<style>
+/* Prototype 4, served at /proto4 (blueprint Step 4, docs/blueprint.md): Keep,
+   one record per item, the weeks grid, the finished record. The live app is not changed by this file.
+   Colours: config/theme.json looks "ink" (dark) and "parchment" (light). */
+:root {
+  --bg: #f1ece2; --surface: #f4efe6; --surface-hi: #ebe5d9;
+  --border: #d2c8b5; --border-hi: #8c8068;
+  --text: #332d27; --text-dim: #443d36; --text-faint: #5b5349;
+  --gold: #86600f; --gold-soft: color-mix(in srgb, #c9a24b 22%, transparent);
+  --on-gold: #f4efe6; --done: #0f6e5a;
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-ui: 'Bricolage Grotesque', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-ar: 'Amiri', 'Noto Naskh Arabic', serif;
+  --font-kufi: 'Reem Kufi', 'Amiri', serif;
+  --r: 14px;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #1b1916; --surface: #23201c; --surface-hi: #2c2823;
+  --border: #3a342c; --border-hi: #74695a;
+  --text: #dbd4c7; --text-dim: #d0c8ba; --text-faint: #b3aa9b;
+  --gold: #c9a24b; --gold-soft: color-mix(in srgb, #c9a24b 16%, transparent);
+  --on-gold: #1b1916; --done: #5eead4; color-scheme: dark;
+} }
+:root[data-theme="dark"] {
+  --bg: #1b1916; --surface: #23201c; --surface-hi: #2c2823;
+  --border: #3a342c; --border-hi: #74695a;
+  --text: #dbd4c7; --text-dim: #d0c8ba; --text-faint: #b3aa9b;
+  --gold: #c9a24b; --gold-soft: color-mix(in srgb, #c9a24b 16%, transparent);
+  --on-gold: #1b1916; --done: #5eead4; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.55 var(--font-ui);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 48px; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.wrap { max-width: 760px; margin: 0 auto; display: grid; gap: 20px; }
+
+/* Prototype bar: not part of Keep */
+.proto { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 12px 0; border-bottom: 1px dashed var(--border-hi); font-size: 14px; color: var(--text-faint); }
+.proto b { color: var(--text); font-weight: 500; }
+.seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--border); border-radius: 999px; padding: 3px; gap: 2px; }
+.seg button { border: 0; background: none; padding: 6px 12px; border-radius: 999px; font-size: 14px; min-height: 36px; }
+.seg button[aria-pressed="true"] { background: var(--gold); color: var(--on-gold); }
+.wrap { max-width: 760px; grid-template-columns: minmax(0, 1fr); }
+h1 { font-family: var(--font-display); font-weight: 600; font-size: clamp(30px, 6vw, 42px); line-height: 1.1; margin: 8px 0 0; }
+h1 .ar { font-family: var(--font-ar); color: var(--gold); font-size: .75em; margin-inline-start: 10px; }
+h2 { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--text-faint); margin: 0 0 10px; font-weight: 500; }
+.lead { color: var(--text-dim); margin: 4px 0 0; max-width: 60ch; }
+.note { font-size: 14px; color: var(--text-faint); }
+.btn { display: inline-flex; align-items: center; gap: 8px; border: 0; background: var(--gold); color: var(--on-gold);
+  font-weight: 700; padding: 10px 20px; border-radius: 999px; min-height: 44px; font-size: 15px; }
+.btn.quiet { background: none; color: var(--text); border: 1px solid var(--border-hi); font-weight: 500; }
+
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 18px; min-width: 0; }
+
+/* Facts row */
+.facts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+.facts li { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 14px 16px; }
+.facts b { display: block; font-family: var(--font-display); font-size: 30px; font-weight: 600; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.facts span { color: var(--text-faint); font-size: 14px; }
+
+/* Weeks grid: one column a week, Monday at the top */
+.weeks-scroll { overflow-x: auto; padding-bottom: 4px; }
+.weeks { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, 18px); grid-auto-columns: 18px; gap: 4px; width: max-content; }
+.day { border-radius: 4px; background: var(--surface-hi); border: 1px solid var(--border); }
+.day[data-n="1"] { background: color-mix(in srgb, var(--gold) 40%, var(--surface-hi)); border-color: transparent; }
+.day[data-n="2"] { background: color-mix(in srgb, var(--gold) 70%, var(--surface-hi)); border-color: transparent; }
+.day[data-n="3"] { background: var(--gold); border-color: transparent; }
+.day[data-ahead] { background: none; border-style: dashed; }
+.day[data-today] { outline: 2px solid var(--text); outline-offset: 1px; }
+.weeks-key { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; font-size: 13px; color: var(--text-faint); }
+.weeks-key .scale { display: inline-flex; align-items: center; gap: 4px; }
+.weeks-key .scale .day { display: inline-block; width: 14px; height: 14px; }
+
+/* One record per item */
+.records { list-style: none; margin: 0; padding: 0; display: grid; }
+.rec { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 16px; align-items: center; padding: 14px 0; border-top: 1px solid var(--border); }
+.rec:first-child { border-top: 0; padding-top: 0; }
+.rec-name { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; min-width: 0; }
+.rec-name b { font-weight: 500; }
+.rec-name .ar { font-family: var(--font-ar); color: var(--gold); }
+.rec-name .tag { font-size: 12px; letter-spacing: .05em; text-transform: uppercase; color: var(--text-faint); }
+.rec .bar { grid-column: 1 / -1; }
+.rec-line { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 14px; color: var(--text-faint); }
+.due { color: var(--gold); font-weight: 500; }
+.bar { position: relative; height: 8px; border-radius: 999px; background: var(--surface-hi); border: 1px solid var(--border); overflow: hidden; }
+.bar i { position: absolute; inset: 0 auto 0 0; background: var(--gold); border-radius: inherit; }
+
+/* The finished record */
+.done-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+.done-list li { border: 1px solid var(--done); border-radius: 12px; padding: 12px 14px; display: grid; gap: 2px; }
+.done-list b { font-weight: 500; }
+.done-list .ar { font-family: var(--font-ar); color: var(--gold); }
+.done-list small { color: var(--text-faint); font-size: 13px; }
+.done-list .tick { color: var(--done); font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="proto" role="region" aria-label="Prototype controls">
+    <span><b>v2 prototype</b> · live app unchanged · one made-up learner</span>
+  </div>
+  <main id="page"></main>
+  <p class="note">Blueprint Step 4. Every number here is a made-up learner's, drawn from the fields the app already keeps:
+    each module's record (answers, known, due for review) and the days answered in. Today the server sends the last two weeks
+    of days (<code>overview.days</code>); the twelve-week grid needs it to send twelve. Nothing else on this page needs a new field.</p>
+</div>
+
+<script>
+/* ---------- A made-up learner, in the shapes the app already has ---------- */
+const TODAY = new Date(2027, 0, 2);
+// Local days answered in, with how many answers: overview.days, if it sent twelve weeks and a count.
+const DAYS = (() => { const m = new Map(); let seed = 7;
+  const rnd = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280);
+  for (let i = 83; i >= 0; i--) { const d = new Date(TODAY.getFullYear(), TODAY.getMonth(), TODAY.getDate() - i);
+    const r = rnd(); if (r > (i < 20 ? .25 : .5)) m.set(key(d), r > .85 ? 40 : r > .65 ? 18 : 6); }
+  return m; })();
+function key(d) { return [d.getFullYear(), d.getMonth() + 1, d.getDate()].map((n) => String(n).padStart(2, '0')).join('-'); }
+// One record per item: what it is, how far, and what is due again.
+const RECORDS = [
+  { id: 'grow/basics', en: 'Basics', ar: 'أساسيات', kind: 'Grow', done: 61, total: 122, units: 'steps', due: 9 },
+  { id: 'quiz/words', en: 'Words', ar: 'كلمات', kind: 'Grow', done: 140, total: 385, units: 'words known', due: 22 },
+  { id: 'hadith/nawawi', en: 'Forty Hadith of an-Nawawi', ar: 'الأربعون النووية', kind: 'Hadith', done: 12, total: 42, units: 'hadith', due: 3 },
+  { id: 'quran/2', en: 'Al-Baqarah', ar: 'البقرة', kind: 'Quran', done: 40, total: 286, units: 'ayat read', due: 0 },
+  { id: 'memorise/112', en: 'Al-Ikhlas, by heart', ar: 'الإخلاص', kind: 'Memorise', done: 3, total: 4, units: 'ayat', due: 1 },
+];
+const FINISHED = [
+  { id: 'grow/letters', en: 'Letters', ar: 'حروف', say: 'All 28 letters', on: new Date(2026, 10, 14) },
+  { id: 'quran/1', en: 'Al-Fatihah, read', ar: 'الفاتحة', say: '7 ayat', on: new Date(2026, 10, 20) },
+  { id: 'memorise/1', en: 'Al-Fatihah, by heart', ar: 'الفاتحة', say: '7 ayat', on: new Date(2026, 11, 3) },
+];
+
+/* ---------- Words (in the app: config/keep.json) ---------- */
+const WORDS = { title: 'Your work', titleAr: 'احفظ الأثر', lead: 'What you have done, kept in one place: the days, each thing you are on, and what you finished.',
+  weeks: 'Twelve weeks', records: 'On the go', finished: 'Finished', less: 'Fewer answers', more: 'More',
+  dueLine: (n) => `${n} due for review`, finishedOn: (d) => `Finished ${d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}` };
+
+/* ---------- Logic (no DOM) ---------- */
+const level = (n) => (n >= 30 ? 3 : n >= 12 ? 2 : n ? 1 : 0);
+function grid() { // 12 columns, Monday first; the last column holds today.
+  const monday = new Date(TODAY.getFullYear(), TODAY.getMonth(), TODAY.getDate() - ((TODAY.getDay() + 6) % 7) - 7 * 11);
+  return Array.from({ length: 84 }, (_, i) => { const d = new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + i);
+    return { d, n: DAYS.get(key(d)) || 0, today: key(d) === key(TODAY), ahead: d > TODAY }; });
+}
+function streak() { let n = 0; for (let d = new Date(TODAY); DAYS.has(key(d)); d.setDate(d.getDate() - 1)) n++; return n; }
+
+/* ---------- Draw ---------- */
+const days = grid(), studied = days.filter((x) => x.n).length, answers = [...DAYS.values()].reduce((a, b) => a + b, 0);
+const fmt = (d) => d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+document.getElementById('page').innerHTML = `<div style="display:grid;gap:24px">
+  <div><h1>${WORDS.title}<span class="ar" lang="ar">${WORDS.titleAr}</span></h1><p class="lead">${WORDS.lead}</p></div>
+  <ul class="facts">
+    <li><b>${studied}</b><span>days in twelve weeks</span></li>
+    <li><b>${streak()}</b><span>days in a row, today included</span></li>
+    <li><b>${answers.toLocaleString('en')}</b><span>answers given</span></li>
+    <li><b>${FINISHED.length}</b><span>things finished</span></li>
+  </ul>
+  <section class="card" aria-labelledby="w-h"><h2 id="w-h">${WORDS.weeks}</h2>
+    <div class="weeks-scroll"><div class="weeks" role="img" aria-label="${studied} of the last 84 days studied">
+      ${days.map((x) => `<span class="day" data-n="${level(x.n)}" ${x.today ? 'data-today' : ''} ${x.ahead ? 'data-ahead' : ''} title="${fmt(x.d)}: ${x.ahead ? 'still to come' : x.n ? x.n + ' answers' : 'rest'}"></span>`).join('')}
+    </div></div>
+    <div class="weeks-key"><span>Each column a week, Monday at the top. The outlined day is today.</span>
+      <span class="scale">${WORDS.less} ${[0, 1, 2, 3].map((n) => `<span class="day" data-n="${n}"></span>`).join('')} ${WORDS.more}</span></div>
+  </section>
+  <section class="card" aria-labelledby="r-h"><h2 id="r-h">${WORDS.records}</h2>
+    <ul class="records">${RECORDS.map((r) => `<li class="rec">
+      <span class="rec-name"><b>${r.en}</b><span class="ar" lang="ar">${r.ar}</span><span class="tag">${r.kind}</span></span>
+      <button class="btn quiet" data-kind="${r.kind}" aria-label="Continue ${r.en}">Continue →</button>
+      <span class="bar" role="progressbar" aria-label="${r.en}" aria-valuemin="0" aria-valuemax="${r.total}" aria-valuenow="${r.done}"><i style="width:${(r.done / r.total) * 100}%"></i></span>
+      <span class="rec-line"><span>${r.done} of ${r.total} ${r.units}</span>${r.due ? `<span class="due">${WORDS.dueLine(r.due)}</span>` : ''}</span></li>`).join('')}</ul>
+  </section>
+  <section class="card" aria-labelledby="f-h"><h2 id="f-h">${WORDS.finished}</h2>
+    <ul class="done-list">${FINISHED.map((f) => `<li><b><span class="tick" aria-hidden="true">✓ </span>${f.en}</b><span class="ar" lang="ar">${f.ar}</span><small>${f.say} · ${WORDS.finishedOn(f.on)}</small></li>`).join('')}</ul>
+  </section></div>`;
+document.addEventListener('click', (e) => { const t = e.target.closest('[data-kind]'); if (!t) return;
+  const line = t.parentElement.querySelector('.rec-line'); line.querySelector('.opens')?.remove();
+  line.insertAdjacentHTML('beforeend', `<span class="opens" role="status">In the app this opens ${t.dataset.kind} where you stopped.</span>`); });
+</script>
+</body>
+</html>

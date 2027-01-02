@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Tafheem v2 Road</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Bricolage+Grotesque:wght@400;500;700&family=Amiri:wght@400;700&family=Reem+Kufi:wght@500;700&display=swap">
+<style>
+/* Prototype 3, served at /proto3 (blueprint Step 3, docs/blueprint.md): the
+   Road, Grow's language worlds in level order, and Home's next step from it. The live app is not changed by this file.
+   Colours: config/theme.json looks "ink" (dark) and "parchment" (light). */
+:root {
+  --bg: #f1ece2; --surface: #f4efe6; --surface-hi: #ebe5d9;
+  --border: #d2c8b5; --border-hi: #8c8068;
+  --text: #332d27; --text-dim: #443d36; --text-faint: #5b5349;
+  --gold: #86600f; --gold-soft: color-mix(in srgb, #c9a24b 22%, transparent);
+  --on-gold: #f4efe6; --done: #0f6e5a;
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-ui: 'Bricolage Grotesque', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-ar: 'Amiri', 'Noto Naskh Arabic', serif;
+  --font-kufi: 'Reem Kufi', 'Amiri', serif;
+  --r: 14px;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #1b1916; --surface: #23201c; --surface-hi: #2c2823;
+  --border: #3a342c; --border-hi: #74695a;
+  --text: #dbd4c7; --text-dim: #d0c8ba; --text-faint: #b3aa9b;
+  --gold: #c9a24b; --gold-soft: color-mix(in srgb, #c9a24b 16%, transparent);
+  --on-gold: #1b1916; --done: #5eead4; color-scheme: dark;
+} }
+:root[data-theme="dark"] {
+  --bg: #1b1916; --surface: #23201c; --surface-hi: #2c2823;
+  --border: #3a342c; --border-hi: #74695a;
+  --text: #dbd4c7; --text-dim: #d0c8ba; --text-faint: #b3aa9b;
+  --gold: #c9a24b; --gold-soft: color-mix(in srgb, #c9a24b 16%, transparent);
+  --on-gold: #1b1916; --done: #5eead4; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.55 var(--font-ui);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 48px; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.wrap { max-width: 760px; margin: 0 auto; display: grid; gap: 20px; }
+
+/* Prototype bar: not part of the Road */
+.proto { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 12px 0; border-bottom: 1px dashed var(--border-hi); font-size: 14px; color: var(--text-faint); }
+.proto b { color: var(--text); font-weight: 500; }
+.seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--border); border-radius: 999px; padding: 3px; gap: 2px; }
+.seg button { border: 0; background: none; padding: 6px 12px; border-radius: 999px; font-size: 14px; min-height: 36px; }
+.seg button[aria-pressed="true"] { background: var(--gold); color: var(--on-gold); }
+.wrap { max-width: 760px; grid-template-columns: minmax(0, 1fr); }
+h1 { font-family: var(--font-display); font-weight: 600; font-size: clamp(30px, 6vw, 42px); line-height: 1.1; margin: 8px 0 0; }
+h1 .ar { font-family: var(--font-ar); color: var(--gold); font-size: .75em; margin-inline-start: 10px; }
+h2 { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--text-faint); margin: 0 0 10px; font-weight: 500; }
+.lead { color: var(--text-dim); margin: 4px 0 0; max-width: 60ch; }
+.note { font-size: 14px; color: var(--text-faint); }
+.btn { display: inline-flex; align-items: center; gap: 8px; border: 0; background: var(--gold); color: var(--on-gold);
+  font-weight: 700; padding: 10px 20px; border-radius: 999px; min-height: 44px; font-size: 15px; }
+.btn.quiet { background: none; color: var(--text); border: 1px solid var(--border-hi); font-weight: 500; }
+
+/* Home's card: the next step, read off the Road */
+.home { background: var(--surface); border: 1px solid var(--border-hi); border-radius: var(--r); padding: 18px;
+  display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; align-items: center; }
+.home .tile { grid-row: span 3; width: 72px; height: 72px; border-radius: 12px; display: grid; place-items: center;
+  background: repeating-linear-gradient(45deg, var(--gold-soft) 0 1px, transparent 1px 12px), var(--surface-hi);
+  border: 1px solid var(--border); font-family: var(--font-kufi); color: var(--gold); font-size: 20px; }
+.home h3 { margin: 0; font-size: 20px; font-weight: 500; }
+.home p { margin: 0; color: var(--text-faint); font-size: 14px; }
+.home .btn { justify-self: start; margin-top: 6px; }
+@media (max-width: 420px) { .home { grid-template-columns: 1fr; } .home .tile { grid-row: auto; width: 100%; height: 64px; } }
+
+/* The Road */
+.road { list-style: none; margin: 0; padding: 0; display: grid; gap: 28px; }
+.band-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-bottom: 12px; }
+.band-head h3 { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 24px; }
+.band-head .ar { font-family: var(--font-ar); color: var(--gold); font-size: 22px; }
+.band-head .you { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--on-gold); background: var(--gold);
+  border-radius: 999px; padding: 2px 10px; }
+.band-head p { flex-basis: 100%; margin: 0; color: var(--text-faint); font-size: 14px; }
+.stops { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.stop { display: grid; grid-template-columns: 44px 1fr; gap: 14px; position: relative; padding-bottom: 14px; }
+.stop::before { content: ""; position: absolute; inset-inline-start: 21px; top: 44px; bottom: 0; width: 2px; background: var(--border); }
+.stop:last-child { padding-bottom: 0; } .stop:last-child::before { display: none; }
+.stop[data-state="done"]::before { background: var(--done); }
+.dot { width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--border-hi); background: var(--bg);
+  display: grid; place-items: center; font-size: 16px; font-weight: 500; color: var(--text-faint); position: relative; z-index: 1; }
+.stop[data-state="done"] .dot { border-color: var(--done); color: var(--done); font-size: 18px; }
+.stop[data-state="here"] .dot { border-color: var(--gold); background: var(--gold); color: var(--on-gold); box-shadow: 0 0 0 6px var(--gold-soft); }
+.stop-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 14px 16px; min-width: 0; display: grid; gap: 8px; }
+.stop[data-state="here"] .stop-card { border-color: var(--gold); }
+.stop-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.stop-top b { font-size: 18px; font-weight: 500; }
+.stop-top .ar { font-family: var(--font-ar); color: var(--gold); font-size: 18px; }
+.stop-top .scene { color: var(--text-faint); font-size: 14px; }
+.here-tag { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--gold); font-weight: 700; }
+.idea { margin: 0; color: var(--text-dim); font-size: 15px; }
+.bar { position: relative; height: 8px; border-radius: 999px; background: var(--surface-hi); border: 1px solid var(--border); overflow: hidden; }
+.bar i { position: absolute; inset: 0 auto 0 0; background: var(--gold); border-radius: inherit; }
+.stop[data-state="done"] .bar i { background: var(--done); }
+.bar s { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--bg); text-decoration: none; }
+.stop-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; font-size: 14px; color: var(--text-faint); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="proto" role="region" aria-label="Prototype controls">
+    <span><b>v2 prototype</b> · live app unchanged · try it as:</span>
+    <div class="seg" id="as" role="group" aria-label="Try the Road as"></div>
+  </div>
+  <main id="page"></main>
+  <p class="note">Blueprint Step 3. The levels come from <code>config/levels.json</code>, the stops from Grow's language shelf in
+    <code>config/worlds.json</code> (with each one's size: 28 letters, 122 steps, 385 words, and the parts of Marah al-Arwah and
+    al-Ajurrumiyya). The three learners above are made up, to show the same Road read three ways. Nothing is locked: a later stop still opens.</p>
+</div>
+
+<script>
+/* ---------- Config: config/levels.json + Grow's language shelf (config/worlds.json) ---------- */
+const ROAD = {"levels": [{"id": "beginner", "label": "Beginner", "title": "New to Arabic", "arabic": "ال", "blurb": "Start with the basics: what ال, “the”, does to a word."}, {"id": "intermediate", "label": "Intermediate", "title": "I can read Arabic", "arabic": "كَلِمَة", "blurb": "Learn the words the Qur’an uses most, a few each day."}, {"id": "advanced", "label": "Advanced", "title": "I know many words", "arabic": "نَحْو", "blurb": "Grammar from al-Ajurrumiyya, then the books and the Qur’an."}], "stops": [{"id": "letters", "level": "beginner", "en": "Letters", "ar": "حروف", "scene": "The alphabet", "idea": "Can’t read Arabic yet? Start here: the 28 letters, those drawn alike side by side, each with its sound and how it joins.", "total": 28, "units": "letters", "unit": "letter", "marks": [6, 14, 21, 28]}, {"id": "basics", "level": "beginner", "en": "Basics", "ar": "أساسيات", "scene": "First steps", "idea": "New to Arabic? Start here: what ال (“the”) does to a word, then the small words and additions every sentence is built from: my, and, this, he is, of, two, he wrote, who, not, did…?, will, and what the verb patterns add.", "total": 122, "units": "steps", "unit": "step", "marks": [10, 25, 50, 85, 122]}, {"id": "words", "level": "intermediate", "en": "Words", "ar": "كلمات", "scene": "The Meadow", "idea": "Every word you learn is a seed planted.", "total": 385, "units": "words", "unit": "word", "marks": [20, 50, 100, 200, 385]}, {"id": "sarf", "level": "advanced", "en": "Sarf", "ar": "صرف", "scene": "Marah al-Arwah", "idea": "How Arabic builds its verbs and nouns, bab by bab: the sound verb, then each weak kind.", "total": 7, "units": "babs", "unit": "bab", "marks": [1, 2, 3, 4, 5, 6, 7]}, {"id": "nahw", "level": "advanced", "en": "Nahw", "ar": "نحو", "scene": "al-Ajurrumiyya", "idea": "The first book of grammar: words, endings, and what raises, sets and pulls a noun.", "total": 5, "units": "parts", "unit": "part", "marks": [1, 2, 3, 4, 5]}]};
+
+/* ---------- Made-up learners (in the app: each world's own record) ---------- */
+const LEARNERS = {
+  new:  { label: 'New', level: 'beginner', done: {} },
+  part: { label: 'Part way', level: 'beginner', done: { letters: 28, basics: 61 } },
+  far:  { label: 'Far along', level: 'advanced', done: { letters: 28, basics: 122, words: 385, sarf: 3 } },
+};
+
+/* ---------- Words (in the app: config/road.json) ---------- */
+const WORDS = {
+  title: 'Your road', titleAr: 'الطريق', lead: 'Every stop in order, from the letters to the first book of grammar. Home shows the next one.',
+  homeHead: 'On Home', next: 'Next on your road', you: 'You are here', yourLevel: 'Your level',
+  start: 'Start', cont: 'Continue', again: 'Go over it', open: 'Open',
+  of: (d, n, u) => `${d} of ${n} ${u}`, all: (n, u) => `All ${n} ${u}`, none: (n, u) => `${n} ${u}`,
+  finished: 'The road is done. The books are next, in the Library.',
+};
+
+/* ---------- Logic (no DOM): where a learner is on the Road ---------- */
+const doneOf = (who, s) => Math.min(who.done[s.id] || 0, s.total);
+const stateOf = (who, s, here) => (doneOf(who, s) >= s.total ? 'done' : s.id === here?.id ? 'here' : 'later');
+// The next stop: the first one not finished, never behind the learner's level.
+const hereOf = (who) => { const from = ROAD.levels.findIndex((l) => l.id === who.level);
+  return ROAD.stops.find((s) => ROAD.levels.findIndex((l) => l.id === s.level) >= from && doneOf(who, s) < s.total) || null; };
+
+/* ---------- Draw ---------- */
+let as = 'part';
+const $ = (s) => document.querySelector(s);
+const pct = (who, s) => Math.round((doneOf(who, s) / s.total) * 100);
+const line = (who, s) => { const d = doneOf(who, s); return d >= s.total ? WORDS.all(s.total, s.units) : d ? WORDS.of(d, s.total, s.units) : WORDS.none(s.total, s.units); };
+
+function Home(who, here) {
+  if (!here) return `<section aria-labelledby="home-h"><h2 id="home-h">${WORDS.homeHead}</h2><div class="home"><div class="tile" aria-hidden="true">✓</div><h3>${WORDS.finished}</h3></div></section>`;
+  const d = doneOf(who, here);
+  return `<section aria-labelledby="home-h"><h2 id="home-h">${WORDS.homeHead}</h2>
+    <div class="home"><div class="tile" aria-hidden="true">${here.ar}</div>
+      <p>${WORDS.next}</p><h3>${here.en} · ${here.scene}</h3>
+      <p>${line(who, here)}</p>
+      <button class="btn" data-go="${here.id}">${d ? WORDS.cont : WORDS.start} →</button></div></section>`;
+}
+
+function Stop(who, s, here) {
+  const state = stateOf(who, s, here), d = doneOf(who, s);
+  const label = state === 'done' ? WORDS.again : state === 'here' ? (d ? WORDS.cont : WORDS.start) : WORDS.open;
+  const marks = s.marks.length <= 12 ? s.marks.slice(0, -1).map((m) => `<s style="left:${(m / s.total) * 100}%"></s>`).join('') : '';
+  return `<li class="stop" data-state="${state}" ${state === 'here' ? 'aria-current="step"' : ''}>
+    <span class="dot" aria-hidden="true">${state === 'done' ? '✓' : ROAD.stops.indexOf(s) + 1}</span>
+    <div class="stop-card">
+      <div class="stop-top"><b>${s.en}</b><span class="ar" lang="ar">${s.ar}</span><span class="scene">${s.scene}</span>
+        ${state === 'here' ? `<span class="here-tag">${WORDS.you}</span>` : ''}</div>
+      ${state === 'here' ? `<p class="idea">${s.idea}</p>` : ''}
+      <div class="bar" role="progressbar" aria-label="${s.en}" aria-valuemin="0" aria-valuemax="${s.total}" aria-valuenow="${d}" aria-valuetext="${line(who, s)}"><i style="width:${pct(who, s)}%"></i>${marks}</div>
+      <div class="stop-foot"><span>${line(who, s)}</span>
+        <button class="btn ${state === 'here' ? '' : 'quiet'}" data-go="${s.id}">${label} →</button></div>
+    </div></li>`;
+}
+
+function Road(who, here) {
+  return `<ol class="road">${ROAD.levels.map((l) => {
+    const stops = ROAD.stops.filter((s) => s.level === l.id);
+    return `<li><div class="band-head"><h3>${l.label}</h3><span class="ar" lang="ar">${l.arabic}</span>
+        ${who.level === l.id ? `<span class="you">${WORDS.yourLevel}</span>` : ''}<p>${l.title} · ${l.blurb}</p></div>
+      <ol class="stops">${stops.map((s) => Stop(who, s, here)).join('')}</ol></li>`; }).join('')}</ol>`;
+}
+
+function draw() {
+  const who = LEARNERS[as], here = hereOf(who);
+  $('#as').innerHTML = Object.entries(LEARNERS).map(([k, l]) => `<button data-as="${k}" aria-pressed="${k === as}">${l.label}</button>`).join('');
+  $('#page').innerHTML = `<div style="display:grid;gap:24px">
+    <div><h1>${WORDS.title}<span class="ar" lang="ar">${WORDS.titleAr}</span></h1><p class="lead">${WORDS.lead}</p></div>
+    ${Home(who, here)}
+    <section aria-label="${WORDS.title}">${Road(who, here)}</section></div>`;
+}
+document.addEventListener('click', (e) => {
+  const t = e.target.closest('button'); if (!t) return;
+  if (t.dataset.as) { as = t.dataset.as; draw(); $(`[data-as="${as}"]`).focus(); }
+  else if (t.dataset.go) { const s = ROAD.stops.find((x) => x.id === t.dataset.go);
+    t.closest('.home, .stop-card').querySelector('.opens')?.remove();
+    t.insertAdjacentHTML('afterend', `<span class="note opens" role="status">In the app this opens Grow at ${s.en}.</span>`); }
+});
+draw();
+</script>
+</body>
+</html>

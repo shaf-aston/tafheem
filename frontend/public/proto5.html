@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Tafheem v2 Landing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Bricolage+Grotesque:wght@400;500;700&family=Amiri:wght@400;700&family=Reem+Kufi:wght@500;700&display=swap">
+<style>
+/* Prototype 5, served at /proto5 (blueprint Step 5, docs/blueprint.md): the
+   landing page told as the five stages, each opening the app's own tabs. The live app is not changed by this file.
+   Colours: config/theme.json looks "ink" (dark) and "parchment" (light). */
+:root {
+  --bg: #f1ece2; --surface: #f4efe6; --surface-hi: #ebe5d9;
+  --border: #d2c8b5; --border-hi: #8c8068;
+  --text: #332d27; --text-dim: #443d36; --text-faint: #5b5349;
+  --gold: #86600f; --gold-soft: color-mix(in srgb, #c9a24b 22%, transparent);
+  --on-gold: #f4efe6; --done: #0f6e5a;
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-ui: 'Bricolage Grotesque', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-ar: 'Amiri', 'Noto Naskh Arabic', serif;
+  --font-kufi: 'Reem Kufi', 'Amiri', serif;
+  --r: 14px;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #1b1916; --surface: #23201c; --surface-hi: #2c2823;
+  --border: #3a342c; --border-hi: #74695a;
+  --text: #dbd4c7; --text-dim: #d0c8ba; --text-faint: #b3aa9b;
+  --gold: #c9a24b; --gold-soft: color-mix(in srgb, #c9a24b 16%, transparent);
+  --on-gold: #1b1916; --done: #5eead4; color-scheme: dark;
+} }
+:root[data-theme="dark"] {
+  --bg: #1b1916; --surface: #23201c; --surface-hi: #2c2823;
+  --border: #3a342c; --border-hi: #74695a;
+  --text: #dbd4c7; --text-dim: #d0c8ba; --text-faint: #b3aa9b;
+  --gold: #c9a24b; --gold-soft: color-mix(in srgb, #c9a24b 16%, transparent);
+  --on-gold: #1b1916; --done: #5eead4; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.55 var(--font-ui);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 48px; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.wrap { max-width: 1040px; margin: 0 auto; display: grid; gap: 20px; }
+
+/* Prototype bar: not part of the page */
+.proto { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 12px 0; border-bottom: 1px dashed var(--border-hi); font-size: 14px; color: var(--text-faint); }
+.proto b { color: var(--text); font-weight: 500; }
+.seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--border); border-radius: 999px; padding: 3px; gap: 2px; }
+.seg button { border: 0; background: none; padding: 6px 12px; border-radius: 999px; font-size: 14px; min-height: 36px; }
+.seg button[aria-pressed="true"] { background: var(--gold); color: var(--on-gold); }
+.wrap { max-width: 1040px; grid-template-columns: minmax(0, 1fr); }
+h1 { font-family: var(--font-display); font-weight: 600; font-size: clamp(30px, 6vw, 42px); line-height: 1.1; margin: 8px 0 0; }
+h1 .ar { font-family: var(--font-ar); color: var(--gold); font-size: .75em; margin-inline-start: 10px; }
+h2 { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--text-faint); margin: 0 0 10px; font-weight: 500; }
+.lead { color: var(--text-dim); margin: 4px 0 0; max-width: 60ch; }
+.note { font-size: 14px; color: var(--text-faint); }
+.btn { display: inline-flex; align-items: center; gap: 8px; border: 0; background: var(--gold); color: var(--on-gold);
+  font-weight: 700; padding: 10px 20px; border-radius: 999px; min-height: 44px; font-size: 15px; }
+.btn.quiet { background: none; color: var(--text); border: 1px solid var(--border-hi); font-weight: 500; }
+
+a { color: inherit; }
+.hero { padding-block: 40px 32px; display: grid; gap: 16px; }
+.hero h1 { font-size: clamp(40px, 9vw, 76px); line-height: 1.02; margin: 0; text-wrap: balance; }
+.hero h1 em { font-style: normal; color: var(--gold); }
+.hero .lead { font-size: 18px; }
+.cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
+a.btn { text-decoration: none; }
+
+/* The five stages, one band each, on one line down the page */
+.stages { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; counter-reset: stage; }
+.stage { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 16px; position: relative; padding-bottom: 36px; }
+.stage::before { content: ""; position: absolute; inset-inline-start: 27px; top: 56px; bottom: 0; width: 2px;
+  background: linear-gradient(var(--gold), var(--border)); }
+.stage:last-child::before { display: none; }
+.num { width: 56px; height: 56px; border-radius: 50%; border: 2px solid var(--gold); display: grid; place-items: center;
+  font-family: var(--font-kufi); font-size: 22px; color: var(--gold); background: var(--bg); position: relative; z-index: 1; }
+.band { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+@media (max-width: 760px) { .band { grid-template-columns: minmax(0, 1fr); } }
+.band-text h2 { font-family: var(--font-display); font-size: clamp(26px, 5vw, 34px); font-weight: 600; color: var(--text);
+  letter-spacing: 0; text-transform: none; margin: 6px 0 4px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.band-text h2 .ar { font-family: var(--font-ar); color: var(--gold); font-size: .85em; font-weight: 400; }
+.q { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--text-faint); margin: 0; }
+.band-text p.say { color: var(--text-dim); margin: 0 0 12px; max-width: 52ch; }
+.tabs { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.tabs a { display: inline-flex; align-items: baseline; gap: 8px; border: 1px solid var(--border); background: var(--surface);
+  border-radius: 999px; padding: 8px 14px; min-height: 40px; text-decoration: none; font-size: 15px; }
+.tabs a:hover { border-color: var(--gold); }
+.tabs .ar { font-family: var(--font-ar); color: var(--gold); }
+
+/* The small working examples beside each stage */
+.show { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 16px; min-width: 0; display: grid; gap: 10px; }
+.show .cap { font-size: 13px; color: var(--text-faint); margin: 0; }
+.levels { display: grid; gap: 8px; }
+.levels button { text-align: start; border: 1px solid var(--border); background: var(--surface-hi); border-radius: 12px; padding: 10px 12px; min-height: 52px;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; }
+.levels button[aria-pressed="true"] { border-color: var(--gold); }
+.levels small { color: var(--text-faint); font-size: 13px; grid-column: 1; }
+.levels .ar { font-family: var(--font-ar); color: var(--gold); grid-row: span 2; align-self: center; font-size: 20px; }
+.ayah { font-family: var(--font-ar); font-size: 30px; line-height: 2; direction: rtl; text-align: right; margin: 0; }
+.ayah button { font: inherit; border: 0; background: none; padding: 0 2px; border-radius: 6px; color: inherit; }
+.ayah button[aria-pressed="true"] { background: var(--gold-soft); color: var(--gold); }
+.en { color: var(--text-dim); margin: 0; }
+.word { border-top: 1px solid var(--border); padding-top: 10px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 14px; font-size: 15px; }
+.word dt { color: var(--text-faint); } .word dd { margin: 0; }
+.word .ar { font-family: var(--font-ar); color: var(--gold); font-size: 18px; }
+.gap { display: inline-block; min-width: 3.2em; border-bottom: 2px dashed var(--gold); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; direction: rtl; }
+.chips button { font-family: var(--font-ar); font-size: 22px; border: 1px solid var(--border); background: var(--surface-hi); border-radius: 999px; padding: 2px 16px; min-height: 44px; }
+.chips button[data-right="true"] { border-color: var(--done); color: var(--done); }
+.chips button[data-right="false"] { opacity: .5; text-decoration: line-through; }
+.mini { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, 12px); grid-auto-columns: 12px; gap: 3px; }
+.mini span { border-radius: 3px; background: var(--surface-hi); border: 1px solid var(--border); }
+.mini span[data-on] { background: var(--gold); border-color: transparent; }
+.finale { text-align: center; padding-block: 24px 8px; display: grid; gap: 14px; justify-items: center; }
+.finale .mark { font-family: var(--font-display); font-size: clamp(44px, 12vw, 96px); font-weight: 600; color: var(--gold); line-height: 1; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="proto" role="region" aria-label="Prototype controls">
+    <span><b>v2 prototype</b> · live landing page unchanged · the same promise, told as five stages</span>
+  </div>
+  <main id="page">
+    <section class="hero">
+      <p class="q">Tafheem · تفهيم</p>
+      <h1>Read the Qur’an. <em>Understand</em> every word.</h1>
+      <p class="lead">Five stages, one road: know where you start, read the texts, open any word, practise it until it stays, and see the work add up.</p>
+      <div class="cta-row"><a class="btn" href="/app">Open Tafheem →</a><a class="btn quiet" href="#stages">The five stages</a></div>
+    </section>
+
+    <ol class="stages" id="stages" aria-label="The five stages">
+      <li class="stage"><span class="num" aria-hidden="true">١</span>
+        <div class="band"><div class="band-text"><p class="q">Where am I, what next?</p>
+          <h2>Start <span class="ar" lang="ar">البداية</span></h2>
+          <p class="say">Say how much Arabic you know. Home keeps your next step, and the road shows every stop after it.</p>
+          <ul class="tabs"><li><a href="/home">Home <span class="ar" lang="ar">البداية</span></a></li></ul></div>
+          <div class="show"><p class="cap">Pick one, as Home asks on your first visit:</p><div class="levels" id="levels"></div><p class="cap" id="level-say" role="status"></p></div></div></li>
+
+      <li class="stage"><span class="num" aria-hidden="true">٢</span>
+        <div class="band"><div class="band-text"><p class="q">The texts themselves</p>
+          <h2>Read <span class="ar" lang="ar">اقرأ</span></h2>
+          <p class="say">The Qur’an ayah by ayah with English, hadith with their narrators and grading, and the classical books to search.</p>
+          <ul class="tabs"><li><a href="/quran">Quran <span class="ar" lang="ar">القرآن</span></a></li><li><a href="/hadith">Hadith <span class="ar" lang="ar">الحديث</span></a></li>
+            <li><a href="/daleel">Daleel <span class="ar" lang="ar">دليل</span></a></li><li><a href="/timelines">Timelines <span class="ar" lang="ar">التاريخ</span></a></li></ul></div>
+          <div class="show"><p class="cap">Al-Fatihah 1:2 · tap a word</p>
+            <p class="ayah" lang="ar" id="ayah"></p><p class="en">[All] praise is [due] to Allah, Lord of the worlds -</p></div></div></li>
+
+      <li class="stage"><span class="num" aria-hidden="true">٣</span>
+        <div class="band"><div class="band-text"><p class="q">Tools that open on a word</p>
+          <h2>Understand <span class="ar" lang="ar">افهم</span></h2>
+          <p class="say">Any word opens its root, its meanings in the dictionaries, and what it is doing in the sentence.</p>
+          <ul class="tabs"><li><a href="/dict">Dictionary <span class="ar" lang="ar">قاموس</span></a></li><li><a href="/nahw">Nahw <span class="ar" lang="ar">نحو</span></a></li>
+            <li><a href="/sarf">Sarf <span class="ar" lang="ar">صرف</span></a></li><li><a href="/colloq">Colloquial <span class="ar" lang="ar">عامية</span></a></li></ul></div>
+          <div class="show"><p class="cap">The word you tapped above:</p><dl class="word" id="word"></dl></div></div></li>
+
+      <li class="stage"><span class="num" aria-hidden="true">٤</span>
+        <div class="band"><div class="band-text"><p class="q">Turn reading into memory</p>
+          <h2>Practise <span class="ar" lang="ar">تدرّب</span></h2>
+          <p class="say">Learn ayat by heart line by line, tell look-alike verses apart, and a little each day in Grow.</p>
+          <ul class="tabs"><li><a href="/mem">Memorise <span class="ar" lang="ar">حفظ</span></a></li><li><a href="/similar">Similar <span class="ar" lang="ar">متشابهات</span></a></li>
+            <li><a href="/grow">Grow! <span class="ar" lang="ar">نبات</span></a></li><li><a href="/quiz">Quiz <span class="ar" lang="ar">اختبار</span></a></li></ul></div>
+          <div class="show"><p class="cap">Fill the gap, as Memorise does:</p>
+            <p class="ayah" lang="ar">ٱلْحَمْدُ لِلَّهِ <span class="gap" aria-label="missing word"></span> ٱلْعَٰلَمِينَ</p>
+            <div class="chips" id="pick" role="group" aria-label="Pick the missing word"></div><p class="cap" id="pick-say" role="status"></p></div></div></li>
+
+      <li class="stage"><span class="num" aria-hidden="true">٥</span>
+        <div class="band"><div class="band-text"><p class="q">See the work add up</p>
+          <h2>Keep <span class="ar" lang="ar">احفظ الأثر</span></h2>
+          <p class="say">Every day you study is kept, each thing you are on shows how far you are, and what you finish stays finished.</p>
+          <ul class="tabs"><li><a href="/home">Your progress, on Home</a></li></ul></div>
+          <div class="show"><p class="cap">Twelve weeks of a learner’s days:</p><div class="mini" id="mini" aria-hidden="true"></div></div></div></li>
+    </ol>
+
+    <section class="finale"><span class="mark">Tafheem</span><a class="btn" href="/app">Open Tafheem →</a></section>
+  </main>
+  <p class="note">Blueprint Step 5. The wording is Tafheem’s own; the tabs link into the live app. The ayah is Al-Fatihah 1:2 as the Quran tab gives it.
+    The five stages and their tabs are the blueprint’s map; the made-up twelve weeks are the Keep prototype’s (<code>/proto4</code>).</p>
+</div>
+<script>
+/* ---------- Config (in the app: config/levels.json, the Quran tab, the Dictionary and Nahw) ---------- */
+const LEVELS = [
+  { id: 'beginner', label: 'Beginner', title: 'New to Arabic', arabic: 'ال', blurb: 'Start with the basics: what ال, “the”, does to a word.' },
+  { id: 'intermediate', label: 'Intermediate', title: 'I can read Arabic', arabic: 'كَلِمَة', blurb: 'Learn the words the Qur’an uses most, a few each day.' },
+  { id: 'advanced', label: 'Advanced', title: 'I know many words', arabic: 'نَحْو', blurb: 'Grammar from al-Ajurrumiyya, then the books and the Qur’an.' },
+];
+const AYAH = ['ٱلْحَمْدُ', 'لِلَّهِ', 'رَبِّ', 'ٱلْعَٰلَمِينَ'];
+const WORDS = {
+  'ٱلْحَمْدُ': { root: 'ح م د', means: 'praise', role: 'the subject (mubtadaʾ), so it ends in -u' },
+  'لِلَّهِ': { root: 'أ ل ه (Allah), after لِ “to, for”', means: 'to Allah', role: 'what is said of the subject (khabar), after لِ it ends in -i' },
+  'رَبِّ': { root: 'ر ب ب', means: 'Lord', role: 'describes Allah (naʿt), so it follows Him in -i' },
+  'ٱلْعَٰلَمِينَ': { root: 'ع ل م', means: 'the worlds', role: 'the one owned (mudaf ilayh), so it is pulled: -īna' },
+};
+const PICK = ['رَبِّ', 'مَلِكِ', 'إِلَٰهِ'];
+
+let level = null, word = AYAH[0];
+const $ = (s) => document.querySelector(s);
+function draw() {
+  $('#levels').innerHTML = LEVELS.map((l) => `<button data-level="${l.id}" aria-pressed="${level === l.id}"><b>${l.label}</b><span class="ar" lang="ar">${l.arabic}</span><small>${l.title}</small></button>`).join('');
+  $('#level-say').textContent = level ? LEVELS.find((l) => l.id === level).blurb : '';
+  $('#ayah').innerHTML = AYAH.map((w) => `<button data-word="${w}" aria-pressed="${w === word}">${w}</button>`).join(' ');
+  const w = WORDS[word];
+  $('#word').innerHTML = `<dt>Word</dt><dd class="ar" lang="ar">${word}</dd><dt>Root</dt><dd lang="ar">${w.root}</dd><dt>Means</dt><dd>${w.means}</dd><dt>Role</dt><dd>${w.role}</dd>`;
+}
+$('#pick').innerHTML = PICK.map((w) => `<button data-pick="${w}">${w}</button>`).join('');
+$('#mini').innerHTML = Array.from({ length: 84 }, (_, i) => `<span ${((i * 7) % 11) > 4 ? 'data-on' : ''}></span>`).join('');
+document.addEventListener('click', (e) => {
+  const t = e.target.closest('button'); if (!t) return;
+  if (t.dataset.level) { level = t.dataset.level; draw(); $(`[data-level="${level}"]`).focus(); }
+  if (t.dataset.word) { word = t.dataset.word; draw(); $(`[data-word="${word}"]`).focus(); }
+  if (t.dataset.pick) { const right = t.dataset.pick === 'رَبِّ'; t.dataset.right = right;
+    $('#pick-say').innerHTML = right ? 'Right: <bdi lang="ar">رَبِّ</bdi>, Lord.' : 'Not that one; try again.'; }
+});
+draw();
+</script>
+</body>
+</html>
