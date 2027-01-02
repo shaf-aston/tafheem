@@ -29,6 +29,10 @@
       "destination": "/proto1.html"
     },
     {
+      "source": "/proto2",
+      "destination": "/proto2.html"
+    },
+    {
       "source": "/app",
       "destination": "/app.html"
     },
