@@ -125,7 +125,7 @@ Thin slices, each one working on its own.
 | 0 | This map in the repo | done |
 | 1 | Item shape + ItemPage, Quran surahs only | built: `stages/read/item-page/` draws, `lib/quran/surahItem.js` builds, `components/quran/SurahPage.jsx` joins them; first seen at `/proto1` |
 | 2 | Library with search + chips; Hadith and Daleel books move onto it | prototype at `/proto2`, waiting for approval |
-| 3 | The Road: levels from config, Home shows the next step; Grow's path moves onto it | — |
-| 4 | Keep: one record per item, the weeks grid, the finished record | — |
-| 5 | Landing retold as the five stages, in Tafheem's own words | — |
+| 3 | The Road: levels from config, Home shows the next step; Grow's path moves onto it | prototype at `/proto3`, waiting for approval |
+| 4 | Keep: one record per item, the weeks grid, the finished record | prototype at `/proto4`, waiting for approval; the grid needs `overview.days` to cover twelve weeks, not two |
+| 5 | Landing retold as the five stages, in Tafheem's own words | prototype at `/proto5`, waiting for approval |
 | — | Folder moves into `app/ core/ stages/`, one stage per PR, tests green each time | — |

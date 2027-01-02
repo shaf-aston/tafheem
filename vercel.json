@@ -33,6 +33,18 @@
       "destination": "/proto2.html"
     },
     {
+      "source": "/proto3",
+      "destination": "/proto3.html"
+    },
+    {
+      "source": "/proto4",
+      "destination": "/proto4.html"
+    },
+    {
+      "source": "/proto5",
+      "destination": "/proto5.html"
+    },
+    {
       "source": "/app",
       "destination": "/app.html"
     },
