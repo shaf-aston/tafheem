@@ -51,7 +51,7 @@ TARTEEL_V1 = 'tarteel-v1'  # attached on Kaggle as dhiauji/user-tarteel
 # Tadabur: 384k ayahs by 600+ reciters, 938 GB, CC BY-NC 4.0. Only a few files are read.
 TADABUR = 'FaisaI/tadabur'
 TADABUR_SHARDS = 28  # of 385 files, 1,000 ayahs and 2.4 GB each, spread evenly; 8 gave 7,478 usable, 4,796 taught
-TADABUR_SHARE = 0.4  # 0.3 in run 36 (RUNS.md 6). Of what learners, Tadabur, replay and tlog make together; 0.25 (2026-11-05) gained new ayahs 0.46, within noise. Every ayah, 600+ voices
+TADABUR_SHARE = 0.4  # 0.3 in runs 36 and 37 (RUNS.md 6, 7). Of what learners, Tadabur, replay and tlog make together; 0.25 (2026-11-05) gained new ayahs 0.46, within noise. Every ayah, 600+ voices
 TADABUR_TEST = 300  # clips of those reciters, at most
 TADABUR_SURAH_BASE = 1  # its surah_id counts from 0; checked against the printed ayah text
 # Replay: professional recitation mixed into training so the ear keeps hearing what it was first taught
@@ -69,12 +69,17 @@ REPLAY_SHARE = 0.1  # as TADABUR_SHARE; ~3,700, as many as 0.15 gave before Tada
 TLOG = 'tarteel-ai/tlog'
 TLOG_COPY = 'shafeinhashmi/tlog-sample'
 TLOG_SHARDS = 150  # of 411 clean files, spread evenly, one or two ayahs each: ~300 ayahs (30 gave ~60)
-TLOG_TRY = 100  # clips copied per file, picked at random, and heard: more files beat more clips of one ayah
-TLOG_SHARE = 0.1  # as TADABUR_SHARE. 0.2 in run 36 heard right words better but taught vowel slips as right (RUNS.md 6)
+TLOG_TRY = 100  # clips copied per file (the vowel check keeps about half what letters kept: raise it for the next copy), picked at random, and heard: more files beat more clips of one ayah
+TLOG_SHARE = 0.1  # as TADABUR_SHARE. 0.2 in run 36 heard right words better but taught vowel slips as right; in run 37, vowel-checked, too few clips passed to help (RUNS.md 6, 7)
 TLOG_CHECKER = 'large-v3-turbo'
+# Letters alone let 57% of Ikhlas vowel slips and 45% of tajweed slips through. This second ear, untuned here and
+# the best of three at writing vowel slips down differently, must also write every vowel (text.vowelled): 15% of
+# each kind then pass, and 55% of correct clips (72% before). 40 marked clips of each kind, 2026-12-22; it passes
+# 940 of the 946 professional clips the letters check passes.
+VOWEL_CHECKER = 'odyash/faster-whisper-base-ar-quran'
 # RetaSy's unmarked clips (5,500+, every child's among them), through the same checker; outside the shares' sum like LONE_SHARE.
 RETASY = 'RetaSy/quranic_audio_dataset'
-RETASY_UNMARKED_SHARE = 0.0  # 0.1 in run 36: the checker passed 281 of 2,267 (RUNS.md 6)
+RETASY_UNMARKED_SHARE = 0.0  # 0.1 in runs 36 and 37: 281, then with vowels 62, of 2,267 passed (RUNS.md 6, 7)
 
 # Iqra: IqraEval's challenge training sets (CC BY-NC 4.0, ungated). Their clips are phrases, so each carries its own text.
 # Slips: 7 synthetic voices say Qur'an phrases, about half with a planted slip (a letter changed, a word swapped,

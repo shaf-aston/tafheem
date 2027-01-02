@@ -23,6 +23,14 @@ def letters(text):
     return re.sub('[^ء-ي]|ـ', '', text)  # the stretch mark sits inside the letter range
 
 
+def vowelled(text):
+    """Letters and their vowels, word by word, hamza seats folded: two spellings of one recitation match.
+    Sukun and a word's first-letter shadda are dropped: imlaei leaves them out where ears write them (مِن, مِّن)."""
+    text = re.sub('[ٱأإآ]', 'ا', text).translate(str.maketrans('ىةؤئی', 'يهويي'))
+    words = (re.sub('[^ء-ّ]|ـ', '', x) for x in text.split())
+    return [w for w in (re.sub('^([ء-ي][ً-ِ]*)ّ', r'\1', w) for w in words) if w]
+
+
 # Letters to the one ayah they spell. A spelling shared by ayahs that read differently is
 # ambiguous and left out; a repeated ayah (55:13 and its echoes) reads the same, so it stays.
 SPELT = {}
