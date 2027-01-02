@@ -1,0 +1,51 @@
+/* The Item page (stages/read/item-page): one frame for a surah, a book, a world.
+   Colours are the tab's (--c) and the theme's tokens; nothing here names a tab. */
+.item-page { display: grid; gap: var(--space-panel); }
+.item-hero {
+  position: relative; display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr);
+  gap: var(--space-card); align-items: center;
+  padding: var(--space-card); border-radius: var(--radius-lg);
+  background: var(--surface); border: 1px solid var(--border);
+}
+@media (max-width: 639px) { .item-hero { grid-template-columns: minmax(0, 1fr); } }
+/* The cover is the surah's own name on a lattice in its colour: no picture to fetch. */
+.item-cover {
+  aspect-ratio: 3 / 4; max-width: 100%; display: grid; place-items: center; padding: 1rem;
+  border-radius: var(--radius-md); border: 1px solid color-mix(in srgb, var(--c) 45%, var(--border));
+  color: var(--c); text-align: center;
+  background:
+    repeating-linear-gradient(45deg, color-mix(in srgb, var(--c) 18%, transparent) 0 1px, transparent 1px 14px),
+    repeating-linear-gradient(-45deg, color-mix(in srgb, var(--c) 18%, transparent) 0 1px, transparent 1px 14px),
+    var(--surface-hi);
+}
+@media (max-width: 639px) { .item-cover { aspect-ratio: 16 / 6; } }
+.item-head { display: grid; gap: 0.5rem; justify-items: start; min-width: 0; }
+.item-title { font-size: var(--type-title); font-weight: 600; line-height: 1.15; text-wrap: balance; margin: 0; padding-inline-end: 2.75rem; }
+.item-facts { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin: 0; padding: 0; list-style: none; font-size: var(--type-small); color: var(--text-faint); }
+.item-facts b { display: block; font-size: var(--type-heading); font-weight: 500; color: var(--text); }
+.item-start {
+  display: inline-flex; align-items: center; gap: 0.5rem; min-height: 3rem; padding: 0 1.4rem;
+  border-radius: var(--radius-pill); background: var(--c); color: var(--on-accent); font-weight: 600;
+}
+.item-close { position: absolute; top: var(--space-card); inset-inline-end: var(--space-card); }
+.item-card { display: grid; gap: 0.75rem; padding: var(--space-card); border-radius: var(--radius-lg); background: var(--surface); border: 1px solid var(--border); min-width: 0; }
+.item-gets { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 0.5rem; }
+.item-get {
+  display: flex; gap: 0.75rem; align-items: flex-start; text-align: start; padding: 0.75rem;
+  border-radius: var(--radius-md); border: 1px solid transparent;
+}
+.item-get:hover, .item-next-one:hover { border-color: var(--c); }
+.item-get small, .item-next-one small { display: block; font-size: var(--type-small); color: var(--text-faint); }
+.item-tick { flex: none; width: 1.5rem; height: 1.5rem; border-radius: 50%; display: grid; place-items: center; background: color-mix(in srgb, var(--c) 18%, transparent); color: var(--c); font-size: var(--type-small); }
+.item-parts { display: grid; grid-template-columns: repeat(auto-fill, minmax(2.75rem, 1fr)); gap: 0.4rem; margin: 0; padding: 0; list-style: none; }
+.item-part {
+  width: 100%; min-height: 2.75rem; border-radius: var(--radius-sm); border: 1px solid var(--border);
+  font-size: var(--type-small); color: var(--text-dim);
+}
+.item-part:hover { border-color: var(--c); color: var(--text); }
+.item-part[data-done] { border-color: var(--c); color: var(--c); background: color-mix(in srgb, var(--c) 10%, transparent); }
+.item-next { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 0.5rem; }
+.item-next-one {
+  display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; text-align: start;
+  min-height: 3.5rem; padding: 0.75rem; border-radius: var(--radius-md); border: 1px solid var(--border); background: var(--surface-hi);
+}

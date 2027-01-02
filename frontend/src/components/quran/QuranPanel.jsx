@@ -22,8 +22,9 @@ import { isArabic } from '../../lib/text/arabicText'
 import QuranSeal from './QuranSeal'
 import EmptyState from '../ui/feedback/EmptyState'
 import ErrorAlert from '../ui/feedback/ErrorAlert'
-import RootActions from '../ui/buttons/RootActions'
 import QuranReader from './QuranReader'
+import RootView from './RootView'
+import SurahPage from './SurahPage'
 import QuranOpening from './QuranOpening'
 import QuranPlacePicker from './QuranPlacePicker'
 import QuranSearchBar from './QuranSearchBar'
@@ -31,7 +32,6 @@ import QuestionForm from '../ui/inputs/QuestionForm'
 import SectionHeader from '../ui/display/SectionHeader'
 import SourceBadge from '../ui/feedback/SourceBadge'
 import ArabicText from '../ui/text/ArabicText'
-import Disclosure from '../ui/overlays/Disclosure'
 import RecentRow from '../ui/inputs/RecentRow'
 import { AnalyzerSkeleton } from '../ui/feedback/Skeleton'
 import { CorrectedNote } from '../ui/feedback/StatusNote'
@@ -62,6 +62,10 @@ export default function QuranPanel({ accent, incoming, arrival, onGo, onVisit })
   // The place open in the reader, a surah or an ayah in it, or null for none.
   // The picker follows it too.
   const [at, setAt] = useState(arrived)
+  // The surah whose own page is open (SurahPage), or null. Choosing a surah
+  // opens its page; Start on it opens the reader. An ayah asked for, or a
+  // surah arriving from a link, still opens the reader straight away.
+  const [about, setAbout] = useState(null)
 
   const { history: recent, push: remember } = useHistory('quran-history')
 
@@ -98,6 +102,7 @@ export default function QuranPanel({ accent, incoming, arrival, onGo, onVisit })
     setHeard(null)
     if (arrived || !incoming) setShowMatches(false)
     setAt(arrived)
+    setAbout(null)
     if (!incoming) {
       setQuery('')
       setAsked(null)
@@ -144,14 +149,29 @@ export default function QuranPanel({ accent, incoming, arrival, onGo, onVisit })
   // A surah opened to read is a place too, so back returns to it and the address can be kept.
   const readSurah = (n) => {
     setShowMatches(false)
+    setAbout(null)
     setAt({ surah: n, ayah: null })
     onVisit?.(String(n))
+  }
+  // A surah chosen by name: its own page first, the reader shut under it.
+  const showSurah = (n) => {
+    setShowMatches(false)
+    setAt(null)
+    setAbout(n)
   }
 
   const openResult = (place) => {
     setShowMatches(false)
+    setAbout(null)
     setAt(place)
     visit(place)
+  }
+  // What the surah's page asks for (the targets are lib/quran/surahItem's).
+  const openTarget = (target) => {
+    if (target.item) showSurah(target.item)
+    else if (target.tab) onGo?.(target.tab, target.place)
+    else if (target.read.ayah) openResult(target.read)
+    else readSurah(target.read.surah)
   }
   // The reader moving itself: a surah stepped to, an ayah tapped or shut.
   const onPlace = (place) => (place.ayah ? openResult(place) : setAt(place))
@@ -159,7 +179,7 @@ export default function QuranPanel({ accent, incoming, arrival, onGo, onVisit })
   const busy = search.isPending
   // Nothing in hand: no place open, no matches, no root. The tab then opens on
   // today's ayah and where the reader stopped, under the ways to find one.
-  const idle = !at && !showMatches && !rootLookup.data
+  const idle = !at && !about && !showMatches && !rootLookup.data
 
   return (
     <div className="panel panel-search">
@@ -172,7 +192,7 @@ export default function QuranPanel({ accent, incoming, arrival, onGo, onVisit })
         onClear={() => { setQuery(''); setHeard(null); search.reset(); wordRoot.reset() }}
         onOpen={(m, a) => {
           setAsked(query)
-          if (a === null) readSurah(m.n)
+          if (a === null) showSurah(m.n)
           else openResult({ surah: m.n, ayah: a })
         }}
         answered={query === asked}
@@ -197,9 +217,9 @@ export default function QuranPanel({ accent, incoming, arrival, onGo, onVisit })
 
       <QuranPlacePicker
         accent={accent}
-        surah={at?.surah ?? null}
+        surah={at?.surah ?? about}
         ayah={at?.ayah ?? null}
-        onReadSurah={readSurah}
+        onReadSurah={showSurah}
         onOpenAyah={(surah, ayah) => openResult({ surah, ayah })}
       />
       </QuestionForm>
@@ -252,12 +272,13 @@ export default function QuranPanel({ accent, incoming, arrival, onGo, onVisit })
         )
       )}
       {/* Last, so the matches above stay directly under the box. */}
+      {about && <SurahPage surah={about} accent={accent} onOpen={openTarget} onClose={() => setAbout(null)} />}
       {at && (
-        <QuranReader place={at} accent={accent} onGo={onGo} onPlace={onPlace} onClose={() => setAt(null)} />
+        <QuranReader place={at} accent={accent} onGo={onGo} onPlace={onPlace} onClose={() => setAt(null)} onAbout={showSurah} />
       )}
       {/* Fixed behind the page; last so the panel's gap between blocks never
           lands above the title. */}
-      <QuranSeal wide={Boolean(search.data || at || rootLookup.data)} />
+      <QuranSeal wide={Boolean(search.data || at || about || rootLookup.data)} />
     </div>
   )
 }
@@ -300,116 +321,5 @@ function SearchResults({ results, onSelect, accent }) {
         </button>
       ))}
     </div>
-  )
-}
-
-// `folded` shuts everything under the "appears N times" line, for a root that
-// comes along with a word search rather than being the thing asked for.
-// A root's place as a few words either side of it, the word itself marked: fifty rows of the
-// same word alone could not be told apart. Older answers carry no ayah, and show the word.
-const AROUND = 4
-function InContext({ place }) {
-  const words = place.ayah_text ? place.ayah_text.split(' ') : []
-  const at = place.word - 1
-  if (!words[at]) return <ArabicText className="text-[var(--text)]">{place.arabic}</ArabicText>
-  const from = Math.max(0, at - AROUND)
-  const to = Math.min(words.length, at + AROUND + 1)
-  return (
-    <ArabicText className="text-[var(--text-dim)] min-w-0">
-      {from > 0 && '… '}
-      {words.slice(from, at).join(' ')}{' '}
-      <mark className="bg-transparent text-[var(--c)] font-semibold">{words[at]}</mark>{' '}
-      {words.slice(at + 1, to).join(' ')}
-      {to < words.length && ' …'}
-    </ArabicText>
-  )
-}
-
-function RootView({ data, accent, onGo, onOpenAyah, onClose, folded = false }) {
-  const shown = data.occurrences.length
-
-  const title = (
-    <div className="flex items-baseline gap-3 flex-wrap">
-      <ArabicText size="lg" className="text-[var(--text)]">{data.root}</ArabicText>
-      <span className="type-body text-[var(--text-dim)]">
-        appears <strong className="text-[var(--text)] tabular-nums">{data.total}</strong> times in the Qur&rsquo;an
-      </span>
-    </div>
-  )
-
-  const body = (
-    <div className="space-y-4">
-      {folded ? (
-        <SourceBadge source={data.source} />
-      ) : (
-        <div className="flex items-center justify-between gap-3 flex-wrap">
-          {title}
-          <div className="flex items-center gap-2">
-            <SourceBadge source={data.source} />
-            <button
-              type="button"
-              onClick={onClose}
-              className="type-small text-[var(--text-faint)] hover:text-[var(--text)] underline underline-offset-2"
-            >
-              Close
-            </button>
-          </div>
-        </div>
-      )}
-
-      {data.forms.length > 0 && (
-        <div className="space-y-1.5">
-          <p className="type-small text-[var(--text-faint)]">Words built from it, commonest first</p>
-          <div className="flex flex-wrap gap-1.5">
-            {data.forms.map((f) => (
-              <span
-                key={`${f.lemma}-${f.pos}`}
-                className="flex items-center gap-1.5 type-small px-2.5 py-1 rounded-full
-                  bg-[var(--surface)] border border-[var(--border)]"
-              >
-                <ArabicText className="text-[var(--text)]">{f.lemma}</ArabicText>
-                <span className="text-[var(--text-faint)] tabular-nums">{f.uses}</span>
-              </span>
-            ))}
-          </div>
-        </div>
-      )}
-
-      <RootActions root={data.root} onGo={onGo} exclude="quran" />
-
-      <div className="space-y-1.5">
-        {/* Say plainly when the list is cut short, rather than letting a capped
-            list read as the whole story. */}
-        <p className="type-small text-[var(--text-faint)]">
-          {shown < data.total
-            ? `First ${shown} of ${data.total} places, pick one to open it`
-            : `All ${shown} places, pick one to open it`}
-        </p>
-        <div className="grid gap-1.5">
-          {data.occurrences.map((o, i) => (
-            <button
-              key={`${o.surah}:${o.ayah}:${i}`}
-              type="button"
-              onClick={() => onOpenAyah(o)}
-              style={{ '--c': accent }}
-              className="flex items-center justify-between gap-2 text-left px-3 py-2
-                rounded-[var(--radius-md)] bg-[var(--surface)] border border-[var(--border)]
-                hover:border-[var(--c)] transition-colors"
-            >
-              <InContext place={o} />
-              <span className="type-tiny text-[var(--text-faint)] font-mono shrink-0">
-                {o.surah}:{o.ayah}
-              </span>
-            </button>
-          ))}
-        </div>
-      </div>
-    </div>
-  )
-
-  return folded ? (
-    <Disclosure label={title} className="rise-in">{body}</Disclosure>
-  ) : (
-    <div className="rise-in">{body}</div>
   )
 }

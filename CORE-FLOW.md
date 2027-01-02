@@ -33,6 +33,8 @@ frontend/src/
                  hadith/ holds its own logic beside its screens, a sub-folder per part (books/, chain/, narrators/,
                  terms/, family/, favorites/); memorise/ keeps its gap rules (gaps.js) and hooks beside its screens,
                  and nahw/iraab/ the sentence analyser's parts; the other tabs follow as they are moved
+  stages/        where features are going (docs/blueprint.md): stages/<stage>/<feature>/ with index.js
+                 as its front door, parts/, logic/, config.json. First: stages/read/item-page/ (a surah's own page)
   lib/           one folder per tab not yet moved (same names as components/); lib/hadith/, lib/memorise/ and
                  lib/similar/ hold only what other tabs borrow (chain words, narrator names; pages and words, the
                  translation pick, the open hooks the tab registry calls). Plus the shared ones:

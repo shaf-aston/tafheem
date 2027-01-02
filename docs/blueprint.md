@@ -56,6 +56,9 @@ stages/read/hadith/
 
 The server is already built this way: one folder per feature in `backend/services/<feature>/`.
 
+New dolls start in this layout now (the first: `stages/read/item-page/`); older
+features move in later, one stage per PR.
+
 ### Four doll rules
 
 1. **Same insides every time.** `index.js`, `parts/`, `logic/`, `api.js`, `config.json`.
@@ -85,20 +88,21 @@ One frame, filled with different data. No screen draws its own version of it.
 ### Item shape (the contract)
 
 ```js
-// One shape for every tab. Built by the tab's front door, drawn by ItemPage.
+// One shape for every tab. Built by the tab (lib/quran/surahItem.js), drawn by ItemPage.
 {
-  id: 'quran/1',                 // '<tab>/<key>', unique across the app
-  stage: 'read',                 // one of the five stages
-  level: 'beginner',             // an id from config/levels.json
+  id: 'quran/1',                                   // '<tab>/<key>', unique across the app
   title: { en: 'Al-Fatihah', ar: 'الفاتحة' },
-  blurb: 'The opening…',         // one sentence, from the tab's config
-  facts: [{ label: 'Ayat', value: 7 }],
-  gets: ['read', 'understand', 'practise'], // which stages this item opens into
-  parts: [{ id: '1:1', ar: '…', en: '…' }], // chapters, ayat, hadith, lessons
-  start: { label: 'Start reading', to: '/app/quran/1' },
-  next: ['quran/2'],             // ids, in road order
+  facts: [{ label: 'Ayat', value: 7 }],            // short numbers under the title
+  start: { label: 'Start reading', open },         // the one main action
+  gets: [{ id: 'read', label, say, open }],        // what the item opens into
+  parts: { label: 'Ayat', list: [{ id: '1:1', label: '1', name, done, open }] },
+  next: [{ id: 'quran/2', title, say, open }],     // in road order
 }
 ```
+
+`open` is a target the tab acts on, not a URL: ItemPage hands it back through
+`onOpen` and never reads it, so the frame knows no tab. `level`, `stage` and a
+one-line `blurb` join the shape once there is real data for them (Step 3).
 
 Levels come from `config/levels.json` (today: beginner, intermediate, advanced), never from a component.
 
@@ -119,7 +123,7 @@ Thin slices, each one working on its own.
 | Step | What | State |
 |---|---|---|
 | 0 | This map in the repo | done |
-| 1 | Item shape + ItemPage, Quran surahs only | prototype at `/proto1` (`frontend/public/proto1.html`) |
+| 1 | Item shape + ItemPage, Quran surahs only | built: `stages/read/item-page/` draws, `lib/quran/surahItem.js` builds, `components/quran/SurahPage.jsx` joins them; first seen at `/proto1` |
 | 2 | Library with search + chips; Hadith and Daleel books move onto it | — |
 | 3 | The Road: levels from config, Home shows the next step; Grow's path moves onto it | — |
 | 4 | Keep: one record per item, the weeks grid, the finished record | — |

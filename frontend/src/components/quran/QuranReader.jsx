@@ -42,7 +42,7 @@ import SourcesChip from '../ui/feedback/SourcesChip'
  *  book it did not come from. */
 const englishFor = (translation, ayah) => (translation.ready ? translation.textFor(ayah.ayah) : ayah.english)
 
-export default function QuranReader({ place, accent, onGo, onPlace, onClose }) {
+export default function QuranReader({ place, accent, onGo, onPlace, onClose, onAbout }) {
   const { surah, ayah } = place
   const {
     data, isPending, isError, error, refetch,
@@ -95,7 +95,13 @@ export default function QuranReader({ place, accent, onGo, onPlace, onClose }) {
         <Stepper label="surah"
           onPrev={surah > FIRST_SURAH ? () => changeSurah(surah - 1) : null}
           onNext={surah < LAST_SURAH ? () => changeSurah(surah + 1) : null} />
-        {data ? (
+        {/* The name opens the surah's own page (SurahPage) where the tab offers one. */}
+        {data && onAbout ? (
+          <button type="button" onClick={() => onAbout(surah)} aria-label={`About this surah, ${data.name_ar}`}
+            className="press rounded-[var(--radius-sm)] px-1 hover:bg-[var(--surface-hi)]">
+            <ArabicText size="sm" className="text-[var(--c)]">{data.name_ar}</ArabicText>
+          </button>
+        ) : data ? (
           <ArabicText size="sm" className="text-[var(--c)]">{data.name_ar}</ArabicText>
         ) : (
           <Skeleton className="h-4 w-24" />
