@@ -1,5 +1,7 @@
 # Frontend architecture
 
+Where the app is going (stages, module dolls, build order): `docs/blueprint.md`.
+
 What the app is made of today, and the plan for the four big changes still left
 from the frontend review. Paths are relative to `frontend/src`.
 
