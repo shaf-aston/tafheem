@@ -110,7 +110,7 @@ Levels come from `config/levels.json` (today: beginner, intermediate, advanced),
 4. **Cut by the map.** Remove a box → delete its screen, parts, data and tests in the same PR.
 5. **Words and numbers in config.** Levels, labels and limits live in config files.
 6. **Check on a phone.** Every screen is checked at 390px wide before it counts as done.
-7. **Prototype before replacing.** A new version is first a prototype in `docs/prototypes/`, beside the live app. The live screen changes only once the prototype is approved.
+7. **Prototype before replacing.** A new version is first a prototype beside the live app: `docs/prototypes/`, or `/proto<N>` on the site when it should be tried there (see `docs/prototypes/README.md`). The live screen changes only once the prototype is approved.
 
 ## Build order
 
@@ -119,7 +119,7 @@ Thin slices, each one working on its own.
 | Step | What | State |
 |---|---|---|
 | 0 | This map in the repo | done |
-| 1 | Item shape + ItemPage, Quran surahs only | prototype: [`prototypes/v2-item-page.prototype.html`](prototypes/v2-item-page.prototype.html) |
+| 1 | Item shape + ItemPage, Quran surahs only | prototype at `/proto1` (`frontend/public/proto1.html`) |
 | 2 | Library with search + chips; Hadith and Daleel books move onto it | — |
 | 3 | The Road: levels from config, Home shows the next step; Grow's path moves onto it | — |
 | 4 | Keep: one record per item, the weeks grid, the finished record | — |

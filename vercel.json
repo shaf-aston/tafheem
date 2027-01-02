@@ -25,6 +25,10 @@
   ],
   "rewrites": [
     {
+      "source": "/proto1",
+      "destination": "/proto1.html"
+    },
+    {
       "source": "/app",
       "destination": "/app.html"
     },

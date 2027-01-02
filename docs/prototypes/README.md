@@ -1,12 +1,14 @@
 # Prototypes
 
 Stand-alone pages, opened straight in a browser. Nothing here is loaded by the app.
+A prototype to try on the live site is served instead: `frontend/public/proto<N>.html` at `/proto<N>`
+(one rewrite per page in `vercel.json`), still apart from the app.
 A new version of a screen starts here, beside the live one (rule 7 in `docs/blueprint.md`),
 and replaces the live screen only once it is approved.
 
 | File | Shows | Blueprint box |
 |---|---|---|
-| `v2-item-page.prototype.html` | One Item shape drawn by one ItemPage frame: Al-Fatihah and Al-Baqarah | Read · Item page (Step 1) |
+| `/proto1` → `frontend/public/proto1.html` | One Item shape drawn by one ItemPage frame: Al-Fatihah and Al-Baqarah | Read · Item page (Step 1) |
 | `quran-reader.prototype.html` | One surah read top to bottom, study opening under the tapped ayah | Read · Quran |
 | `quran-layouts.prototype.html` | Four ways to place the parts of one surah view | Read · Quran |
 | `mutashabihat.prototype.html` | Verses that look almost the same, and what tells them apart | Practise · Similar |
